@@ -1,0 +1,159 @@
+{
+  "elapsed_s": 1995.5,
+  "evaluation_20k": {
+    "models": {
+      "pa_asserted_kg_full_circuit_full": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.11269,
+          0.14297
+        ],
+        "macro_auroc": 0.8878,
+        "macro_brier": 0.12668,
+        "macro_ece": 0.07358,
+        "macro_f1": 0.8144,
+        "n_obs": 6030,
+        "n_scored_ids": 1387,
+        "total_errors": 972
+      },
+      "pa_asserted_kg_full_circuit_no_curated": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.11032,
+          0.14198
+        ],
+        "macro_auroc": 0.8838,
+        "macro_brier": 0.12586,
+        "macro_ece": 0.06262,
+        "macro_f1": 0.8177,
+        "n_obs": 6030,
+        "n_scored_ids": 1387,
+        "total_errors": 969
+      },
+      "pa_asserted_no_elk_full": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.11667,
+          0.14602
+        ],
+        "macro_auroc": 0.8791,
+        "macro_brier": 0.13136,
+        "macro_ece": 0.06534,
+        "macro_f1": 0.8076,
+        "n_obs": 6030,
+        "n_scored_ids": 1387,
+        "total_errors": 1027
+      },
+      "pa_asserted_no_elk_no_curated": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.11209,
+          0.14372
+        ],
+        "macro_auroc": 0.876,
+        "macro_brier": 0.12801,
+        "macro_ece": 0.0559,
+        "macro_f1": 0.8202,
+        "n_obs": 6030,
+        "n_scored_ids": 1387,
+        "total_errors": 987
+      },
+      "v9_sio_do_full": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.11324,
+          0.14395
+        ],
+        "macro_auroc": 0.8855,
+        "macro_brier": 0.12906,
+        "macro_ece": 0.07989,
+        "macro_f1": 0.8118,
+        "n_obs": 6030,
+        "n_scored_ids": 1387,
+        "total_errors": 997
+      },
+      "v9_sio_do_no_curated": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.11207,
+          0.14197
+        ],
+        "macro_auroc": 0.884,
+        "macro_brier": 0.1271,
+        "macro_ece": 0.065,
+        "macro_f1": 0.8143,
+        "n_obs": 6030,
+        "n_scored_ids": 1387,
+        "total_errors": 987
+      },
+      "v9_sio_kg_only_no_curated": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.1113,
+          0.14324
+        ],
+        "macro_auroc": 0.8814,
+        "macro_brier": 0.12661,
+        "macro_ece": 0.06575,
+        "macro_f1": 0.8239,
+        "n_obs": 6030,
+        "n_scored_ids": 1387,
+        "total_errors": 938
+      }
+    },
+    "n_clusters": 259,
+    "n_eval_samples": 1387,
+    "paired_contrasts": {
+      "pa_asserted_kg_full_circuit_full_minus_pa_asserted_no_elk_full": {
+        "boot_draws_missing_any_drug": 0,
+        "ci95_high": 0.00143,
+        "ci95_low": -0.00968,
+        "error_diff_1_minus_2": -55,
+        "obs_diff": -0.00468
+      },
+      "pa_asserted_kg_full_circuit_no_curated_minus_pa_asserted_no_elk_no_curated": {
+        "boot_draws_missing_any_drug": 0,
+        "ci95_high": 0.00298,
+        "ci95_low": -0.00731,
+        "error_diff_1_minus_2": -18,
+        "obs_diff": -0.00215
+      },
+      "v9_sio_do_full_minus_pa_asserted_kg_full_circuit_full": {
+        "boot_draws_missing_any_drug": 0,
+        "ci95_high": 0.00855,
+        "ci95_low": -0.00416,
+        "error_diff_1_minus_2": 25,
+        "obs_diff": 0.00238
+      },
+      "v9_sio_do_full_minus_pa_asserted_no_elk_full": {
+        "boot_draws_missing_any_drug": 0,
+        "ci95_high": 0.00261,
+        "ci95_low": -0.00757,
+        "error_diff_1_minus_2": -30,
+        "obs_diff": -0.0023
+      },
+      "v9_sio_do_no_curated_minus_pa_asserted_kg_full_circuit_no_curated": {
+        "boot_draws_missing_any_drug": 0,
+        "ci95_high": 0.00481,
+        "ci95_low": -0.00278,
+        "error_diff_1_minus_2": 18,
+        "obs_diff": 0.00124
+      },
+      "v9_sio_do_no_curated_minus_pa_asserted_no_elk_no_curated": {
+        "boot_draws_missing_any_drug": 0,
+        "ci95_high": 0.00329,
+        "ci95_low": -0.00538,
+        "error_diff_1_minus_2": 0,
+        "obs_diff": -0.00091
+      }
+    }
+  },
+  "kg_ablation_stats": {
+    "n_edges_asserted_kg": 9982,
+    "n_edges_elk_kg": 10002,
+    "removed_elk_only_sio_closure_edges": 0,
+    "removed_elk_per_drug_role_entries": 181,
+    "removed_elk_sio_alignment_edges": 20
+  },
+  "schema": "causamr-r3-elk-ablation-pa-v1"
+}

@@ -1,0 +1,506 @@
+{
+  "elapsed_s": 3321.8,
+  "kg_ablation_stats": {
+    "n_edges_asserted_kg": 78094,
+    "n_edges_elk_kg": 80247,
+    "removed_elk_only_sio_closure_edges": 0,
+    "removed_elk_per_drug_role_entries": 90,
+    "removed_elk_sio_alignment_edges": 2153
+  },
+  "public_11d_20k": {
+    "fixed_all_cluster_drugs": [],
+    "models": {
+      "sa_asserted_kg_full_circuit_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.0169,
+          0.03386
+        ],
+        "macro_auroc": 0.9718,
+        "macro_brier": 0.02576,
+        "macro_ece": 0.03058,
+        "macro_err_rate": 0.02642,
+        "macro_f1": 0.9059,
+        "n_boot": 20000,
+        "n_drugs": 11,
+        "n_obs": 15600,
+        "total_errors": 233
+      },
+      "sa_asserted_no_elk_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.01754,
+          0.03375
+        ],
+        "macro_auroc": 0.9688,
+        "macro_brier": 0.02589,
+        "macro_ece": 0.03175,
+        "macro_err_rate": 0.02713,
+        "macro_f1": 0.8903,
+        "n_boot": 20000,
+        "n_drugs": 11,
+        "n_obs": 15600,
+        "total_errors": 252
+      },
+      "v9_sio_do_full_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.01679,
+          0.03349
+        ],
+        "macro_auroc": 0.9716,
+        "macro_brier": 0.02562,
+        "macro_ece": 0.03143,
+        "macro_err_rate": 0.02558,
+        "macro_f1": 0.9026,
+        "n_boot": 20000,
+        "n_drugs": 11,
+        "n_obs": 15600,
+        "total_errors": 214
+      },
+      "v9_sio_kg_only_full_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.01694,
+          0.03473
+        ],
+        "macro_auroc": 0.9684,
+        "macro_brier": 0.02634,
+        "macro_ece": 0.0279,
+        "macro_err_rate": 0.02847,
+        "macro_f1": 0.8764,
+        "n_boot": 20000,
+        "n_drugs": 11,
+        "n_obs": 15600,
+        "total_errors": 286
+      }
+    },
+    "n_clusters": 43,
+    "n_eval_samples": 2505,
+    "paired_contrasts": {
+      "sa_asserted_kg_full_circuit_cal_minus_sa_asserted_no_elk_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.02576,
+        "brier_2": 0.02589,
+        "ci95_high": 0.000719,
+        "ci95_low": -0.001019,
+        "error_diff_1_minus_2": -19,
+        "errors_1": 233,
+        "errors_2": 252,
+        "excludes_zero": false,
+        "n_boot": 20000,
+        "n_common_drugs": 11,
+        "n_common_obs": 15600,
+        "obs_diff": -0.000129
+      },
+      "v9_sio_do_full_cal_minus_sa_asserted_kg_full_circuit_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.02562,
+        "brier_2": 0.02576,
+        "ci95_high": 0.000185,
+        "ci95_low": -0.000604,
+        "error_diff_1_minus_2": -19,
+        "errors_1": 214,
+        "errors_2": 233,
+        "excludes_zero": false,
+        "n_boot": 20000,
+        "n_common_drugs": 11,
+        "n_common_obs": 15600,
+        "obs_diff": -0.000138
+      },
+      "v9_sio_do_full_cal_minus_sa_asserted_no_elk_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.02562,
+        "brier_2": 0.02589,
+        "ci95_high": 0.000739,
+        "ci95_low": -0.001392,
+        "error_diff_1_minus_2": -38,
+        "errors_1": 214,
+        "errors_2": 252,
+        "excludes_zero": false,
+        "n_boot": 20000,
+        "n_common_drugs": 11,
+        "n_common_obs": 15600,
+        "obs_diff": -0.000267
+      }
+    }
+  },
+  "public_12d_20k": {
+    "fixed_all_cluster_drugs": [],
+    "models": {
+      "sa_asserted_kg_full_circuit_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.0365,
+          0.06498
+        ],
+        "macro_auroc": 0.9566,
+        "macro_brier": 0.05403,
+        "macro_ece": 0.07635,
+        "macro_err_rate": 0.0879,
+        "macro_f1": 0.86,
+        "n_boot": 20000,
+        "n_drugs": 12,
+        "n_obs": 16516,
+        "total_errors": 933
+      },
+      "sa_asserted_no_elk_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.04917,
+          0.07007
+        ],
+        "macro_auroc": 0.958,
+        "macro_brier": 0.06112,
+        "macro_ece": 0.08354,
+        "macro_err_rate": 0.10401,
+        "macro_f1": 0.8203,
+        "n_boot": 20000,
+        "n_drugs": 12,
+        "n_obs": 16516,
+        "total_errors": 1122
+      },
+      "v9_sio_do_full_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.03594,
+          0.06226
+        ],
+        "macro_auroc": 0.9566,
+        "macro_brier": 0.05198,
+        "macro_ece": 0.07566,
+        "macro_err_rate": 0.08668,
+        "macro_f1": 0.8576,
+        "n_boot": 20000,
+        "n_drugs": 12,
+        "n_obs": 16516,
+        "total_errors": 909
+      },
+      "v9_sio_kg_only_full_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.04417,
+          0.07242
+        ],
+        "macro_auroc": 0.9566,
+        "macro_brier": 0.06139,
+        "macro_ece": 0.0796,
+        "macro_err_rate": 0.10015,
+        "macro_f1": 0.8165,
+        "n_boot": 20000,
+        "n_drugs": 12,
+        "n_obs": 16516,
+        "total_errors": 1100
+      }
+    },
+    "n_clusters": 43,
+    "n_eval_samples": 2559,
+    "paired_contrasts": {
+      "sa_asserted_kg_full_circuit_cal_minus_sa_asserted_no_elk_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.05403,
+        "brier_2": 0.06112,
+        "ci95_high": -0.003753,
+        "ci95_low": -0.013316,
+        "error_diff_1_minus_2": -189,
+        "errors_1": 933,
+        "errors_2": 1122,
+        "excludes_zero": true,
+        "n_boot": 20000,
+        "n_common_drugs": 12,
+        "n_common_obs": 16516,
+        "obs_diff": -0.007087
+      },
+      "v9_sio_do_full_cal_minus_sa_asserted_kg_full_circuit_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.05198,
+        "brier_2": 0.05403,
+        "ci95_high": -0.000355,
+        "ci95_low": -0.002836,
+        "error_diff_1_minus_2": -24,
+        "errors_1": 909,
+        "errors_2": 933,
+        "excludes_zero": true,
+        "n_boot": 20000,
+        "n_common_drugs": 12,
+        "n_common_obs": 16516,
+        "obs_diff": -0.002044
+      },
+      "v9_sio_do_full_cal_minus_sa_asserted_no_elk_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.05198,
+        "brier_2": 0.06112,
+        "ci95_high": -0.006511,
+        "ci95_low": -0.013783,
+        "error_diff_1_minus_2": -213,
+        "errors_1": 909,
+        "errors_2": 1122,
+        "excludes_zero": true,
+        "n_boot": 20000,
+        "n_common_drugs": 12,
+        "n_common_obs": 16516,
+        "obs_diff": -0.009131
+      }
+    }
+  },
+  "saudi_11d_20k": {
+    "fixed_all_cluster_drugs": [
+      "benzylpenicillin",
+      "oxacillin",
+      "fusidic_acid",
+      "moxifloxacin",
+      "erythromycin",
+      "clindamycin",
+      "tobramycin",
+      "gentamicin",
+      "tetracycline",
+      "cotrimoxazole"
+    ],
+    "models": {
+      "sa_asserted_kg_full_circuit_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.05269,
+          0.07082
+        ],
+        "macro_auroc": 0.923,
+        "macro_brier": 0.06285,
+        "macro_ece": 0.04615,
+        "macro_err_rate": 0.07051,
+        "macro_f1": 0.8609,
+        "n_boot": 20000,
+        "n_drugs": 11,
+        "n_obs": 6340,
+        "total_errors": 447
+      },
+      "sa_asserted_no_elk_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.05631,
+          0.07213
+        ],
+        "macro_auroc": 0.9225,
+        "macro_brier": 0.06507,
+        "macro_ece": 0.05606,
+        "macro_err_rate": 0.07204,
+        "macro_f1": 0.8573,
+        "n_boot": 20000,
+        "n_drugs": 11,
+        "n_obs": 6340,
+        "total_errors": 457
+      },
+      "v9_sio_do_full_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.05277,
+          0.07116
+        ],
+        "macro_auroc": 0.9224,
+        "macro_brier": 0.06303,
+        "macro_ece": 0.04695,
+        "macro_err_rate": 0.07083,
+        "macro_f1": 0.8605,
+        "n_boot": 20000,
+        "n_drugs": 11,
+        "n_obs": 6340,
+        "total_errors": 449
+      },
+      "v9_sio_kg_only_full_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.05558,
+          0.07255
+        ],
+        "macro_auroc": 0.9224,
+        "macro_brier": 0.0648,
+        "macro_ece": 0.05239,
+        "macro_err_rate": 0.07298,
+        "macro_f1": 0.8517,
+        "n_boot": 20000,
+        "n_drugs": 11,
+        "n_obs": 6340,
+        "total_errors": 463
+      }
+    },
+    "n_clusters": 29,
+    "n_eval_samples": 582,
+    "paired_contrasts": {
+      "sa_asserted_kg_full_circuit_cal_minus_sa_asserted_no_elk_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.06285,
+        "brier_2": 0.06507,
+        "ci95_high": -0.000314,
+        "ci95_low": -0.004785,
+        "error_diff_1_minus_2": -10,
+        "errors_1": 447,
+        "errors_2": 457,
+        "excludes_zero": true,
+        "n_boot": 20000,
+        "n_common_drugs": 11,
+        "n_common_obs": 6340,
+        "obs_diff": -0.002216
+      },
+      "v9_sio_do_full_cal_minus_sa_asserted_kg_full_circuit_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.06303,
+        "brier_2": 0.06285,
+        "ci95_high": 0.000817,
+        "ci95_low": -0.000551,
+        "error_diff_1_minus_2": 2,
+        "errors_1": 449,
+        "errors_2": 447,
+        "excludes_zero": false,
+        "n_boot": 20000,
+        "n_common_drugs": 11,
+        "n_common_obs": 6340,
+        "obs_diff": 0.000178
+      },
+      "v9_sio_do_full_cal_minus_sa_asserted_no_elk_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.06303,
+        "brier_2": 0.06507,
+        "ci95_high": -9.4e-05,
+        "ci95_low": -0.004608,
+        "error_diff_1_minus_2": -8,
+        "errors_1": 449,
+        "errors_2": 457,
+        "excludes_zero": true,
+        "n_boot": 20000,
+        "n_common_drugs": 11,
+        "n_common_obs": 6340,
+        "obs_diff": -0.002037
+      }
+    }
+  },
+  "saudi_12d_20k": {
+    "fixed_all_cluster_drugs": [
+      "benzylpenicillin",
+      "cefoxitin",
+      "oxacillin",
+      "fusidic_acid",
+      "moxifloxacin",
+      "erythromycin",
+      "clindamycin",
+      "tobramycin",
+      "gentamicin",
+      "tetracycline",
+      "cotrimoxazole"
+    ],
+    "models": {
+      "sa_asserted_kg_full_circuit_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.07142,
+          0.09312
+        ],
+        "macro_auroc": 0.9262,
+        "macro_brier": 0.08451,
+        "macro_ece": 0.08519,
+        "macro_err_rate": 0.12405,
+        "macro_f1": 0.8143,
+        "n_boot": 20000,
+        "n_drugs": 12,
+        "n_obs": 6922,
+        "total_errors": 862
+      },
+      "sa_asserted_no_elk_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.08434,
+          0.10155
+        ],
+        "macro_auroc": 0.9257,
+        "macro_brier": 0.09475,
+        "macro_ece": 0.10116,
+        "macro_err_rate": 0.13778,
+        "macro_f1": 0.7869,
+        "n_boot": 20000,
+        "n_drugs": 12,
+        "n_obs": 6922,
+        "total_errors": 958
+      },
+      "v9_sio_do_full_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.07026,
+          0.09144
+        ],
+        "macro_auroc": 0.9255,
+        "macro_brier": 0.08297,
+        "macro_ece": 0.08443,
+        "macro_err_rate": 0.12163,
+        "macro_f1": 0.8184,
+        "n_boot": 20000,
+        "n_drugs": 12,
+        "n_obs": 6922,
+        "total_errors": 845
+      },
+      "v9_sio_kg_only_full_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_ci95": [
+          0.08063,
+          0.0984
+        ],
+        "macro_auroc": 0.9256,
+        "macro_brier": 0.09127,
+        "macro_ece": 0.09509,
+        "macro_err_rate": 0.13735,
+        "macro_f1": 0.7846,
+        "n_boot": 20000,
+        "n_drugs": 12,
+        "n_obs": 6922,
+        "total_errors": 955
+      }
+    },
+    "n_clusters": 29,
+    "n_eval_samples": 582,
+    "paired_contrasts": {
+      "sa_asserted_kg_full_circuit_cal_minus_sa_asserted_no_elk_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.08451,
+        "brier_2": 0.09475,
+        "ci95_high": -0.008075,
+        "ci95_low": -0.013432,
+        "error_diff_1_minus_2": -96,
+        "errors_1": 862,
+        "errors_2": 958,
+        "excludes_zero": true,
+        "n_boot": 20000,
+        "n_common_drugs": 12,
+        "n_common_obs": 6922,
+        "obs_diff": -0.010241
+      },
+      "v9_sio_do_full_cal_minus_sa_asserted_kg_full_circuit_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.08297,
+        "brier_2": 0.08451,
+        "ci95_high": -0.000538,
+        "ci95_low": -0.002511,
+        "error_diff_1_minus_2": -17,
+        "errors_1": 845,
+        "errors_2": 862,
+        "excludes_zero": true,
+        "n_boot": 20000,
+        "n_common_drugs": 12,
+        "n_common_obs": 6922,
+        "obs_diff": -0.001542
+      },
+      "v9_sio_do_full_cal_minus_sa_asserted_no_elk_cal": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.08297,
+        "brier_2": 0.09475,
+        "ci95_high": -0.009605,
+        "ci95_low": -0.014762,
+        "error_diff_1_minus_2": -113,
+        "errors_1": 845,
+        "errors_2": 958,
+        "excludes_zero": true,
+        "n_boot": 20000,
+        "n_common_drugs": 12,
+        "n_common_obs": 6922,
+        "obs_diff": -0.011782
+      }
+    }
+  },
+  "schema": "causamr-r3-elk-ablation-sa-v1"
+}

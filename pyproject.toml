@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causamr"
+version = "1.0.0"
+description = "CausAMR: Predicting drug resistance with an ontology-grounded causal knowledge graph"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+  { name = "Robert Hoehndorf", email = "robert.hoehndorf@kaust.edu.sa" }
+]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.2"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["causamr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

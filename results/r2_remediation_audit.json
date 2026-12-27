@@ -1,0 +1,2545 @@
+{
+  "cpu_elapsed_s": 119.4,
+  "r2_10_11_pa_hiv": {
+    "hiv_20k_missing_draws": 2,
+    "hiv_membership": {
+      "n_assigned_cluster": 5567,
+      "n_clusters": 4451,
+      "n_in_fold_of": 5567,
+      "n_input": 5567,
+      "n_leaked_clusters": 0,
+      "n_scored": 5567
+    },
+    "pa_membership": {
+      "n_assigned": 1387,
+      "n_clusters": 259,
+      "n_input": 1387,
+      "n_scored": 1387
+    },
+    "pa_zs_auroc_20k": {
+      "boot_draws_skipping_any_1class_drug": 0,
+      "card_macro_auroc": 0.7386,
+      "ci95_high": 0.0492,
+      "ci95_low": -0.0213,
+      "n_boot": 20000,
+      "obs_auroc_diff": 0.0072,
+      "zs_macro_auroc": 0.7458
+    }
+  },
+  "r2_15_owl_profile": {
+    "asserted_merged_owl": {
+      "explicit_unsat_classes_count": 0,
+      "non_el_constructor_counts": {
+        "allValuesFrom": 28,
+        "complementOf": 7,
+        "inverseOf": 84,
+        "maxQualifiedCardinality": 1,
+        "minQualifiedCardinality": 19,
+        "qualifiedCardinality": 33,
+        "unionOf": 42
+      }
+    },
+    "elapsed_s": 0.7,
+    "hermit_verified_owl": {
+      "explicit_unsat_classes_count": 0,
+      "non_el_constructor_counts": {
+        "allValuesFrom": 9,
+        "complementOf": 2,
+        "inverseOf": 39,
+        "minQualifiedCardinality": 10,
+        "unionOf": 17
+      }
+    },
+    "ofn_equivalent_class_defs_count": 595,
+    "ofn_property_chains": [
+      "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 :mediates_efflux_of) :mediates_efflux_of)",
+      "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+      "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+      "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+      "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 obo:ARO_2000000) :confers_resistance_via_complex)",
+      "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000063 sio:SIO_000291) sio:SIO_000294)"
+    ],
+    "ofn_property_chains_count": 6,
+    "reasoned_elk_owl": {
+      "explicit_unsat_classes_count": 0,
+      "non_el_constructor_counts": {
+        "allValuesFrom": 28,
+        "complementOf": 7,
+        "inverseOf": 84,
+        "maxQualifiedCardinality": 1,
+        "minQualifiedCardinality": 19,
+        "qualifiedCardinality": 33,
+        "unionOf": 42
+      }
+    }
+  },
+  "r2_2_yeast_true_fold_internal": {
+    "evaluation": {
+      "fixed_all_cluster_drugs": [
+        "YPDFLUCONAZOLE",
+        "YPDNYSTATIN",
+        "YPDCHX05",
+        "YPDCHX1",
+        "YPDANISO20",
+        "YPDANISO50",
+        "YPDBENOMYL200",
+        "YPDBENOMYL500",
+        "YPDHU",
+        "YPD6AU"
+      ],
+      "models": {
+        "baseline_rf_fold_internal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.14615,
+            0.16531
+          ],
+          "macro_auroc": 0.7419,
+          "macro_brier": 0.15562,
+          "macro_ece": 0.03115,
+          "macro_err_rate": 0.21567,
+          "macro_f1": 0.3856,
+          "n_boot": 20000,
+          "n_drugs": 10,
+          "n_obs": 9700,
+          "total_errors": 2092
+        },
+        "fungamr_positive_only_lookup": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.54883,
+            0.57164
+          ],
+          "macro_auroc": 0.4963,
+          "macro_brier": 0.56031,
+          "macro_ece": 0.56031,
+          "macro_err_rate": 0.56031,
+          "macro_f1": 0.2608,
+          "n_boot": 20000,
+          "n_drugs": 10,
+          "n_obs": 9700,
+          "total_errors": 5435
+        },
+        "fungamr_unsigned_lookup": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.57807,
+            0.60172
+          ],
+          "macro_auroc": 0.488,
+          "macro_brier": 0.5899,
+          "macro_ece": 0.5899,
+          "macro_err_rate": 0.5899,
+          "macro_f1": 0.273,
+          "n_boot": 20000,
+          "n_drugs": 10,
+          "n_obs": 9700,
+          "total_errors": 5722
+        },
+        "v8_mechanistic_full_fold_internal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.16775,
+            0.19045
+          ],
+          "macro_auroc": 0.6573,
+          "macro_brier": 0.17895,
+          "macro_ece": 0.07037,
+          "macro_err_rate": 0.24515,
+          "macro_f1": 0.3133,
+          "n_boot": 20000,
+          "n_drugs": 10,
+          "n_obs": 9700,
+          "total_errors": 2378
+        },
+        "v8_mechanistic_no_kg_fold_internal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.15321,
+            0.17302
+          ],
+          "macro_auroc": 0.708,
+          "macro_brier": 0.16308,
+          "macro_ece": 0.03211,
+          "macro_err_rate": 0.2268,
+          "macro_f1": 0.2497,
+          "n_boot": 20000,
+          "n_drugs": 10,
+          "n_obs": 9700,
+          "total_errors": 2200
+        }
+      },
+      "n_clusters": 797,
+      "n_eval_samples": 970,
+      "paired_contrasts": {
+        "baseline_rf_fold_internal_minus_v8_mechanistic_full_fold_internal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.15562,
+          "brier_2": 0.17895,
+          "ci95_high": -0.018274,
+          "ci95_low": -0.028978,
+          "error_diff_1_minus_2": -286,
+          "errors_1": 2092,
+          "errors_2": 2378,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 10,
+          "n_common_obs": 9700,
+          "obs_diff": -0.023326
+        },
+        "baseline_rf_fold_internal_minus_v8_mechanistic_no_kg_fold_internal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.15562,
+          "brier_2": 0.16308,
+          "ci95_high": -0.004594,
+          "ci95_low": -0.010356,
+          "error_diff_1_minus_2": -108,
+          "errors_1": 2092,
+          "errors_2": 2200,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 10,
+          "n_common_obs": 9700,
+          "obs_diff": -0.007452
+        },
+        "v8_mechanistic_full_fold_internal_minus_v8_mechanistic_no_kg_fold_internal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.17895,
+          "brier_2": 0.16308,
+          "ci95_high": 0.021133,
+          "ci95_low": 0.011266,
+          "error_diff_1_minus_2": 178,
+          "errors_1": 2378,
+          "errors_2": 2200,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 10,
+          "n_common_obs": 9700,
+          "obs_diff": 0.015874
+        }
+      }
+    },
+    "label_diffs_global_vs_fold_internal": 41,
+    "label_total": 9700,
+    "membership_audit": {
+      "n_assigned": 970,
+      "n_clusters": 797,
+      "n_input": 970,
+      "n_scored": 970
+    }
+  },
+  "r2_4_sa_reconciliation": {
+    "membership_audit": {
+      "sa_public": {
+        "n_assigned": 2574,
+        "n_clusters": 43,
+        "n_input": 2574,
+        "n_scored": 2574
+      },
+      "sa_saudi": {
+        "n_assigned": 582,
+        "n_clusters": 29,
+        "n_input": 582,
+        "n_scored": 582
+      }
+    },
+    "public_sa_card_unique_probs": [
+      0.05,
+      0.95
+    ],
+    "public_sa_strata_20k": {
+      "0.0005_to_0.002": {
+        "all_11d": {
+          "fixed_all_cluster_drugs": [
+            "ciprofloxacin",
+            "erythromycin",
+            "fusidic_acid",
+            "gentamicin",
+            "rifampicin",
+            "tetracycline"
+          ],
+          "models": {
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.01833,
+                0.03315
+              ],
+              "macro_auroc": 0.9237,
+              "macro_brier": 0.02604,
+              "macro_ece": 0.05087,
+              "macro_err_rate": 0.02615,
+              "macro_f1": 0.8806,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 11542,
+              "total_errors": 158
+            },
+            "fistarol_copynum_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.06563,
+                0.10427
+              ],
+              "macro_auroc": 0.8543,
+              "macro_brier": 0.08651,
+              "macro_ece": 0.08416,
+              "macro_err_rate": 0.10289,
+              "macro_f1": 0.5731,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 11542,
+              "total_errors": 1025
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.01696,
+                0.03402
+              ],
+              "macro_auroc": 0.9657,
+              "macro_brier": 0.02609,
+              "macro_ece": 0.03331,
+              "macro_err_rate": 0.02613,
+              "macro_f1": 0.9045,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 11542,
+              "total_errors": 149
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.01733,
+                0.03539
+              ],
+              "macro_auroc": 0.9646,
+              "macro_brier": 0.02709,
+              "macro_ece": 0.03082,
+              "macro_err_rate": 0.02981,
+              "macro_f1": 0.8718,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 11542,
+              "total_errors": 220
+            }
+          },
+          "n_clusters": 30,
+          "n_eval_samples": 1771,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.02609,
+              "brier_2": 0.02604,
+              "ci95_high": 0.002444,
+              "ci95_low": -0.002927,
+              "error_diff_1_minus_2": -9,
+              "errors_1": 149,
+              "errors_2": 158,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 11542,
+              "obs_diff": 5.1e-05
+            },
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.02609,
+              "brier_2": 0.02709,
+              "ci95_high": 0.000499,
+              "ci95_low": -0.002033,
+              "error_diff_1_minus_2": -71,
+              "errors_1": 149,
+              "errors_2": 220,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 11542,
+              "obs_diff": -0.001002
+            }
+          }
+        },
+        "fixed_drugs_sensitivity": {
+          "fixed_all_cluster_drugs": [
+            "ciprofloxacin",
+            "erythromycin",
+            "fusidic_acid",
+            "gentamicin",
+            "rifampicin",
+            "tetracycline"
+          ],
+          "models": {
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.00989,
+                0.01579
+              ],
+              "macro_auroc": 0.9295,
+              "macro_brier": 0.01209,
+              "macro_ece": 0.04042,
+              "macro_err_rate": 0.01065,
+              "macro_f1": 0.894,
+              "n_boot": 20000,
+              "n_drugs": 6,
+              "n_obs": 8751,
+              "total_errors": 93
+            },
+            "fistarol_copynum_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.05517,
+                0.09585
+              ],
+              "macro_auroc": 0.8411,
+              "macro_brier": 0.07008,
+              "macro_ece": 0.0599,
+              "macro_err_rate": 0.08178,
+              "macro_f1": 0.4665,
+              "n_boot": 20000,
+              "n_drugs": 6,
+              "n_obs": 8751,
+              "total_errors": 710
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.00768,
+                0.01419
+              ],
+              "macro_auroc": 0.9887,
+              "macro_brier": 0.01103,
+              "macro_ece": 0.02085,
+              "macro_err_rate": 0.00906,
+              "macro_f1": 0.9627,
+              "n_boot": 20000,
+              "n_drugs": 6,
+              "n_obs": 8751,
+              "total_errors": 79
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.00804,
+                0.0173
+              ],
+              "macro_auroc": 0.9885,
+              "macro_brier": 0.01264,
+              "macro_ece": 0.01736,
+              "macro_err_rate": 0.01742,
+              "macro_f1": 0.8994,
+              "n_boot": 20000,
+              "n_drugs": 6,
+              "n_obs": 8751,
+              "total_errors": 153
+            }
+          },
+          "n_clusters": 30,
+          "n_eval_samples": 1519,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.01103,
+              "brier_2": 0.01264,
+              "ci95_high": 0.000675,
+              "ci95_low": -0.003627,
+              "error_diff_1_minus_2": -74,
+              "errors_1": 79,
+              "errors_2": 153,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 6,
+              "n_common_obs": 8751,
+              "obs_diff": -0.00161
+            }
+          }
+        },
+        "n_genomes": 1823
+      },
+      "0.002_to_0.005": {
+        "all_11d": {
+          "fixed_all_cluster_drugs": [
+            "ciprofloxacin",
+            "erythromycin",
+            "fusidic_acid",
+            "gentamicin",
+            "rifampicin",
+            "tetracycline"
+          ],
+          "models": {
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 2184,
+              "brier_ci95": [
+                0.01,
+                0.12307
+              ],
+              "macro_auroc": 0.9388,
+              "macro_brier": 0.05891,
+              "macro_ece": 0.09252,
+              "macro_err_rate": 0.06267,
+              "macro_f1": 0.8947,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 297,
+              "total_errors": 8
+            },
+            "fistarol_copynum_gbt": {
+              "boot_draws_missing_any_drug": 2184,
+              "brier_ci95": [
+                0.08997,
+                0.20062
+              ],
+              "macro_auroc": 0.8127,
+              "macro_brier": 0.11619,
+              "macro_ece": 0.13993,
+              "macro_err_rate": 0.13129,
+              "macro_f1": 0.6015,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 297,
+              "total_errors": 31
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 2184,
+              "brier_ci95": [
+                0.00599,
+                0.08812
+              ],
+              "macro_auroc": 0.9811,
+              "macro_brier": 0.05315,
+              "macro_ece": 0.07249,
+              "macro_err_rate": 0.05931,
+              "macro_f1": 0.8969,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 297,
+              "total_errors": 7
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 2184,
+              "brier_ci95": [
+                0.00707,
+                0.10254
+              ],
+              "macro_auroc": 0.9796,
+              "macro_brier": 0.05604,
+              "macro_ece": 0.07161,
+              "macro_err_rate": 0.06267,
+              "macro_f1": 0.8947,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 297,
+              "total_errors": 8
+            }
+          },
+          "n_clusters": 11,
+          "n_eval_samples": 40,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 2184,
+              "brier_1": 0.05315,
+              "brier_2": 0.05891,
+              "ci95_high": -0.000236,
+              "ci95_low": -0.041113,
+              "error_diff_1_minus_2": -1,
+              "errors_1": 7,
+              "errors_2": 8,
+              "excludes_zero": true,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 297,
+              "obs_diff": -0.005762
+            },
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 2184,
+              "brier_1": 0.05315,
+              "brier_2": 0.05604,
+              "ci95_high": -0.000278,
+              "ci95_low": -0.01718,
+              "error_diff_1_minus_2": -1,
+              "errors_1": 7,
+              "errors_2": 8,
+              "excludes_zero": true,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 297,
+              "obs_diff": -0.002892
+            }
+          }
+        },
+        "fixed_drugs_sensitivity": {
+          "fixed_all_cluster_drugs": [
+            "ciprofloxacin",
+            "erythromycin",
+            "fusidic_acid",
+            "gentamicin",
+            "rifampicin",
+            "tetracycline"
+          ],
+          "models": {
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.0025,
+                0.03408
+              ],
+              "macro_auroc": 0.9762,
+              "macro_brier": 0.015,
+              "macro_ece": 0.05,
+              "macro_err_rate": 0.01389,
+              "macro_f1": 0.9596,
+              "n_boot": 20000,
+              "n_drugs": 6,
+              "n_obs": 216,
+              "total_errors": 3
+            },
+            "fistarol_copynum_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.03449,
+                0.20177
+              ],
+              "macro_auroc": 0.8036,
+              "macro_brier": 0.08443,
+              "macro_ece": 0.09928,
+              "macro_err_rate": 0.09259,
+              "macro_f1": 0.5528,
+              "n_boot": 20000,
+              "n_drugs": 6,
+              "n_obs": 216,
+              "total_errors": 20
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.00221,
+                0.03325
+              ],
+              "macro_auroc": 0.966,
+              "macro_brier": 0.01485,
+              "macro_ece": 0.02867,
+              "macro_err_rate": 0.01389,
+              "macro_f1": 0.9596,
+              "n_boot": 20000,
+              "n_drugs": 6,
+              "n_obs": 216,
+              "total_errors": 3
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.00492,
+                0.03606
+              ],
+              "macro_auroc": 0.9633,
+              "macro_brier": 0.0155,
+              "macro_ece": 0.02782,
+              "macro_err_rate": 0.01389,
+              "macro_f1": 0.9596,
+              "n_boot": 20000,
+              "n_drugs": 6,
+              "n_obs": 216,
+              "total_errors": 3
+            }
+          },
+          "n_clusters": 11,
+          "n_eval_samples": 36,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.01485,
+              "brier_2": 0.0155,
+              "ci95_high": 0.000359,
+              "ci95_low": -0.004085,
+              "error_diff_1_minus_2": 0,
+              "errors_1": 3,
+              "errors_2": 3,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 6,
+              "n_common_obs": 216,
+              "obs_diff": -0.000647
+            }
+          }
+        },
+        "n_genomes": 42
+      },
+      "gt_0.005": {
+        "all_11d": {
+          "fixed_all_cluster_drugs": [],
+          "models": {
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 188,
+              "brier_ci95": [
+                0.0025,
+                0.08432
+              ],
+              "macro_auroc": 0.9938,
+              "macro_brier": 0.0288,
+              "macro_ece": 0.07305,
+              "macro_err_rate": 0.02922,
+              "macro_f1": 0.8941,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 219,
+              "total_errors": 2
+            },
+            "fistarol_copynum_gbt": {
+              "boot_draws_missing_any_drug": 188,
+              "brier_ci95": [
+                0.01944,
+                0.12189
+              ],
+              "macro_auroc": 0.8779,
+              "macro_brier": 0.0629,
+              "macro_ece": 0.08289,
+              "macro_err_rate": 0.0763,
+              "macro_f1": 0.4741,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 219,
+              "total_errors": 14
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 188,
+              "brier_ci95": [
+                0.0014,
+                0.08287
+              ],
+              "macro_auroc": 1.0,
+              "macro_brier": 0.03067,
+              "macro_ece": 0.04661,
+              "macro_err_rate": 0.04221,
+              "macro_f1": 0.7941,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 219,
+              "total_errors": 3
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 188,
+              "brier_ci95": [
+                0.00193,
+                0.08689
+              ],
+              "macro_auroc": 1.0,
+              "macro_brier": 0.02867,
+              "macro_ece": 0.04757,
+              "macro_err_rate": 0.02922,
+              "macro_f1": 0.8941,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 219,
+              "total_errors": 2
+            }
+          },
+          "n_clusters": 14,
+          "n_eval_samples": 36,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 188,
+              "brier_1": 0.03067,
+              "brier_2": 0.0288,
+              "ci95_high": 0.010566,
+              "ci95_low": -0.002962,
+              "error_diff_1_minus_2": 1,
+              "errors_1": 3,
+              "errors_2": 2,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 219,
+              "obs_diff": 0.001875
+            },
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 188,
+              "brier_1": 0.03067,
+              "brier_2": 0.02867,
+              "ci95_high": 0.007495,
+              "ci95_low": -0.00313,
+              "error_diff_1_minus_2": 1,
+              "errors_1": 3,
+              "errors_2": 2,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 219,
+              "obs_diff": 0.002001
+            }
+          }
+        },
+        "fixed_drugs_sensitivity": null,
+        "n_genomes": 36
+      },
+      "le_0.0005": {
+        "all_11d": {
+          "fixed_all_cluster_drugs": [
+            "methicillin"
+          ],
+          "models": {
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.00998,
+                0.0333
+              ],
+              "macro_auroc": 0.8867,
+              "macro_brier": 0.02312,
+              "macro_ece": 0.03702,
+              "macro_err_rate": 0.02291,
+              "macro_f1": 0.8029,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 3542,
+              "total_errors": 58
+            },
+            "fistarol_copynum_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02433,
+                0.05746
+              ],
+              "macro_auroc": 0.9213,
+              "macro_brier": 0.04157,
+              "macro_ece": 0.04408,
+              "macro_err_rate": 0.0468,
+              "macro_f1": 0.6842,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 3542,
+              "total_errors": 151
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.00791,
+                0.03538
+              ],
+              "macro_auroc": 0.9755,
+              "macro_brier": 0.02357,
+              "macro_ece": 0.03586,
+              "macro_err_rate": 0.02255,
+              "macro_f1": 0.8974,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 3542,
+              "total_errors": 55
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.0085,
+                0.03554
+              ],
+              "macro_auroc": 0.9752,
+              "macro_brier": 0.02347,
+              "macro_ece": 0.03097,
+              "macro_err_rate": 0.02324,
+              "macro_f1": 0.8746,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 3542,
+              "total_errors": 56
+            }
+          },
+          "n_clusters": 18,
+          "n_eval_samples": 658,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.02357,
+              "brier_2": 0.02312,
+              "ci95_high": 0.002356,
+              "ci95_low": -0.003726,
+              "error_diff_1_minus_2": -3,
+              "errors_1": 55,
+              "errors_2": 58,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 3542,
+              "obs_diff": 0.000451
+            },
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.02357,
+              "brier_2": 0.02347,
+              "ci95_high": 0.000705,
+              "ci95_low": -0.001882,
+              "error_diff_1_minus_2": -1,
+              "errors_1": 55,
+              "errors_2": 56,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 3542,
+              "obs_diff": 9.4e-05
+            }
+          }
+        },
+        "fixed_drugs_sensitivity": {
+          "fixed_all_cluster_drugs": [
+            "methicillin"
+          ],
+          "models": {
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.005,
+                0.03668
+              ],
+              "macro_auroc": 0.9907,
+              "macro_brier": 0.01111,
+              "macro_ece": 0.04043,
+              "macro_err_rate": 0.00957,
+              "macro_f1": 0.9934,
+              "n_boot": 20000,
+              "n_drugs": 1,
+              "n_obs": 418,
+              "total_errors": 4
+            },
+            "fistarol_copynum_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.01353,
+                0.14769
+              ],
+              "macro_auroc": 0.9911,
+              "macro_brier": 0.03216,
+              "macro_ece": 0.04063,
+              "macro_err_rate": 0.05502,
+              "macro_f1": 0.963,
+              "n_boot": 20000,
+              "n_drugs": 1,
+              "n_obs": 418,
+              "total_errors": 23
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.00363,
+                0.03801
+              ],
+              "macro_auroc": 0.9927,
+              "macro_brier": 0.01015,
+              "macro_ece": 0.01237,
+              "macro_err_rate": 0.00957,
+              "macro_f1": 0.9934,
+              "n_boot": 20000,
+              "n_drugs": 1,
+              "n_obs": 418,
+              "total_errors": 4
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.00336,
+                0.03897
+              ],
+              "macro_auroc": 0.994,
+              "macro_brier": 0.00996,
+              "macro_ece": 0.00797,
+              "macro_err_rate": 0.00957,
+              "macro_f1": 0.9934,
+              "n_boot": 20000,
+              "n_drugs": 1,
+              "n_obs": 418,
+              "total_errors": 4
+            }
+          },
+          "n_clusters": 18,
+          "n_eval_samples": 418,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.01015,
+              "brier_2": 0.00996,
+              "ci95_high": 0.000583,
+              "ci95_low": -0.002553,
+              "error_diff_1_minus_2": 0,
+              "errors_1": 4,
+              "errors_2": 4,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 1,
+              "n_common_obs": 418,
+              "obs_diff": 0.000189
+            }
+          }
+        },
+        "n_genomes": 673
+      }
+    },
+    "public_sa_train_coverage_in_pairwise": "1750/1750",
+    "public_to_saudi_allpub_count": 3294,
+    "public_to_saudi_saudi_coverage": "582/582",
+    "public_to_saudi_train_coverage": "1750/1750",
+    "saudi_668_marginal_majority_baseline": {
+      "benzylpenicillin": {
+        "marginal_majority_rate": 0.9491,
+        "n": 668,
+        "n_pred_R": 634
+      },
+      "clindamycin": {
+        "marginal_majority_rate": 0.78892,
+        "n": 668,
+        "n_pred_R": 141
+      },
+      "erythromycin": {
+        "marginal_majority_rate": 0.69311,
+        "n": 668,
+        "n_pred_R": 205
+      },
+      "gentamicin": {
+        "marginal_majority_rate": 0.82934,
+        "n": 668,
+        "n_pred_R": 114
+      },
+      "levofloxacin": {
+        "marginal_majority_rate": 0.64521,
+        "n": 668,
+        "n_pred_R": 237
+      },
+      "oxacillin": {
+        "marginal_majority_rate": 0.86527,
+        "n": 668,
+        "n_pred_R": 578
+      },
+      "tetracycline": {
+        "marginal_majority_rate": 0.84731,
+        "n": 668,
+        "n_pred_R": 102
+      }
+    },
+    "saudi_bins_vs_all_public_3294": {
+      "0.0005_to_0.002": 373,
+      "0.002_to_0.005": 1,
+      "gt_0.005": 19,
+      "le_0.0005": 189
+    },
+    "saudi_bins_vs_train_1750": {
+      "0.0005_to_0.002": 390,
+      "0.002_to_0.005": 15,
+      "gt_0.005": 125,
+      "le_0.0005": 52
+    },
+    "saudi_fallback5_vs_rif": {
+      "fallback_5drugs": {
+        "fn": 1,
+        "fp": 0,
+        "n_r": 1,
+        "n_s": 2902
+      },
+      "rifampicin_hybrid": {
+        "fn": 0,
+        "fp": 0,
+        "n_r": 1,
+        "n_s": 581
+      }
+    },
+    "saudi_full_11d_20k": {
+      "fixed_all_cluster_drugs": [
+        "benzylpenicillin",
+        "oxacillin",
+        "fusidic_acid",
+        "moxifloxacin",
+        "erythromycin",
+        "clindamycin",
+        "tobramycin",
+        "gentamicin",
+        "tetracycline",
+        "cotrimoxazole"
+      ],
+      "models": {
+        "amrfinder_4_2_7_raw_rules": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.06258,
+            0.10722
+          ],
+          "macro_auroc": 0.9016,
+          "macro_brier": 0.08295,
+          "macro_ece": 0.06296,
+          "macro_err_rate": 0.08939,
+          "macro_f1": 0.8443,
+          "n_boot": 20000,
+          "n_drugs": 11,
+          "n_obs": 6340,
+          "total_errors": 566
+        },
+        "card_rgi_6_0_8_filtered": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.06002,
+            0.08235
+          ],
+          "macro_auroc": 0.9096,
+          "macro_brier": 0.06998,
+          "macro_ece": 0.04872,
+          "macro_err_rate": 0.07498,
+          "macro_f1": 0.8655,
+          "n_boot": 20000,
+          "n_drugs": 11,
+          "n_obs": 6340,
+          "total_errors": 474
+        },
+        "fistarol_ext14_presence_gbt": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.12436,
+            0.19851
+          ],
+          "macro_auroc": 0.7436,
+          "macro_brier": 0.16469,
+          "macro_ece": 0.15332,
+          "macro_err_rate": 0.18339,
+          "macro_f1": 0.588,
+          "n_boot": 20000,
+          "n_drugs": 11,
+          "n_obs": 6340,
+          "total_errors": 1154
+        },
+        "v9_dual_kg_only_full": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.06094,
+            0.07698
+          ],
+          "macro_auroc": 0.9179,
+          "macro_brier": 0.06915,
+          "macro_ece": 0.05681,
+          "macro_err_rate": 0.07709,
+          "macro_f1": 0.8461,
+          "n_boot": 20000,
+          "n_drugs": 11,
+          "n_obs": 6340,
+          "total_errors": 489
+        },
+        "v9_dual_sio_do_full": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.05841,
+            0.07582
+          ],
+          "macro_auroc": 0.9163,
+          "macro_brier": 0.06747,
+          "macro_ece": 0.05178,
+          "macro_err_rate": 0.07508,
+          "macro_f1": 0.8523,
+          "n_boot": 20000,
+          "n_drugs": 11,
+          "n_obs": 6340,
+          "total_errors": 476
+        },
+        "v9_sio_do_full_cal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.05277,
+            0.07116
+          ],
+          "macro_auroc": 0.9224,
+          "macro_brier": 0.06303,
+          "macro_ece": 0.04695,
+          "macro_err_rate": 0.07083,
+          "macro_f1": 0.8605,
+          "n_boot": 20000,
+          "n_drugs": 11,
+          "n_obs": 6340,
+          "total_errors": 449
+        },
+        "v9_sio_kg_only_full_cal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.05558,
+            0.07255
+          ],
+          "macro_auroc": 0.9224,
+          "macro_brier": 0.0648,
+          "macro_ece": 0.05239,
+          "macro_err_rate": 0.07298,
+          "macro_f1": 0.8517,
+          "n_boot": 20000,
+          "n_drugs": 11,
+          "n_obs": 6340,
+          "total_errors": 463
+        }
+      },
+      "n_clusters": 29,
+      "n_eval_samples": 582,
+      "paired_contrasts": {
+        "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.06303,
+          "brier_2": 0.06998,
+          "ci95_high": 0.000966,
+          "ci95_low": -0.019399,
+          "error_diff_1_minus_2": -25,
+          "errors_1": 449,
+          "errors_2": 474,
+          "excludes_zero": false,
+          "n_boot": 20000,
+          "n_common_drugs": 11,
+          "n_common_obs": 6340,
+          "obs_diff": -0.00695
+        },
+        "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.06303,
+          "brier_2": 0.0648,
+          "ci95_high": -0.000179,
+          "ci95_low": -0.004214,
+          "error_diff_1_minus_2": -14,
+          "errors_1": 449,
+          "errors_2": 463,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 11,
+          "n_common_obs": 6340,
+          "obs_diff": -0.001767
+        }
+      }
+    },
+    "saudi_id_overlap_vs_train1750": 0,
+    "saudi_min_mash_to_train1750": 8.8e-05,
+    "saudi_n_ast_labeled": 582,
+    "saudi_n_qc_assemblies": 668,
+    "saudi_n_qc_without_ast": 86,
+    "saudi_qc_id_overlap_vs_train1750": 0,
+    "saudi_strata_20k": {
+      "0.0005_to_0.002": {
+        "all_11d": {
+          "fixed_all_cluster_drugs": [
+            "benzylpenicillin",
+            "oxacillin",
+            "fusidic_acid",
+            "moxifloxacin",
+            "erythromycin",
+            "clindamycin",
+            "tobramycin",
+            "gentamicin",
+            "tetracycline",
+            "cotrimoxazole"
+          ],
+          "models": {
+            "amrfinder_4_2_7_raw_rules": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.06526,
+                0.09556
+              ],
+              "macro_auroc": 0.9037,
+              "macro_brier": 0.0784,
+              "macro_ece": 0.05903,
+              "macro_err_rate": 0.08434,
+              "macro_f1": 0.8463,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 4254,
+              "total_errors": 358
+            },
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.05957,
+                0.08964
+              ],
+              "macro_auroc": 0.9084,
+              "macro_brier": 0.07144,
+              "macro_ece": 0.05117,
+              "macro_err_rate": 0.0766,
+              "macro_f1": 0.8578,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 4254,
+              "total_errors": 325
+            },
+            "fistarol_ext14_presence_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.10926,
+                0.1945
+              ],
+              "macro_auroc": 0.7632,
+              "macro_brier": 0.15257,
+              "macro_ece": 0.14464,
+              "macro_err_rate": 0.17181,
+              "macro_f1": 0.5992,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 4254,
+              "total_errors": 727
+            },
+            "v9_dual_kg_only_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.05982,
+                0.0754
+              ],
+              "macro_auroc": 0.9207,
+              "macro_brier": 0.06771,
+              "macro_ece": 0.05726,
+              "macro_err_rate": 0.07495,
+              "macro_f1": 0.8518,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 4254,
+              "total_errors": 319
+            },
+            "v9_dual_sio_do_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.05815,
+                0.07295
+              ],
+              "macro_auroc": 0.9222,
+              "macro_brier": 0.06581,
+              "macro_ece": 0.05421,
+              "macro_err_rate": 0.0738,
+              "macro_f1": 0.8546,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 4254,
+              "total_errors": 314
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.05587,
+                0.07134
+              ],
+              "macro_auroc": 0.9241,
+              "macro_brier": 0.06428,
+              "macro_ece": 0.0531,
+              "macro_err_rate": 0.07307,
+              "macro_f1": 0.8558,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 4254,
+              "total_errors": 311
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.05767,
+                0.07385
+              ],
+              "macro_auroc": 0.9221,
+              "macro_brier": 0.06613,
+              "macro_ece": 0.05596,
+              "macro_err_rate": 0.07444,
+              "macro_f1": 0.8504,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 4254,
+              "total_errors": 317
+            }
+          },
+          "n_clusters": 22,
+          "n_eval_samples": 390,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.06428,
+              "brier_2": 0.07144,
+              "ci95_high": 0.003784,
+              "ci95_low": -0.024442,
+              "error_diff_1_minus_2": -14,
+              "errors_1": 311,
+              "errors_2": 325,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 4254,
+              "obs_diff": -0.007157
+            },
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.06428,
+              "brier_2": 0.06613,
+              "ci95_high": -0.000409,
+              "ci95_low": -0.003976,
+              "error_diff_1_minus_2": -6,
+              "errors_1": 311,
+              "errors_2": 317,
+              "excludes_zero": true,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 4254,
+              "obs_diff": -0.00185
+            }
+          }
+        },
+        "fixed_drugs_sensitivity": {
+          "fixed_all_cluster_drugs": [
+            "benzylpenicillin",
+            "oxacillin",
+            "fusidic_acid",
+            "moxifloxacin",
+            "erythromycin",
+            "clindamycin",
+            "tobramycin",
+            "gentamicin",
+            "tetracycline",
+            "cotrimoxazole"
+          ],
+          "models": {
+            "amrfinder_4_2_7_raw_rules": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.06284,
+                0.09357
+              ],
+              "macro_auroc": 0.9067,
+              "macro_brier": 0.07592,
+              "macro_ece": 0.05873,
+              "macro_err_rate": 0.08157,
+              "macro_f1": 0.8517,
+              "n_boot": 20000,
+              "n_drugs": 10,
+              "n_obs": 3870,
+              "total_errors": 315
+            },
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.05832,
+                0.08621
+              ],
+              "macro_auroc": 0.9115,
+              "macro_brier": 0.06872,
+              "macro_ece": 0.05061,
+              "macro_err_rate": 0.07358,
+              "macro_f1": 0.8636,
+              "n_boot": 20000,
+              "n_drugs": 10,
+              "n_obs": 3870,
+              "total_errors": 284
+            },
+            "fistarol_ext14_presence_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.108,
+                0.17761
+              ],
+              "macro_auroc": 0.8051,
+              "macro_brier": 0.14507,
+              "macro_ece": 0.1383,
+              "macro_err_rate": 0.16503,
+              "macro_f1": 0.6443,
+              "n_boot": 20000,
+              "n_drugs": 10,
+              "n_obs": 3870,
+              "total_errors": 635
+            },
+            "v9_dual_kg_only_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.05965,
+                0.07618
+              ],
+              "macro_auroc": 0.9228,
+              "macro_brier": 0.06771,
+              "macro_ece": 0.05621,
+              "macro_err_rate": 0.07568,
+              "macro_f1": 0.8507,
+              "n_boot": 20000,
+              "n_drugs": 10,
+              "n_obs": 3870,
+              "total_errors": 293
+            },
+            "v9_dual_sio_do_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.05806,
+                0.07324
+              ],
+              "macro_auroc": 0.9246,
+              "macro_brier": 0.06562,
+              "macro_ece": 0.05288,
+              "macro_err_rate": 0.07441,
+              "macro_f1": 0.8538,
+              "n_boot": 20000,
+              "n_drugs": 10,
+              "n_obs": 3870,
+              "total_errors": 288
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.05565,
+                0.07132
+              ],
+              "macro_auroc": 0.9267,
+              "macro_brier": 0.06394,
+              "macro_ece": 0.05166,
+              "macro_err_rate": 0.07361,
+              "macro_f1": 0.8551,
+              "n_boot": 20000,
+              "n_drugs": 10,
+              "n_obs": 3870,
+              "total_errors": 285
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.05748,
+                0.07437
+              ],
+              "macro_auroc": 0.9243,
+              "macro_brier": 0.06597,
+              "macro_ece": 0.05478,
+              "macro_err_rate": 0.07512,
+              "macro_f1": 0.8491,
+              "n_boot": 20000,
+              "n_drugs": 10,
+              "n_obs": 3870,
+              "total_errors": 291
+            }
+          },
+          "n_clusters": 22,
+          "n_eval_samples": 390,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.06394,
+              "brier_2": 0.06597,
+              "ci95_high": -0.000448,
+              "ci95_low": -0.004374,
+              "error_diff_1_minus_2": -6,
+              "errors_1": 285,
+              "errors_2": 291,
+              "excludes_zero": true,
+              "n_boot": 20000,
+              "n_common_drugs": 10,
+              "n_common_obs": 3870,
+              "obs_diff": -0.002032
+            }
+          }
+        },
+        "n_genomes": 390
+      },
+      "0.002_to_0.005": {
+        "all_11d": {
+          "fixed_all_cluster_drugs": [
+            "benzylpenicillin",
+            "oxacillin",
+            "fusidic_acid",
+            "levofloxacin",
+            "moxifloxacin",
+            "erythromycin",
+            "clindamycin",
+            "tobramycin",
+            "gentamicin",
+            "tetracycline",
+            "cotrimoxazole"
+          ],
+          "models": {
+            "amrfinder_4_2_7_raw_rules": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.03225,
+                0.11159
+              ],
+              "macro_auroc": 0.9039,
+              "macro_brier": 0.06834,
+              "macro_ece": 0.08113,
+              "macro_err_rate": 0.07316,
+              "macro_f1": 0.9015,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 12
+            },
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.03225,
+                0.11159
+              ],
+              "macro_auroc": 0.9039,
+              "macro_brier": 0.06834,
+              "macro_ece": 0.08113,
+              "macro_err_rate": 0.07316,
+              "macro_f1": 0.9015,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 12
+            },
+            "fistarol_ext14_presence_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.13285,
+                0.27755
+              ],
+              "macro_auroc": 0.6407,
+              "macro_brier": 0.20147,
+              "macro_ece": 0.23353,
+              "macro_err_rate": 0.21991,
+              "macro_f1": 0.5616,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 36
+            },
+            "v9_dual_kg_only_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.01644,
+                0.1265
+              ],
+              "macro_auroc": 0.927,
+              "macro_brier": 0.06087,
+              "macro_ece": 0.07722,
+              "macro_err_rate": 0.0671,
+              "macro_f1": 0.9072,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 11
+            },
+            "v9_dual_sio_do_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.01517,
+                0.12528
+              ],
+              "macro_auroc": 0.9331,
+              "macro_brier": 0.05963,
+              "macro_ece": 0.07244,
+              "macro_err_rate": 0.0671,
+              "macro_f1": 0.9117,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 11
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.01662,
+                0.12319
+              ],
+              "macro_auroc": 0.9418,
+              "macro_brier": 0.05965,
+              "macro_ece": 0.07763,
+              "macro_err_rate": 0.0671,
+              "macro_f1": 0.9117,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 11
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.0179,
+                0.12548
+              ],
+              "macro_auroc": 0.9296,
+              "macro_brier": 0.06135,
+              "macro_ece": 0.08123,
+              "macro_err_rate": 0.0671,
+              "macro_f1": 0.9072,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 11
+            }
+          },
+          "n_clusters": 4,
+          "n_eval_samples": 15,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.05965,
+              "brier_2": 0.06834,
+              "ci95_high": 0.021698,
+              "ci95_low": -0.02224,
+              "error_diff_1_minus_2": -1,
+              "errors_1": 11,
+              "errors_2": 12,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 164,
+              "obs_diff": -0.008691
+            },
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.05965,
+              "brier_2": 0.06135,
+              "ci95_high": 0.000134,
+              "ci95_low": -0.010478,
+              "error_diff_1_minus_2": 0,
+              "errors_1": 11,
+              "errors_2": 11,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 164,
+              "obs_diff": -0.001693
+            }
+          }
+        },
+        "fixed_drugs_sensitivity": {
+          "fixed_all_cluster_drugs": [
+            "benzylpenicillin",
+            "oxacillin",
+            "fusidic_acid",
+            "levofloxacin",
+            "moxifloxacin",
+            "erythromycin",
+            "clindamycin",
+            "tobramycin",
+            "gentamicin",
+            "tetracycline",
+            "cotrimoxazole"
+          ],
+          "models": {
+            "amrfinder_4_2_7_raw_rules": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.03225,
+                0.11159
+              ],
+              "macro_auroc": 0.9039,
+              "macro_brier": 0.06834,
+              "macro_ece": 0.08113,
+              "macro_err_rate": 0.07316,
+              "macro_f1": 0.9015,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 12
+            },
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.03225,
+                0.11159
+              ],
+              "macro_auroc": 0.9039,
+              "macro_brier": 0.06834,
+              "macro_ece": 0.08113,
+              "macro_err_rate": 0.07316,
+              "macro_f1": 0.9015,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 12
+            },
+            "fistarol_ext14_presence_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.13285,
+                0.27755
+              ],
+              "macro_auroc": 0.6407,
+              "macro_brier": 0.20147,
+              "macro_ece": 0.23353,
+              "macro_err_rate": 0.21991,
+              "macro_f1": 0.5616,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 36
+            },
+            "v9_dual_kg_only_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.01644,
+                0.1265
+              ],
+              "macro_auroc": 0.927,
+              "macro_brier": 0.06087,
+              "macro_ece": 0.07722,
+              "macro_err_rate": 0.0671,
+              "macro_f1": 0.9072,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 11
+            },
+            "v9_dual_sio_do_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.01517,
+                0.12528
+              ],
+              "macro_auroc": 0.9331,
+              "macro_brier": 0.05963,
+              "macro_ece": 0.07244,
+              "macro_err_rate": 0.0671,
+              "macro_f1": 0.9117,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 11
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.01662,
+                0.12319
+              ],
+              "macro_auroc": 0.9418,
+              "macro_brier": 0.05965,
+              "macro_ece": 0.07763,
+              "macro_err_rate": 0.0671,
+              "macro_f1": 0.9117,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 11
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.0179,
+                0.12548
+              ],
+              "macro_auroc": 0.9296,
+              "macro_brier": 0.06135,
+              "macro_ece": 0.08123,
+              "macro_err_rate": 0.0671,
+              "macro_f1": 0.9072,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 164,
+              "total_errors": 11
+            }
+          },
+          "n_clusters": 4,
+          "n_eval_samples": 15,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.05965,
+              "brier_2": 0.06135,
+              "ci95_high": 0.000134,
+              "ci95_low": -0.010478,
+              "error_diff_1_minus_2": 0,
+              "errors_1": 11,
+              "errors_2": 11,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 164,
+              "obs_diff": -0.001693
+            }
+          }
+        },
+        "n_genomes": 15
+      },
+      "gt_0.005": {
+        "all_11d": {
+          "fixed_all_cluster_drugs": [
+            "benzylpenicillin",
+            "oxacillin",
+            "fusidic_acid",
+            "levofloxacin",
+            "moxifloxacin",
+            "erythromycin",
+            "clindamycin",
+            "tobramycin",
+            "gentamicin",
+            "tetracycline",
+            "cotrimoxazole"
+          ],
+          "models": {
+            "amrfinder_4_2_7_raw_rules": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02453,
+                0.14837
+              ],
+              "macro_auroc": 0.8548,
+              "macro_brier": 0.10907,
+              "macro_ece": 0.0964,
+              "macro_err_rate": 0.11841,
+              "macro_f1": 0.7761,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 161
+            },
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.04303,
+                0.08642
+              ],
+              "macro_auroc": 0.8566,
+              "macro_brier": 0.0731,
+              "macro_ece": 0.05724,
+              "macro_err_rate": 0.07845,
+              "macro_f1": 0.8125,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 106
+            },
+            "fistarol_ext14_presence_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.11775,
+                0.25354
+              ],
+              "macro_auroc": 0.6673,
+              "macro_brier": 0.21225,
+              "macro_ece": 0.20816,
+              "macro_err_rate": 0.22715,
+              "macro_f1": 0.4516,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 303
+            },
+            "v9_dual_kg_only_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.0461,
+                0.09077
+              ],
+              "macro_auroc": 0.859,
+              "macro_brier": 0.08261,
+              "macro_ece": 0.0769,
+              "macro_err_rate": 0.09418,
+              "macro_f1": 0.7458,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 128
+            },
+            "v9_dual_sio_do_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02956,
+                0.09138
+              ],
+              "macro_auroc": 0.851,
+              "macro_brier": 0.08109,
+              "macro_ece": 0.07462,
+              "macro_err_rate": 0.08847,
+              "macro_f1": 0.7845,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 120
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02341,
+                0.08531
+              ],
+              "macro_auroc": 0.8629,
+              "macro_brier": 0.06536,
+              "macro_ece": 0.05784,
+              "macro_err_rate": 0.07102,
+              "macro_f1": 0.8185,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 96
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.03441,
+                0.08378
+              ],
+              "macro_auroc": 0.8679,
+              "macro_brier": 0.06746,
+              "macro_ece": 0.06388,
+              "macro_err_rate": 0.07672,
+              "macro_f1": 0.7798,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 104
+            }
+          },
+          "n_clusters": 7,
+          "n_eval_samples": 125,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.06536,
+              "brier_2": 0.0731,
+              "ci95_high": -0.000131,
+              "ci95_low": -0.030343,
+              "error_diff_1_minus_2": -10,
+              "errors_1": 96,
+              "errors_2": 106,
+              "excludes_zero": true,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 1356,
+              "obs_diff": -0.007738
+            },
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.06536,
+              "brier_2": 0.06746,
+              "ci95_high": 0.001702,
+              "ci95_low": -0.018854,
+              "error_diff_1_minus_2": -8,
+              "errors_1": 96,
+              "errors_2": 104,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 1356,
+              "obs_diff": -0.0021
+            }
+          }
+        },
+        "fixed_drugs_sensitivity": {
+          "fixed_all_cluster_drugs": [
+            "benzylpenicillin",
+            "oxacillin",
+            "fusidic_acid",
+            "levofloxacin",
+            "moxifloxacin",
+            "erythromycin",
+            "clindamycin",
+            "tobramycin",
+            "gentamicin",
+            "tetracycline",
+            "cotrimoxazole"
+          ],
+          "models": {
+            "amrfinder_4_2_7_raw_rules": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02453,
+                0.14837
+              ],
+              "macro_auroc": 0.8548,
+              "macro_brier": 0.10907,
+              "macro_ece": 0.0964,
+              "macro_err_rate": 0.11841,
+              "macro_f1": 0.7761,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 161
+            },
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.04303,
+                0.08642
+              ],
+              "macro_auroc": 0.8566,
+              "macro_brier": 0.0731,
+              "macro_ece": 0.05724,
+              "macro_err_rate": 0.07845,
+              "macro_f1": 0.8125,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 106
+            },
+            "fistarol_ext14_presence_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.11775,
+                0.25354
+              ],
+              "macro_auroc": 0.6673,
+              "macro_brier": 0.21225,
+              "macro_ece": 0.20816,
+              "macro_err_rate": 0.22715,
+              "macro_f1": 0.4516,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 303
+            },
+            "v9_dual_kg_only_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.0461,
+                0.09077
+              ],
+              "macro_auroc": 0.859,
+              "macro_brier": 0.08261,
+              "macro_ece": 0.0769,
+              "macro_err_rate": 0.09418,
+              "macro_f1": 0.7458,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 128
+            },
+            "v9_dual_sio_do_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02956,
+                0.09138
+              ],
+              "macro_auroc": 0.851,
+              "macro_brier": 0.08109,
+              "macro_ece": 0.07462,
+              "macro_err_rate": 0.08847,
+              "macro_f1": 0.7845,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 120
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02341,
+                0.08531
+              ],
+              "macro_auroc": 0.8629,
+              "macro_brier": 0.06536,
+              "macro_ece": 0.05784,
+              "macro_err_rate": 0.07102,
+              "macro_f1": 0.8185,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 96
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.03441,
+                0.08378
+              ],
+              "macro_auroc": 0.8679,
+              "macro_brier": 0.06746,
+              "macro_ece": 0.06388,
+              "macro_err_rate": 0.07672,
+              "macro_f1": 0.7798,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 1356,
+              "total_errors": 104
+            }
+          },
+          "n_clusters": 7,
+          "n_eval_samples": 125,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.06536,
+              "brier_2": 0.06746,
+              "ci95_high": 0.001702,
+              "ci95_low": -0.018854,
+              "error_diff_1_minus_2": -8,
+              "errors_1": 96,
+              "errors_2": 104,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 1356,
+              "obs_diff": -0.0021
+            }
+          }
+        },
+        "n_genomes": 125
+      },
+      "le_0.0005": {
+        "all_11d": {
+          "fixed_all_cluster_drugs": [
+            "benzylpenicillin",
+            "oxacillin",
+            "fusidic_acid",
+            "levofloxacin",
+            "moxifloxacin",
+            "erythromycin",
+            "clindamycin",
+            "tobramycin",
+            "gentamicin",
+            "tetracycline",
+            "cotrimoxazole"
+          ],
+          "models": {
+            "amrfinder_4_2_7_raw_rules": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.0293,
+                0.09757
+              ],
+              "macro_auroc": 0.9068,
+              "macro_brier": 0.05819,
+              "macro_ece": 0.04229,
+              "macro_err_rate": 0.06187,
+              "macro_f1": 0.8271,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 35
+            },
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02705,
+                0.0725
+              ],
+              "macro_auroc": 0.9106,
+              "macro_brier": 0.05189,
+              "macro_ece": 0.03635,
+              "macro_err_rate": 0.05488,
+              "macro_f1": 0.8513,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 31
+            },
+            "fistarol_ext14_presence_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.08324,
+                0.17142
+              ],
+              "macro_auroc": 0.7981,
+              "macro_brier": 0.13249,
+              "macro_ece": 0.14122,
+              "macro_err_rate": 0.1559,
+              "macro_f1": 0.6622,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 88
+            },
+            "v9_dual_kg_only_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02368,
+                0.0709
+              ],
+              "macro_auroc": 0.9109,
+              "macro_brier": 0.04999,
+              "macro_ece": 0.04505,
+              "macro_err_rate": 0.05488,
+              "macro_f1": 0.8513,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 31
+            },
+            "v9_dual_sio_do_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02288,
+                0.06982
+              ],
+              "macro_auroc": 0.9212,
+              "macro_brier": 0.04954,
+              "macro_ece": 0.04828,
+              "macro_err_rate": 0.05488,
+              "macro_f1": 0.8513,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 31
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02254,
+                0.06957
+              ],
+              "macro_auroc": 0.923,
+              "macro_brier": 0.04917,
+              "macro_ece": 0.04772,
+              "macro_err_rate": 0.05488,
+              "macro_f1": 0.8513,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 31
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02354,
+                0.07038
+              ],
+              "macro_auroc": 0.9107,
+              "macro_brier": 0.04955,
+              "macro_ece": 0.04292,
+              "macro_err_rate": 0.05488,
+              "macro_f1": 0.8513,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 31
+            }
+          },
+          "n_clusters": 6,
+          "n_eval_samples": 52,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.04917,
+              "brier_2": 0.05189,
+              "ci95_high": 0.000488,
+              "ci95_low": -0.012012,
+              "error_diff_1_minus_2": 0,
+              "errors_1": 31,
+              "errors_2": 31,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 566,
+              "obs_diff": -0.002723
+            },
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.04917,
+              "brier_2": 0.04955,
+              "ci95_high": 0.000374,
+              "ci95_low": -0.001735,
+              "error_diff_1_minus_2": 0,
+              "errors_1": 31,
+              "errors_2": 31,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 566,
+              "obs_diff": -0.000382
+            }
+          }
+        },
+        "fixed_drugs_sensitivity": {
+          "fixed_all_cluster_drugs": [
+            "benzylpenicillin",
+            "oxacillin",
+            "fusidic_acid",
+            "levofloxacin",
+            "moxifloxacin",
+            "erythromycin",
+            "clindamycin",
+            "tobramycin",
+            "gentamicin",
+            "tetracycline",
+            "cotrimoxazole"
+          ],
+          "models": {
+            "amrfinder_4_2_7_raw_rules": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.0293,
+                0.09757
+              ],
+              "macro_auroc": 0.9068,
+              "macro_brier": 0.05819,
+              "macro_ece": 0.04229,
+              "macro_err_rate": 0.06187,
+              "macro_f1": 0.8271,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 35
+            },
+            "card_rgi_6_0_8_filtered": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02705,
+                0.0725
+              ],
+              "macro_auroc": 0.9106,
+              "macro_brier": 0.05189,
+              "macro_ece": 0.03635,
+              "macro_err_rate": 0.05488,
+              "macro_f1": 0.8513,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 31
+            },
+            "fistarol_ext14_presence_gbt": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.08324,
+                0.17142
+              ],
+              "macro_auroc": 0.7981,
+              "macro_brier": 0.13249,
+              "macro_ece": 0.14122,
+              "macro_err_rate": 0.1559,
+              "macro_f1": 0.6622,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 88
+            },
+            "v9_dual_kg_only_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02368,
+                0.0709
+              ],
+              "macro_auroc": 0.9109,
+              "macro_brier": 0.04999,
+              "macro_ece": 0.04505,
+              "macro_err_rate": 0.05488,
+              "macro_f1": 0.8513,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 31
+            },
+            "v9_dual_sio_do_full": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02288,
+                0.06982
+              ],
+              "macro_auroc": 0.9212,
+              "macro_brier": 0.04954,
+              "macro_ece": 0.04828,
+              "macro_err_rate": 0.05488,
+              "macro_f1": 0.8513,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 31
+            },
+            "v9_sio_do_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02254,
+                0.06957
+              ],
+              "macro_auroc": 0.923,
+              "macro_brier": 0.04917,
+              "macro_ece": 0.04772,
+              "macro_err_rate": 0.05488,
+              "macro_f1": 0.8513,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 31
+            },
+            "v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_ci95": [
+                0.02354,
+                0.07038
+              ],
+              "macro_auroc": 0.9107,
+              "macro_brier": 0.04955,
+              "macro_ece": 0.04292,
+              "macro_err_rate": 0.05488,
+              "macro_f1": 0.8513,
+              "n_boot": 20000,
+              "n_drugs": 11,
+              "n_obs": 566,
+              "total_errors": 31
+            }
+          },
+          "n_clusters": 6,
+          "n_eval_samples": 52,
+          "paired_contrasts": {
+            "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+              "boot_draws_missing_any_drug": 0,
+              "brier_1": 0.04917,
+              "brier_2": 0.04955,
+              "ci95_high": 0.000374,
+              "ci95_low": -0.001735,
+              "error_diff_1_minus_2": 0,
+              "errors_1": 31,
+              "errors_2": 31,
+              "excludes_zero": false,
+              "n_boot": 20000,
+              "n_common_drugs": 11,
+              "n_common_obs": 566,
+              "obs_diff": -0.000382
+            }
+          }
+        },
+        "n_genomes": 52
+      }
+    }
+  },
+  "r2_5_tb_epistasis_who": {
+    "dm_bdq_in_shared_components": 7,
+    "dm_bdq_labels": {
+      "S": 32
+    },
+    "dm_cfz_labels": {
+      "S": 33
+    },
+    "membership_audit": {
+      "n_assigned": 38422,
+      "n_clusters_16d": 24145,
+      "n_clusters_cm15": 24051,
+      "n_input": 38422,
+      "n_scored": 38422
+    },
+    "n_dm_all": 52,
+    "n_dm_bdq": 32,
+    "n_dm_cfz": 33,
+    "n_dm_neither_bdq_nor_cfz": 17,
+    "shared_components_train_multiplicity": {
+      "site.00.subj.PERU_00-R1547.lab.00-R1547.iso.1": 1
+    },
+    "tb_cm15_n_components": 24051,
+    "who_called_subset_scoring": {
+      "WHO_v2_official": {
+        "brier": 0.0,
+        "n": 30,
+        "n_fp_0.5": 0
+      },
+      "v8_no_curated_nodo": {
+        "brier": 0.45307,
+        "frr_0.5": 1.0,
+        "n": 30,
+        "n_fp_0.5": 30
+      },
+      "v8_no_curated_norgcn_nodo": {
+        "brier": 0.42058,
+        "frr_0.5": 0.9667,
+        "n": 30,
+        "n_fp_0.5": 29
+      },
+      "v9_sio_do_no_curated": {
+        "brier": 0.19081,
+        "frr_0.5": 0.1333,
+        "n": 30,
+        "n_fp_0.5": 4
+      },
+      "v9_sio_do_no_curated_norgcn": {
+        "brier": 0.14316,
+        "frr_0.5": 0.0667,
+        "n": 30,
+        "n_fp_0.5": 2
+      }
+    },
+    "who_v2_6gap_stats": {
+      "macro_sens": 0.5235,
+      "macro_spec": 0.9782,
+      "overall_call_rate": 0.9372,
+      "tot_called": 96256,
+      "tot_obs": 102708
+    },
+    "who_v2_9nongap_stats": {
+      "macro_sens": 0.9104,
+      "macro_spec": 0.9577,
+      "overall_call_rate": 0.9369,
+      "tot_called": 163486,
+      "tot_obs": 174500
+    },
+    "who_v2_raw_calls_on_32_dm_bdq": {
+      "S": 30,
+      "U": 2
+    },
+    "who_v2_raw_calls_on_33_dm_cfz": {
+      "R": 1,
+      "S": 30,
+      "U": 2
+    }
+  },
+  "schema": "ismb2027-r2-remediation-audit-v1",
+  "yeast_elapsed_s": 2178.0
+}

@@ -1,0 +1,3293 @@
+{
+  "counterfactuals": {
+    "v9_sio_do_full": {
+      "WT": {
+        "amikacin": 0.39353,
+        "aztreonam": 0.41697,
+        "cefepime": 0.39888,
+        "ceftazidime": 0.41295,
+        "ceftazidime/avibactam": 0.40986,
+        "ceftolozane/tazobactam": 0.3695,
+        "ciprofloxacin": 0.41338,
+        "gentamicin": 0.4152,
+        "imipenem": 0.39116,
+        "levofloxacin": 0.41662,
+        "meropenem": 0.38279,
+        "piperacillin/tazobactam": 0.40373,
+        "tobramycin": 0.41171
+      },
+      "do(ampD=LOF)": {
+        "amikacin": 0.06373,
+        "aztreonam": 0.15072,
+        "cefepime": 0.08803,
+        "ceftazidime": 0.0845,
+        "ceftazidime/avibactam": 0.0102,
+        "ceftolozane/tazobactam": 0.00318,
+        "ciprofloxacin": 0.01872,
+        "gentamicin": 0.00837,
+        "imipenem": 0.57469,
+        "levofloxacin": 0.07956,
+        "meropenem": 0.1878,
+        "piperacillin/tazobactam": 0.03275,
+        "tobramycin": 0.01325
+      },
+      "do(ampD=LOF, ampC=LOF)": {
+        "amikacin": 0.02124,
+        "aztreonam": 0.05043,
+        "cefepime": 0.02371,
+        "ceftazidime": 0.04565,
+        "ceftazidime/avibactam": 0.01947,
+        "ceftolozane/tazobactam": 0.00255,
+        "ciprofloxacin": 0.03737,
+        "gentamicin": 0.01044,
+        "imipenem": 0.03539,
+        "levofloxacin": 0.03303,
+        "meropenem": 0.03331,
+        "piperacillin/tazobactam": 0.02566,
+        "tobramycin": 0.01092
+      },
+      "do(ampD=LOF, dacB=LOF)": {
+        "amikacin": 0.09769,
+        "aztreonam": 0.17273,
+        "cefepime": 0.23026,
+        "ceftazidime": 0.27035,
+        "ceftazidime/avibactam": 0.03158,
+        "ceftolozane/tazobactam": 0.03124,
+        "ciprofloxacin": 0.1126,
+        "gentamicin": 0.0229,
+        "imipenem": 0.67033,
+        "levofloxacin": 0.25983,
+        "meropenem": 0.23544,
+        "piperacillin/tazobactam": 0.13249,
+        "tobramycin": 0.03303
+      },
+      "do(blaVIM-2)": {
+        "amikacin": 0.99336,
+        "aztreonam": 0.25967,
+        "cefepime": 0.98876,
+        "ceftazidime": 0.99255,
+        "ceftazidime/avibactam": 0.99997,
+        "ceftolozane/tazobactam": 0.99993,
+        "ciprofloxacin": 0.97635,
+        "gentamicin": 0.98118,
+        "imipenem": 0.99913,
+        "levofloxacin": 0.97572,
+        "meropenem": 0.99953,
+        "piperacillin/tazobactam": 0.99535,
+        "tobramycin": 0.99322
+      },
+      "do(dacB=LOF)": {
+        "amikacin": 0.09529,
+        "aztreonam": 0.01748,
+        "cefepime": 0.04595,
+        "ceftazidime": 0.08759,
+        "ceftazidime/avibactam": 0.01624,
+        "ceftolozane/tazobactam": 0.02278,
+        "ciprofloxacin": 0.37097,
+        "gentamicin": 0.03071,
+        "imipenem": 0.68623,
+        "levofloxacin": 0.47521,
+        "meropenem": 0.21741,
+        "piperacillin/tazobactam": 0.02398,
+        "tobramycin": 0.05245
+      },
+      "do(mexR=LOF)": {
+        "amikacin": 0.00364,
+        "aztreonam": 0.0051,
+        "cefepime": 0.00057,
+        "ceftazidime": 0.00065,
+        "ceftazidime/avibactam": 0.00447,
+        "ceftolozane/tazobactam": 0.00014,
+        "ciprofloxacin": 0.00237,
+        "gentamicin": 0.00224,
+        "imipenem": 0.00799,
+        "levofloxacin": 0.00678,
+        "meropenem": 0.00221,
+        "piperacillin/tazobactam": 0.00017,
+        "tobramycin": 0.0029
+      },
+      "do(oprD=LOF)": {
+        "amikacin": 0.00098,
+        "aztreonam": 0.04495,
+        "cefepime": 0.00335,
+        "ceftazidime": 0.03425,
+        "ceftazidime/avibactam": 0.00166,
+        "ceftolozane/tazobactam": 7e-05,
+        "ciprofloxacin": 0.01085,
+        "gentamicin": 0.00512,
+        "imipenem": 0.00675,
+        "levofloxacin": 0.00613,
+        "meropenem": 0.00232,
+        "piperacillin/tazobactam": 0.0017,
+        "tobramycin": 0.00409
+      },
+      "do(oprD=LOF, mexR=LOF)": {
+        "amikacin": 0.0024,
+        "aztreonam": 0.01994,
+        "cefepime": 0.0017,
+        "ceftazidime": 0.005,
+        "ceftazidime/avibactam": 0.00289,
+        "ceftolozane/tazobactam": 0.00013,
+        "ciprofloxacin": 0.00511,
+        "gentamicin": 0.00443,
+        "imipenem": 0.02692,
+        "levofloxacin": 0.00712,
+        "meropenem": 0.01214,
+        "piperacillin/tazobactam": 0.00076,
+        "tobramycin": 0.00403
+      },
+      "do(oprD=LOF, mexR=LOF, mexB=LOF)": {
+        "amikacin": 0.01537,
+        "aztreonam": 0.0453,
+        "cefepime": 0.0093,
+        "ceftazidime": 0.01746,
+        "ceftazidime/avibactam": 0.01477,
+        "ceftolozane/tazobactam": 0.00215,
+        "ciprofloxacin": 0.0154,
+        "gentamicin": 0.02172,
+        "imipenem": 0.15614,
+        "levofloxacin": 0.02011,
+        "meropenem": 0.05258,
+        "piperacillin/tazobactam": 0.00503,
+        "tobramycin": 0.02147
+      }
+    },
+    "v9_sio_do_no_curated": {
+      "WT": {
+        "amikacin": 0.40184,
+        "aztreonam": 0.42877,
+        "cefepime": 0.42197,
+        "ceftazidime": 0.4329,
+        "ceftazidime/avibactam": 0.40884,
+        "ceftolozane/tazobactam": 0.4345,
+        "ciprofloxacin": 0.44004,
+        "gentamicin": 0.43249,
+        "imipenem": 0.4327,
+        "levofloxacin": 0.43787,
+        "meropenem": 0.42011,
+        "piperacillin/tazobactam": 0.42666,
+        "tobramycin": 0.424
+      },
+      "do(ampD=LOF)": {
+        "amikacin": 0.0478,
+        "aztreonam": 0.34872,
+        "cefepime": 0.11013,
+        "ceftazidime": 0.22327,
+        "ceftazidime/avibactam": 0.00837,
+        "ceftolozane/tazobactam": 0.00417,
+        "ciprofloxacin": 0.00771,
+        "gentamicin": 0.006,
+        "imipenem": 0.46526,
+        "levofloxacin": 0.03736,
+        "meropenem": 0.1343,
+        "piperacillin/tazobactam": 0.06828,
+        "tobramycin": 0.01284
+      },
+      "do(ampD=LOF, ampC=LOF)": {
+        "amikacin": 0.02788,
+        "aztreonam": 0.09406,
+        "cefepime": 0.02117,
+        "ceftazidime": 0.06811,
+        "ceftazidime/avibactam": 0.01391,
+        "ceftolozane/tazobactam": 0.01271,
+        "ciprofloxacin": 0.02202,
+        "gentamicin": 0.00762,
+        "imipenem": 0.04839,
+        "levofloxacin": 0.01523,
+        "meropenem": 0.04191,
+        "piperacillin/tazobactam": 0.02832,
+        "tobramycin": 0.01152
+      },
+      "do(ampD=LOF, dacB=LOF)": {
+        "amikacin": 0.06451,
+        "aztreonam": 0.27458,
+        "cefepime": 0.17542,
+        "ceftazidime": 0.35046,
+        "ceftazidime/avibactam": 0.02461,
+        "ceftolozane/tazobactam": 0.02266,
+        "ciprofloxacin": 0.07353,
+        "gentamicin": 0.01438,
+        "imipenem": 0.55748,
+        "levofloxacin": 0.15454,
+        "meropenem": 0.16764,
+        "piperacillin/tazobactam": 0.16472,
+        "tobramycin": 0.03625
+      },
+      "do(blaVIM-2)": {
+        "amikacin": 0.99968,
+        "aztreonam": 0.25023,
+        "cefepime": 0.99799,
+        "ceftazidime": 0.99787,
+        "ceftazidime/avibactam": 0.99999,
+        "ceftolozane/tazobactam": 0.99999,
+        "ciprofloxacin": 0.99866,
+        "gentamicin": 0.9995,
+        "imipenem": 0.97724,
+        "levofloxacin": 0.99838,
+        "meropenem": 0.99385,
+        "piperacillin/tazobactam": 0.99895,
+        "tobramycin": 0.99984
+      },
+      "do(dacB=LOF)": {
+        "amikacin": 0.07879,
+        "aztreonam": 0.06507,
+        "cefepime": 0.08197,
+        "ceftazidime": 0.20841,
+        "ceftazidime/avibactam": 0.0225,
+        "ceftolozane/tazobactam": 0.03119,
+        "ciprofloxacin": 0.418,
+        "gentamicin": 0.02897,
+        "imipenem": 0.62345,
+        "levofloxacin": 0.42398,
+        "meropenem": 0.18825,
+        "piperacillin/tazobactam": 0.11137,
+        "tobramycin": 0.08964
+      },
+      "do(mexR=LOF)": {
+        "amikacin": 0.00884,
+        "aztreonam": 0.01269,
+        "cefepime": 0.00176,
+        "ceftazidime": 0.00327,
+        "ceftazidime/avibactam": 0.0048,
+        "ceftolozane/tazobactam": 0.00084,
+        "ciprofloxacin": 0.00278,
+        "gentamicin": 0.00201,
+        "imipenem": 0.02668,
+        "levofloxacin": 0.00471,
+        "meropenem": 0.01826,
+        "piperacillin/tazobactam": 0.00056,
+        "tobramycin": 0.00482
+      },
+      "do(oprD=LOF)": {
+        "amikacin": 0.00179,
+        "aztreonam": 0.04088,
+        "cefepime": 0.00411,
+        "ceftazidime": 0.06105,
+        "ceftazidime/avibactam": 0.002,
+        "ceftolozane/tazobactam": 0.00337,
+        "ciprofloxacin": 0.0151,
+        "gentamicin": 0.00641,
+        "imipenem": 0.03075,
+        "levofloxacin": 0.01,
+        "meropenem": 0.02047,
+        "piperacillin/tazobactam": 0.0037,
+        "tobramycin": 0.00668
+      },
+      "do(oprD=LOF, mexR=LOF)": {
+        "amikacin": 0.00407,
+        "aztreonam": 0.02107,
+        "cefepime": 0.00231,
+        "ceftazidime": 0.01384,
+        "ceftazidime/avibactam": 0.00284,
+        "ceftolozane/tazobactam": 0.00173,
+        "ciprofloxacin": 0.0066,
+        "gentamicin": 0.00371,
+        "imipenem": 0.04689,
+        "levofloxacin": 0.00677,
+        "meropenem": 0.0611,
+        "piperacillin/tazobactam": 0.00132,
+        "tobramycin": 0.00577
+      },
+      "do(oprD=LOF, mexR=LOF, mexB=LOF)": {
+        "amikacin": 0.03645,
+        "aztreonam": 0.17835,
+        "cefepime": 0.04622,
+        "ceftazidime": 0.11292,
+        "ceftazidime/avibactam": 0.04711,
+        "ceftolozane/tazobactam": 0.04341,
+        "ciprofloxacin": 0.03544,
+        "gentamicin": 0.04875,
+        "imipenem": 0.42876,
+        "levofloxacin": 0.04037,
+        "meropenem": 0.33748,
+        "piperacillin/tazobactam": 0.0308,
+        "tobramycin": 0.04869
+      }
+    },
+    "v9_sio_do_no_rgcn": {
+      "WT": {
+        "amikacin": 0.4111,
+        "aztreonam": 0.4351,
+        "cefepime": 0.41498,
+        "ceftazidime": 0.42466,
+        "ceftazidime/avibactam": 0.42779,
+        "ceftolozane/tazobactam": 0.38532,
+        "ciprofloxacin": 0.42602,
+        "gentamicin": 0.42546,
+        "imipenem": 0.40362,
+        "levofloxacin": 0.42731,
+        "meropenem": 0.39852,
+        "piperacillin/tazobactam": 0.41728,
+        "tobramycin": 0.42393
+      },
+      "do(ampD=LOF)": {
+        "amikacin": 0.0145,
+        "aztreonam": 0.17197,
+        "cefepime": 0.01727,
+        "ceftazidime": 0.05383,
+        "ceftazidime/avibactam": 0.00761,
+        "ceftolozane/tazobactam": 0.0008,
+        "ciprofloxacin": 0.02126,
+        "gentamicin": 0.0051,
+        "imipenem": 0.03289,
+        "levofloxacin": 0.03069,
+        "meropenem": 0.01492,
+        "piperacillin/tazobactam": 0.00926,
+        "tobramycin": 0.00534
+      },
+      "do(ampD=LOF, ampC=LOF)": {
+        "amikacin": 0.00886,
+        "aztreonam": 0.07844,
+        "cefepime": 0.00818,
+        "ceftazidime": 0.02992,
+        "ceftazidime/avibactam": 0.00549,
+        "ceftolozane/tazobactam": 0.00062,
+        "ciprofloxacin": 0.02019,
+        "gentamicin": 0.00441,
+        "imipenem": 0.00499,
+        "levofloxacin": 0.01601,
+        "meropenem": 0.00526,
+        "piperacillin/tazobactam": 0.00645,
+        "tobramycin": 0.00514
+      },
+      "do(ampD=LOF, dacB=LOF)": {
+        "amikacin": 0.02299,
+        "aztreonam": 0.26241,
+        "cefepime": 0.0674,
+        "ceftazidime": 0.2129,
+        "ceftazidime/avibactam": 0.01996,
+        "ceftolozane/tazobactam": 0.00633,
+        "ciprofloxacin": 0.0443,
+        "gentamicin": 0.0087,
+        "imipenem": 0.07449,
+        "levofloxacin": 0.06451,
+        "meropenem": 0.02175,
+        "piperacillin/tazobactam": 0.0509,
+        "tobramycin": 0.00935
+      },
+      "do(blaVIM-2)": {
+        "amikacin": 0.85976,
+        "aztreonam": 0.62357,
+        "cefepime": 0.94343,
+        "ceftazidime": 0.95156,
+        "ceftazidime/avibactam": 0.99797,
+        "ceftolozane/tazobactam": 0.98889,
+        "ciprofloxacin": 0.8777,
+        "gentamicin": 0.94825,
+        "imipenem": 0.98779,
+        "levofloxacin": 0.91398,
+        "meropenem": 0.9915,
+        "piperacillin/tazobactam": 0.98565,
+        "tobramycin": 0.91598
+      },
+      "do(dacB=LOF)": {
+        "amikacin": 0.02302,
+        "aztreonam": 0.04915,
+        "cefepime": 0.01937,
+        "ceftazidime": 0.08332,
+        "ceftazidime/avibactam": 0.01156,
+        "ceftolozane/tazobactam": 0.00358,
+        "ciprofloxacin": 0.06637,
+        "gentamicin": 0.00793,
+        "imipenem": 0.10827,
+        "levofloxacin": 0.08875,
+        "meropenem": 0.01867,
+        "piperacillin/tazobactam": 0.01324,
+        "tobramycin": 0.00998
+      },
+      "do(mexR=LOF)": {
+        "amikacin": 0.0048,
+        "aztreonam": 0.01991,
+        "cefepime": 0.00126,
+        "ceftazidime": 0.00302,
+        "ceftazidime/avibactam": 0.00269,
+        "ceftolozane/tazobactam": 0.0001,
+        "ciprofloxacin": 0.00953,
+        "gentamicin": 0.00225,
+        "imipenem": 0.0052,
+        "levofloxacin": 0.01207,
+        "meropenem": 0.00178,
+        "piperacillin/tazobactam": 0.00047,
+        "tobramycin": 0.0026
+      },
+      "do(oprD=LOF)": {
+        "amikacin": 0.00241,
+        "aztreonam": 0.08474,
+        "cefepime": 0.0041,
+        "ceftazidime": 0.02094,
+        "ceftazidime/avibactam": 0.00645,
+        "ceftolozane/tazobactam": 0.00036,
+        "ciprofloxacin": 0.0182,
+        "gentamicin": 0.00156,
+        "imipenem": 0.04683,
+        "levofloxacin": 0.01339,
+        "meropenem": 0.00376,
+        "piperacillin/tazobactam": 0.00115,
+        "tobramycin": 0.00367
+      },
+      "do(oprD=LOF, mexR=LOF)": {
+        "amikacin": 0.00364,
+        "aztreonam": 0.05282,
+        "cefepime": 0.00251,
+        "ceftazidime": 0.00825,
+        "ceftazidime/avibactam": 0.00485,
+        "ceftolozane/tazobactam": 0.00021,
+        "ciprofloxacin": 0.01359,
+        "gentamicin": 0.00208,
+        "imipenem": 0.05648,
+        "levofloxacin": 0.01456,
+        "meropenem": 0.01265,
+        "piperacillin/tazobactam": 0.00094,
+        "tobramycin": 0.00337
+      },
+      "do(oprD=LOF, mexR=LOF, mexB=LOF)": {
+        "amikacin": 0.00678,
+        "aztreonam": 0.04714,
+        "cefepime": 0.0036,
+        "ceftazidime": 0.01104,
+        "ceftazidime/avibactam": 0.00533,
+        "ceftolozane/tazobactam": 0.0006,
+        "ciprofloxacin": 0.01294,
+        "gentamicin": 0.00333,
+        "imipenem": 0.10489,
+        "levofloxacin": 0.01355,
+        "meropenem": 0.01791,
+        "piperacillin/tazobactam": 0.00132,
+        "tobramycin": 0.00545
+      }
+    },
+    "v9_sio_do_shuffled": {
+      "WT": {
+        "amikacin": 0.31511,
+        "aztreonam": 0.36263,
+        "cefepime": 0.33944,
+        "ceftazidime": 0.35007,
+        "ceftazidime/avibactam": 0.40422,
+        "ceftolozane/tazobactam": 0.33317,
+        "ciprofloxacin": 0.35354,
+        "gentamicin": 0.35941,
+        "imipenem": 0.33763,
+        "levofloxacin": 0.35582,
+        "meropenem": 0.33247,
+        "piperacillin/tazobactam": 0.35469,
+        "tobramycin": 0.3385
+      },
+      "do(ampD=LOF)": {
+        "amikacin": 0.04678,
+        "aztreonam": 0.26092,
+        "cefepime": 0.09856,
+        "ceftazidime": 0.32832,
+        "ceftazidime/avibactam": 0.05576,
+        "ceftolozane/tazobactam": 0.00535,
+        "ciprofloxacin": 0.00679,
+        "gentamicin": 0.03314,
+        "imipenem": 0.53304,
+        "levofloxacin": 0.02401,
+        "meropenem": 0.15216,
+        "piperacillin/tazobactam": 0.08452,
+        "tobramycin": 0.01718
+      },
+      "do(ampD=LOF, ampC=LOF)": {
+        "amikacin": 0.00563,
+        "aztreonam": 0.04442,
+        "cefepime": 0.00609,
+        "ceftazidime": 0.05094,
+        "ceftazidime/avibactam": 0.11759,
+        "ceftolozane/tazobactam": 0.00188,
+        "ciprofloxacin": 0.00747,
+        "gentamicin": 0.01428,
+        "imipenem": 0.01078,
+        "levofloxacin": 0.00489,
+        "meropenem": 0.01052,
+        "piperacillin/tazobactam": 0.0169,
+        "tobramycin": 0.00427
+      },
+      "do(ampD=LOF, dacB=LOF)": {
+        "amikacin": 0.23699,
+        "aztreonam": 0.62969,
+        "cefepime": 0.64372,
+        "ceftazidime": 0.81283,
+        "ceftazidime/avibactam": 0.2688,
+        "ceftolozane/tazobactam": 0.11963,
+        "ciprofloxacin": 0.18942,
+        "gentamicin": 0.66144,
+        "imipenem": 0.83698,
+        "levofloxacin": 0.40636,
+        "meropenem": 0.49554,
+        "piperacillin/tazobactam": 0.68422,
+        "tobramycin": 0.15023
+      },
+      "do(blaVIM-2)": {
+        "amikacin": 0.99776,
+        "aztreonam": 0.94853,
+        "cefepime": 0.99903,
+        "ceftazidime": 0.98327,
+        "ceftazidime/avibactam": 0.99982,
+        "ceftolozane/tazobactam": 0.99969,
+        "ciprofloxacin": 0.98954,
+        "gentamicin": 0.97453,
+        "imipenem": 0.99187,
+        "levofloxacin": 0.9932,
+        "meropenem": 0.99177,
+        "piperacillin/tazobactam": 0.99908,
+        "tobramycin": 0.99315
+      },
+      "do(dacB=LOF)": {
+        "amikacin": 0.54186,
+        "aztreonam": 0.43182,
+        "cefepime": 0.70341,
+        "ceftazidime": 0.85185,
+        "ceftazidime/avibactam": 0.32321,
+        "ceftolozane/tazobactam": 0.28398,
+        "ciprofloxacin": 0.82627,
+        "gentamicin": 0.88345,
+        "imipenem": 0.93332,
+        "levofloxacin": 0.91108,
+        "meropenem": 0.74833,
+        "piperacillin/tazobactam": 0.77971,
+        "tobramycin": 0.53872
+      },
+      "do(mexR=LOF)": {
+        "amikacin": 0.00191,
+        "aztreonam": 0.00618,
+        "cefepime": 0.00503,
+        "ceftazidime": 0.00268,
+        "ceftazidime/avibactam": 0.28655,
+        "ceftolozane/tazobactam": 0.00043,
+        "ciprofloxacin": 0.00871,
+        "gentamicin": 0.00517,
+        "imipenem": 0.00533,
+        "levofloxacin": 0.02282,
+        "meropenem": 0.00621,
+        "piperacillin/tazobactam": 0.00096,
+        "tobramycin": 0.00253
+      },
+      "do(oprD=LOF)": {
+        "amikacin": 0.00114,
+        "aztreonam": 0.23034,
+        "cefepime": 0.01735,
+        "ceftazidime": 0.21292,
+        "ceftazidime/avibactam": 0.24732,
+        "ceftolozane/tazobactam": 0.00165,
+        "ciprofloxacin": 0.02213,
+        "gentamicin": 0.02306,
+        "imipenem": 0.03613,
+        "levofloxacin": 0.02432,
+        "meropenem": 0.01304,
+        "piperacillin/tazobactam": 0.07684,
+        "tobramycin": 0.00335
+      },
+      "do(oprD=LOF, mexR=LOF)": {
+        "amikacin": 0.00467,
+        "aztreonam": 0.05773,
+        "cefepime": 0.03926,
+        "ceftazidime": 0.03505,
+        "ceftazidime/avibactam": 0.30141,
+        "ceftolozane/tazobactam": 0.00095,
+        "ciprofloxacin": 0.0547,
+        "gentamicin": 0.03415,
+        "imipenem": 0.03104,
+        "levofloxacin": 0.09038,
+        "meropenem": 0.02871,
+        "piperacillin/tazobactam": 0.01147,
+        "tobramycin": 0.00919
+      },
+      "do(oprD=LOF, mexR=LOF, mexB=LOF)": {
+        "amikacin": 0.06231,
+        "aztreonam": 0.14184,
+        "cefepime": 0.21094,
+        "ceftazidime": 0.07999,
+        "ceftazidime/avibactam": 0.2668,
+        "ceftolozane/tazobactam": 0.00879,
+        "ciprofloxacin": 0.2003,
+        "gentamicin": 0.23025,
+        "imipenem": 0.15312,
+        "levofloxacin": 0.28245,
+        "meropenem": 0.09631,
+        "piperacillin/tazobactam": 0.04152,
+        "tobramycin": 0.09211
+      }
+    },
+    "v9_sio_kg_only_no_curated": {
+      "WT": {
+        "amikacin": 0.4519,
+        "aztreonam": 0.50064,
+        "cefepime": 0.49989,
+        "ceftazidime": 0.50062,
+        "ceftazidime/avibactam": 0.47606,
+        "ceftolozane/tazobactam": 0.49054,
+        "ciprofloxacin": 0.51618,
+        "gentamicin": 0.49265,
+        "imipenem": 0.52055,
+        "levofloxacin": 0.52174,
+        "meropenem": 0.51141,
+        "piperacillin/tazobactam": 0.49188,
+        "tobramycin": 0.48278
+      },
+      "do(ampD=LOF)": {
+        "amikacin": 0.06717,
+        "aztreonam": 0.49474,
+        "cefepime": 0.20385,
+        "ceftazidime": 0.53003,
+        "ceftazidime/avibactam": 0.04021,
+        "ceftolozane/tazobactam": 0.0345,
+        "ciprofloxacin": 0.04634,
+        "gentamicin": 0.04238,
+        "imipenem": 0.3961,
+        "levofloxacin": 0.13852,
+        "meropenem": 0.33427,
+        "piperacillin/tazobactam": 0.22574,
+        "tobramycin": 0.02356
+      },
+      "do(ampD=LOF, ampC=LOF)": {
+        "amikacin": 0.03897,
+        "aztreonam": 0.33983,
+        "cefepime": 0.13873,
+        "ceftazidime": 0.38701,
+        "ceftazidime/avibactam": 0.05548,
+        "ceftolozane/tazobactam": 0.07469,
+        "ciprofloxacin": 0.07209,
+        "gentamicin": 0.02283,
+        "imipenem": 0.11042,
+        "levofloxacin": 0.06811,
+        "meropenem": 0.18918,
+        "piperacillin/tazobactam": 0.1798,
+        "tobramycin": 0.01867
+      },
+      "do(ampD=LOF, dacB=LOF)": {
+        "amikacin": 0.08016,
+        "aztreonam": 0.45523,
+        "cefepime": 0.26315,
+        "ceftazidime": 0.5355,
+        "ceftazidime/avibactam": 0.0623,
+        "ceftolozane/tazobactam": 0.07462,
+        "ciprofloxacin": 0.194,
+        "gentamicin": 0.07618,
+        "imipenem": 0.52278,
+        "levofloxacin": 0.33064,
+        "meropenem": 0.37172,
+        "piperacillin/tazobactam": 0.2746,
+        "tobramycin": 0.07405
+      },
+      "do(blaVIM-2)": {
+        "amikacin": 0.99911,
+        "aztreonam": 0.94291,
+        "cefepime": 0.99946,
+        "ceftazidime": 0.99825,
+        "ceftazidime/avibactam": 0.99995,
+        "ceftolozane/tazobactam": 0.99999,
+        "ciprofloxacin": 0.99983,
+        "gentamicin": 0.99991,
+        "imipenem": 0.99832,
+        "levofloxacin": 0.99992,
+        "meropenem": 0.99941,
+        "piperacillin/tazobactam": 0.99986,
+        "tobramycin": 0.99995
+      },
+      "do(dacB=LOF)": {
+        "amikacin": 0.08925,
+        "aztreonam": 0.37217,
+        "cefepime": 0.28054,
+        "ceftazidime": 0.49709,
+        "ceftazidime/avibactam": 0.08339,
+        "ceftolozane/tazobactam": 0.13289,
+        "ciprofloxacin": 0.53039,
+        "gentamicin": 0.11742,
+        "imipenem": 0.61546,
+        "levofloxacin": 0.58379,
+        "meropenem": 0.37507,
+        "piperacillin/tazobactam": 0.27366,
+        "tobramycin": 0.19245
+      },
+      "do(mexR=LOF)": {
+        "amikacin": 0.0213,
+        "aztreonam": 0.07725,
+        "cefepime": 0.01843,
+        "ceftazidime": 0.04146,
+        "ceftazidime/avibactam": 0.02953,
+        "ceftolozane/tazobactam": 0.00663,
+        "ciprofloxacin": 0.07747,
+        "gentamicin": 0.01785,
+        "imipenem": 0.10375,
+        "levofloxacin": 0.08613,
+        "meropenem": 0.13231,
+        "piperacillin/tazobactam": 0.01136,
+        "tobramycin": 0.01107
+      },
+      "do(oprD=LOF)": {
+        "amikacin": 0.00725,
+        "aztreonam": 0.05444,
+        "cefepime": 0.01032,
+        "ceftazidime": 0.05658,
+        "ceftazidime/avibactam": 0.00606,
+        "ceftolozane/tazobactam": 0.00363,
+        "ciprofloxacin": 0.07136,
+        "gentamicin": 0.01507,
+        "imipenem": 0.77149,
+        "levofloxacin": 0.03049,
+        "meropenem": 0.52179,
+        "piperacillin/tazobactam": 0.00853,
+        "tobramycin": 0.00709
+      },
+      "do(oprD=LOF, mexR=LOF)": {
+        "amikacin": 0.01302,
+        "aztreonam": 0.10333,
+        "cefepime": 0.02232,
+        "ceftazidime": 0.07208,
+        "ceftazidime/avibactam": 0.0141,
+        "ceftolozane/tazobactam": 0.00561,
+        "ciprofloxacin": 0.09818,
+        "gentamicin": 0.01771,
+        "imipenem": 0.41258,
+        "levofloxacin": 0.07081,
+        "meropenem": 0.30077,
+        "piperacillin/tazobactam": 0.01604,
+        "tobramycin": 0.00925
+      },
+      "do(oprD=LOF, mexR=LOF, mexB=LOF)": {
+        "amikacin": 0.05571,
+        "aztreonam": 0.51415,
+        "cefepime": 0.26304,
+        "ceftazidime": 0.36315,
+        "ceftazidime/avibactam": 0.1468,
+        "ceftolozane/tazobactam": 0.06893,
+        "ciprofloxacin": 0.31255,
+        "gentamicin": 0.08366,
+        "imipenem": 0.8199,
+        "levofloxacin": 0.31979,
+        "meropenem": 0.72585,
+        "piperacillin/tazobactam": 0.20787,
+        "tobramycin": 0.04721
+      }
+    }
+  },
+  "elapsed_seconds": 1024.4,
+  "models": {
+    "amrfinder_4_2_7_raw": {
+      "brier_ci95": [
+        0.26665,
+        0.33276
+      ],
+      "macro_auroc": 0.6709,
+      "macro_bacc": 0.6709,
+      "macro_brier": 0.30173,
+      "macro_f1": 0.5893,
+      "macro_sens": 0.63253,
+      "macro_spec": 0.70927,
+      "p_ref_better": 0.0,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.832,
+          "brier": 0.16134,
+          "f1": 0.68627,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.82031,
+          "spec": 0.84368
+        },
+        "aztreonam": {
+          "auroc": 0.55847,
+          "brier": 0.43802,
+          "f1": 0.23188,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.13333,
+          "spec": 0.98361
+        },
+        "cefepime": {
+          "auroc": 0.67848,
+          "brier": 0.32129,
+          "f1": 0.69697,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.736,
+          "spec": 0.62097
+        },
+        "ceftazidime": {
+          "auroc": 0.61776,
+          "brier": 0.38265,
+          "f1": 0.61039,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.59045,
+          "spec": 0.64508
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.5,
+          "brier": 0.44984,
+          "f1": 0.0,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.0,
+          "spec": 1.0
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.5,
+          "brier": 0.50965,
+          "f1": 0.0,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.0,
+          "spec": 1.0
+        },
+        "ciprofloxacin": {
+          "auroc": 0.84384,
+          "brier": 0.12708,
+          "f1": 0.90433,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.95894,
+          "spec": 0.72874
+        },
+        "gentamicin": {
+          "auroc": 0.85227,
+          "brier": 0.14286,
+          "f1": 0.83077,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.81818,
+          "spec": 0.88636
+        },
+        "imipenem": {
+          "auroc": 0.51415,
+          "brier": 0.31307,
+          "f1": 0.81239,
+          "n": 329,
+          "n_r": 223,
+          "sens": 1.0,
+          "spec": 0.0283
+        },
+        "levofloxacin": {
+          "auroc": 0.91792,
+          "brier": 0.07966,
+          "f1": 0.92736,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.95541,
+          "spec": 0.88043
+        },
+        "meropenem": {
+          "auroc": 0.51693,
+          "brier": 0.42248,
+          "f1": 0.72678,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.99815,
+          "spec": 0.03571
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.59682,
+          "brier": 0.37915,
+          "f1": 0.5,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.45977,
+          "spec": 0.73387
+        },
+        "tobramycin": {
+          "auroc": 0.79303,
+          "brier": 0.1954,
+          "f1": 0.73378,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.75229,
+          "spec": 0.83376
+        }
+      }
+    },
+    "ardap_rules": {
+      "brier_ci95": [
+        0.30297,
+        0.37073
+      ],
+      "macro_auroc": 0.63728,
+      "macro_bacc": 0.63728,
+      "macro_brier": 0.3329,
+      "macro_f1": 0.65727,
+      "macro_sens": 0.78924,
+      "macro_spec": 0.48532,
+      "p_ref_better": 0.0,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.81166,
+          "brier": 0.19328,
+          "f1": 0.64615,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.82031,
+          "spec": 0.803
+        },
+        "aztreonam": {
+          "auroc": 0.5291,
+          "brier": 0.47107,
+          "f1": 0.53659,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.55,
+          "spec": 0.5082
+        },
+        "cefepime": {
+          "auroc": 0.62139,
+          "brier": 0.37751,
+          "f1": 0.7044,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.896,
+          "spec": 0.34677
+        },
+        "ceftazidime": {
+          "auroc": 0.60361,
+          "brier": 0.39286,
+          "f1": 0.68313,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.83417,
+          "spec": 0.37306
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.5,
+          "brier": 0.44984,
+          "f1": 0.0,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.0,
+          "spec": 1.0
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.5,
+          "brier": 0.49035,
+          "f1": 0.67519,
+          "n": 259,
+          "n_r": 132,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "ciprofloxacin": {
+          "auroc": 0.68993,
+          "brier": 0.23601,
+          "f1": 0.83918,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.98309,
+          "spec": 0.39676
+        },
+        "gentamicin": {
+          "auroc": 0.8346,
+          "brier": 0.1645,
+          "f1": 0.81188,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.82828,
+          "spec": 0.84091
+        },
+        "imipenem": {
+          "auroc": 0.51415,
+          "brier": 0.31307,
+          "f1": 0.81239,
+          "n": 329,
+          "n_r": 223,
+          "sens": 1.0,
+          "spec": 0.0283
+        },
+        "levofloxacin": {
+          "auroc": 0.76921,
+          "brier": 0.21695,
+          "f1": 0.82842,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.98408,
+          "spec": 0.55435
+        },
+        "meropenem": {
+          "auroc": 0.51574,
+          "brier": 0.42352,
+          "f1": 0.72629,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.99815,
+          "spec": 0.03333
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.60762,
+          "brier": 0.38863,
+          "f1": 0.55435,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.58621,
+          "spec": 0.62903
+        },
+        "tobramycin": {
+          "auroc": 0.78761,
+          "brier": 0.21018,
+          "f1": 0.7265,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.77982,
+          "spec": 0.7954
+        }
+      }
+    },
+    "card_rgi_filtered": {
+      "brier_ci95": [
+        0.22885,
+        0.29032
+      ],
+      "macro_auroc": 0.7386,
+      "macro_bacc": 0.7386,
+      "macro_brier": 0.2611,
+      "macro_f1": 0.62167,
+      "macro_sens": 0.56367,
+      "macro_spec": 0.91352,
+      "p_ref_better": 0.0,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.7256,
+          "brier": 0.25714,
+          "f1": 0.53776,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.69531,
+          "spec": 0.75589
+        },
+        "aztreonam": {
+          "auroc": 0.58333,
+          "brier": 0.41322,
+          "f1": 0.28571,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.16667,
+          "spec": 1.0
+        },
+        "cefepime": {
+          "auroc": 0.71581,
+          "brier": 0.28514,
+          "f1": 0.62827,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.48,
+          "spec": 0.95161
+        },
+        "ceftazidime": {
+          "auroc": 0.69218,
+          "brier": 0.31122,
+          "f1": 0.60518,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.46985,
+          "spec": 0.91451
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.79207,
+          "brier": 0.20065,
+          "f1": 0.76336,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.71942,
+          "spec": 0.86471
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.83533,
+          "brier": 0.16602,
+          "f1": 0.82449,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.76515,
+          "spec": 0.90551
+        },
+        "ciprofloxacin": {
+          "auroc": 0.8606,
+          "brier": 0.12859,
+          "f1": 0.89796,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.90338,
+          "spec": 0.81781
+        },
+        "gentamicin": {
+          "auroc": 0.8447,
+          "brier": 0.14719,
+          "f1": 0.82105,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.78788,
+          "spec": 0.90152
+        },
+        "imipenem": {
+          "auroc": 0.66653,
+          "brier": 0.42857,
+          "f1": 0.55799,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.3991,
+          "spec": 0.93396
+        },
+        "levofloxacin": {
+          "auroc": 0.8914,
+          "brier": 0.11186,
+          "f1": 0.88889,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.84076,
+          "spec": 0.94203
+        },
+        "meropenem": {
+          "auroc": 0.61694,
+          "brier": 0.4256,
+          "f1": 0.42475,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.27911,
+          "spec": 0.95476
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.5,
+          "brier": 0.41232,
+          "f1": 0.0,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.0,
+          "spec": 1.0
+        },
+        "tobramycin": {
+          "auroc": 0.8773,
+          "brier": 0.10673,
+          "f1": 0.84634,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.8211,
+          "spec": 0.9335
+        }
+      }
+    },
+    "card_rgi_raw": {
+      "brier_ci95": [
+        0.42578,
+        0.59554
+      ],
+      "macro_auroc": 0.5,
+      "macro_bacc": 0.5,
+      "macro_brier": 0.50357,
+      "macro_f1": 0.59809,
+      "macro_sens": 0.92308,
+      "macro_spec": 0.07692,
+      "p_ref_better": 0.0,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.5,
+          "brier": 0.78487,
+          "f1": 0.35408,
+          "n": 595,
+          "n_r": 128,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "aztreonam": {
+          "auroc": 0.5,
+          "brier": 0.50413,
+          "f1": 0.66298,
+          "n": 242,
+          "n_r": 120,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "cefepime": {
+          "auroc": 0.5,
+          "brier": 0.49799,
+          "f1": 0.66845,
+          "n": 249,
+          "n_r": 125,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "ceftazidime": {
+          "auroc": 0.5,
+          "brier": 0.49235,
+          "f1": 0.67343,
+          "n": 784,
+          "n_r": 398,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.5,
+          "brier": 0.55016,
+          "f1": 0.62054,
+          "n": 309,
+          "n_r": 139,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.5,
+          "brier": 0.49035,
+          "f1": 0.67519,
+          "n": 259,
+          "n_r": 132,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "ciprofloxacin": {
+          "auroc": 0.5,
+          "brier": 0.37368,
+          "f1": 0.77023,
+          "n": 661,
+          "n_r": 414,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "gentamicin": {
+          "auroc": 0.5,
+          "brier": 0.57143,
+          "f1": 0.6,
+          "n": 231,
+          "n_r": 99,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "imipenem": {
+          "auroc": 0.5,
+          "brier": 0.32219,
+          "f1": 0.80797,
+          "n": 329,
+          "n_r": 223,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "levofloxacin": {
+          "auroc": 0.5,
+          "brier": 0.4678,
+          "f1": 0.69469,
+          "n": 590,
+          "n_r": 314,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "meropenem": {
+          "auroc": 0.5,
+          "brier": 0.43704,
+          "f1": 0.72037,
+          "n": 961,
+          "n_r": 541,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.5,
+          "brier": 0.41232,
+          "f1": 0.0,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.0,
+          "spec": 1.0
+        },
+        "tobramycin": {
+          "auroc": 0.5,
+          "brier": 0.64204,
+          "f1": 0.52721,
+          "n": 609,
+          "n_r": 218,
+          "sens": 1.0,
+          "spec": 0.0
+        }
+      }
+    },
+    "resfinder_90": {
+      "brier_ci95": [
+        0.30802,
+        0.44995
+      ],
+      "macro_auroc": 0.622,
+      "macro_bacc": 0.622,
+      "macro_brier": 0.38029,
+      "macro_f1": 0.36009,
+      "macro_sens": 0.25956,
+      "macro_spec": 0.98444,
+      "p_ref_better": 0.0,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.76626,
+          "brier": 0.11765,
+          "f1": 0.6729,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.5625,
+          "spec": 0.97002
+        },
+        "aztreonam": {
+          "auroc": 0.59173,
+          "brier": 0.40496,
+          "f1": 0.31944,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.19167,
+          "spec": 0.9918
+        },
+        "cefepime": {
+          "auroc": 0.628,
+          "brier": 0.37349,
+          "f1": 0.40764,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.256,
+          "spec": 1.0
+        },
+        "ceftazidime": {
+          "auroc": 0.63372,
+          "brier": 0.37117,
+          "f1": 0.46211,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.31407,
+          "spec": 0.95337
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.5,
+          "brier": 0.44984,
+          "f1": 0.0,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.0,
+          "spec": 1.0
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.5,
+          "brier": 0.50965,
+          "f1": 0.0,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.0,
+          "spec": 1.0
+        },
+        "ciprofloxacin": {
+          "auroc": 0.51449,
+          "brier": 0.60817,
+          "f1": 0.05634,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.02899,
+          "spec": 1.0
+        },
+        "gentamicin": {
+          "auroc": 0.74116,
+          "brier": 0.22511,
+          "f1": 0.65789,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.50505,
+          "spec": 0.97727
+        },
+        "imipenem": {
+          "auroc": 0.64527,
+          "brier": 0.47416,
+          "f1": 0.46939,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.30942,
+          "spec": 0.98113
+        },
+        "levofloxacin": {
+          "auroc": 0.50478,
+          "brier": 0.52712,
+          "f1": 0.01893,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.00955,
+          "spec": 1.0
+        },
+        "meropenem": {
+          "auroc": 0.5932,
+          "brier": 0.45682,
+          "f1": 0.32565,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.19593,
+          "spec": 0.99048
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.71719,
+          "brier": 0.24171,
+          "f1": 0.62222,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.48276,
+          "spec": 0.95161
+        },
+        "tobramycin": {
+          "auroc": 0.75022,
+          "brier": 0.18391,
+          "f1": 0.66864,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.51835,
+          "spec": 0.9821
+        }
+      }
+    },
+    "v8_mechanistic_curated_only": {
+      "brier_ci95": [
+        0.11445,
+        0.14671
+      ],
+      "macro_auroc": 0.87824,
+      "macro_bacc": 0.81268,
+      "macro_brier": 0.13066,
+      "macro_f1": 0.80927,
+      "macro_sens": 0.78669,
+      "macro_spec": 0.83867,
+      "p_ref_better": 0.137,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.90756,
+          "brier": 0.08808,
+          "f1": 0.72574,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.67188,
+          "spec": 0.95075
+        },
+        "aztreonam": {
+          "auroc": 0.71612,
+          "brier": 0.23009,
+          "f1": 0.70079,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.74167,
+          "spec": 0.63115
+        },
+        "cefepime": {
+          "auroc": 0.84639,
+          "brier": 0.17003,
+          "f1": 0.75806,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.752,
+          "spec": 0.76613
+        },
+        "ceftazidime": {
+          "auroc": 0.80274,
+          "brier": 0.18577,
+          "f1": 0.7202,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.72111,
+          "spec": 0.70984
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.86786,
+          "brier": 0.14654,
+          "f1": 0.76735,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.67626,
+          "spec": 0.92941
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.86987,
+          "brier": 0.14398,
+          "f1": 0.81513,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.73485,
+          "spec": 0.92913
+        },
+        "ciprofloxacin": {
+          "auroc": 0.94194,
+          "brier": 0.08441,
+          "f1": 0.9134,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.92995,
+          "spec": 0.82186
+        },
+        "gentamicin": {
+          "auroc": 0.9524,
+          "brier": 0.07706,
+          "f1": 0.88172,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.82828,
+          "spec": 0.96212
+        },
+        "imipenem": {
+          "auroc": 0.84703,
+          "brier": 0.15577,
+          "f1": 0.86334,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.89238,
+          "spec": 0.63208
+        },
+        "levofloxacin": {
+          "auroc": 0.9608,
+          "brier": 0.06374,
+          "f1": 0.93291,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.92994,
+          "spec": 0.92754
+        },
+        "meropenem": {
+          "auroc": 0.9094,
+          "brier": 0.11164,
+          "f1": 0.87046,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.86322,
+          "spec": 0.84524
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.85095,
+          "brier": 0.16424,
+          "f1": 0.70659,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.67816,
+          "spec": 0.83065
+        },
+        "tobramycin": {
+          "auroc": 0.94405,
+          "brier": 0.0772,
+          "f1": 0.86486,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.80734,
+          "spec": 0.96675
+        }
+      }
+    },
+    "v8_mechanistic_full": {
+      "brier_ci95": [
+        0.1219,
+        0.15039
+      ],
+      "macro_auroc": 0.86578,
+      "macro_bacc": 0.79991,
+      "macro_brier": 0.13522,
+      "macro_f1": 0.80166,
+      "macro_sens": 0.80097,
+      "macro_spec": 0.79886,
+      "p_ref_better": 0.011,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.91094,
+          "brier": 0.09144,
+          "f1": 0.72653,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.69531,
+          "spec": 0.94004
+        },
+        "aztreonam": {
+          "auroc": 0.6651,
+          "brier": 0.25438,
+          "f1": 0.65672,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.73333,
+          "spec": 0.5082
+        },
+        "cefepime": {
+          "auroc": 0.83006,
+          "brier": 0.17075,
+          "f1": 0.76494,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.768,
+          "spec": 0.75806
+        },
+        "ceftazidime": {
+          "auroc": 0.80922,
+          "brier": 0.18648,
+          "f1": 0.72773,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.72864,
+          "spec": 0.71762
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.85413,
+          "brier": 0.155,
+          "f1": 0.74453,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.73381,
+          "spec": 0.80588
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.87011,
+          "brier": 0.13559,
+          "f1": 0.83004,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.79545,
+          "spec": 0.87402
+        },
+        "ciprofloxacin": {
+          "auroc": 0.93442,
+          "brier": 0.09035,
+          "f1": 0.90867,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.9372,
+          "spec": 0.78947
+        },
+        "gentamicin": {
+          "auroc": 0.95512,
+          "brier": 0.07853,
+          "f1": 0.87368,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.83838,
+          "spec": 0.93939
+        },
+        "imipenem": {
+          "auroc": 0.78046,
+          "brier": 0.1613,
+          "f1": 0.85097,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.88341,
+          "spec": 0.59434
+        },
+        "levofloxacin": {
+          "auroc": 0.95996,
+          "brier": 0.0675,
+          "f1": 0.92114,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.92994,
+          "spec": 0.89855
+        },
+        "meropenem": {
+          "auroc": 0.89479,
+          "brier": 0.12699,
+          "f1": 0.85302,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.87431,
+          "spec": 0.77381
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.85512,
+          "brier": 0.15199,
+          "f1": 0.75,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.72414,
+          "spec": 0.85484
+        },
+        "tobramycin": {
+          "auroc": 0.93569,
+          "brier": 0.0876,
+          "f1": 0.81356,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.77064,
+          "spec": 0.93095
+        }
+      }
+    },
+    "v8_mechanistic_no_curated": {
+      "brier_ci95": [
+        0.11352,
+        0.14391
+      ],
+      "macro_auroc": 0.8727,
+      "macro_bacc": 0.81334,
+      "macro_brier": 0.12811,
+      "macro_f1": 0.82183,
+      "macro_sens": 0.84461,
+      "macro_spec": 0.78207,
+      "p_ref_better": 0.377,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.90279,
+          "brier": 0.0947,
+          "f1": 0.66949,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.61719,
+          "spec": 0.9379
+        },
+        "aztreonam": {
+          "auroc": 0.71216,
+          "brier": 0.22273,
+          "f1": 0.74349,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.83333,
+          "spec": 0.59836
+        },
+        "cefepime": {
+          "auroc": 0.82697,
+          "brier": 0.17344,
+          "f1": 0.77099,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.808,
+          "spec": 0.70968
+        },
+        "ceftazidime": {
+          "auroc": 0.82361,
+          "brier": 0.17254,
+          "f1": 0.76123,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.80905,
+          "spec": 0.67358
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.85851,
+          "brier": 0.14933,
+          "f1": 0.79577,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.81295,
+          "spec": 0.81176
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.88022,
+          "brier": 0.13846,
+          "f1": 0.82051,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.84848,
+          "spec": 0.77165
+        },
+        "ciprofloxacin": {
+          "auroc": 0.93482,
+          "brier": 0.0889,
+          "f1": 0.91462,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.94444,
+          "spec": 0.79757
+        },
+        "gentamicin": {
+          "auroc": 0.96801,
+          "brier": 0.06691,
+          "f1": 0.89231,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.87879,
+          "spec": 0.93182
+        },
+        "imipenem": {
+          "auroc": 0.7591,
+          "brier": 0.16528,
+          "f1": 0.85417,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.91928,
+          "spec": 0.50943
+        },
+        "levofloxacin": {
+          "auroc": 0.95618,
+          "brier": 0.06637,
+          "f1": 0.92744,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.93631,
+          "spec": 0.9058
+        },
+        "meropenem": {
+          "auroc": 0.9005,
+          "brier": 0.12548,
+          "f1": 0.84982,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.88909,
+          "spec": 0.7381
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.86707,
+          "brier": 0.14171,
+          "f1": 0.77095,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.7931,
+          "spec": 0.81452
+        },
+        "tobramycin": {
+          "auroc": 0.95511,
+          "brier": 0.05957,
+          "f1": 0.91294,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.88991,
+          "spec": 0.96675
+        }
+      }
+    },
+    "v8_mechanistic_no_drug_moa": {
+      "brier_ci95": [
+        0.11661,
+        0.14373
+      ],
+      "macro_auroc": 0.88099,
+      "macro_bacc": 0.80846,
+      "macro_brier": 0.12944,
+      "macro_f1": 0.80862,
+      "macro_sens": 0.80934,
+      "macro_spec": 0.80758,
+      "p_ref_better": 0.202,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.91535,
+          "brier": 0.08944,
+          "f1": 0.70492,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.67188,
+          "spec": 0.93576
+        },
+        "aztreonam": {
+          "auroc": 0.70861,
+          "brier": 0.23361,
+          "f1": 0.70635,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.74167,
+          "spec": 0.64754
+        },
+        "cefepime": {
+          "auroc": 0.83787,
+          "brier": 0.17193,
+          "f1": 0.752,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.752,
+          "spec": 0.75
+        },
+        "ceftazidime": {
+          "auroc": 0.81944,
+          "brier": 0.17977,
+          "f1": 0.75,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.76131,
+          "spec": 0.7228
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.85946,
+          "brier": 0.15219,
+          "f1": 0.76429,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.76978,
+          "spec": 0.8
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.87742,
+          "brier": 0.13766,
+          "f1": 0.81648,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.82576,
+          "spec": 0.79528
+        },
+        "ciprofloxacin": {
+          "auroc": 0.93845,
+          "brier": 0.08935,
+          "f1": 0.90994,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.93961,
+          "spec": 0.78947
+        },
+        "gentamicin": {
+          "auroc": 0.95906,
+          "brier": 0.07362,
+          "f1": 0.87234,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.82828,
+          "spec": 0.94697
+        },
+        "imipenem": {
+          "auroc": 0.85862,
+          "brier": 0.14757,
+          "f1": 0.85839,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.88341,
+          "spec": 0.63208
+        },
+        "levofloxacin": {
+          "auroc": 0.95838,
+          "brier": 0.06573,
+          "f1": 0.92891,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.93631,
+          "spec": 0.90942
+        },
+        "meropenem": {
+          "auroc": 0.90679,
+          "brier": 0.11992,
+          "f1": 0.8631,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.87985,
+          "spec": 0.79524
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.86624,
+          "brier": 0.14615,
+          "f1": 0.74713,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.74713,
+          "spec": 0.82258
+        },
+        "tobramycin": {
+          "auroc": 0.94718,
+          "brier": 0.07576,
+          "f1": 0.83824,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.7844,
+          "spec": 0.95141
+        }
+      }
+    },
+    "v8_mechanistic_no_kg": {
+      "brier_ci95": [
+        0.12643,
+        0.15953
+      ],
+      "macro_auroc": 0.85472,
+      "macro_bacc": 0.7815,
+      "macro_brier": 0.14189,
+      "macro_f1": 0.77688,
+      "macro_sens": 0.7541,
+      "macro_spec": 0.80891,
+      "p_ref_better": 0.0,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.8703,
+          "brier": 0.11272,
+          "f1": 0.53081,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.4375,
+          "spec": 0.94218
+        },
+        "aztreonam": {
+          "auroc": 0.69337,
+          "brier": 0.23019,
+          "f1": 0.69672,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.70833,
+          "spec": 0.68033
+        },
+        "cefepime": {
+          "auroc": 0.80213,
+          "brier": 0.18743,
+          "f1": 0.73307,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.736,
+          "spec": 0.72581
+        },
+        "ceftazidime": {
+          "auroc": 0.78627,
+          "brier": 0.19295,
+          "f1": 0.70573,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.69598,
+          "spec": 0.71503
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.8624,
+          "brier": 0.14775,
+          "f1": 0.75806,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.67626,
+          "spec": 0.91176
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.8892,
+          "brier": 0.13164,
+          "f1": 0.82731,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.7803,
+          "spec": 0.88976
+        },
+        "ciprofloxacin": {
+          "auroc": 0.93302,
+          "brier": 0.08992,
+          "f1": 0.90843,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.91063,
+          "spec": 0.84211
+        },
+        "gentamicin": {
+          "auroc": 0.93641,
+          "brier": 0.10133,
+          "f1": 0.82796,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.77778,
+          "spec": 0.92424
+        },
+        "imipenem": {
+          "auroc": 0.76483,
+          "brier": 0.17559,
+          "f1": 0.82158,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.88789,
+          "spec": 0.42453
+        },
+        "levofloxacin": {
+          "auroc": 0.95132,
+          "brier": 0.07754,
+          "f1": 0.9082,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.88217,
+          "spec": 0.93116
+        },
+        "meropenem": {
+          "auroc": 0.82627,
+          "brier": 0.17022,
+          "f1": 0.78026,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.77449,
+          "spec": 0.72857
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.84696,
+          "brier": 0.15948,
+          "f1": 0.71084,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.67816,
+          "spec": 0.83871
+        },
+        "tobramycin": {
+          "auroc": 0.94885,
+          "brier": 0.0678,
+          "f1": 0.89048,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.8578,
+          "spec": 0.96164
+        }
+      }
+    },
+    "v8_mechanistic_no_res_mech": {
+      "brier_ci95": [
+        0.12152,
+        0.14755
+      ],
+      "macro_auroc": 0.87428,
+      "macro_bacc": 0.80007,
+      "macro_brier": 0.13368,
+      "macro_f1": 0.80324,
+      "macro_sens": 0.80639,
+      "macro_spec": 0.79375,
+      "p_ref_better": 0.028,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.90992,
+          "brier": 0.09073,
+          "f1": 0.71545,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.6875,
+          "spec": 0.93576
+        },
+        "aztreonam": {
+          "auroc": 0.68449,
+          "brier": 0.24913,
+          "f1": 0.6717,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.74167,
+          "spec": 0.54098
+        },
+        "cefepime": {
+          "auroc": 0.81232,
+          "brier": 0.18465,
+          "f1": 0.75697,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.76,
+          "spec": 0.75
+        },
+        "ceftazidime": {
+          "auroc": 0.81541,
+          "brier": 0.18419,
+          "f1": 0.74372,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.74372,
+          "spec": 0.73575
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.86708,
+          "brier": 0.15113,
+          "f1": 0.7482,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.7482,
+          "spec": 0.79412
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.89009,
+          "brier": 0.13114,
+          "f1": 0.83922,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.81061,
+          "spec": 0.87402
+        },
+        "ciprofloxacin": {
+          "auroc": 0.9366,
+          "brier": 0.09027,
+          "f1": 0.90888,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.93961,
+          "spec": 0.78543
+        },
+        "gentamicin": {
+          "auroc": 0.95845,
+          "brier": 0.07582,
+          "f1": 0.86911,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.83838,
+          "spec": 0.93182
+        },
+        "imipenem": {
+          "auroc": 0.83154,
+          "brier": 0.15763,
+          "f1": 0.84211,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.89686,
+          "spec": 0.50943
+        },
+        "levofloxacin": {
+          "auroc": 0.95968,
+          "brier": 0.06561,
+          "f1": 0.92235,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.92675,
+          "spec": 0.9058
+        },
+        "meropenem": {
+          "auroc": 0.90314,
+          "brier": 0.12203,
+          "f1": 0.86157,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.87431,
+          "spec": 0.8
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.85558,
+          "brier": 0.1523,
+          "f1": 0.73563,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.73563,
+          "spec": 0.81452
+        },
+        "tobramycin": {
+          "auroc": 0.94135,
+          "brier": 0.08326,
+          "f1": 0.82725,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.77982,
+          "spec": 0.94118
+        }
+      }
+    },
+    "v8_mechanistic_no_rgcn": {
+      "brier_ci95": [
+        0.11848,
+        0.15148
+      ],
+      "macro_auroc": 0.8738,
+      "macro_bacc": 0.7878,
+      "macro_brier": 0.13654,
+      "macro_f1": 0.77532,
+      "macro_sens": 0.75114,
+      "macro_spec": 0.82446,
+      "p_ref_better": 0.013,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.91502,
+          "brier": 0.08635,
+          "f1": 0.72034,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.66406,
+          "spec": 0.95075
+        },
+        "aztreonam": {
+          "auroc": 0.71161,
+          "brier": 0.23341,
+          "f1": 0.72374,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.775,
+          "spec": 0.63934
+        },
+        "cefepime": {
+          "auroc": 0.836,
+          "brier": 0.17757,
+          "f1": 0.7619,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.768,
+          "spec": 0.75
+        },
+        "ceftazidime": {
+          "auroc": 0.81094,
+          "brier": 0.18354,
+          "f1": 0.72864,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.72864,
+          "spec": 0.72021
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.84025,
+          "brier": 0.16934,
+          "f1": 0.55708,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.43885,
+          "spec": 0.88824
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.85013,
+          "brier": 0.17173,
+          "f1": 0.61244,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.48485,
+          "spec": 0.89764
+        },
+        "ciprofloxacin": {
+          "auroc": 0.94257,
+          "brier": 0.08471,
+          "f1": 0.91482,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.94686,
+          "spec": 0.79352
+        },
+        "gentamicin": {
+          "auroc": 0.94984,
+          "brier": 0.07944,
+          "f1": 0.87831,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.83838,
+          "spec": 0.94697
+        },
+        "imipenem": {
+          "auroc": 0.84354,
+          "brier": 0.15557,
+          "f1": 0.86147,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.89238,
+          "spec": 0.62264
+        },
+        "levofloxacin": {
+          "auroc": 0.95876,
+          "brier": 0.06462,
+          "f1": 0.92891,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.93631,
+          "spec": 0.90942
+        },
+        "meropenem": {
+          "auroc": 0.89892,
+          "brier": 0.11972,
+          "f1": 0.85688,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.86322,
+          "spec": 0.80476
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.86188,
+          "brier": 0.1553,
+          "f1": 0.73988,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.73563,
+          "spec": 0.82258
+        },
+        "tobramycin": {
+          "auroc": 0.93993,
+          "brier": 0.09379,
+          "f1": 0.79474,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.69266,
+          "spec": 0.97187
+        }
+      }
+    },
+    "v8_mechanistic_shuffled": {
+      "brier_ci95": [
+        0.1399,
+        0.17283
+      ],
+      "macro_auroc": 0.83895,
+      "macro_bacc": 0.74541,
+      "macro_brier": 0.15526,
+      "macro_f1": 0.74343,
+      "macro_sens": 0.72322,
+      "macro_spec": 0.7676,
+      "p_ref_better": 0.0,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.86761,
+          "brier": 0.11306,
+          "f1": 0.53535,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.41406,
+          "spec": 0.9636
+        },
+        "aztreonam": {
+          "auroc": 0.71489,
+          "brier": 0.2366,
+          "f1": 0.7012,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.73333,
+          "spec": 0.64754
+        },
+        "cefepime": {
+          "auroc": 0.762,
+          "brier": 0.20756,
+          "f1": 0.7027,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.728,
+          "spec": 0.65323
+        },
+        "ceftazidime": {
+          "auroc": 0.76881,
+          "brier": 0.19763,
+          "f1": 0.69853,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.71608,
+          "spec": 0.65544
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.82802,
+          "brier": 0.16061,
+          "f1": 0.68421,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.56115,
+          "spec": 0.93529
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.83459,
+          "brier": 0.16684,
+          "f1": 0.73016,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.69697,
+          "spec": 0.77953
+        },
+        "ciprofloxacin": {
+          "auroc": 0.92231,
+          "brier": 0.10207,
+          "f1": 0.89835,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.91787,
+          "spec": 0.78947
+        },
+        "gentamicin": {
+          "auroc": 0.91468,
+          "brier": 0.11441,
+          "f1": 0.8,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.72727,
+          "spec": 0.93182
+        },
+        "imipenem": {
+          "auroc": 0.77181,
+          "brier": 0.18273,
+          "f1": 0.80645,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.89686,
+          "spec": 0.31132
+        },
+        "levofloxacin": {
+          "auroc": 0.93194,
+          "brier": 0.0989,
+          "f1": 0.87598,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.88854,
+          "spec": 0.84058
+        },
+        "meropenem": {
+          "auroc": 0.82164,
+          "brier": 0.17027,
+          "f1": 0.78506,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.79667,
+          "spec": 0.7
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.84297,
+          "brier": 0.16509,
+          "f1": 0.71345,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.70115,
+          "spec": 0.81452
+        },
+        "tobramycin": {
+          "auroc": 0.92504,
+          "brier": 0.10258,
+          "f1": 0.73315,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.62385,
+          "spec": 0.95652
+        }
+      }
+    },
+    "v9_do_zeroshot_only": {
+      "brier_ci95": [
+        0.23384,
+        0.31118
+      ],
+      "macro_auroc": 0.7458,
+      "macro_bacc": 0.51834,
+      "macro_brier": 0.2691,
+      "macro_f1": 0.64841,
+      "macro_sens": 0.98456,
+      "macro_spec": 0.05211,
+      "p_ref_better": 0.0,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.76309,
+          "brier": 0.35367,
+          "f1": 0.35825,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.99219,
+          "spec": 0.02784
+        },
+        "aztreonam": {
+          "auroc": 0.69054,
+          "brier": 0.25847,
+          "f1": 0.67429,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.98333,
+          "spec": 0.08197
+        },
+        "cefepime": {
+          "auroc": 0.721,
+          "brier": 0.29761,
+          "f1": 0.66845,
+          "n": 249,
+          "n_r": 125,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "ceftazidime": {
+          "auroc": 0.68477,
+          "brier": 0.26646,
+          "f1": 0.681,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.99497,
+          "spec": 0.04404
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.6226,
+          "brier": 0.29684,
+          "f1": 0.627,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.98561,
+          "spec": 0.05294
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.6236,
+          "brier": 0.24989,
+          "f1": 0.69186,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.90152,
+          "spec": 0.26772
+        },
+        "ciprofloxacin": {
+          "auroc": 0.82357,
+          "brier": 0.22117,
+          "f1": 0.77023,
+          "n": 661,
+          "n_r": 414,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "gentamicin": {
+          "auroc": 0.77277,
+          "brier": 0.26924,
+          "f1": 0.59375,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.9596,
+          "spec": 0.04545
+        },
+        "imipenem": {
+          "auroc": 0.77688,
+          "brier": 0.19694,
+          "f1": 0.80797,
+          "n": 329,
+          "n_r": 223,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "levofloxacin": {
+          "auroc": 0.83986,
+          "brier": 0.26115,
+          "f1": 0.69469,
+          "n": 590,
+          "n_r": 314,
+          "sens": 1.0,
+          "spec": 0.0
+        },
+        "meropenem": {
+          "auroc": 0.79708,
+          "brier": 0.23629,
+          "f1": 0.72727,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.99815,
+          "spec": 0.0381
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.74393,
+          "brier": 0.29106,
+          "f1": 0.6014,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.98851,
+          "spec": 0.08871
+        },
+        "tobramycin": {
+          "auroc": 0.83565,
+          "brier": 0.29945,
+          "f1": 0.53317,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.99541,
+          "spec": 0.03069
+        }
+      }
+    },
+    "v9_sio_do_full": {
+      "brier_ci95": [
+        0.11304,
+        0.1431
+      ],
+      "macro_auroc": 0.88549,
+      "macro_bacc": 0.81035,
+      "macro_brier": 0.12906,
+      "macro_f1": 0.81178,
+      "macro_sens": 0.8199,
+      "macro_spec": 0.80081,
+      "p_ref_better": 0.176,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.90875,
+          "brier": 0.09001,
+          "f1": 0.7377,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.70312,
+          "spec": 0.94433
+        },
+        "aztreonam": {
+          "auroc": 0.7209,
+          "brier": 0.23521,
+          "f1": 0.69732,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.75833,
+          "spec": 0.59016
+        },
+        "cefepime": {
+          "auroc": 0.83445,
+          "brier": 0.17871,
+          "f1": 0.75862,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.792,
+          "spec": 0.70161
+        },
+        "ceftazidime": {
+          "auroc": 0.82382,
+          "brier": 0.1815,
+          "f1": 0.743,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.76633,
+          "spec": 0.6943
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.86375,
+          "brier": 0.15642,
+          "f1": 0.72862,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.70504,
+          "spec": 0.81176
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.89057,
+          "brier": 0.13368,
+          "f1": 0.8,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.77273,
+          "spec": 0.83465
+        },
+        "ciprofloxacin": {
+          "auroc": 0.93892,
+          "brier": 0.08872,
+          "f1": 0.91228,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.94203,
+          "spec": 0.79352
+        },
+        "gentamicin": {
+          "auroc": 0.95604,
+          "brier": 0.08026,
+          "f1": 0.87179,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.85859,
+          "spec": 0.91667
+        },
+        "imipenem": {
+          "auroc": 0.87799,
+          "brier": 0.13058,
+          "f1": 0.87859,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.89238,
+          "spec": 0.70755
+        },
+        "levofloxacin": {
+          "auroc": 0.95776,
+          "brier": 0.06688,
+          "f1": 0.92114,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.92994,
+          "spec": 0.89855
+        },
+        "meropenem": {
+          "auroc": 0.90895,
+          "brier": 0.12169,
+          "f1": 0.86069,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.89649,
+          "spec": 0.75952
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.88005,
+          "brier": 0.14465,
+          "f1": 0.76667,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.7931,
+          "spec": 0.80645
+        },
+        "tobramycin": {
+          "auroc": 0.94938,
+          "brier": 0.06952,
+          "f1": 0.87678,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.84862,
+          "spec": 0.95141
+        }
+      }
+    },
+    "v9_sio_do_no_curated": {
+      "brier_ci95": [
+        0.11161,
+        0.14139
+      ],
+      "macro_auroc": 0.88398,
+      "macro_bacc": 0.80801,
+      "macro_brier": 0.1271,
+      "macro_f1": 0.81427,
+      "macro_sens": 0.82089,
+      "macro_spec": 0.79513,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.90959,
+          "brier": 0.08751,
+          "f1": 0.7234,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.66406,
+          "spec": 0.95289
+        },
+        "aztreonam": {
+          "auroc": 0.7251,
+          "brier": 0.22072,
+          "f1": 0.72119,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.80833,
+          "spec": 0.57377
+        },
+        "cefepime": {
+          "auroc": 0.83594,
+          "brier": 0.17164,
+          "f1": 0.75836,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.816,
+          "spec": 0.66129
+        },
+        "ceftazidime": {
+          "auroc": 0.8117,
+          "brier": 0.1786,
+          "f1": 0.73697,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.76382,
+          "spec": 0.68135
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.86403,
+          "brier": 0.1536,
+          "f1": 0.75697,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.68345,
+          "spec": 0.9
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.88702,
+          "brier": 0.14248,
+          "f1": 0.81148,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.75,
+          "spec": 0.89764
+        },
+        "ciprofloxacin": {
+          "auroc": 0.93836,
+          "brier": 0.08823,
+          "f1": 0.90825,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.94444,
+          "spec": 0.77328
+        },
+        "gentamicin": {
+          "auroc": 0.97,
+          "brier": 0.06621,
+          "f1": 0.89691,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.87879,
+          "spec": 0.93939
+        },
+        "imipenem": {
+          "auroc": 0.87444,
+          "brier": 0.14024,
+          "f1": 0.84076,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.88789,
+          "spec": 0.5283
+        },
+        "levofloxacin": {
+          "auroc": 0.95076,
+          "brier": 0.07192,
+          "f1": 0.92332,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.93949,
+          "spec": 0.8913
+        },
+        "meropenem": {
+          "auroc": 0.90479,
+          "brier": 0.11903,
+          "f1": 0.86589,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.88909,
+          "spec": 0.7881
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.86031,
+          "brier": 0.15339,
+          "f1": 0.73034,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.74713,
+          "spec": 0.79032
+        },
+        "tobramycin": {
+          "auroc": 0.95971,
+          "brier": 0.05868,
+          "f1": 0.91163,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.89908,
+          "spec": 0.95908
+        }
+      }
+    },
+    "v9_sio_do_no_rgcn": {
+      "brier_ci95": [
+        0.11888,
+        0.15217
+      ],
+      "macro_auroc": 0.87419,
+      "macro_bacc": 0.81066,
+      "macro_brier": 0.13508,
+      "macro_f1": 0.81161,
+      "macro_sens": 0.81116,
+      "macro_spec": 0.81015,
+      "p_ref_better": 0.01,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.91583,
+          "brier": 0.08522,
+          "f1": 0.7459,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.71094,
+          "spec": 0.94647
+        },
+        "aztreonam": {
+          "auroc": 0.70318,
+          "brier": 0.24191,
+          "f1": 0.68462,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.74167,
+          "spec": 0.58197
+        },
+        "cefepime": {
+          "auroc": 0.82303,
+          "brier": 0.1911,
+          "f1": 0.75,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.768,
+          "spec": 0.71774
+        },
+        "ceftazidime": {
+          "auroc": 0.79932,
+          "brier": 0.19336,
+          "f1": 0.71808,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.71357,
+          "spec": 0.71762
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.86653,
+          "brier": 0.15186,
+          "f1": 0.79273,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.78417,
+          "spec": 0.84118
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.87414,
+          "brier": 0.14046,
+          "f1": 0.83065,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.7803,
+          "spec": 0.89764
+        },
+        "ciprofloxacin": {
+          "auroc": 0.9391,
+          "brier": 0.08732,
+          "f1": 0.91294,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.9372,
+          "spec": 0.80567
+        },
+        "gentamicin": {
+          "auroc": 0.94406,
+          "brier": 0.09,
+          "f1": 0.86316,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.82828,
+          "spec": 0.93182
+        },
+        "imipenem": {
+          "auroc": 0.84167,
+          "brier": 0.15063,
+          "f1": 0.86026,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.88341,
+          "spec": 0.64151
+        },
+        "levofloxacin": {
+          "auroc": 0.95844,
+          "brier": 0.06447,
+          "f1": 0.92891,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.93631,
+          "spec": 0.90942
+        },
+        "meropenem": {
+          "auroc": 0.90383,
+          "brier": 0.11951,
+          "f1": 0.85688,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.86322,
+          "spec": 0.80476
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.84677,
+          "brier": 0.16746,
+          "f1": 0.73333,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.75862,
+          "spec": 0.78226
+        },
+        "tobramycin": {
+          "auroc": 0.94863,
+          "brier": 0.07268,
+          "f1": 0.87351,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.83945,
+          "spec": 0.95396
+        }
+      }
+    },
+    "v9_sio_do_shuffled": {
+      "brier_ci95": [
+        0.12317,
+        0.15346
+      ],
+      "macro_auroc": 0.86931,
+      "macro_bacc": 0.79001,
+      "macro_brier": 0.13693,
+      "macro_f1": 0.78314,
+      "macro_sens": 0.75845,
+      "macro_spec": 0.82158,
+      "p_ref_better": 0.006,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.88222,
+          "brier": 0.10483,
+          "f1": 0.59091,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.50781,
+          "spec": 0.94218
+        },
+        "aztreonam": {
+          "auroc": 0.74112,
+          "brier": 0.22036,
+          "f1": 0.7102,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.725,
+          "spec": 0.68852
+        },
+        "cefepime": {
+          "auroc": 0.81097,
+          "brier": 0.18305,
+          "f1": 0.7364,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.704,
+          "spec": 0.79032
+        },
+        "ceftazidime": {
+          "auroc": 0.78762,
+          "brier": 0.19076,
+          "f1": 0.71742,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.69849,
+          "spec": 0.74352
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.8497,
+          "brier": 0.14828,
+          "f1": 0.71795,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.60432,
+          "spec": 0.93529
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.85779,
+          "brier": 0.14783,
+          "f1": 0.79845,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.7803,
+          "spec": 0.8189
+        },
+        "ciprofloxacin": {
+          "auroc": 0.92768,
+          "brier": 0.09583,
+          "f1": 0.90606,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.92029,
+          "spec": 0.81377
+        },
+        "gentamicin": {
+          "auroc": 0.92994,
+          "brier": 0.10822,
+          "f1": 0.81283,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.76768,
+          "spec": 0.90909
+        },
+        "imipenem": {
+          "auroc": 0.85305,
+          "brier": 0.15023,
+          "f1": 0.83262,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.86996,
+          "spec": 0.53774
+        },
+        "levofloxacin": {
+          "auroc": 0.94791,
+          "brier": 0.08101,
+          "f1": 0.90821,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.89809,
+          "spec": 0.90942
+        },
+        "meropenem": {
+          "auroc": 0.88621,
+          "brier": 0.13402,
+          "f1": 0.83179,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.83179,
+          "spec": 0.78333
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.87227,
+          "brier": 0.14552,
+          "f1": 0.7381,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.71264,
+          "spec": 0.84677
+        },
+        "tobramycin": {
+          "auroc": 0.9545,
+          "brier": 0.0702,
+          "f1": 0.87981,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.83945,
+          "spec": 0.96164
+        }
+      }
+    },
+    "v9_sio_kg_only_no_curated": {
+      "brier_ci95": [
+        0.11176,
+        0.14282
+      ],
+      "macro_auroc": 0.88136,
+      "macro_bacc": 0.82034,
+      "macro_brier": 0.12661,
+      "macro_f1": 0.82393,
+      "macro_sens": 0.83378,
+      "macro_spec": 0.80689,
+      "p_ref_better": 0.548,
+      "per_drug": {
+        "amikacin": {
+          "auroc": 0.91019,
+          "brier": 0.08956,
+          "f1": 0.69456,
+          "n": 595,
+          "n_r": 128,
+          "sens": 0.64844,
+          "spec": 0.94004
+        },
+        "aztreonam": {
+          "auroc": 0.70714,
+          "brier": 0.22947,
+          "f1": 0.74074,
+          "n": 242,
+          "n_r": 120,
+          "sens": 0.83333,
+          "spec": 0.59016
+        },
+        "cefepime": {
+          "auroc": 0.832,
+          "brier": 0.17366,
+          "f1": 0.77903,
+          "n": 249,
+          "n_r": 125,
+          "sens": 0.832,
+          "spec": 0.69355
+        },
+        "ceftazidime": {
+          "auroc": 0.82653,
+          "brier": 0.17101,
+          "f1": 0.76435,
+          "n": 784,
+          "n_r": 398,
+          "sens": 0.78643,
+          "spec": 0.72021
+        },
+        "ceftazidime/avibactam": {
+          "auroc": 0.865,
+          "brier": 0.15007,
+          "f1": 0.76404,
+          "n": 309,
+          "n_r": 139,
+          "sens": 0.73381,
+          "spec": 0.84706
+        },
+        "ceftolozane/tazobactam": {
+          "auroc": 0.88111,
+          "brier": 0.13541,
+          "f1": 0.82353,
+          "n": 259,
+          "n_r": 132,
+          "sens": 0.79545,
+          "spec": 0.85827
+        },
+        "ciprofloxacin": {
+          "auroc": 0.93684,
+          "brier": 0.08862,
+          "f1": 0.91228,
+          "n": 661,
+          "n_r": 414,
+          "sens": 0.94203,
+          "spec": 0.79352
+        },
+        "gentamicin": {
+          "auroc": 0.96916,
+          "brier": 0.06635,
+          "f1": 0.88889,
+          "n": 231,
+          "n_r": 99,
+          "sens": 0.84848,
+          "spec": 0.95455
+        },
+        "imipenem": {
+          "auroc": 0.84986,
+          "brier": 0.14987,
+          "f1": 0.85776,
+          "n": 329,
+          "n_r": 223,
+          "sens": 0.89238,
+          "spec": 0.60377
+        },
+        "levofloxacin": {
+          "auroc": 0.95458,
+          "brier": 0.06711,
+          "f1": 0.92868,
+          "n": 590,
+          "n_r": 314,
+          "sens": 0.93312,
+          "spec": 0.91304
+        },
+        "meropenem": {
+          "auroc": 0.90412,
+          "brier": 0.11731,
+          "f1": 0.86575,
+          "n": 961,
+          "n_r": 541,
+          "sens": 0.87616,
+          "spec": 0.80952
+        },
+        "piperacillin/tazobactam": {
+          "auroc": 0.86986,
+          "brier": 0.1412,
+          "f1": 0.79121,
+          "n": 211,
+          "n_r": 87,
+          "sens": 0.82759,
+          "spec": 0.81452
+        },
+        "tobramycin": {
+          "auroc": 0.95135,
+          "brier": 0.06631,
+          "f1": 0.90023,
+          "n": 609,
+          "n_r": 218,
+          "sens": 0.88991,
+          "spec": 0.95141
+        }
+      }
+    }
+  },
+  "n_clusters": 259,
+  "n_drugs": 13,
+  "n_genomes": 1387,
+  "owl_reasoning_provenance": {
+    "added_sio_elk_edges": 26,
+    "added_sio_nodes": 25,
+    "asserted_subclass_pairs": 10920,
+    "domain_ontology": "ARO (aro.owl)",
+    "newly_inferred_subclass_pairs": 1857,
+    "reasoned_owl_sha256": "bc065c61fc9ecb6642d78bc20da999925103b6809cac0bb3571822d7d43f882f",
+    "reasoned_subclass_pairs": 12738,
+    "reasoners": {
+      "classification": "ELK (via ROBOT 1.9.7)",
+      "dl_consistency": "HermiT (via ROBOT 1.9.7)"
+    },
+    "unsatisfiable_classes": 0,
+    "upper_ontology": "SIO (http://semanticscience.org/ontology/sio.owl)"
+  },
+  "schema": "nelly-pa-v9-sio-do-benchmark-v1"
+}

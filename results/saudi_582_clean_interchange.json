@@ -1,0 +1,909 @@
+{
+  "arms": {
+    "v9_sio_do_full": {
+      "macro_b11_clean": {
+        "circuit_zeroed": 0.08041,
+        "factual": 0.06303,
+        "no_raw_residual": 0.07804
+      },
+      "macro_b12": {
+        "circuit_zeroed": 0.11733,
+        "factual": 0.08297,
+        "no_raw_residual": 0.07414
+      },
+      "per_drug": {
+        "benzylpenicillin": {
+          "brier_circuit_zeroed": 0.01744,
+          "brier_factual": 0.01681,
+          "brier_no_raw_residual": 0.0279,
+          "call_flip_rate_when_active": 0.0,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.01466,
+          "n_circuit_active": 541,
+          "n_obs": 581
+        },
+        "cefoxitin": {
+          "brier_circuit_zeroed": 0.52349,
+          "brier_factual": 0.30227,
+          "brier_no_raw_residual": 0.03129,
+          "call_flip_rate_when_active": 0.21869,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.1967,
+          "n_circuit_active": 503,
+          "n_obs": 582
+        },
+        "clindamycin": {
+          "brier_circuit_zeroed": 0.09115,
+          "brier_factual": 0.08726,
+          "brier_no_raw_residual": 0.11055,
+          "call_flip_rate_when_active": 0.25161,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.21694,
+          "n_circuit_active": 155,
+          "n_obs": 582
+        },
+        "cotrimoxazole": {
+          "brier_circuit_zeroed": 0.13655,
+          "brier_factual": 0.09174,
+          "brier_no_raw_residual": 0.14777,
+          "call_flip_rate_when_active": 0.36744,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.1902,
+          "n_circuit_active": 215,
+          "n_obs": 582
+        },
+        "erythromycin": {
+          "brier_circuit_zeroed": 0.09101,
+          "brier_factual": 0.09434,
+          "brier_no_raw_residual": 0.10415,
+          "call_flip_rate_when_active": 0.03297,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.16954,
+          "n_circuit_active": 182,
+          "n_obs": 579
+        },
+        "fusidic_acid": {
+          "brier_circuit_zeroed": 0.15088,
+          "brier_factual": 0.06615,
+          "brier_no_raw_residual": 0.06408,
+          "call_flip_rate_when_active": 0.01389,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.35151,
+          "n_circuit_active": 360,
+          "n_obs": 579
+        },
+        "gentamicin": {
+          "brier_circuit_zeroed": 0.07592,
+          "brier_factual": 0.05632,
+          "brier_no_raw_residual": 0.06024,
+          "call_flip_rate_when_active": 0.50943,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.31843,
+          "n_circuit_active": 106,
+          "n_obs": 582
+        },
+        "levofloxacin": {
+          "brier_circuit_zeroed": 0.06687,
+          "brier_factual": 0.06768,
+          "brier_no_raw_residual": 0.09813,
+          "call_flip_rate_when_active": 0.0,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.01571,
+          "n_circuit_active": 213,
+          "n_obs": 576
+        },
+        "moxifloxacin": {
+          "brier_circuit_zeroed": 0.06456,
+          "brier_factual": 0.06858,
+          "brier_no_raw_residual": 0.0899,
+          "call_flip_rate_when_active": 0.00575,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.04602,
+          "n_circuit_active": 174,
+          "n_obs": 535
+        },
+        "oxacillin": {
+          "brier_circuit_zeroed": 0.04415,
+          "brier_factual": 0.02942,
+          "brier_no_raw_residual": 0.02987,
+          "call_flip_rate_when_active": 0.0,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.1101,
+          "n_circuit_active": 502,
+          "n_obs": 581
+        },
+        "tetracycline": {
+          "brier_circuit_zeroed": 0.062,
+          "brier_factual": 0.04912,
+          "brier_no_raw_residual": 0.0565,
+          "call_flip_rate_when_active": 0.01903,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.06109,
+          "n_circuit_active": 578,
+          "n_obs": 582
+        },
+        "tobramycin": {
+          "brier_circuit_zeroed": 0.08393,
+          "brier_factual": 0.06591,
+          "brier_no_raw_residual": 0.06933,
+          "call_flip_rate_when_active": 0.30827,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.34128,
+          "n_circuit_active": 133,
+          "n_obs": 581
+        }
+      },
+      "single_determinant_interchange": {
+        "do_z(blaZ)": {
+          "circuit_share_of_full_delta": 0.4682,
+          "delta_circuit_only": 0.26062,
+          "delta_full_input": 0.55667,
+          "extra_target": {},
+          "mean_p_after_circuit_only": 0.69096,
+          "mean_p_after_full_input": 0.98702,
+          "mean_p_before": 0.43035,
+          "n_recipients": 40,
+          "offtarget": {
+            "clindamycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00298
+            },
+            "erythromycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00173
+            },
+            "oxacillin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00206
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00131
+            }
+          },
+          "pct_flipped_circuit_only": 0.525,
+          "pct_flipped_full_input": 0.775,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "benzylpenicillin"
+        },
+        "do_z(ermC)": {
+          "circuit_share_of_full_delta": 0.0956,
+          "delta_circuit_only": 0.07792,
+          "delta_full_input": 0.81538,
+          "extra_target": {
+            "erythromycin_delta_circuit": 0.18561
+          },
+          "mean_p_after_circuit_only": 0.11096,
+          "mean_p_after_full_input": 0.84842,
+          "mean_p_before": 0.03304,
+          "n_recipients": 398,
+          "offtarget": {
+            "fusidic_acid": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00349
+            },
+            "gentamicin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00728
+            },
+            "oxacillin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.0065
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00968
+            }
+          },
+          "pct_flipped_circuit_only": 0.00251,
+          "pct_flipped_full_input": 1.0,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "clindamycin"
+        },
+        "do_z(gyrA_S84L+parC_S80F)": {
+          "circuit_share_of_full_delta": 0.0091,
+          "delta_circuit_only": 0.00882,
+          "delta_full_input": 0.96906,
+          "extra_target": {
+            "levofloxacin_delta_circuit": 0.0,
+            "moxifloxacin_delta_circuit": 0.00604
+          },
+          "mean_p_after_circuit_only": 0.01497,
+          "mean_p_after_full_input": 0.97521,
+          "mean_p_before": 0.00615,
+          "n_recipients": 366,
+          "offtarget": {
+            "erythromycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.0191
+            },
+            "gentamicin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01029
+            },
+            "oxacillin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00992
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00917
+            }
+          },
+          "pct_flipped_circuit_only": 0.0,
+          "pct_flipped_full_input": 1.0,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "ciprofloxacin"
+        },
+        "do_z(mecA)": {
+          "circuit_share_of_full_delta": 0.1316,
+          "delta_circuit_only": 0.12124,
+          "delta_full_input": 0.92121,
+          "extra_target": {},
+          "mean_p_after_circuit_only": 0.16397,
+          "mean_p_after_full_input": 0.96394,
+          "mean_p_before": 0.04273,
+          "n_recipients": 80,
+          "offtarget": {
+            "clindamycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.0104
+            },
+            "erythromycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01132
+            },
+            "gentamicin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00542
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00654
+            }
+          },
+          "pct_flipped_circuit_only": 0.025,
+          "pct_flipped_full_input": 1.0,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "oxacillin"
+        },
+        "do_z(msrA)": {
+          "circuit_share_of_full_delta": 0.1206,
+          "delta_circuit_only": 0.10645,
+          "delta_full_input": 0.8825,
+          "extra_target": {},
+          "mean_p_after_circuit_only": 0.15076,
+          "mean_p_after_full_input": 0.92682,
+          "mean_p_before": 0.04431,
+          "n_recipients": 398,
+          "offtarget": {
+            "clindamycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01461
+            },
+            "gentamicin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01135
+            },
+            "oxacillin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00991
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01204
+            }
+          },
+          "pct_flipped_circuit_only": 0.02513,
+          "pct_flipped_full_input": 1.0,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "erythromycin"
+        }
+      }
+    },
+    "v9_sio_do_no_curated": {
+      "macro_b11_clean": {
+        "circuit_zeroed": 0.08984,
+        "factual": 0.06607,
+        "no_raw_residual": 0.06586
+      },
+      "macro_b12": {
+        "circuit_zeroed": 0.14487,
+        "factual": 0.09716,
+        "no_raw_residual": 0.08155
+      },
+      "per_drug": {
+        "benzylpenicillin": {
+          "brier_circuit_zeroed": 0.01462,
+          "brier_factual": 0.01387,
+          "brier_no_raw_residual": 0.01978,
+          "call_flip_rate_when_active": 0.0,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.01272,
+          "n_circuit_active": 541,
+          "n_obs": 581
+        },
+        "cefoxitin": {
+          "brier_circuit_zeroed": 0.75021,
+          "brier_factual": 0.43911,
+          "brier_no_raw_residual": 0.25413,
+          "call_flip_rate_when_active": 0.00795,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.22481,
+          "n_circuit_active": 503,
+          "n_obs": 582
+        },
+        "clindamycin": {
+          "brier_circuit_zeroed": 0.09772,
+          "brier_factual": 0.08707,
+          "brier_no_raw_residual": 0.08951,
+          "call_flip_rate_when_active": 0.69032,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.39252,
+          "n_circuit_active": 155,
+          "n_obs": 582
+        },
+        "cotrimoxazole": {
+          "brier_circuit_zeroed": 0.14022,
+          "brier_factual": 0.08464,
+          "brier_no_raw_residual": 0.07578,
+          "call_flip_rate_when_active": 0.39535,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.21676,
+          "n_circuit_active": 215,
+          "n_obs": 582
+        },
+        "erythromycin": {
+          "brier_circuit_zeroed": 0.10039,
+          "brier_factual": 0.09803,
+          "brier_no_raw_residual": 0.0975,
+          "call_flip_rate_when_active": 0.13187,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.23455,
+          "n_circuit_active": 182,
+          "n_obs": 579
+        },
+        "fusidic_acid": {
+          "brier_circuit_zeroed": 0.10603,
+          "brier_factual": 0.06657,
+          "brier_no_raw_residual": 0.06636,
+          "call_flip_rate_when_active": 0.0,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.2711,
+          "n_circuit_active": 360,
+          "n_obs": 579
+        },
+        "gentamicin": {
+          "brier_circuit_zeroed": 0.15617,
+          "brier_factual": 0.06692,
+          "brier_no_raw_residual": 0.0669,
+          "call_flip_rate_when_active": 0.89623,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.56233,
+          "n_circuit_active": 106,
+          "n_obs": 582
+        },
+        "levofloxacin": {
+          "brier_circuit_zeroed": 0.06771,
+          "brier_factual": 0.06771,
+          "brier_no_raw_residual": 0.06771,
+          "call_flip_rate_when_active": 0.0,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 3e-05,
+          "n_circuit_active": 213,
+          "n_obs": 576
+        },
+        "moxifloxacin": {
+          "brier_circuit_zeroed": 0.06556,
+          "brier_factual": 0.06703,
+          "brier_no_raw_residual": 0.06703,
+          "call_flip_rate_when_active": 0.0,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.01521,
+          "n_circuit_active": 174,
+          "n_obs": 535
+        },
+        "oxacillin": {
+          "brier_circuit_zeroed": 0.03681,
+          "brier_factual": 0.02923,
+          "brier_no_raw_residual": 0.02927,
+          "call_flip_rate_when_active": 0.0,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.08086,
+          "n_circuit_active": 502,
+          "n_obs": 581
+        },
+        "tetracycline": {
+          "brier_circuit_zeroed": 0.08324,
+          "brier_factual": 0.04963,
+          "brier_no_raw_residual": 0.05234,
+          "call_flip_rate_when_active": 0.09516,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.10424,
+          "n_circuit_active": 578,
+          "n_obs": 582
+        },
+        "tobramycin": {
+          "brier_circuit_zeroed": 0.11981,
+          "brier_factual": 0.09607,
+          "brier_no_raw_residual": 0.09233,
+          "call_flip_rate_when_active": 0.21053,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.38241,
+          "n_circuit_active": 133,
+          "n_obs": 581
+        }
+      },
+      "single_determinant_interchange": {
+        "do_z(blaZ)": {
+          "circuit_share_of_full_delta": 0.7532,
+          "delta_circuit_only": 0.40663,
+          "delta_full_input": 0.53985,
+          "extra_target": {},
+          "mean_p_after_circuit_only": 0.86045,
+          "mean_p_after_full_input": 0.99367,
+          "mean_p_before": 0.45382,
+          "n_recipients": 40,
+          "offtarget": {
+            "clindamycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00205
+            },
+            "erythromycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00169
+            },
+            "oxacillin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00249
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00134
+            }
+          },
+          "pct_flipped_circuit_only": 0.45,
+          "pct_flipped_full_input": 0.525,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "benzylpenicillin"
+        },
+        "do_z(ermC)": {
+          "circuit_share_of_full_delta": 0.2702,
+          "delta_circuit_only": 0.22168,
+          "delta_full_input": 0.82033,
+          "extra_target": {
+            "erythromycin_delta_circuit": 0.35561
+          },
+          "mean_p_after_circuit_only": 0.28231,
+          "mean_p_after_full_input": 0.88097,
+          "mean_p_before": 0.06064,
+          "n_recipients": 398,
+          "offtarget": {
+            "fusidic_acid": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00109
+            },
+            "gentamicin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.04459
+            },
+            "oxacillin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01243
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01025
+            }
+          },
+          "pct_flipped_circuit_only": 0.06281,
+          "pct_flipped_full_input": 1.0,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "clindamycin"
+        },
+        "do_z(gyrA_S84L+parC_S80F)": {
+          "circuit_share_of_full_delta": 0.0057,
+          "delta_circuit_only": 0.00565,
+          "delta_full_input": 0.99164,
+          "extra_target": {
+            "levofloxacin_delta_circuit": 0.0,
+            "moxifloxacin_delta_circuit": 0.00262
+          },
+          "mean_p_after_circuit_only": 0.00734,
+          "mean_p_after_full_input": 0.99333,
+          "mean_p_before": 0.00169,
+          "n_recipients": 366,
+          "offtarget": {
+            "erythromycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.03833
+            },
+            "gentamicin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.04828
+            },
+            "oxacillin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00795
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00588
+            }
+          },
+          "pct_flipped_circuit_only": 0.0,
+          "pct_flipped_full_input": 1.0,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "ciprofloxacin"
+        },
+        "do_z(mecA)": {
+          "circuit_share_of_full_delta": 0.1874,
+          "delta_circuit_only": 0.18025,
+          "delta_full_input": 0.96167,
+          "extra_target": {},
+          "mean_p_after_circuit_only": 0.2149,
+          "mean_p_after_full_input": 0.99632,
+          "mean_p_before": 0.03465,
+          "n_recipients": 80,
+          "offtarget": {
+            "clindamycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.0143
+            },
+            "erythromycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.02249
+            },
+            "gentamicin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00476
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00399
+            }
+          },
+          "pct_flipped_circuit_only": 0.1,
+          "pct_flipped_full_input": 1.0,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "oxacillin"
+        },
+        "do_z(msrA)": {
+          "circuit_share_of_full_delta": 0.2218,
+          "delta_circuit_only": 0.14445,
+          "delta_full_input": 0.65125,
+          "extra_target": {},
+          "mean_p_after_circuit_only": 0.20644,
+          "mean_p_after_full_input": 0.71324,
+          "mean_p_before": 0.06199,
+          "n_recipients": 398,
+          "offtarget": {
+            "clindamycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.03889
+            },
+            "gentamicin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.0054
+            },
+            "oxacillin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00073
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00595
+            }
+          },
+          "pct_flipped_circuit_only": 0.00251,
+          "pct_flipped_full_input": 0.97236,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "erythromycin"
+        }
+      }
+    },
+    "v9_sio_do_no_rgcn": {
+      "macro_b11_clean": {
+        "circuit_zeroed": 0.07451,
+        "factual": 0.06323,
+        "no_raw_residual": 0.07274
+      },
+      "macro_b12": {
+        "circuit_zeroed": 0.11575,
+        "factual": 0.08667,
+        "no_raw_residual": 0.07232
+      },
+      "per_drug": {
+        "benzylpenicillin": {
+          "brier_circuit_zeroed": 0.02155,
+          "brier_factual": 0.0209,
+          "brier_no_raw_residual": 0.02328,
+          "call_flip_rate_when_active": 0.0,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.0135,
+          "n_circuit_active": 541,
+          "n_obs": 581
+        },
+        "cefoxitin": {
+          "brier_circuit_zeroed": 0.56938,
+          "brier_factual": 0.34459,
+          "brier_no_raw_residual": 0.06768,
+          "call_flip_rate_when_active": 0.04573,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.19004,
+          "n_circuit_active": 503,
+          "n_obs": 582
+        },
+        "clindamycin": {
+          "brier_circuit_zeroed": 0.09064,
+          "brier_factual": 0.08603,
+          "brier_no_raw_residual": 0.10785,
+          "call_flip_rate_when_active": 0.24516,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.21199,
+          "n_circuit_active": 155,
+          "n_obs": 582
+        },
+        "cotrimoxazole": {
+          "brier_circuit_zeroed": 0.11988,
+          "brier_factual": 0.08957,
+          "brier_no_raw_residual": 0.11339,
+          "call_flip_rate_when_active": 0.33953,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.15002,
+          "n_circuit_active": 215,
+          "n_obs": 582
+        },
+        "erythromycin": {
+          "brier_circuit_zeroed": 0.09362,
+          "brier_factual": 0.09465,
+          "brier_no_raw_residual": 0.10111,
+          "call_flip_rate_when_active": 0.05495,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.15286,
+          "n_circuit_active": 182,
+          "n_obs": 579
+        },
+        "fusidic_acid": {
+          "brier_circuit_zeroed": 0.083,
+          "brier_factual": 0.06596,
+          "brier_no_raw_residual": 0.06572,
+          "call_flip_rate_when_active": 0.00278,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.17492,
+          "n_circuit_active": 360,
+          "n_obs": 579
+        },
+        "gentamicin": {
+          "brier_circuit_zeroed": 0.07401,
+          "brier_factual": 0.05765,
+          "brier_no_raw_residual": 0.07111,
+          "call_flip_rate_when_active": 0.40566,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.31679,
+          "n_circuit_active": 106,
+          "n_obs": 582
+        },
+        "levofloxacin": {
+          "brier_circuit_zeroed": 0.06769,
+          "brier_factual": 0.06771,
+          "brier_no_raw_residual": 0.07931,
+          "call_flip_rate_when_active": 0.0,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.00019,
+          "n_circuit_active": 213,
+          "n_obs": 576
+        },
+        "moxifloxacin": {
+          "brier_circuit_zeroed": 0.06465,
+          "brier_factual": 0.06714,
+          "brier_no_raw_residual": 0.07921,
+          "call_flip_rate_when_active": 0.0,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.0254,
+          "n_circuit_active": 174,
+          "n_obs": 535
+        },
+        "oxacillin": {
+          "brier_circuit_zeroed": 0.05583,
+          "brier_factual": 0.02959,
+          "brier_no_raw_residual": 0.02872,
+          "call_flip_rate_when_active": 0.00199,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.13127,
+          "n_circuit_active": 502,
+          "n_obs": 581
+        },
+        "tetracycline": {
+          "brier_circuit_zeroed": 0.06224,
+          "brier_factual": 0.04931,
+          "brier_no_raw_residual": 0.05708,
+          "call_flip_rate_when_active": 0.03114,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.06601,
+          "n_circuit_active": 578,
+          "n_obs": 582
+        },
+        "tobramycin": {
+          "brier_circuit_zeroed": 0.08648,
+          "brier_factual": 0.06699,
+          "brier_no_raw_residual": 0.07341,
+          "call_flip_rate_when_active": 0.24812,
+          "max_abs_delta_when_inactive": 0.0,
+          "mean_prob_drop_when_active": 0.30829,
+          "n_circuit_active": 133,
+          "n_obs": 581
+        }
+      },
+      "single_determinant_interchange": {
+        "do_z(blaZ)": {
+          "circuit_share_of_full_delta": 0.4847,
+          "delta_circuit_only": 0.29803,
+          "delta_full_input": 0.61487,
+          "extra_target": {},
+          "mean_p_after_circuit_only": 0.67486,
+          "mean_p_after_full_input": 0.99169,
+          "mean_p_before": 0.37683,
+          "n_recipients": 40,
+          "offtarget": {
+            "clindamycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00301
+            },
+            "erythromycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.0014
+            },
+            "oxacillin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00106
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00163
+            }
+          },
+          "pct_flipped_circuit_only": 0.525,
+          "pct_flipped_full_input": 0.75,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "benzylpenicillin"
+        },
+        "do_z(ermC)": {
+          "circuit_share_of_full_delta": 0.0804,
+          "delta_circuit_only": 0.06645,
+          "delta_full_input": 0.82656,
+          "extra_target": {
+            "erythromycin_delta_circuit": 0.16391
+          },
+          "mean_p_after_circuit_only": 0.09691,
+          "mean_p_after_full_input": 0.85702,
+          "mean_p_before": 0.03045,
+          "n_recipients": 398,
+          "offtarget": {
+            "fusidic_acid": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00144
+            },
+            "gentamicin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.02026
+            },
+            "oxacillin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01909
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01006
+            }
+          },
+          "pct_flipped_circuit_only": 0.00251,
+          "pct_flipped_full_input": 1.0,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "clindamycin"
+        },
+        "do_z(gyrA_S84L+parC_S80F)": {
+          "circuit_share_of_full_delta": 0.0047,
+          "delta_circuit_only": 0.00462,
+          "delta_full_input": 0.98104,
+          "extra_target": {
+            "levofloxacin_delta_circuit": 0.0,
+            "moxifloxacin_delta_circuit": 0.00318
+          },
+          "mean_p_after_circuit_only": 0.00784,
+          "mean_p_after_full_input": 0.98426,
+          "mean_p_before": 0.00322,
+          "n_recipients": 366,
+          "offtarget": {
+            "erythromycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.02849
+            },
+            "gentamicin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01441
+            },
+            "oxacillin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01802
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01163
+            }
+          },
+          "pct_flipped_circuit_only": 0.0,
+          "pct_flipped_full_input": 1.0,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "ciprofloxacin"
+        },
+        "do_z(mecA)": {
+          "circuit_share_of_full_delta": 0.1146,
+          "delta_circuit_only": 0.10634,
+          "delta_full_input": 0.92753,
+          "extra_target": {},
+          "mean_p_after_circuit_only": 0.13775,
+          "mean_p_after_full_input": 0.95894,
+          "mean_p_before": 0.03141,
+          "n_recipients": 80,
+          "offtarget": {
+            "clindamycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00367
+            },
+            "erythromycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01404
+            },
+            "gentamicin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00292
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00278
+            }
+          },
+          "pct_flipped_circuit_only": 0.025,
+          "pct_flipped_full_input": 1.0,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "oxacillin"
+        },
+        "do_z(msrA)": {
+          "circuit_share_of_full_delta": 0.1053,
+          "delta_circuit_only": 0.09194,
+          "delta_full_input": 0.87345,
+          "extra_target": {},
+          "mean_p_after_circuit_only": 0.12909,
+          "mean_p_after_full_input": 0.9106,
+          "mean_p_before": 0.03715,
+          "n_recipients": 398,
+          "offtarget": {
+            "clindamycin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.01254
+            },
+            "gentamicin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00672
+            },
+            "oxacillin": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00829
+            },
+            "tetracycline": {
+              "circuit_only_max_abs_bleed": 0.0,
+              "full_input_mean_abs_bleed": 0.00955
+            }
+          },
+          "pct_flipped_circuit_only": 0.0,
+          "pct_flipped_full_input": 1.0,
+          "pct_positive_circuit_only": 1.0,
+          "target_drug": "erythromycin"
+        }
+      }
+    }
+  },
+  "n_isolates": 582,
+  "schema": "ismb2027-saudi-582-clean-interchange-v1"
+}

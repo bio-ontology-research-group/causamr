@@ -1,0 +1,388 @@
+{
+  "elapsed_seconds": 809.3,
+  "epistasis_stress_test": {
+    "WHO_v2_BDQ": {
+      "brier": 0.0,
+      "false_resistant_rate_at_0_5": 0.0,
+      "mean_pred_P_R": 0.0,
+      "n_heldout_double_mutants": 32,
+      "true_resistance_rate": 0.0
+    },
+    "WHO_v2_CFZ": {
+      "brier": 0.0303,
+      "false_resistant_rate_at_0_5": 0.0303,
+      "mean_pred_P_R": 0.0303,
+      "n_heldout_double_mutants": 33,
+      "true_resistance_rate": 0.0
+    },
+    "baseline_l2_logistic_BDQ": {
+      "brier": 0.06338,
+      "cf_after_do_mmpl5_lof_mean": 0.85493,
+      "cf_delta_mean": 0.00625,
+      "cf_orig_mean": 0.84868,
+      "cf_pct_called_R_after_do_mmpl5_lof": 0.9544,
+      "cf_pct_called_R_before": 0.9544,
+      "cf_pct_resensitized": 0.0,
+      "false_resistant_rate_at_0_5": 0.0,
+      "mean_pred_P_R": 0.22955,
+      "n_heldout_double_mutants": 32,
+      "true_resistance_rate": 0.0
+    },
+    "baseline_l2_logistic_CFZ": {
+      "brier": 0.00013,
+      "false_resistant_rate_at_0_5": 0.0,
+      "mean_pred_P_R": 0.01046,
+      "n_heldout_double_mutants": 33,
+      "true_resistance_rate": 0.0
+    },
+    "v8_no_curated_nodo_BDQ": {
+      "brier": 0.42509,
+      "cf_after_do_mmpl5_lof_mean": 0.87048,
+      "cf_delta_mean": -0.01153,
+      "cf_orig_mean": 0.88201,
+      "cf_pct_called_R_after_do_mmpl5_lof": 0.9712,
+      "cf_pct_called_R_before": 0.9736,
+      "cf_pct_resensitized": 0.0025,
+      "false_resistant_rate_at_0_5": 0.9375,
+      "mean_pred_P_R": 0.63364,
+      "n_heldout_double_mutants": 32,
+      "synthetic_interventions": {
+        "WT": {
+          "BDQ": 0.06692,
+          "CAP": 0.05233,
+          "CFZ": 0.05171,
+          "DLM": 0.04107,
+          "INH": 0.41277,
+          "PZA": 0.24216
+        },
+        "do(Rv0678=LOF)": {
+          "BDQ": 0.9997,
+          "CAP": 0.24671,
+          "CFZ": 0.86822,
+          "DLM": 0.28975,
+          "INH": 0.94208,
+          "PZA": 0.26487
+        },
+        "do(Rv0678=LOF, mmpL5=LOF)": {
+          "BDQ": 0.92872,
+          "CAP": 0.07966,
+          "CFZ": 0.29409,
+          "DLM": 0.03203,
+          "INH": 0.28521,
+          "PZA": 0.17649
+        },
+        "do(ddn=unseen_fsTer)": {
+          "BDQ": 0.1242,
+          "CAP": 0.15205,
+          "CFZ": 0.17668,
+          "DLM": 0.16793,
+          "INH": 0.26854,
+          "PZA": 0.2151
+        },
+        "do(katG=unseen_fsTer)": {
+          "BDQ": 0.1242,
+          "CAP": 0.15205,
+          "CFZ": 0.17668,
+          "DLM": 0.16793,
+          "INH": 0.26854,
+          "PZA": 0.2151
+        },
+        "do(pncA=unseen_fsTer)": {
+          "BDQ": 0.1242,
+          "CAP": 0.15205,
+          "CFZ": 0.17668,
+          "DLM": 0.16793,
+          "INH": 0.26854,
+          "PZA": 0.2151
+        },
+        "do(tlyA=unseen_fsTer)": {
+          "BDQ": 0.1242,
+          "CAP": 0.15205,
+          "CFZ": 0.17668,
+          "DLM": 0.16793,
+          "INH": 0.26854,
+          "PZA": 0.2151
+        }
+      },
+      "true_resistance_rate": 0.0
+    },
+    "v8_no_curated_nodo_CFZ": {
+      "brier": 0.0235,
+      "false_resistant_rate_at_0_5": 0.0,
+      "mean_pred_P_R": 0.14427,
+      "n_heldout_double_mutants": 33,
+      "true_resistance_rate": 0.0
+    },
+    "v8_no_curated_norgcn_nodo_BDQ": {
+      "brier": 0.39469,
+      "cf_after_do_mmpl5_lof_mean": 0.88221,
+      "cf_delta_mean": 1e-05,
+      "cf_orig_mean": 0.8822,
+      "cf_pct_called_R_after_do_mmpl5_lof": 0.9784,
+      "cf_pct_called_R_before": 0.9808,
+      "cf_pct_resensitized": 0.0024,
+      "false_resistant_rate_at_0_5": 0.90625,
+      "mean_pred_P_R": 0.60871,
+      "n_heldout_double_mutants": 32,
+      "synthetic_interventions": {
+        "WT": {
+          "BDQ": 0.05941,
+          "CAP": 0.08084,
+          "CFZ": 0.08083,
+          "DLM": 0.02458,
+          "INH": 0.44162,
+          "PZA": 0.15036
+        },
+        "do(Rv0678=LOF)": {
+          "BDQ": 0.98998,
+          "CAP": 0.23341,
+          "CFZ": 0.63961,
+          "DLM": 0.73935,
+          "INH": 0.92843,
+          "PZA": 0.96671
+        },
+        "do(Rv0678=LOF, mmpL5=LOF)": {
+          "BDQ": 0.94139,
+          "CAP": 0.1125,
+          "CFZ": 0.36885,
+          "DLM": 0.21207,
+          "INH": 0.12028,
+          "PZA": 0.4363
+        },
+        "do(ddn=unseen_fsTer)": {
+          "BDQ": 0.17872,
+          "CAP": 0.23763,
+          "CFZ": 0.30626,
+          "DLM": 0.27691,
+          "INH": 0.21291,
+          "PZA": 0.26199
+        },
+        "do(katG=unseen_fsTer)": {
+          "BDQ": 0.17872,
+          "CAP": 0.23763,
+          "CFZ": 0.30626,
+          "DLM": 0.27691,
+          "INH": 0.21291,
+          "PZA": 0.26199
+        },
+        "do(pncA=unseen_fsTer)": {
+          "BDQ": 0.17872,
+          "CAP": 0.23763,
+          "CFZ": 0.30626,
+          "DLM": 0.27691,
+          "INH": 0.21291,
+          "PZA": 0.26199
+        },
+        "do(tlyA=unseen_fsTer)": {
+          "BDQ": 0.17872,
+          "CAP": 0.23763,
+          "CFZ": 0.30626,
+          "DLM": 0.27691,
+          "INH": 0.21291,
+          "PZA": 0.26199
+        }
+      },
+      "true_resistance_rate": 0.0
+    },
+    "v8_no_curated_norgcn_nodo_CFZ": {
+      "brier": 0.01493,
+      "false_resistant_rate_at_0_5": 0.0,
+      "mean_pred_P_R": 0.11462,
+      "n_heldout_double_mutants": 33,
+      "true_resistance_rate": 0.0
+    },
+    "v9_do_zeroshot_BDQ": {
+      "false_resistant_rate_at_0_5": 0.0,
+      "mean_delta_do_heldout_double": 0.0002,
+      "mean_delta_do_rv678_intact_R": 0.77103,
+      "mean_pred_P_R": 0.37759,
+      "n_heldout_double_mutants": 32,
+      "true_resistance_rate": 0.0
+    },
+    "v9_do_zeroshot_CFZ": {
+      "false_resistant_rate_at_0_5": 0.0,
+      "mean_delta_do_heldout_double": 0.00026,
+      "mean_delta_do_rv678_intact_R": 0.77041,
+      "mean_pred_P_R": 0.3776,
+      "n_heldout_double_mutants": 33,
+      "true_resistance_rate": 0.0
+    },
+    "v9_sio_do_no_curated_BDQ": {
+      "brier": 0.17897,
+      "cf_after_do_mmpl5_lof_mean": 0.7222,
+      "cf_delta_mean": -0.15953,
+      "cf_orig_mean": 0.88173,
+      "cf_pct_called_R_after_do_mmpl5_lof": 0.8537,
+      "cf_pct_called_R_before": 0.9712,
+      "cf_pct_resensitized": 0.121,
+      "false_resistant_rate_at_0_5": 0.125,
+      "mean_pred_P_R": 0.40542,
+      "n_heldout_double_mutants": 32,
+      "synthetic_interventions": {
+        "WT": {
+          "BDQ": 0.06212,
+          "CAP": 0.06319,
+          "CFZ": 0.04895,
+          "DLM": 0.04069,
+          "INH": 0.41744,
+          "PZA": 0.20667
+        },
+        "do(Rv0678=LOF)": {
+          "BDQ": 0.95187,
+          "CAP": 0.19091,
+          "CFZ": 0.13169,
+          "DLM": 0.25868,
+          "INH": 0.66266,
+          "PZA": 0.11485
+        },
+        "do(Rv0678=LOF, mmpL5=LOF)": {
+          "BDQ": 0.24804,
+          "CAP": 0.06472,
+          "CFZ": 0.06063,
+          "DLM": 0.03937,
+          "INH": 0.02503,
+          "PZA": 0.0516
+        },
+        "do(ddn=unseen_fsTer)": {
+          "BDQ": 0.08839,
+          "CAP": 0.1701,
+          "CFZ": 0.18062,
+          "DLM": 0.78375,
+          "INH": 0.18488,
+          "PZA": 0.18102
+        },
+        "do(katG=unseen_fsTer)": {
+          "BDQ": 0.08839,
+          "CAP": 0.1701,
+          "CFZ": 0.18062,
+          "DLM": 0.19175,
+          "INH": 0.71341,
+          "PZA": 0.18102
+        },
+        "do(pncA=unseen_fsTer)": {
+          "BDQ": 0.08839,
+          "CAP": 0.1701,
+          "CFZ": 0.18062,
+          "DLM": 0.19175,
+          "INH": 0.18488,
+          "PZA": 0.7045
+        },
+        "do(tlyA=unseen_fsTer)": {
+          "BDQ": 0.08839,
+          "CAP": 0.6778,
+          "CFZ": 0.18062,
+          "DLM": 0.19175,
+          "INH": 0.18488,
+          "PZA": 0.18102
+        }
+      },
+      "true_resistance_rate": 0.0
+    },
+    "v9_sio_do_no_curated_CFZ": {
+      "brier": 0.00974,
+      "false_resistant_rate_at_0_5": 0.0,
+      "mean_pred_P_R": 0.09279,
+      "n_heldout_double_mutants": 33,
+      "true_resistance_rate": 0.0
+    },
+    "v9_sio_do_no_curated_norgcn_BDQ": {
+      "brier": 0.13427,
+      "cf_after_do_mmpl5_lof_mean": 0.7157,
+      "cf_delta_mean": -0.16453,
+      "cf_orig_mean": 0.88023,
+      "cf_pct_called_R_after_do_mmpl5_lof": 0.8249,
+      "cf_pct_called_R_before": 0.9688,
+      "cf_pct_resensitized": 0.1485,
+      "false_resistant_rate_at_0_5": 0.0625,
+      "mean_pred_P_R": 0.34939,
+      "n_heldout_double_mutants": 32,
+      "synthetic_interventions": {
+        "WT": {
+          "BDQ": 0.04893,
+          "CAP": 0.06252,
+          "CFZ": 0.0839,
+          "DLM": 0.03644,
+          "INH": 0.41881,
+          "PZA": 0.10177
+        },
+        "do(Rv0678=LOF)": {
+          "BDQ": 0.97773,
+          "CAP": 0.27422,
+          "CFZ": 0.79262,
+          "DLM": 0.5879,
+          "INH": 0.83014,
+          "PZA": 0.69004
+        },
+        "do(Rv0678=LOF, mmpL5=LOF)": {
+          "BDQ": 0.66227,
+          "CAP": 0.09327,
+          "CFZ": 0.47248,
+          "DLM": 0.16326,
+          "INH": 0.04223,
+          "PZA": 0.08077
+        },
+        "do(ddn=unseen_fsTer)": {
+          "BDQ": 0.08814,
+          "CAP": 0.13803,
+          "CFZ": 0.20811,
+          "DLM": 0.78483,
+          "INH": 0.14536,
+          "PZA": 0.13723
+        },
+        "do(katG=unseen_fsTer)": {
+          "BDQ": 0.08814,
+          "CAP": 0.13803,
+          "CFZ": 0.20811,
+          "DLM": 0.17713,
+          "INH": 0.6701,
+          "PZA": 0.13723
+        },
+        "do(pncA=unseen_fsTer)": {
+          "BDQ": 0.08814,
+          "CAP": 0.13803,
+          "CFZ": 0.20811,
+          "DLM": 0.17713,
+          "INH": 0.14536,
+          "PZA": 0.68731
+        },
+        "do(tlyA=unseen_fsTer)": {
+          "BDQ": 0.08814,
+          "CAP": 0.68001,
+          "CFZ": 0.20811,
+          "DLM": 0.17713,
+          "INH": 0.14536,
+          "PZA": 0.13723
+        }
+      },
+      "true_resistance_rate": 0.0
+    },
+    "v9_sio_do_no_curated_norgcn_CFZ": {
+      "brier": 0.00536,
+      "false_resistant_rate_at_0_5": 0.0,
+      "mean_pred_P_R": 0.06137,
+      "n_heldout_double_mutants": 33,
+      "true_resistance_rate": 0.0
+    }
+  },
+  "schema": "nelly-tb-v9-zero-shot-epistasis-stress-v1",
+  "zero_shot_do_auroc_16drug_macro": 0.71329,
+  "zero_shot_do_auroc_per_drug": {
+    "AMI": 0.85513,
+    "BDQ": 0.81269,
+    "CAP": 0.81455,
+    "CFZ": 0.60412,
+    "DLM": 0.6323,
+    "EMB": 0.67436,
+    "ETH": 0.72925,
+    "INH": 0.73459,
+    "KAN": 0.76779,
+    "LEV": 0.48236,
+    "LZD": 0.74959,
+    "MXF": 0.46612,
+    "OFX": 0.44915,
+    "PZA": 0.87035,
+    "RIF": 0.94578,
+    "STM": 0.82453
+  },
+  "zero_shot_do_auroc_who_gap_6drug_macro": 0.7239
+}

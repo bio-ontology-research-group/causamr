@@ -1,0 +1,2061 @@
+{
+  "fungi": {
+    "evaluation": {
+      "models": {
+        "baseline_rf": {
+          "brier_ci95": [
+            0.14632,
+            0.16541
+          ],
+          "macro_auroc": 0.741,
+          "macro_brier": 0.15583,
+          "macro_ece": 0.02852,
+          "macro_f1": 0.377,
+          "macro_sens": 0.2733,
+          "macro_spec": 0.9532,
+          "n_drugs": 10,
+          "n_obs": 9700
+        },
+        "fungamr_rule_lookup": {
+          "brier_ci95": [
+            0.57804,
+            0.6014
+          ],
+          "macro_auroc": 0.4886,
+          "macro_brier": 0.58979,
+          "macro_ece": 0.58979,
+          "macro_f1": 0.2735,
+          "macro_sens": 0.6457,
+          "macro_spec": 0.3315,
+          "n_drugs": 10,
+          "n_obs": 9700
+        },
+        "v8_mechanistic_curated_only": {
+          "brier_ci95": [
+            0.15713,
+            0.17854
+          ],
+          "macro_auroc": 0.6867,
+          "macro_brier": 0.16779,
+          "macro_ece": 0.03795,
+          "macro_f1": 0.2504,
+          "macro_sens": 0.172,
+          "macro_spec": 0.9692,
+          "n_drugs": 10,
+          "n_obs": 9700
+        },
+        "v8_mechanistic_full": {
+          "brier_ci95": [
+            0.16678,
+            0.18813
+          ],
+          "macro_auroc": 0.6573,
+          "macro_brier": 0.17739,
+          "macro_ece": 0.06785,
+          "macro_f1": 0.3066,
+          "macro_sens": 0.2226,
+          "macro_spec": 0.934,
+          "n_drugs": 10,
+          "n_obs": 9700
+        },
+        "v8_mechanistic_no_curated": {
+          "brier_ci95": [
+            0.1623,
+            0.18376
+          ],
+          "macro_auroc": 0.6571,
+          "macro_brier": 0.17297,
+          "macro_ece": 0.04871,
+          "macro_f1": 0.242,
+          "macro_sens": 0.1704,
+          "macro_spec": 0.9631,
+          "n_drugs": 10,
+          "n_obs": 9700
+        },
+        "v8_mechanistic_no_drug_moa": {
+          "brier_ci95": [
+            0.16909,
+            0.18997
+          ],
+          "macro_auroc": 0.6439,
+          "macro_brier": 0.17953,
+          "macro_ece": 0.07007,
+          "macro_f1": 0.3057,
+          "macro_sens": 0.2329,
+          "macro_spec": 0.9221,
+          "n_drugs": 10,
+          "n_obs": 9700
+        },
+        "v8_mechanistic_no_kg": {
+          "brier_ci95": [
+            0.15453,
+            0.17433
+          ],
+          "macro_auroc": 0.7028,
+          "macro_brier": 0.16441,
+          "macro_ece": 0.03353,
+          "macro_f1": 0.2453,
+          "macro_sens": 0.1737,
+          "macro_spec": 0.9696,
+          "n_drugs": 10,
+          "n_obs": 9700
+        },
+        "v8_mechanistic_no_res_mech": {
+          "brier_ci95": [
+            0.16954,
+            0.19086
+          ],
+          "macro_auroc": 0.6427,
+          "macro_brier": 0.18015,
+          "macro_ece": 0.06497,
+          "macro_f1": 0.2888,
+          "macro_sens": 0.207,
+          "macro_spec": 0.9348,
+          "n_drugs": 10,
+          "n_obs": 9700
+        },
+        "v8_mechanistic_no_rgcn": {
+          "brier_ci95": [
+            0.16522,
+            0.18659
+          ],
+          "macro_auroc": 0.6468,
+          "macro_brier": 0.17587,
+          "macro_ece": 0.04955,
+          "macro_f1": 0.243,
+          "macro_sens": 0.1588,
+          "macro_spec": 0.9659,
+          "n_drugs": 10,
+          "n_obs": 9700
+        },
+        "v8_mechanistic_shuffled": {
+          "brier_ci95": [
+            0.17119,
+            0.19185
+          ],
+          "macro_auroc": 0.655,
+          "macro_brier": 0.18137,
+          "macro_ece": 0.08002,
+          "macro_f1": 0.2806,
+          "macro_sens": 0.2123,
+          "macro_spec": 0.926,
+          "n_drugs": 10,
+          "n_obs": 9700
+        }
+      },
+      "n_clusters": 797,
+      "paired_contrasts": {
+        "baseline_rf_minus_v8_mechanistic_full": {
+          "ci95_high": -0.017588,
+          "ci95_low": -0.025715,
+          "excludes_zero": true,
+          "obs_diff": -0.02156
+        },
+        "baseline_rf_minus_v8_mechanistic_no_kg": {
+          "ci95_high": -0.005614,
+          "ci95_low": -0.011535,
+          "excludes_zero": true,
+          "obs_diff": -0.00858
+        },
+        "v8_mechanistic_full_minus_v8_mechanistic_no_kg": {
+          "ci95_high": 0.016449,
+          "ci95_low": 0.009561,
+          "excludes_zero": true,
+          "obs_diff": 0.01298
+        },
+        "v8_mechanistic_full_minus_v8_mechanistic_shuffled": {
+          "ci95_high": 0.00057,
+          "ci95_low": -0.008418,
+          "excludes_zero": false,
+          "obs_diff": -0.00398
+        }
+      }
+    },
+    "fold_sizes": {
+      "0": 194,
+      "1": 194,
+      "2": 194,
+      "3": 194,
+      "4": 194
+    },
+    "leakage": {
+      "fold_sizes": {
+        "0": 194,
+        "1": 194,
+        "2": 194,
+        "3": 194,
+        "4": 194
+      },
+      "n_clusters": 797,
+      "n_items": 970,
+      "n_leaked_clusters": 0
+    },
+    "n_drugs": 10,
+    "n_strains": 970
+  },
+  "hiv1": {
+    "evaluation": {
+      "models": {
+        "baseline_l2_logistic": {
+          "brier_ci95": [
+            0.0709,
+            0.09654
+          ],
+          "macro_auroc": 0.9004,
+          "macro_brier": 0.08199,
+          "macro_ece": 0.05326,
+          "macro_f1": 0.7779,
+          "macro_sens": 0.7454,
+          "macro_spec": 0.8918,
+          "n_drugs": 24,
+          "n_obs": 32313
+        },
+        "hivdb_9_8_calibrated": {
+          "brier_ci95": [
+            0.06419,
+            0.09154
+          ],
+          "macro_auroc": 0.9095,
+          "macro_brier": 0.0745,
+          "macro_ece": 0.0435,
+          "macro_f1": 0.7812,
+          "macro_sens": 0.766,
+          "macro_spec": 0.8964,
+          "n_drugs": 24,
+          "n_obs": 32313
+        },
+        "v8_mechanistic_curated_only": {
+          "brier_ci95": [
+            0.06027,
+            0.08629
+          ],
+          "macro_auroc": 0.937,
+          "macro_brier": 0.07135,
+          "macro_ece": 0.03915,
+          "macro_f1": 0.8101,
+          "macro_sens": 0.7982,
+          "macro_spec": 0.8969,
+          "n_drugs": 24,
+          "n_obs": 32313
+        },
+        "v8_mechanistic_full": {
+          "brier_ci95": [
+            0.05873,
+            0.08343
+          ],
+          "macro_auroc": 0.9505,
+          "macro_brier": 0.06937,
+          "macro_ece": 0.04002,
+          "macro_f1": 0.8246,
+          "macro_sens": 0.8299,
+          "macro_spec": 0.8858,
+          "n_drugs": 24,
+          "n_obs": 32313
+        },
+        "v8_mechanistic_no_curated": {
+          "brier_ci95": [
+            0.06246,
+            0.08822
+          ],
+          "macro_auroc": 0.9308,
+          "macro_brier": 0.0735,
+          "macro_ece": 0.03989,
+          "macro_f1": 0.8147,
+          "macro_sens": 0.8195,
+          "macro_spec": 0.8789,
+          "n_drugs": 24,
+          "n_obs": 32313
+        },
+        "v8_mechanistic_no_drug_moa": {
+          "brier_ci95": [
+            0.05881,
+            0.08492
+          ],
+          "macro_auroc": 0.9336,
+          "macro_brier": 0.06963,
+          "macro_ece": 0.03778,
+          "macro_f1": 0.8232,
+          "macro_sens": 0.8264,
+          "macro_spec": 0.8763,
+          "n_drugs": 24,
+          "n_obs": 32313
+        },
+        "v8_mechanistic_no_kg": {
+          "brier_ci95": [
+            0.07703,
+            0.10741
+          ],
+          "macro_auroc": 0.9094,
+          "macro_brier": 0.09107,
+          "macro_ece": 0.05442,
+          "macro_f1": 0.7647,
+          "macro_sens": 0.7491,
+          "macro_spec": 0.8637,
+          "n_drugs": 24,
+          "n_obs": 32313
+        },
+        "v8_mechanistic_no_res_mech": {
+          "brier_ci95": [
+            0.05952,
+            0.08558
+          ],
+          "macro_auroc": 0.93,
+          "macro_brier": 0.07066,
+          "macro_ece": 0.04095,
+          "macro_f1": 0.8191,
+          "macro_sens": 0.8252,
+          "macro_spec": 0.8866,
+          "n_drugs": 24,
+          "n_obs": 32313
+        },
+        "v8_mechanistic_no_rgcn": {
+          "brier_ci95": [
+            0.05832,
+            0.08406
+          ],
+          "macro_auroc": 0.9343,
+          "macro_brier": 0.06958,
+          "macro_ece": 0.03877,
+          "macro_f1": 0.82,
+          "macro_sens": 0.8192,
+          "macro_spec": 0.8912,
+          "n_drugs": 24,
+          "n_obs": 32313
+        },
+        "v8_mechanistic_shuffled": {
+          "brier_ci95": [
+            0.07445,
+            0.10181
+          ],
+          "macro_auroc": 0.9031,
+          "macro_brier": 0.08611,
+          "macro_ece": 0.05302,
+          "macro_f1": 0.7849,
+          "macro_sens": 0.7839,
+          "macro_spec": 0.8692,
+          "n_drugs": 24,
+          "n_obs": 32313
+        }
+      },
+      "n_clusters": 4451,
+      "paired_contrasts": {
+        "v8_mechanistic_full_minus_baseline_l2_logistic": {
+          "ci95_high": -0.006378,
+          "ci95_low": -0.021102,
+          "excludes_zero": true,
+          "obs_diff": -0.01262
+        },
+        "v8_mechanistic_full_minus_hivdb_9_8_calibrated": {
+          "ci95_high": 0.000572,
+          "ci95_low": -0.015579,
+          "excludes_zero": false,
+          "obs_diff": -0.00513
+        },
+        "v8_mechanistic_full_minus_v8_mechanistic_curated_only": {
+          "ci95_high": -0.000378,
+          "ci95_low": -0.00397,
+          "excludes_zero": true,
+          "obs_diff": -0.00198
+        },
+        "v8_mechanistic_full_minus_v8_mechanistic_no_curated": {
+          "ci95_high": -0.000813,
+          "ci95_low": -0.007655,
+          "excludes_zero": true,
+          "obs_diff": -0.00413
+        },
+        "v8_mechanistic_full_minus_v8_mechanistic_no_kg": {
+          "ci95_high": -0.015478,
+          "ci95_low": -0.028976,
+          "excludes_zero": true,
+          "obs_diff": -0.0217
+        },
+        "v8_mechanistic_full_minus_v8_mechanistic_no_rgcn": {
+          "ci95_high": 0.002015,
+          "ci95_low": -0.001948,
+          "excludes_zero": false,
+          "obs_diff": -0.00021
+        },
+        "v8_mechanistic_full_minus_v8_mechanistic_shuffled": {
+          "ci95_high": -0.012931,
+          "ci95_low": -0.021502,
+          "excludes_zero": true,
+          "obs_diff": -0.01674
+        }
+      }
+    },
+    "fold_sizes": {
+      "0": 1115,
+      "1": 1113,
+      "2": 1113,
+      "3": 1113,
+      "4": 1113
+    },
+    "leakage": {
+      "fold_sizes": {
+        "0": 1115,
+        "1": 1113,
+        "2": 1113,
+        "3": 1113,
+        "4": 1113
+      },
+      "n_clusters": 4451,
+      "n_items": 5567,
+      "n_leaked_clusters": 0
+    },
+    "n_drugs": 24,
+    "n_samples": 5567
+  },
+  "owl": {
+    "asserted_not_direct_in_reasoned": 39,
+    "asserted_subclass_pairs": 10920,
+    "dropped_by_namespace": {
+      "ARO->ARO": 34,
+      "NELLY->SIO": 1,
+      "SIO->SIO": 4
+    },
+    "dropped_pairs_detail": [
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_0000014",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000707"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000130",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3009657"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000134",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3009657"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000135",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3009657"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000136",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3009657"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000622",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000022"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000624",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000022"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000625",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000022"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000626",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000022"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000627",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000022"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000628",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000022"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000690",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000081"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000691",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000081"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000692",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000081"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000700",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000016"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3000701",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000016"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3002588",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000345"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003030",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000748"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003031",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000748"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003033",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000748"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003034",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000748"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003698",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000748"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003699",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000748"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003704",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000748"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003705",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000748"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003889",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000031"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003890",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000031"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003893",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000031"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003899",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000031"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003900",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000031"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003901",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000031"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3003902",
+        "sup": "http://purl.obolibrary.org/obo/ARO_0000031"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3007515",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3000228"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://purl.obolibrary.org/obo/ARO_3007613",
+        "sup": "http://purl.obolibrary.org/obo/ARO_3007224"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://semanticscience.org/resource/SIO_000124",
+        "sup": "http://semanticscience.org/resource/SIO_000342"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://semanticscience.org/resource/SIO_000125",
+        "sup": "http://semanticscience.org/resource/SIO_000342"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://semanticscience.org/resource/SIO_000150",
+        "sup": "http://semanticscience.org/resource/SIO_000289"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "http://semanticscience.org/resource/SIO_001080",
+        "sup": "http://semanticscience.org/resource/SIO_000315"
+      },
+      {
+        "self_or_owl_thing": false,
+        "still_entailed_in_reasoned": true,
+        "sub": "https://w3id.org/nelly/amr#ChromosomalBetaLactamase",
+        "sup": "http://semanticscience.org/resource/SIO_010343"
+      }
+    ],
+    "dropped_self_or_owl_thing": 0,
+    "dropped_still_entailed_transitively": 39,
+    "dropped_truly_lost": 0,
+    "elk_unsatisfiable_classes": 0,
+    "hermit_unsatisfiable_classes": 0,
+    "inferred_by_namespace": {
+      "ARO->NELLY": 20,
+      "ARO->OTHER": 1,
+      "ARO->SIO": 59,
+      "NELLY->NELLY": 563,
+      "NELLY->OTHER": 595,
+      "NELLY->SIO": 596,
+      "SIO->OTHER": 3,
+      "SIO->SIO": 20
+    },
+    "newly_inferred_pairs": 1857,
+    "reasoned_elk_subclass_pairs": 12738
+  },
+  "pa": {
+    "adapter_coverage": {
+      "amrf_family_rule_mapped_events": 1518,
+      "amrf_intrinsic_filtered_events": 10738,
+      "amrf_unmapped_to_circuit_events": 8632,
+      "mapped_owl_acquired_classes": {
+        "AME_AMK": 600,
+        "AME_GEN": 299,
+        "AME_TOB": 642,
+        "CARBAPENEMASE_MBL": 243,
+        "CARBAPENEMASE_SER": 25,
+        "ESBL_PA": 288,
+        "RMT_16S": 63
+      },
+      "n_genomes": 1387,
+      "pao1_chromosomal_events": 34719,
+      "total_events": 55607
+    },
+    "evaluation": {
+      "models": {
+        "amrfinder_4_2_7_raw": {
+          "brier_ci95": [
+            0.26782,
+            0.33204
+          ],
+          "macro_auroc": 0.6709,
+          "macro_brier": 0.30173,
+          "macro_ece": 0.30173,
+          "macro_f1": 0.5893,
+          "macro_sens": 0.6325,
+          "macro_spec": 0.7093,
+          "n_drugs": 13,
+          "n_obs": 6030
+        },
+        "ardap_rules": {
+          "brier_ci95": [
+            0.3018,
+            0.37311
+          ],
+          "macro_auroc": 0.6373,
+          "macro_brier": 0.3329,
+          "macro_ece": 0.3329,
+          "macro_f1": 0.6573,
+          "macro_sens": 0.7892,
+          "macro_spec": 0.4853,
+          "n_drugs": 13,
+          "n_obs": 6030
+        },
+        "card_rgi_filtered": {
+          "brier_ci95": [
+            0.22854,
+            0.28965
+          ],
+          "macro_auroc": 0.7386,
+          "macro_brier": 0.2611,
+          "macro_ece": 0.2611,
+          "macro_f1": 0.6217,
+          "macro_sens": 0.5637,
+          "macro_spec": 0.9135,
+          "n_drugs": 13,
+          "n_obs": 6030
+        },
+        "card_rgi_raw": {
+          "brier_ci95": [
+            0.42682,
+            0.59588
+          ],
+          "macro_auroc": 0.5,
+          "macro_brier": 0.50357,
+          "macro_ece": 0.50357,
+          "macro_f1": 0.5981,
+          "macro_sens": 0.9231,
+          "macro_spec": 0.0769,
+          "n_drugs": 13,
+          "n_obs": 6030
+        },
+        "resfinder_90": {
+          "brier_ci95": [
+            0.30557,
+            0.44715
+          ],
+          "macro_auroc": 0.622,
+          "macro_brier": 0.38029,
+          "macro_ece": 0.38029,
+          "macro_f1": 0.3601,
+          "macro_sens": 0.2596,
+          "macro_spec": 0.9844,
+          "n_drugs": 13,
+          "n_obs": 6030
+        },
+        "v8_mechanistic_full": {
+          "brier_ci95": [
+            0.12207,
+            0.15021
+          ],
+          "macro_auroc": 0.8658,
+          "macro_brier": 0.13522,
+          "macro_ece": 0.07615,
+          "macro_f1": 0.8017,
+          "macro_sens": 0.801,
+          "macro_spec": 0.7989,
+          "n_drugs": 13,
+          "n_obs": 6030
+        },
+        "v8_mechanistic_no_curated": {
+          "brier_ci95": [
+            0.11315,
+            0.14412
+          ],
+          "macro_auroc": 0.8727,
+          "macro_brier": 0.12811,
+          "macro_ece": 0.06794,
+          "macro_f1": 0.8218,
+          "macro_sens": 0.8446,
+          "macro_spec": 0.7821,
+          "n_drugs": 13,
+          "n_obs": 6030
+        },
+        "v8_mechanistic_no_kg": {
+          "brier_ci95": [
+            0.12629,
+            0.16011
+          ],
+          "macro_auroc": 0.8547,
+          "macro_brier": 0.14189,
+          "macro_ece": 0.07366,
+          "macro_f1": 0.7769,
+          "macro_sens": 0.7541,
+          "macro_spec": 0.8089,
+          "n_drugs": 13,
+          "n_obs": 6030
+        },
+        "v9_sio_do_full": {
+          "brier_ci95": [
+            0.11324,
+            0.14395
+          ],
+          "macro_auroc": 0.8855,
+          "macro_brier": 0.12906,
+          "macro_ece": 0.07989,
+          "macro_f1": 0.8118,
+          "macro_sens": 0.8199,
+          "macro_spec": 0.8008,
+          "n_drugs": 13,
+          "n_obs": 6030
+        },
+        "v9_sio_do_no_curated": {
+          "brier_ci95": [
+            0.11207,
+            0.14197
+          ],
+          "macro_auroc": 0.884,
+          "macro_brier": 0.1271,
+          "macro_ece": 0.065,
+          "macro_f1": 0.8143,
+          "macro_sens": 0.8209,
+          "macro_spec": 0.7951,
+          "n_drugs": 13,
+          "n_obs": 6030
+        },
+        "v9_sio_do_no_rgcn": {
+          "brier_ci95": [
+            0.11839,
+            0.15365
+          ],
+          "macro_auroc": 0.8742,
+          "macro_brier": 0.13508,
+          "macro_ece": 0.08534,
+          "macro_f1": 0.8116,
+          "macro_sens": 0.8112,
+          "macro_spec": 0.8102,
+          "n_drugs": 13,
+          "n_obs": 6030
+        },
+        "v9_sio_do_shuffled": {
+          "brier_ci95": [
+            0.12272,
+            0.15296
+          ],
+          "macro_auroc": 0.8693,
+          "macro_brier": 0.13693,
+          "macro_ece": 0.06486,
+          "macro_f1": 0.7831,
+          "macro_sens": 0.7584,
+          "macro_spec": 0.8216,
+          "n_drugs": 13,
+          "n_obs": 6030
+        },
+        "v9_sio_kg_only_no_curated": {
+          "brier_ci95": [
+            0.1113,
+            0.14324
+          ],
+          "macro_auroc": 0.8814,
+          "macro_brier": 0.12661,
+          "macro_ece": 0.06575,
+          "macro_f1": 0.8239,
+          "macro_sens": 0.8338,
+          "macro_spec": 0.8069,
+          "n_drugs": 13,
+          "n_obs": 6030
+        }
+      },
+      "n_clusters": 259,
+      "paired_contrasts": {
+        "v9_sio_do_full_minus_v8_mechanistic_full": {
+          "ci95_high": 0.001129,
+          "ci95_low": -0.01442,
+          "excludes_zero": false,
+          "obs_diff": -0.00616
+        },
+        "v9_sio_do_no_curated_minus_amrfinder_4_2_7_raw": {
+          "ci95_high": -0.14421,
+          "ci95_low": -0.200959,
+          "excludes_zero": true,
+          "obs_diff": -0.17463
+        },
+        "v9_sio_do_no_curated_minus_card_rgi_filtered": {
+          "ci95_high": -0.110523,
+          "ci95_low": -0.155846,
+          "excludes_zero": true,
+          "obs_diff": -0.134
+        },
+        "v9_sio_do_no_curated_minus_v8_mechanistic_no_kg": {
+          "ci95_high": -0.006481,
+          "ci95_low": -0.024138,
+          "excludes_zero": true,
+          "obs_diff": -0.01479
+        },
+        "v9_sio_do_no_curated_minus_v9_sio_do_shuffled": {
+          "ci95_high": -0.002401,
+          "ci95_low": -0.01848,
+          "excludes_zero": true,
+          "obs_diff": -0.00983
+        },
+        "v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated": {
+          "ci95_high": 0.006676,
+          "ci95_low": -0.006274,
+          "excludes_zero": false,
+          "obs_diff": 0.00049
+        }
+      }
+    },
+    "leakage": {
+      "fold_sizes": {
+        "0": 278,
+        "1": 278,
+        "2": 277,
+        "3": 277,
+        "4": 277
+      },
+      "n_clusters": 259,
+      "n_items": 1387,
+      "n_leaked_clusters": 0
+    }
+  },
+  "sa_public": {
+    "all_11drug_clean": {
+      "models": {
+        "amr_gnn_inductive": {
+          "brier_ci95": [
+            0.11735,
+            0.13044
+          ],
+          "macro_auroc": 0.7525,
+          "macro_brier": 0.12379,
+          "macro_ece": 0.09444,
+          "macro_f1": 0.4234,
+          "macro_sens": 0.4252,
+          "macro_spec": 0.8347,
+          "n_drugs": 11,
+          "n_obs": 15600
+        },
+        "amrfinder_4_2_7_raw_rules": {
+          "brier_ci95": [
+            0.03443,
+            0.04423
+          ],
+          "macro_auroc": 0.9571,
+          "macro_brier": 0.03926,
+          "macro_ece": 0.06441,
+          "macro_f1": 0.8834,
+          "macro_sens": 0.9599,
+          "macro_spec": 0.9543,
+          "n_drugs": 11,
+          "n_obs": 15600
+        },
+        "card_rgi_6_0_8_filtered": {
+          "brier_ci95": [
+            0.02149,
+            0.02977
+          ],
+          "macro_auroc": 0.9173,
+          "macro_brier": 0.02553,
+          "macro_ece": 0.04737,
+          "macro_f1": 0.8743,
+          "macro_sens": 0.8609,
+          "macro_spec": 0.9738,
+          "n_drugs": 11,
+          "n_obs": 15600
+        },
+        "fistarol_copynum_gbt": {
+          "brier_ci95": [
+            0.06925,
+            0.08075
+          ],
+          "macro_auroc": 0.8701,
+          "macro_brier": 0.07489,
+          "macro_ece": 0.07044,
+          "macro_f1": 0.6132,
+          "macro_sens": 0.5784,
+          "macro_spec": 0.9425,
+          "n_drugs": 11,
+          "n_obs": 15600
+        },
+        "v8_mechanistic_no_kg_cal": {
+          "brier_ci95": [
+            0.05176,
+            0.06072
+          ],
+          "macro_auroc": 0.9006,
+          "macro_brier": 0.05617,
+          "macro_ece": 0.06432,
+          "macro_f1": 0.5952,
+          "macro_sens": 0.5725,
+          "macro_spec": 0.9599,
+          "n_drugs": 11,
+          "n_obs": 15600
+        },
+        "v8_mechanistic_no_rgcn_cal": {
+          "brier_ci95": [
+            0.02131,
+            0.02973
+          ],
+          "macro_auroc": 0.9705,
+          "macro_brier": 0.02538,
+          "macro_ece": 0.02769,
+          "macro_f1": 0.8982,
+          "macro_sens": 0.9073,
+          "macro_spec": 0.9726,
+          "n_drugs": 11,
+          "n_obs": 15600
+        },
+        "v9_sio_do_full_cal": {
+          "brier_ci95": [
+            0.02156,
+            0.02994
+          ],
+          "macro_auroc": 0.9716,
+          "macro_brier": 0.02562,
+          "macro_ece": 0.03143,
+          "macro_f1": 0.9026,
+          "macro_sens": 0.911,
+          "macro_spec": 0.972,
+          "n_drugs": 11,
+          "n_obs": 15600
+        },
+        "v9_sio_do_no_rgcn_cal": {
+          "brier_ci95": [
+            0.02166,
+            0.02993
+          ],
+          "macro_auroc": 0.9727,
+          "macro_brier": 0.02567,
+          "macro_ece": 0.03135,
+          "macro_f1": 0.9081,
+          "macro_sens": 0.9163,
+          "macro_spec": 0.972,
+          "n_drugs": 11,
+          "n_obs": 15600
+        },
+        "v9_sio_do_shuffled_cal": {
+          "brier_ci95": [
+            0.02862,
+            0.03712
+          ],
+          "macro_auroc": 0.9705,
+          "macro_brier": 0.03274,
+          "macro_ece": 0.04214,
+          "macro_f1": 0.835,
+          "macro_sens": 0.8064,
+          "macro_spec": 0.9648,
+          "n_drugs": 11,
+          "n_obs": 15600
+        },
+        "v9_sio_kg_only_no_rgcn_cal": {
+          "brier_ci95": [
+            0.02144,
+            0.02998
+          ],
+          "macro_auroc": 0.9712,
+          "macro_brier": 0.02557,
+          "macro_ece": 0.02778,
+          "macro_f1": 0.9035,
+          "macro_sens": 0.9113,
+          "macro_spec": 0.9727,
+          "n_drugs": 11,
+          "n_obs": 15600
+        }
+      },
+      "n_clusters": 2574,
+      "paired_contrasts": {
+        "v9_sio_do_full_cal_minus_amr_gnn_inductive": {
+          "ci95_high": -0.091682,
+          "ci95_low": -0.104764,
+          "excludes_zero": true,
+          "obs_diff": -0.09817
+        },
+        "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered": {
+          "ci95_high": 0.001083,
+          "ci95_low": -0.000988,
+          "excludes_zero": false,
+          "obs_diff": 9e-05
+        },
+        "v9_sio_do_full_cal_minus_fistarol_copynum_gbt": {
+          "ci95_high": -0.045388,
+          "ci95_low": -0.053233,
+          "excludes_zero": true,
+          "obs_diff": -0.04927
+        },
+        "v9_sio_do_full_cal_minus_v8_mechanistic_no_kg_cal": {
+          "ci95_high": -0.027815,
+          "ci95_low": -0.03327,
+          "excludes_zero": true,
+          "obs_diff": -0.03055
+        },
+        "v9_sio_do_full_cal_minus_v9_sio_do_shuffled_cal": {
+          "ci95_high": -0.006066,
+          "ci95_low": -0.008195,
+          "excludes_zero": true,
+          "obs_diff": -0.00712
+        },
+        "v9_sio_do_no_rgcn_cal_minus_v9_sio_kg_only_no_rgcn_cal": {
+          "ci95_high": 0.000426,
+          "ci95_low": -0.000244,
+          "excludes_zero": false,
+          "obs_diff": 0.0001
+        }
+      }
+    },
+    "all_12drug_incl_cefoxitin": {
+      "models": {
+        "amr_gnn_inductive": {
+          "brier_ci95": [
+            0.16417,
+            0.17662
+          ],
+          "macro_auroc": 0.7526,
+          "macro_brier": 0.17031,
+          "macro_ece": 0.15332,
+          "macro_f1": 0.3881,
+          "macro_sens": 0.3898,
+          "macro_spec": 0.8485,
+          "n_drugs": 12,
+          "n_obs": 16516
+        },
+        "amrfinder_4_2_7_raw_rules": {
+          "brier_ci95": [
+            0.03226,
+            0.04147
+          ],
+          "macro_auroc": 0.9499,
+          "macro_brier": 0.03677,
+          "macro_ece": 0.06257,
+          "macro_f1": 0.8927,
+          "macro_sens": 0.9632,
+          "macro_spec": 0.9365,
+          "n_drugs": 12,
+          "n_obs": 16516
+        },
+        "card_rgi_6_0_8_filtered": {
+          "brier_ci95": [
+            0.02035,
+            0.02822
+          ],
+          "macro_auroc": 0.9134,
+          "macro_brier": 0.02418,
+          "macro_ece": 0.04696,
+          "macro_f1": 0.8845,
+          "macro_sens": 0.8725,
+          "macro_spec": 0.9543,
+          "n_drugs": 12,
+          "n_obs": 16516
+        },
+        "fistarol_copynum_gbt": {
+          "brier_ci95": [
+            0.101,
+            0.11271
+          ],
+          "macro_auroc": 0.8672,
+          "macro_brier": 0.10673,
+          "macro_ece": 0.11441,
+          "macro_f1": 0.6034,
+          "macro_sens": 0.5578,
+          "macro_spec": 0.9411,
+          "n_drugs": 12,
+          "n_obs": 16516
+        },
+        "v8_mechanistic_no_kg_cal": {
+          "brier_ci95": [
+            0.08775,
+            0.09627
+          ],
+          "macro_auroc": 0.901,
+          "macro_brier": 0.09191,
+          "macro_ece": 0.11515,
+          "macro_f1": 0.5574,
+          "macro_sens": 0.5312,
+          "macro_spec": 0.9633,
+          "n_drugs": 12,
+          "n_obs": 16516
+        },
+        "v8_mechanistic_no_rgcn_cal": {
+          "brier_ci95": [
+            0.05162,
+            0.05949
+          ],
+          "macro_auroc": 0.9571,
+          "macro_brier": 0.05545,
+          "macro_ece": 0.07523,
+          "macro_f1": 0.8478,
+          "macro_sens": 0.8461,
+          "macro_spec": 0.9718,
+          "n_drugs": 12,
+          "n_obs": 16516
+        },
+        "v9_sio_do_full_cal": {
+          "brier_ci95": [
+            0.04815,
+            0.05604
+          ],
+          "macro_auroc": 0.9566,
+          "macro_brier": 0.05198,
+          "macro_ece": 0.07566,
+          "macro_f1": 0.8576,
+          "macro_sens": 0.8537,
+          "macro_spec": 0.9619,
+          "n_drugs": 12,
+          "n_obs": 16516
+        },
+        "v9_sio_do_no_rgcn_cal": {
+          "brier_ci95": [
+            0.05185,
+            0.05951
+          ],
+          "macro_auroc": 0.9668,
+          "macro_brier": 0.05557,
+          "macro_ece": 0.07888,
+          "macro_f1": 0.8403,
+          "macro_sens": 0.8441,
+          "macro_spec": 0.9681,
+          "n_drugs": 12,
+          "n_obs": 16516
+        },
+        "v9_sio_do_shuffled_cal": {
+          "brier_ci95": [
+            0.05543,
+            0.06354
+          ],
+          "macro_auroc": 0.9614,
+          "macro_brier": 0.05935,
+          "macro_ece": 0.08501,
+          "macro_f1": 0.7997,
+          "macro_sens": 0.7609,
+          "macro_spec": 0.9646,
+          "n_drugs": 12,
+          "n_obs": 16516
+        },
+        "v9_sio_kg_only_no_rgcn_cal": {
+          "brier_ci95": [
+            0.0532,
+            0.06119
+          ],
+          "macro_auroc": 0.9562,
+          "macro_brier": 0.05707,
+          "macro_ece": 0.07666,
+          "macro_f1": 0.8492,
+          "macro_sens": 0.8474,
+          "macro_spec": 0.9626,
+          "n_drugs": 12,
+          "n_obs": 16516
+        }
+      },
+      "n_clusters": 2574,
+      "paired_contrasts": {
+        "v9_sio_do_full_cal_minus_amr_gnn_inductive": {
+          "ci95_high": -0.111918,
+          "ci95_low": -0.124802,
+          "excludes_zero": true,
+          "obs_diff": -0.11833
+        },
+        "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered": {
+          "ci95_high": 0.029072,
+          "ci95_low": 0.026497,
+          "excludes_zero": true,
+          "obs_diff": 0.0278
+        },
+        "v9_sio_do_full_cal_minus_fistarol_copynum_gbt": {
+          "ci95_high": -0.050263,
+          "ci95_low": -0.059369,
+          "excludes_zero": true,
+          "obs_diff": -0.05475
+        },
+        "v9_sio_do_full_cal_minus_v8_mechanistic_no_kg_cal": {
+          "ci95_high": -0.037143,
+          "ci95_low": -0.042788,
+          "excludes_zero": true,
+          "obs_diff": -0.03993
+        },
+        "v9_sio_do_full_cal_minus_v9_sio_do_shuffled_cal": {
+          "ci95_high": -0.006278,
+          "ci95_low": -0.008476,
+          "excludes_zero": true,
+          "obs_diff": -0.00737
+        },
+        "v9_sio_do_no_rgcn_cal_minus_v9_sio_kg_only_no_rgcn_cal": {
+          "ci95_high": -0.000845,
+          "ci95_low": -0.00216,
+          "excludes_zero": true,
+          "obs_diff": -0.0015
+        }
+      }
+    },
+    "n_heldout_qc": 2574,
+    "n_train": 1750,
+    "train_cv_fold_overlap": 0,
+    "train_heldout_id_overlap": 0
+  },
+  "sa_saudi": {
+    "hybrid_rule_replay": {
+      "fixed_by_catalogue_rule": 2791,
+      "fixed_fraction": 0.403207,
+      "total_b12_tests": 6922
+    },
+    "lastline_specificity": {
+      "card_teicoplanin_fp": 582,
+      "card_teicoplanin_n": 582,
+      "card_vancomycin_fp": 582,
+      "card_vancomycin_n": 582,
+      "hybrid_false_positives": 0,
+      "total_susceptible_tests": 3483
+    },
+    "n_clusters": 29,
+    "n_isolates": 582,
+    "panel_b11_clean": {
+      "models": {
+        "amr_gnn_ext14_inductive": {
+          "brier_ci95": [
+            0.25018,
+            0.32253
+          ],
+          "macro_auroc": 0.6478,
+          "macro_brier": 0.29126,
+          "macro_ece": 0.29462,
+          "macro_f1": 0.2411,
+          "macro_sens": 0.1656,
+          "macro_spec": 0.95,
+          "n_drugs": 11,
+          "n_obs": 6340
+        },
+        "amrfinder_4_2_7_raw_rules": {
+          "brier_ci95": [
+            0.06258,
+            0.10722
+          ],
+          "macro_auroc": 0.9016,
+          "macro_brier": 0.08295,
+          "macro_ece": 0.06296,
+          "macro_f1": 0.8443,
+          "macro_sens": 0.894,
+          "macro_spec": 0.9091,
+          "n_drugs": 11,
+          "n_obs": 6340
+        },
+        "card_rgi_6_0_8_filtered": {
+          "brier_ci95": [
+            0.06002,
+            0.08235
+          ],
+          "macro_auroc": 0.9096,
+          "macro_brier": 0.06998,
+          "macro_ece": 0.04872,
+          "macro_f1": 0.8655,
+          "macro_sens": 0.8887,
+          "macro_spec": 0.9305,
+          "n_drugs": 11,
+          "n_obs": 6340
+        },
+        "fistarol_ext14_presence_gbt": {
+          "brier_ci95": [
+            0.12436,
+            0.19851
+          ],
+          "macro_auroc": 0.7436,
+          "macro_brier": 0.16469,
+          "macro_ece": 0.15332,
+          "macro_f1": 0.588,
+          "macro_sens": 0.5414,
+          "macro_spec": 0.921,
+          "n_drugs": 11,
+          "n_obs": 6340
+        },
+        "resfinder_abricate_90": {
+          "brier_ci95": [
+            0.0791,
+            0.14074
+          ],
+          "macro_auroc": 0.822,
+          "macro_brier": 0.10997,
+          "macro_ece": 0.09005,
+          "macro_f1": 0.6931,
+          "macro_sens": 0.6937,
+          "macro_spec": 0.9503,
+          "n_drugs": 11,
+          "n_obs": 6340
+        },
+        "v9_dual_kg_only_full": {
+          "brier_ci95": [
+            0.06094,
+            0.07698
+          ],
+          "macro_auroc": 0.9179,
+          "macro_brier": 0.06915,
+          "macro_ece": 0.05681,
+          "macro_f1": 0.8461,
+          "macro_sens": 0.8512,
+          "macro_spec": 0.9378,
+          "n_drugs": 11,
+          "n_obs": 6340
+        },
+        "v9_dual_sio_do_full": {
+          "brier_ci95": [
+            0.05841,
+            0.07582
+          ],
+          "macro_auroc": 0.9163,
+          "macro_brier": 0.06747,
+          "macro_ece": 0.05178,
+          "macro_f1": 0.8523,
+          "macro_sens": 0.8632,
+          "macro_spec": 0.9369,
+          "n_drugs": 11,
+          "n_obs": 6340
+        },
+        "v9_sio_do_full_cal": {
+          "brier_ci95": [
+            0.05277,
+            0.07116
+          ],
+          "macro_auroc": 0.9224,
+          "macro_brier": 0.06303,
+          "macro_ece": 0.04695,
+          "macro_f1": 0.8605,
+          "macro_sens": 0.8623,
+          "macro_spec": 0.9423,
+          "n_drugs": 11,
+          "n_obs": 6340
+        },
+        "v9_sio_kg_only_full_cal": {
+          "brier_ci95": [
+            0.05558,
+            0.07255
+          ],
+          "macro_auroc": 0.9224,
+          "macro_brier": 0.0648,
+          "macro_ece": 0.05239,
+          "macro_f1": 0.8517,
+          "macro_sens": 0.8407,
+          "macro_spec": 0.9451,
+          "n_drugs": 11,
+          "n_obs": 6340
+        }
+      },
+      "n_clusters": 29,
+      "paired_contrasts": {
+        "v9_sio_do_full_cal_minus_amr_gnn_ext14_inductive": {
+          "ci95_high": -0.190921,
+          "ci95_low": -0.256362,
+          "excludes_zero": true,
+          "obs_diff": -0.22823
+        },
+        "v9_sio_do_full_cal_minus_amrfinder_4_2_7_raw_rules": {
+          "ci95_high": -0.005386,
+          "ci95_low": -0.038031,
+          "excludes_zero": true,
+          "obs_diff": -0.01992
+        },
+        "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered": {
+          "ci95_high": 0.000966,
+          "ci95_low": -0.019399,
+          "excludes_zero": false,
+          "obs_diff": -0.00695
+        },
+        "v9_sio_do_full_cal_minus_fistarol_ext14_presence_gbt": {
+          "ci95_high": -0.06493,
+          "ci95_low": -0.132791,
+          "excludes_zero": true,
+          "obs_diff": -0.10166
+        },
+        "v9_sio_do_full_cal_minus_resfinder_abricate_90": {
+          "ci95_high": -0.021886,
+          "ci95_low": -0.072188,
+          "excludes_zero": true,
+          "obs_diff": -0.04694
+        },
+        "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal": {
+          "ci95_high": -0.000179,
+          "ci95_low": -0.004214,
+          "excludes_zero": true,
+          "obs_diff": -0.00177
+        }
+      }
+    },
+    "panel_b12": {
+      "models": {
+        "amr_gnn_ext14_inductive": {
+          "brier_ci95": [
+            0.28842,
+            0.35934
+          ],
+          "macro_auroc": 0.6538,
+          "macro_brier": 0.32916,
+          "macro_ece": 0.33505,
+          "macro_f1": 0.2298,
+          "macro_sens": 0.1565,
+          "macro_spec": 0.9542,
+          "n_drugs": 12,
+          "n_obs": 6922
+        },
+        "amrfinder_4_2_7_raw_rules": {
+          "brier_ci95": [
+            0.05957,
+            0.10019
+          ],
+          "macro_auroc": 0.9059,
+          "macro_brier": 0.07805,
+          "macro_ece": 0.06102,
+          "macro_f1": 0.8562,
+          "macro_sens": 0.9015,
+          "macro_spec": 0.9102,
+          "n_drugs": 12,
+          "n_obs": 6922
+        },
+        "card_rgi_6_0_8_filtered": {
+          "brier_ci95": [
+            0.0573,
+            0.07705
+          ],
+          "macro_auroc": 0.9132,
+          "macro_brier": 0.06616,
+          "macro_ece": 0.04797,
+          "macro_f1": 0.8755,
+          "macro_sens": 0.8966,
+          "macro_spec": 0.9299,
+          "n_drugs": 12,
+          "n_obs": 6922
+        },
+        "fistarol_ext14_presence_gbt": {
+          "brier_ci95": [
+            0.15353,
+            0.23503
+          ],
+          "macro_auroc": 0.76,
+          "macro_brier": 0.19826,
+          "macro_ece": 0.19672,
+          "macro_f1": 0.5512,
+          "macro_sens": 0.5029,
+          "macro_spec": 0.9265,
+          "n_drugs": 12,
+          "n_obs": 6922
+        },
+        "resfinder_abricate_90": {
+          "brier_ci95": [
+            0.07418,
+            0.13109
+          ],
+          "macro_auroc": 0.833,
+          "macro_brier": 0.10282,
+          "macro_ece": 0.08585,
+          "macro_f1": 0.7175,
+          "macro_sens": 0.7179,
+          "macro_spec": 0.948,
+          "n_drugs": 12,
+          "n_obs": 6922
+        },
+        "v9_dual_kg_only_full": {
+          "brier_ci95": [
+            0.05777,
+            0.07216
+          ],
+          "macro_auroc": 0.9211,
+          "macro_brier": 0.06515,
+          "macro_ece": 0.05565,
+          "macro_f1": 0.858,
+          "macro_sens": 0.8627,
+          "macro_spec": 0.9365,
+          "n_drugs": 12,
+          "n_obs": 6922
+        },
+        "v9_dual_sio_do_full": {
+          "brier_ci95": [
+            0.05559,
+            0.07108
+          ],
+          "macro_auroc": 0.9196,
+          "macro_brier": 0.06361,
+          "macro_ece": 0.05104,
+          "macro_f1": 0.8637,
+          "macro_sens": 0.8738,
+          "macro_spec": 0.9358,
+          "n_drugs": 12,
+          "n_obs": 6922
+        },
+        "v9_sio_do_full_cal": {
+          "brier_ci95": [
+            0.07026,
+            0.09144
+          ],
+          "macro_auroc": 0.9255,
+          "macro_brier": 0.08297,
+          "macro_ece": 0.08443,
+          "macro_f1": 0.8184,
+          "macro_sens": 0.8085,
+          "macro_spec": 0.946,
+          "n_drugs": 12,
+          "n_obs": 6922
+        },
+        "v9_sio_kg_only_full_cal": {
+          "brier_ci95": [
+            0.08063,
+            0.0984
+          ],
+          "macro_auroc": 0.9256,
+          "macro_brier": 0.09127,
+          "macro_ece": 0.09509,
+          "macro_f1": 0.7846,
+          "macro_sens": 0.7727,
+          "macro_spec": 0.9497,
+          "n_drugs": 12,
+          "n_obs": 6922
+        }
+      },
+      "n_clusters": 29,
+      "paired_contrasts": {
+        "v9_dual_sio_do_full_minus_amrfinder_4_2_7_raw_rules": {
+          "ci95_high": 0.000308,
+          "ci95_low": -0.031406,
+          "excludes_zero": false,
+          "obs_diff": -0.01444
+        },
+        "v9_dual_sio_do_full_minus_card_rgi_6_0_8_filtered": {
+          "ci95_high": 0.006102,
+          "ci95_low": -0.014012,
+          "excludes_zero": false,
+          "obs_diff": -0.00255
+        },
+        "v9_dual_sio_do_full_minus_v9_dual_kg_only_full": {
+          "ci95_high": -0.000106,
+          "ci95_low": -0.003609,
+          "excludes_zero": true,
+          "obs_diff": -0.00154
+        },
+        "v9_dual_sio_do_full_minus_v9_sio_do_full_cal": {
+          "ci95_high": -0.009995,
+          "ci95_low": -0.025502,
+          "excludes_zero": true,
+          "obs_diff": -0.01936
+        }
+      }
+    }
+  },
+  "schema": "ismb2027-independent-audit-all5-v2",
+  "tb": {
+    "all_16_drugs": {
+      "models": {
+        "WHO_v2_official": {
+          "brier_ci95": [
+            0.04466,
+            0.05276
+          ],
+          "macro_auroc": 0.839,
+          "macro_brier": 0.04864,
+          "macro_ece": 0.04864,
+          "macro_f1": 0.712,
+          "macro_sens": 0.7092,
+          "macro_spec": 0.9687,
+          "n_drugs": 15,
+          "n_obs": 277103
+        },
+        "v8_mechanistic_full": {
+          "brier_ci95": [
+            0.03861,
+            0.04567
+          ],
+          "macro_auroc": 0.8992,
+          "macro_brier": 0.04209,
+          "macro_ece": 0.00862,
+          "macro_f1": 0.6963,
+          "macro_sens": 0.6488,
+          "macro_spec": 0.9765,
+          "n_drugs": 16,
+          "n_obs": 288810
+        },
+        "v8_mechanistic_no_kg": {
+          "brier_ci95": [
+            0.04017,
+            0.0473
+          ],
+          "macro_auroc": 0.8991,
+          "macro_brier": 0.04369,
+          "macro_ece": 0.01349,
+          "macro_f1": 0.663,
+          "macro_sens": 0.6247,
+          "macro_spec": 0.9749,
+          "n_drugs": 16,
+          "n_obs": 288810
+        },
+        "v8_mechanistic_no_res_mech": {
+          "brier_ci95": [
+            0.03847,
+            0.04548
+          ],
+          "macro_auroc": 0.9017,
+          "macro_brier": 0.0419,
+          "macro_ece": 0.00746,
+          "macro_f1": 0.6918,
+          "macro_sens": 0.6449,
+          "macro_spec": 0.9769,
+          "n_drugs": 16,
+          "n_obs": 288810
+        },
+        "v9_sio_do_full": {
+          "brier_ci95": [
+            0.03835,
+            0.04522
+          ],
+          "macro_auroc": 0.901,
+          "macro_brier": 0.0417,
+          "macro_ece": 0.00804,
+          "macro_f1": 0.697,
+          "macro_sens": 0.6513,
+          "macro_spec": 0.9769,
+          "n_drugs": 16,
+          "n_obs": 288810
+        },
+        "v9_sio_do_no_curated": {
+          "brier_ci95": [
+            0.03853,
+            0.04569
+          ],
+          "macro_auroc": 0.9017,
+          "macro_brier": 0.04202,
+          "macro_ece": 0.00939,
+          "macro_f1": 0.6888,
+          "macro_sens": 0.6419,
+          "macro_spec": 0.9771,
+          "n_drugs": 16,
+          "n_obs": 288810
+        },
+        "v9_sio_do_no_rgcn": {
+          "brier_ci95": [
+            0.03846,
+            0.04521
+          ],
+          "macro_auroc": 0.9036,
+          "macro_brier": 0.04177,
+          "macro_ece": 0.00855,
+          "macro_f1": 0.7017,
+          "macro_sens": 0.6562,
+          "macro_spec": 0.9761,
+          "n_drugs": 16,
+          "n_obs": 288810
+        },
+        "v9_sio_do_shuffled": {
+          "brier_ci95": [
+            0.03958,
+            0.04688
+          ],
+          "macro_auroc": 0.9012,
+          "macro_brier": 0.04317,
+          "macro_ece": 0.00984,
+          "macro_f1": 0.6638,
+          "macro_sens": 0.6197,
+          "macro_spec": 0.9763,
+          "n_drugs": 16,
+          "n_obs": 288810
+        },
+        "v9_sio_kg_only_full": {
+          "brier_ci95": [
+            0.03847,
+            0.04523
+          ],
+          "macro_auroc": 0.9039,
+          "macro_brier": 0.04179,
+          "macro_ece": 0.00946,
+          "macro_f1": 0.7004,
+          "macro_sens": 0.6572,
+          "macro_spec": 0.9757,
+          "n_drugs": 16,
+          "n_obs": 288810
+        }
+      },
+      "n_clusters": 24145,
+      "paired_contrasts": {
+        "v9_sio_do_full_minus_WHO_v2_official": {
+          "ci95_high": -0.005443,
+          "ci95_low": -0.008494,
+          "excludes_zero": true,
+          "obs_diff": -0.00694
+        },
+        "v9_sio_do_full_minus_v8_mechanistic_full": {
+          "ci95_high": -3.2e-05,
+          "ci95_low": -0.000735,
+          "excludes_zero": true,
+          "obs_diff": -0.00039
+        },
+        "v9_sio_do_full_minus_v8_mechanistic_no_kg": {
+          "ci95_high": -0.001273,
+          "ci95_low": -0.002809,
+          "excludes_zero": true,
+          "obs_diff": -0.00199
+        },
+        "v9_sio_do_full_minus_v9_sio_do_shuffled": {
+          "ci95_high": -0.000863,
+          "ci95_low": -0.002182,
+          "excludes_zero": true,
+          "obs_diff": -0.00147
+        },
+        "v9_sio_do_full_minus_v9_sio_kg_only_full": {
+          "ci95_high": 0.000326,
+          "ci95_low": -0.000487,
+          "excludes_zero": false,
+          "obs_diff": -9e-05
+        },
+        "v9_sio_do_no_rgcn_minus_v9_sio_kg_only_full": {
+          "ci95_high": 0.00021,
+          "ci95_low": -0.000251,
+          "excludes_zero": false,
+          "obs_diff": -2e-05
+        }
+      }
+    },
+    "epistasis_clonality": {
+      "all_double_mutants": {
+        "lineages": {
+          "lineage1": 5,
+          "lineage3": 1,
+          "lineage4": 46
+        },
+        "n_distinct_components": 25,
+        "n_isolates": 52,
+        "top_component_sizes": [
+          12,
+          10,
+          3,
+          2,
+          2
+        ]
+      },
+      "bdq_labeled_double_mutants": {
+        "lineages": {
+          "lineage1": 2,
+          "lineage4": 30
+        },
+        "n_distinct_components": 18,
+        "n_isolates": 32,
+        "top_component_sizes": [
+          7,
+          6,
+          2,
+          2,
+          2
+        ]
+      },
+      "cfz_labeled_double_mutants": {
+        "lineages": {
+          "lineage1": 2,
+          "lineage3": 1,
+          "lineage4": 30
+        },
+        "n_distinct_components": 17,
+        "n_isolates": 33,
+        "top_component_sizes": [
+          8,
+          7,
+          2,
+          2,
+          2
+        ]
+      },
+      "rv678_intact_bdq_R_isolates": {
+        "lineages": {
+          "lineage1": 45,
+          "lineage2": 227,
+          "lineage3": 9,
+          "lineage4": 136
+        },
+        "n_distinct_components": 119,
+        "n_isolates": 417,
+        "top_component_sizes": [
+          151,
+          25,
+          21,
+          14,
+          12
+        ]
+      }
+    },
+    "leakage": {
+      "fold_sizes": {
+        "0": 7678,
+        "1": 7680,
+        "2": 7684,
+        "3": 7688,
+        "4": 7692
+      },
+      "n_clusters": 24145,
+      "n_items": 38422,
+      "n_leaked_clusters": 0
+    },
+    "who_gap_6_drugs": {
+      "models": {
+        "WHO_v2_official": {
+          "brier_ci95": [
+            0.0346,
+            0.04619
+          ],
+          "macro_auroc": 0.7285,
+          "macro_brier": 0.03953,
+          "macro_ece": 0.03953,
+          "macro_f1": 0.5204,
+          "macro_sens": 0.4779,
+          "macro_spec": 0.9791,
+          "n_drugs": 6,
+          "n_obs": 102673
+        },
+        "v8_mechanistic_full": {
+          "brier_ci95": [
+            0.02782,
+            0.03724
+          ],
+          "macro_auroc": 0.8458,
+          "macro_brier": 0.03189,
+          "macro_ece": 0.00535,
+          "macro_f1": 0.5103,
+          "macro_sens": 0.442,
+          "macro_spec": 0.9834,
+          "n_drugs": 6,
+          "n_obs": 102708
+        },
+        "v8_mechanistic_no_kg": {
+          "brier_ci95": [
+            0.02925,
+            0.03933
+          ],
+          "macro_auroc": 0.8451,
+          "macro_brier": 0.0337,
+          "macro_ece": 0.00862,
+          "macro_f1": 0.4259,
+          "macro_sens": 0.3828,
+          "macro_spec": 0.9826,
+          "n_drugs": 6,
+          "n_obs": 102708
+        },
+        "v8_mechanistic_no_res_mech": {
+          "brier_ci95": [
+            0.02792,
+            0.03763
+          ],
+          "macro_auroc": 0.8501,
+          "macro_brier": 0.03205,
+          "macro_ece": 0.00557,
+          "macro_f1": 0.4923,
+          "macro_sens": 0.4265,
+          "macro_spec": 0.9845,
+          "n_drugs": 6,
+          "n_obs": 102708
+        },
+        "v9_sio_do_full": {
+          "brier_ci95": [
+            0.02763,
+            0.0372
+          ],
+          "macro_auroc": 0.8464,
+          "macro_brier": 0.03169,
+          "macro_ece": 0.00527,
+          "macro_f1": 0.5027,
+          "macro_sens": 0.4385,
+          "macro_spec": 0.9845,
+          "n_drugs": 6,
+          "n_obs": 102708
+        },
+        "v9_sio_do_no_curated": {
+          "brier_ci95": [
+            0.02767,
+            0.03784
+          ],
+          "macro_auroc": 0.8507,
+          "macro_brier": 0.03194,
+          "macro_ece": 0.00613,
+          "macro_f1": 0.4844,
+          "macro_sens": 0.4223,
+          "macro_spec": 0.9844,
+          "n_drugs": 6,
+          "n_obs": 102708
+        },
+        "v9_sio_do_no_rgcn": {
+          "brier_ci95": [
+            0.02767,
+            0.03637
+          ],
+          "macro_auroc": 0.8549,
+          "macro_brier": 0.03142,
+          "macro_ece": 0.00461,
+          "macro_f1": 0.5131,
+          "macro_sens": 0.4459,
+          "macro_spec": 0.9841,
+          "n_drugs": 6,
+          "n_obs": 102708
+        },
+        "v9_sio_do_shuffled": {
+          "brier_ci95": [
+            0.02901,
+            0.03999
+          ],
+          "macro_auroc": 0.8496,
+          "macro_brier": 0.03379,
+          "macro_ece": 0.00766,
+          "macro_f1": 0.4216,
+          "macro_sens": 0.3675,
+          "macro_spec": 0.983,
+          "n_drugs": 6,
+          "n_obs": 102708
+        },
+        "v9_sio_kg_only_full": {
+          "brier_ci95": [
+            0.02761,
+            0.03656
+          ],
+          "macro_auroc": 0.8545,
+          "macro_brier": 0.03149,
+          "macro_ece": 0.00566,
+          "macro_f1": 0.5105,
+          "macro_sens": 0.4461,
+          "macro_spec": 0.984,
+          "n_drugs": 6,
+          "n_obs": 102708
+        }
+      },
+      "n_clusters": 24145,
+      "paired_contrasts": {
+        "v9_sio_do_full_minus_WHO_v2_official": {
+          "ci95_high": -0.006475,
+          "ci95_low": -0.009344,
+          "excludes_zero": true,
+          "obs_diff": -0.00784
+        },
+        "v9_sio_do_full_minus_v8_mechanistic_full": {
+          "ci95_high": 0.000222,
+          "ci95_low": -0.000596,
+          "excludes_zero": false,
+          "obs_diff": -0.0002
+        },
+        "v9_sio_do_full_minus_v8_mechanistic_no_kg": {
+          "ci95_high": -0.000887,
+          "ci95_low": -0.00339,
+          "excludes_zero": true,
+          "obs_diff": -0.00201
+        },
+        "v9_sio_do_full_minus_v9_sio_do_shuffled": {
+          "ci95_high": -0.001038,
+          "ci95_low": -0.003444,
+          "excludes_zero": true,
+          "obs_diff": -0.0021
+        },
+        "v9_sio_do_full_minus_v9_sio_kg_only_full": {
+          "ci95_high": 0.000845,
+          "ci95_low": -0.000351,
+          "excludes_zero": false,
+          "obs_diff": 0.0002
+        },
+        "v9_sio_do_no_rgcn_minus_v9_sio_kg_only_full": {
+          "ci95_high": 0.000245,
+          "ci95_low": -0.00041,
+          "excludes_zero": false,
+          "obs_diff": -7e-05
+        }
+      }
+    }
+  },
+  "total_elapsed_s": 180.2
+}

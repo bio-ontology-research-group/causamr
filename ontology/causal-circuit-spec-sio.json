@@ -1,0 +1,962 @@
+{
+  "aro_classes_inferred_under_sio_bio_entity": 7943,
+  "aro_classes_inferred_under_sio_drug": 720,
+  "aro_classes_inferred_under_sio_process": 34,
+  "asserted_subclass_pairs": 10920,
+  "circuits": {
+    "pa": {
+      "chromosomal_inactivators": {
+        "ampC": {
+          "drugs": [
+            "ceftazidime",
+            "cefepime",
+            "piperacillin/tazobactam",
+            "aztreonam",
+            "ceftolozane/tazobactam",
+            "ceftazidime/avibactam"
+          ],
+          "repressors": [
+            "ampD",
+            "ampDh2",
+            "ampDh3",
+            "dacB"
+          ]
+        }
+      },
+      "complexes": {
+        "PA_MexAB_OprM": {
+          "activators": [],
+          "drugs": [
+            "meropenem",
+            "ceftazidime",
+            "cefepime",
+            "aztreonam",
+            "piperacillin/tazobactam",
+            "ceftazidime/avibactam",
+            "ciprofloxacin",
+            "levofloxacin"
+          ],
+          "repressors": [
+            "mexR",
+            "nalC",
+            "nalD"
+          ],
+          "subunits": [
+            "mexA",
+            "mexB",
+            "oprM"
+          ]
+        },
+        "PA_MexCD_OprJ": {
+          "activators": [],
+          "drugs": [
+            "ciprofloxacin",
+            "levofloxacin",
+            "cefepime"
+          ],
+          "repressors": [
+            "nfxB"
+          ],
+          "subunits": [
+            "mexC",
+            "mexD",
+            "oprJ"
+          ]
+        },
+        "PA_MexEF_OprN": {
+          "activators": [
+            "mexT"
+          ],
+          "drugs": [
+            "ciprofloxacin",
+            "levofloxacin",
+            "imipenem"
+          ],
+          "repressors": [
+            "mexS"
+          ],
+          "subunits": [
+            "mexE",
+            "mexF",
+            "oprN"
+          ]
+        },
+        "PA_MexXY_OprM": {
+          "activators": [
+            "amgS",
+            "parR",
+            "parS"
+          ],
+          "drugs": [
+            "amikacin",
+            "tobramycin",
+            "gentamicin",
+            "cefepime"
+          ],
+          "repressors": [
+            "mexZ"
+          ],
+          "subunits": [
+            "mexX",
+            "mexY",
+            "oprM"
+          ]
+        }
+      },
+      "drugs": {
+        "amikacin": "http://purl.obolibrary.org/obo/ARO_0000013",
+        "aztreonam": "http://purl.obolibrary.org/obo/ARO_3000550",
+        "cefepime": "http://purl.obolibrary.org/obo/ARO_0000059",
+        "ceftazidime": "http://purl.obolibrary.org/obo/ARO_0000060",
+        "ceftazidime/avibactam": "http://purl.obolibrary.org/obo/ARO_3007072",
+        "ceftolozane/tazobactam": "http://purl.obolibrary.org/obo/ARO_3004724",
+        "ciprofloxacin": "http://purl.obolibrary.org/obo/ARO_0000036",
+        "gentamicin": "http://purl.obolibrary.org/obo/ARO_3007382",
+        "imipenem": "http://purl.obolibrary.org/obo/ARO_3000170",
+        "levofloxacin": "http://purl.obolibrary.org/obo/ARO_0000071",
+        "meropenem": "http://purl.obolibrary.org/obo/ARO_0000073",
+        "piperacillin/tazobactam": "http://purl.obolibrary.org/obo/ARO_3004021",
+        "tobramycin": "http://purl.obolibrary.org/obo/ARO_0000052"
+      },
+      "per_drug_roles": {
+        "amikacin": {
+          "acq_inactivator": [
+            "AME_AMK",
+            "RMT_16S"
+          ],
+          "efflux_activator": [
+            "amgS",
+            "parR",
+            "parS"
+          ],
+          "efflux_pump": [
+            "mexX",
+            "mexY",
+            "oprM"
+          ],
+          "efflux_repressor": [
+            "mexZ"
+          ],
+          "target": [
+            "fusA1"
+          ]
+        },
+        "aztreonam": {
+          "acq_inactivator": [
+            "CARBAPENEMASE_SER",
+            "ESBL_PA"
+          ],
+          "chr_inact_repressor": [
+            "ampD",
+            "ampDh2",
+            "ampDh3",
+            "dacB"
+          ],
+          "chr_inactivator": [
+            "ampC"
+          ],
+          "efflux_pump": [
+            "mexA",
+            "mexB",
+            "oprM"
+          ],
+          "efflux_repressor": [
+            "mexR",
+            "nalC",
+            "nalD"
+          ],
+          "target": [
+            "ftsI"
+          ]
+        },
+        "cefepime": {
+          "acq_inactivator": [
+            "CARBAPENEMASE_MBL",
+            "CARBAPENEMASE_SER",
+            "ESBL_PA"
+          ],
+          "chr_inact_repressor": [
+            "ampD",
+            "ampDh2",
+            "ampDh3",
+            "dacB"
+          ],
+          "chr_inactivator": [
+            "ampC"
+          ],
+          "efflux_activator": [
+            "amgS",
+            "parR",
+            "parS"
+          ],
+          "efflux_pump": [
+            "mexA",
+            "mexB",
+            "mexC",
+            "mexD",
+            "mexX",
+            "mexY",
+            "oprJ",
+            "oprM"
+          ],
+          "efflux_repressor": [
+            "mexR",
+            "mexZ",
+            "nalC",
+            "nalD",
+            "nfxB"
+          ],
+          "target": [
+            "ampR",
+            "ftsI"
+          ]
+        },
+        "ceftazidime": {
+          "acq_inactivator": [
+            "CARBAPENEMASE_MBL",
+            "CARBAPENEMASE_SER",
+            "ESBL_PA"
+          ],
+          "chr_inact_repressor": [
+            "ampD",
+            "ampDh2",
+            "ampDh3",
+            "dacB"
+          ],
+          "chr_inactivator": [
+            "ampC"
+          ],
+          "efflux_pump": [
+            "mexA",
+            "mexB",
+            "oprM"
+          ],
+          "efflux_repressor": [
+            "mexR",
+            "nalC",
+            "nalD"
+          ],
+          "target": [
+            "ampR",
+            "ftsI"
+          ]
+        },
+        "ceftazidime/avibactam": {
+          "acq_inactivator": [
+            "CARBAPENEMASE_MBL"
+          ],
+          "chr_inact_repressor": [
+            "ampD",
+            "ampDh2",
+            "ampDh3",
+            "dacB"
+          ],
+          "chr_inactivator": [
+            "ampC"
+          ],
+          "efflux_pump": [
+            "mexA",
+            "mexB",
+            "oprM"
+          ],
+          "efflux_repressor": [
+            "mexR",
+            "nalC",
+            "nalD"
+          ],
+          "target": [
+            "ampC",
+            "ftsI"
+          ]
+        },
+        "ceftolozane/tazobactam": {
+          "acq_inactivator": [
+            "CARBAPENEMASE_MBL"
+          ],
+          "chr_inact_repressor": [
+            "ampD",
+            "ampDh2",
+            "ampDh3",
+            "dacB"
+          ],
+          "chr_inactivator": [
+            "ampC"
+          ],
+          "target": [
+            "ampC",
+            "ftsI"
+          ]
+        },
+        "ciprofloxacin": {
+          "efflux_activator": [
+            "mexT"
+          ],
+          "efflux_pump": [
+            "mexA",
+            "mexB",
+            "mexC",
+            "mexD",
+            "mexE",
+            "mexF",
+            "oprJ",
+            "oprM",
+            "oprN"
+          ],
+          "efflux_repressor": [
+            "mexR",
+            "mexS",
+            "nalC",
+            "nalD",
+            "nfxB"
+          ],
+          "target": [
+            "gyrA",
+            "gyrB",
+            "parC",
+            "parE"
+          ]
+        },
+        "gentamicin": {
+          "acq_inactivator": [
+            "AME_GEN",
+            "RMT_16S"
+          ],
+          "efflux_activator": [
+            "amgS",
+            "parR",
+            "parS"
+          ],
+          "efflux_pump": [
+            "mexX",
+            "mexY",
+            "oprM"
+          ],
+          "efflux_repressor": [
+            "mexZ"
+          ],
+          "target": [
+            "fusA1"
+          ]
+        },
+        "imipenem": {
+          "acq_inactivator": [
+            "CARBAPENEMASE_MBL",
+            "CARBAPENEMASE_SER"
+          ],
+          "efflux_activator": [
+            "mexT"
+          ],
+          "efflux_pump": [
+            "mexE",
+            "mexF",
+            "oprN"
+          ],
+          "efflux_repressor": [
+            "mexS"
+          ],
+          "porin": [
+            "oprD"
+          ],
+          "target": [
+            "ftsI"
+          ]
+        },
+        "levofloxacin": {
+          "efflux_activator": [
+            "mexT"
+          ],
+          "efflux_pump": [
+            "mexA",
+            "mexB",
+            "mexC",
+            "mexD",
+            "mexE",
+            "mexF",
+            "oprJ",
+            "oprM",
+            "oprN"
+          ],
+          "efflux_repressor": [
+            "mexR",
+            "mexS",
+            "nalC",
+            "nalD",
+            "nfxB"
+          ],
+          "target": [
+            "gyrA",
+            "gyrB",
+            "parC",
+            "parE"
+          ]
+        },
+        "meropenem": {
+          "acq_inactivator": [
+            "CARBAPENEMASE_MBL",
+            "CARBAPENEMASE_SER"
+          ],
+          "efflux_pump": [
+            "mexA",
+            "mexB",
+            "oprM"
+          ],
+          "efflux_repressor": [
+            "mexR",
+            "nalC",
+            "nalD"
+          ],
+          "porin": [
+            "oprD"
+          ],
+          "target": [
+            "ftsI"
+          ]
+        },
+        "piperacillin/tazobactam": {
+          "acq_inactivator": [
+            "CARBAPENEMASE_MBL",
+            "CARBAPENEMASE_SER",
+            "ESBL_PA"
+          ],
+          "chr_inact_repressor": [
+            "ampD",
+            "ampDh2",
+            "ampDh3",
+            "dacB"
+          ],
+          "chr_inactivator": [
+            "ampC"
+          ],
+          "efflux_pump": [
+            "mexA",
+            "mexB",
+            "oprM"
+          ],
+          "efflux_repressor": [
+            "mexR",
+            "nalC",
+            "nalD"
+          ],
+          "target": [
+            "ampR",
+            "ftsI"
+          ]
+        },
+        "tobramycin": {
+          "acq_inactivator": [
+            "AME_TOB",
+            "RMT_16S"
+          ],
+          "efflux_activator": [
+            "amgS",
+            "parR",
+            "parS"
+          ],
+          "efflux_pump": [
+            "mexX",
+            "mexY",
+            "oprM"
+          ],
+          "efflux_repressor": [
+            "mexZ"
+          ],
+          "target": [
+            "fusA1"
+          ]
+        }
+      },
+      "taxon": "NCBITaxon:287"
+    },
+    "sa": {
+      "chromosomal_inactivators": {},
+      "complexes": {
+        "SA_MepA": {
+          "activators": [],
+          "drugs": [
+            "ciprofloxacin",
+            "tetracycline"
+          ],
+          "repressors": [
+            "mepR"
+          ],
+          "subunits": [
+            "mepA"
+          ]
+        },
+        "SA_NorA": {
+          "activators": [
+            "arlR",
+            "arlS"
+          ],
+          "drugs": [
+            "ciprofloxacin",
+            "levofloxacin"
+          ],
+          "repressors": [
+            "mgrA"
+          ],
+          "subunits": [
+            "norA"
+          ]
+        }
+      },
+      "drugs": {
+        "benzylpenicillin": "http://purl.obolibrary.org/obo/ARO_3000632",
+        "cefoxitin": "http://purl.obolibrary.org/obo/ARO_0000008",
+        "chloramphenicol": "http://purl.obolibrary.org/obo/ARO_3000385",
+        "ciprofloxacin": "http://purl.obolibrary.org/obo/ARO_0000036",
+        "clindamycin": "http://purl.obolibrary.org/obo/ARO_0000066",
+        "erythromycin": "http://purl.obolibrary.org/obo/ARO_0000006",
+        "fosfomycin": "http://purl.obolibrary.org/obo/ARO_0000025",
+        "fusidic_acid": "http://purl.obolibrary.org/obo/ARO_3000759",
+        "gentamicin": "http://purl.obolibrary.org/obo/ARO_3007382",
+        "levofloxacin": "http://purl.obolibrary.org/obo/ARO_0000071",
+        "linezolid": "http://purl.obolibrary.org/obo/ARO_0000072",
+        "methicillin": "http://purl.obolibrary.org/obo/ARO_0000015",
+        "moxifloxacin": "http://purl.obolibrary.org/obo/ARO_0000074",
+        "mupirocin": "http://purl.obolibrary.org/obo/ARO_3000554",
+        "oxacillin": "http://purl.obolibrary.org/obo/ARO_0000056",
+        "rifampicin": "http://purl.obolibrary.org/obo/ARO_3000169",
+        "tetracycline": "http://purl.obolibrary.org/obo/ARO_0000051",
+        "tobramycin": "http://purl.obolibrary.org/obo/ARO_0000052",
+        "trimethoprim": "http://purl.obolibrary.org/obo/ARO_3000188",
+        "vancomycin": "http://purl.obolibrary.org/obo/ARO_0000028"
+      },
+      "per_drug_roles": {
+        "benzylpenicillin": {
+          "acq_inactivator": [
+            "blaZ"
+          ],
+          "target_bypass": [
+            "mecA",
+            "mecC"
+          ]
+        },
+        "cefoxitin": {
+          "target": [
+            "pbp2",
+            "pbp4"
+          ],
+          "target_bypass": [
+            "mecA",
+            "mecC"
+          ]
+        },
+        "chloramphenicol": {
+          "acq_inactivator": [
+            "cat",
+            "catA"
+          ]
+        },
+        "ciprofloxacin": {
+          "efflux_activator": [
+            "arlR",
+            "arlS"
+          ],
+          "efflux_pump": [
+            "mepA",
+            "norA"
+          ],
+          "efflux_repressor": [
+            "mepR",
+            "mgrA"
+          ],
+          "target": [
+            "gyrA",
+            "gyrB",
+            "parC",
+            "parE"
+          ]
+        },
+        "clindamycin": {
+          "acq_efflux": [
+            "lsa(E)",
+            "vga(A)"
+          ],
+          "acq_inactivator": [
+            "lnu(A)",
+            "lnu(B)"
+          ],
+          "target": [
+            "23S"
+          ],
+          "target_bypass": [
+            "cfr",
+            "erm(A)",
+            "erm(B)",
+            "erm(C)",
+            "erm(T)"
+          ]
+        },
+        "erythromycin": {
+          "acq_efflux": [
+            "msr(A)"
+          ],
+          "acq_inactivator": [
+            "mph(C)"
+          ],
+          "target": [
+            "23S"
+          ],
+          "target_bypass": [
+            "erm(A)",
+            "erm(B)",
+            "erm(C)",
+            "erm(T)"
+          ]
+        },
+        "fosfomycin": {
+          "acq_inactivator": [
+            "fosB"
+          ],
+          "porin": [
+            "glpT",
+            "uhpT"
+          ],
+          "target": [
+            "murA"
+          ]
+        },
+        "fusidic_acid": {
+          "target": [
+            "fusA"
+          ],
+          "target_bypass": [
+            "fusB",
+            "fusC"
+          ]
+        },
+        "gentamicin": {
+          "acq_inactivator": [
+            "aac(6')-Ie/aph(2'')-Ia",
+            "aac(6')-aph(2'')",
+            "aph(2'')-Ia"
+          ]
+        },
+        "levofloxacin": {
+          "efflux_activator": [
+            "arlR",
+            "arlS"
+          ],
+          "efflux_pump": [
+            "norA"
+          ],
+          "efflux_repressor": [
+            "mgrA"
+          ],
+          "target": [
+            "gyrA",
+            "gyrB",
+            "parC",
+            "parE"
+          ]
+        },
+        "linezolid": {
+          "target": [
+            "23S"
+          ],
+          "target_bypass": [
+            "cfr",
+            "optrA"
+          ]
+        },
+        "methicillin": {
+          "target": [
+            "pbp2",
+            "pbp4"
+          ],
+          "target_bypass": [
+            "mecA",
+            "mecC"
+          ]
+        },
+        "moxifloxacin": {
+          "target": [
+            "gyrA",
+            "gyrB",
+            "parC",
+            "parE"
+          ]
+        },
+        "mupirocin": {
+          "target": [
+            "ileS"
+          ],
+          "target_bypass": [
+            "mupA",
+            "mupB"
+          ]
+        },
+        "oxacillin": {
+          "acq_inactivator": [],
+          "target": [
+            "pbp2",
+            "pbp4"
+          ],
+          "target_bypass": [
+            "mecA",
+            "mecC"
+          ]
+        },
+        "rifampicin": {
+          "target": [
+            "rpoB"
+          ]
+        },
+        "tetracycline": {
+          "acq_efflux": [
+            "tet(38)",
+            "tet(K)",
+            "tet(L)"
+          ],
+          "efflux_pump": [
+            "mepA"
+          ],
+          "efflux_repressor": [
+            "mepR"
+          ],
+          "target_bypass": [
+            "tet(M)",
+            "tet(O)"
+          ]
+        },
+        "tobramycin": {
+          "acq_inactivator": [
+            "aac(6')-Ie/aph(2'')-Ia",
+            "aac(6')-aph(2'')",
+            "aadD",
+            "ant(4')-Ia",
+            "aph(2'')-Ia"
+          ]
+        },
+        "trimethoprim": {
+          "target": [
+            "dfrB"
+          ],
+          "target_bypass": [
+            "dfrA",
+            "dfrG",
+            "dfrK"
+          ]
+        },
+        "vancomycin": {
+          "target_bypass": [
+            "vanA"
+          ]
+        }
+      },
+      "taxon": "NCBITaxon:1280"
+    },
+    "tb": {
+      "chromosomal_inactivators": {
+        "Rv2416c": {
+          "drugs": [
+            "KAN"
+          ],
+          "repressors": []
+        }
+      },
+      "complexes": {
+        "TB_MmpSL5": {
+          "activators": [],
+          "drugs": [
+            "BDQ",
+            "CFZ"
+          ],
+          "repressors": [
+            "Rv0678",
+            "Rv1979c"
+          ],
+          "subunits": [
+            "Rv0676c",
+            "Rv0677c"
+          ]
+        }
+      },
+      "drugs": {
+        "AMI": "http://purl.obolibrary.org/obo/ARO_0000013",
+        "BDQ": "http://purl.obolibrary.org/obo/ARO_3004492",
+        "CAP": "http://purl.obolibrary.org/obo/ARO_3003993",
+        "CFZ": "http://purl.obolibrary.org/obo/ARO_3004012",
+        "DLM": "http://purl.obolibrary.org/obo/ARO_3004490",
+        "EMB": "http://purl.obolibrary.org/obo/ARO_3000497",
+        "ETH": "http://purl.obolibrary.org/obo/ARO_3003474",
+        "INH": "http://purl.obolibrary.org/obo/ARO_3000520",
+        "KAN": "http://purl.obolibrary.org/obo/ARO_0000049",
+        "LEV": "http://purl.obolibrary.org/obo/ARO_0000071",
+        "LZD": "http://purl.obolibrary.org/obo/ARO_0000072",
+        "MXF": "http://purl.obolibrary.org/obo/ARO_0000074",
+        "OFX": "http://purl.obolibrary.org/obo/ARO_3000663",
+        "PZA": "http://purl.obolibrary.org/obo/ARO_3003413",
+        "RIF": "http://purl.obolibrary.org/obo/ARO_3000169",
+        "STM": "http://purl.obolibrary.org/obo/ARO_0000040"
+      },
+      "per_drug_roles": {
+        "AMI": {
+          "target": [
+            "EBG00000313325"
+          ]
+        },
+        "BDQ": {
+          "efflux_pump": [
+            "Rv0676c",
+            "Rv0677c"
+          ],
+          "efflux_repressor": [
+            "Rv0678",
+            "Rv1979c"
+          ],
+          "target": [
+            "Rv1305"
+          ]
+        },
+        "CAP": {
+          "sensitivity_activator": [
+            "Rv1694"
+          ],
+          "target": [
+            "EBG00000313325",
+            "EBG00000313339"
+          ]
+        },
+        "CFZ": {
+          "efflux_pump": [
+            "Rv0676c",
+            "Rv0677c"
+          ],
+          "efflux_repressor": [
+            "Rv0678",
+            "Rv1979c"
+          ]
+        },
+        "DLM": {
+          "prodrug_activator": [
+            "Rv0407",
+            "Rv1173",
+            "Rv2983",
+            "Rv3261",
+            "Rv3262",
+            "Rv3547"
+          ]
+        },
+        "EMB": {
+          "target": [
+            "Rv3793",
+            "Rv3794",
+            "Rv3795"
+          ]
+        },
+        "ETH": {
+          "prodrug_activator": [
+            "Rv3854c"
+          ],
+          "target": [
+            "Rv1483",
+            "Rv1484"
+          ]
+        },
+        "INH": {
+          "prodrug_activator": [
+            "Rv1908c"
+          ],
+          "target": [
+            "Rv1483",
+            "Rv1484"
+          ]
+        },
+        "KAN": {
+          "chr_inactivator": [
+            "Rv2416c"
+          ],
+          "target": [
+            "EBG00000313325"
+          ]
+        },
+        "LEV": {
+          "target": [
+            "Rv0005",
+            "Rv0006"
+          ]
+        },
+        "LZD": {
+          "target": [
+            "EBG00000313339",
+            "Rv0701"
+          ]
+        },
+        "MXF": {
+          "target": [
+            "Rv0005",
+            "Rv0006"
+          ]
+        },
+        "OFX": {
+          "target": [
+            "Rv0005",
+            "Rv0006"
+          ]
+        },
+        "PZA": {
+          "prodrug_activator": [
+            "Rv2043c"
+          ],
+          "target": [
+            "Rv1630",
+            "Rv3601c"
+          ]
+        },
+        "RIF": {
+          "target": [
+            "Rv0667"
+          ]
+        },
+        "STM": {
+          "sensitivity_activator": [
+            "Rv3919c"
+          ],
+          "target": [
+            "EBG00000313325",
+            "Rv0682"
+          ]
+        }
+      },
+      "taxon": "NCBITaxon:77643"
+    }
+  },
+  "domain_ontology": "ARO (aro.owl)",
+  "elk_inferred_efflux_pump_subunits": 432,
+  "elk_inferred_efflux_repressors": 13,
+  "inferred_role_counts": {
+    "pa:acq_inactivator": 23,
+    "pa:chr_inact_repressor": 24,
+    "pa:chr_inactivator": 6,
+    "pa:efflux_activator": 15,
+    "pa:efflux_pump": 53,
+    "pa:efflux_repressor": 34,
+    "pa:porin": 2,
+    "pa:target": 24,
+    "sa:acq_efflux": 6,
+    "sa:acq_inactivator": 15,
+    "sa:efflux_activator": 4,
+    "sa:efflux_pump": 4,
+    "sa:efflux_repressor": 4,
+    "sa:porin": 2,
+    "sa:target": 26,
+    "sa:target_bypass": 29,
+    "tb:chr_inactivator": 1,
+    "tb:efflux_pump": 4,
+    "tb:efflux_repressor": 4,
+    "tb:prodrug_activator": 9,
+    "tb:sensitivity_activator": 2,
+    "tb:target": 25
+  },
+  "newly_inferred_subclass_pairs": 1857,
+  "reasoned_subclass_pairs": 12738,
+  "reasoners": {
+    "classification": "ELK (via ROBOT 1.9.7)",
+    "dl_consistency": "HermiT (via ROBOT 1.9.7)"
+  },
+  "schema": "nelly-amr-sio-causal-circuit-spec-v1",
+  "unsatisfiable_classes": 0,
+  "upper_ontology": "SIO (http://semanticscience.org/ontology/sio.owl)"
+}

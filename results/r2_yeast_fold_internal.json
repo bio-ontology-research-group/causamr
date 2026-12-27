@@ -1,0 +1,158 @@
+{
+  "elapsed_s": 2178.0,
+  "r2_2_yeast_true_fold_internal": {
+    "evaluation": {
+      "fixed_all_cluster_drugs": [
+        "YPDFLUCONAZOLE",
+        "YPDNYSTATIN",
+        "YPDCHX05",
+        "YPDCHX1",
+        "YPDANISO20",
+        "YPDANISO50",
+        "YPDBENOMYL200",
+        "YPDBENOMYL500",
+        "YPDHU",
+        "YPD6AU"
+      ],
+      "models": {
+        "baseline_rf_fold_internal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.14615,
+            0.16531
+          ],
+          "macro_auroc": 0.7419,
+          "macro_brier": 0.15562,
+          "macro_ece": 0.03115,
+          "macro_err_rate": 0.21567,
+          "macro_f1": 0.3856,
+          "n_boot": 20000,
+          "n_drugs": 10,
+          "n_obs": 9700,
+          "total_errors": 2092
+        },
+        "fungamr_positive_only_lookup": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.54883,
+            0.57164
+          ],
+          "macro_auroc": 0.4963,
+          "macro_brier": 0.56031,
+          "macro_ece": 0.56031,
+          "macro_err_rate": 0.56031,
+          "macro_f1": 0.2608,
+          "n_boot": 20000,
+          "n_drugs": 10,
+          "n_obs": 9700,
+          "total_errors": 5435
+        },
+        "fungamr_unsigned_lookup": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.57807,
+            0.60172
+          ],
+          "macro_auroc": 0.488,
+          "macro_brier": 0.5899,
+          "macro_ece": 0.5899,
+          "macro_err_rate": 0.5899,
+          "macro_f1": 0.273,
+          "n_boot": 20000,
+          "n_drugs": 10,
+          "n_obs": 9700,
+          "total_errors": 5722
+        },
+        "v8_mechanistic_full_fold_internal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.16775,
+            0.19045
+          ],
+          "macro_auroc": 0.6573,
+          "macro_brier": 0.17895,
+          "macro_ece": 0.07037,
+          "macro_err_rate": 0.24515,
+          "macro_f1": 0.3133,
+          "n_boot": 20000,
+          "n_drugs": 10,
+          "n_obs": 9700,
+          "total_errors": 2378
+        },
+        "v8_mechanistic_no_kg_fold_internal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.15321,
+            0.17302
+          ],
+          "macro_auroc": 0.708,
+          "macro_brier": 0.16308,
+          "macro_ece": 0.03211,
+          "macro_err_rate": 0.2268,
+          "macro_f1": 0.2497,
+          "n_boot": 20000,
+          "n_drugs": 10,
+          "n_obs": 9700,
+          "total_errors": 2200
+        }
+      },
+      "n_clusters": 797,
+      "n_eval_samples": 970,
+      "paired_contrasts": {
+        "baseline_rf_fold_internal_minus_v8_mechanistic_full_fold_internal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.15562,
+          "brier_2": 0.17895,
+          "ci95_high": -0.018274,
+          "ci95_low": -0.028978,
+          "error_diff_1_minus_2": -286,
+          "errors_1": 2092,
+          "errors_2": 2378,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 10,
+          "n_common_obs": 9700,
+          "obs_diff": -0.023326
+        },
+        "baseline_rf_fold_internal_minus_v8_mechanistic_no_kg_fold_internal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.15562,
+          "brier_2": 0.16308,
+          "ci95_high": -0.004594,
+          "ci95_low": -0.010356,
+          "error_diff_1_minus_2": -108,
+          "errors_1": 2092,
+          "errors_2": 2200,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 10,
+          "n_common_obs": 9700,
+          "obs_diff": -0.007452
+        },
+        "v8_mechanistic_full_fold_internal_minus_v8_mechanistic_no_kg_fold_internal": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.17895,
+          "brier_2": 0.16308,
+          "ci95_high": 0.021133,
+          "ci95_low": 0.011266,
+          "error_diff_1_minus_2": 178,
+          "errors_1": 2378,
+          "errors_2": 2200,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 10,
+          "n_common_obs": 9700,
+          "obs_diff": 0.015874
+        }
+      }
+    },
+    "label_diffs_global_vs_fold_internal": 41,
+    "label_total": 9700,
+    "membership_audit": {
+      "n_assigned": 970,
+      "n_clusters": 797,
+      "n_input": 970,
+      "n_scored": 970
+    }
+  }
+}

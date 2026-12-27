@@ -1,0 +1,5285 @@
+{
+  "r3_owl_robot": {
+    "elapsed_s": 0.8,
+    "robot_elk_diagnostic_lines": [
+      "2026-12-27 19:17:14,068 WARN  org.obolibrary.robot.CommandManager - Subcommand Timing: reason took 9.308 seconds"
+    ],
+    "robot_elk_returncode": 0,
+    "robot_report_local_ofn_levels": {
+      "ERROR": 52,
+      "WARN": 779
+    },
+    "robot_validate_profile_el_local_ofn": {
+      "n_violations": 1147,
+      "returncode": 1,
+      "sample": [
+        "OWL 2 EL Profile Report: Ontology and imports closure NOT in profile. The following violations are present:",
+        "Use of undeclared class: <http://semanticscience.org/resource/SIO_010043> [SubClassOf(<https://w3id.org/nelly/amr#Gene_pa_mexT> <http://semanticscience.org/resource/SIO_010043>) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
+        "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_3000159> [SubClassOf(<https://w3id.org/nelly/amr#Complex_tb_TB_MmpSL5> <http://purl.obolibrary.org/obo/ARO_3000159>) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
+        "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_0000052> [EquivalentClasses(<https://w3id.org/nelly/amr#AcqEffluxOf_sa_tobramycin> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#acquired_efflux_of> <http://purl.obolibrary.org/obo/ARO_0000052>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
+        "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_0000074> [SubClassOf(<https://w3id.org/nelly/amr#Gene_sa_parE> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#is_molecular_target_of> <http://purl.obolibrary.org/obo/ARO_0000074>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
+        "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_0000036> [EquivalentClasses(<https://w3id.org/nelly/amr#EffluxRepressorOf_sa_ciprofloxacin> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#represses_efflux_of> <http://purl.obolibrary.org/obo/ARO_0000036>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
+        "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_3004021> [EquivalentClasses(<https://w3id.org/nelly/amr#TargetOf_pa_piperacillin_tazobactam> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#is_molecular_target_of> <http://purl.obolibrary.org/obo/ARO_3004021>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
+        "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_3000708> [SubClassOf(<https://w3id.org/nelly/amr#Gene_pa_gyrB> <http://purl.obolibrary.org/obo/ARO_3000708>) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
+        "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_3007382> [EquivalentClasses(<https://w3id.org/nelly/amr#AcqEffluxOf_sa_gentamicin> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#acquired_efflux_of> <http://purl.obolibrary.org/obo/ARO_3007382>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
+        "Use of undeclared class: <http://semanticscience.org/resource/SIO_010043> [SubClassOf(<https://w3id.org/nelly/amr#Gene_pa_oprJ> <http://semanticscience.org/resource/SIO_010043>) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]"
+      ]
+    },
+    "robot_validate_profile_el_merged_owl": {
+      "n_violations": 299,
+      "returncode": 1,
+      "sample": [
+        "OWL 2 EL Profile Report: Ontology and imports closure NOT in profile. The following violations are present:",
+        "Class expressions not allowed in profile: ObjectUnionOf [EquivalentClasses(<http://semanticscience.org/resource/SIO_000511> ObjectUnionOf(<http://semanticscience.org/resource/SIO_000512> <http://semanticscience.org/resource/SIO_000516> <http://semanticscience.org/resource/SIO_000539>)) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
+        "Class expressions not allowed in profile: ObjectExactCardinality [SubClassOf(<http://semanticscience.org/resource/SIO_000617> ObjectExactCardinality(0 <http://semanticscience.org/resource/SIO_000059> <http://semanticscience.org/resource/SIO_000000>)) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
+        "Class expressions not allowed in profile: ObjectAllValuesFrom [SubClassOf(<http://semanticscience.org/resource/SIO_001433> ObjectAllValuesFrom(<http://semanticscience.org/resource/SIO_000053> <http://semanticscience.org/resource/SIO_001430>)) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
+        "Axiom type not allowed in profile [SymmetricObjectProperty(<http://semanticscience.org/resource/SIO_000001>) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
+        "Class expressions not allowed in profile: ObjectMinCardinality [SubClassOf(<http://semanticscience.org/resource/SIO_000593> ObjectIntersectionOf(ObjectMinCardinality(2 <http://semanticscience.org/resource/SIO_000355> <http://semanticscience.org/resource/SIO_000701>) ObjectMinCardinality(2 <http://semanticscience.org/resource/SIO_000355> <http://semanticscience.org/resource/SIO_000702>))) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
+        "Class expressions not allowed in profile: ObjectMinCardinality [SubClassOf(<http://semanticscience.org/resource/SIO_000593> ObjectIntersectionOf(ObjectMinCardinality(2 <http://semanticscience.org/resource/SIO_000355> <http://semanticscience.org/resource/SIO_000701>) ObjectMinCardinality(2 <http://semanticscience.org/resource/SIO_000355> <http://semanticscience.org/resource/SIO_000702>))) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
+        "Class expressions not allowed in profile: ObjectAllValuesFrom [SubClassOf(<http://semanticscience.org/resource/SIO_001430> ObjectAllValuesFrom(<http://semanticscience.org/resource/SIO_000053> <http://semanticscience.org/resource/SIO_001431>)) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
+        "Axiom type not allowed in profile [IrreflexiveObjectProperty(<http://semanticscience.org/resource/SIO_000093>) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
+        "Axiom type not allowed in profile [SymmetricObjectProperty(<http://semanticscience.org/resource/SIO_000497>) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]"
+      ],
+      "violation_type_counts": {
+        "Axiom type not allowed in profile [AsymmetricObjectProperty(<http": 2,
+        "Axiom type not allowed in profile [FunctionalObjectProperty(<http": 13,
+        "Axiom type not allowed in profile [InverseFunctionalObjectProperty(<http": 8,
+        "Axiom type not allowed in profile [InverseObjectProperties(<http": 84,
+        "Axiom type not allowed in profile [IrreflexiveObjectProperty(<http": 3,
+        "Axiom type not allowed in profile [SymmetricObjectProperty(<http": 35,
+        "Class expressions not allowed in profile": 130,
+        "Last property in chain not in imposed data range for data range": 7,
+        "OWL 2 EL Profile Report": 1,
+        "Use of data range not in profile": 16
+      }
+    },
+    "xml_scans": {
+      "asserted_merged_owl": {
+        "explicit_unsat_classes_count": 0,
+        "selected_xml_construct_counts": {
+          "allValuesFrom": 28,
+          "complementOf": 7,
+          "inverseOf": 84,
+          "maxQualifiedCardinality": 1,
+          "minQualifiedCardinality": 19,
+          "qualifiedCardinality": 33,
+          "unionOf": 42
+        }
+      },
+      "hermit_verified_owl": {
+        "explicit_unsat_classes_count": 0,
+        "selected_xml_construct_counts": {
+          "allValuesFrom": 9,
+          "complementOf": 2,
+          "inverseOf": 39,
+          "minQualifiedCardinality": 10,
+          "unionOf": 17
+        }
+      },
+      "positive_control_detected": 2,
+      "reasoned_elk_owl": {
+        "explicit_unsat_classes_count": 0,
+        "selected_xml_construct_counts": {
+          "allValuesFrom": 28,
+          "complementOf": 7,
+          "inverseOf": 84,
+          "maxQualifiedCardinality": 1,
+          "minQualifiedCardinality": 19,
+          "qualifiedCardinality": 33,
+          "unionOf": 42
+        }
+      }
+    }
+  },
+  "r3_pa_hiv": {
+    "elapsed_s": 77.4,
+    "hiv_endpoint_dictionary": {
+      "3TC": {
+        "comp_metrics": {
+          "auroc": 0.96819,
+          "brier": 0.05686,
+          "ece": 0.04732,
+          "err_rate": 0.07214,
+          "f1": 0.94037,
+          "fn": 85,
+          "fp": 46,
+          "n": 1816,
+          "n_errors": 131,
+          "tn": 652,
+          "tp": 1033
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 1816,
+        "n_r": 1118,
+        "n_s": 698,
+        "prevalence_r": 0.61564,
+        "ref_metrics": {
+          "auroc": 0.98076,
+          "brier": 0.04655,
+          "ece": 0.01149,
+          "err_rate": 0.06333,
+          "f1": 0.94845,
+          "fn": 60,
+          "fp": 55,
+          "n": 1816,
+          "n_errors": 115,
+          "tn": 643,
+          "tp": 1058
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 24,
+          "skipped": 0,
+          "total": 24
+        }
+      },
+      "ABC": {
+        "comp_metrics": {
+          "auroc": 0.94962,
+          "brier": 0.08867,
+          "ece": 0.06026,
+          "err_rate": 0.11124,
+          "f1": 0.88429,
+          "fn": 101,
+          "fp": 89,
+          "n": 1708,
+          "n_errors": 190,
+          "tn": 792,
+          "tp": 726
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 1708,
+        "n_r": 827,
+        "n_s": 881,
+        "prevalence_r": 0.48419,
+        "ref_metrics": {
+          "auroc": 0.95322,
+          "brier": 0.0842,
+          "ece": 0.02307,
+          "err_rate": 0.11593,
+          "f1": 0.88515,
+          "fn": 64,
+          "fp": 134,
+          "n": 1708,
+          "n_errors": 198,
+          "tn": 747,
+          "tp": 763
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 59,
+          "skipped": 0,
+          "total": 59
+        }
+      },
+      "ATV": {
+        "comp_metrics": {
+          "auroc": 0.97422,
+          "brier": 0.06243,
+          "ece": 0.02205,
+          "err_rate": 0.08306,
+          "f1": 0.91846,
+          "fn": 62,
+          "fp": 63,
+          "n": 1505,
+          "n_errors": 125,
+          "tn": 676,
+          "tp": 704
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 1505,
+        "n_r": 766,
+        "n_s": 739,
+        "prevalence_r": 0.50897,
+        "ref_metrics": {
+          "auroc": 0.98251,
+          "brier": 0.04897,
+          "ece": 0.01497,
+          "err_rate": 0.06711,
+          "f1": 0.93546,
+          "fn": 34,
+          "fp": 67,
+          "n": 1505,
+          "n_errors": 101,
+          "tn": 672,
+          "tp": 732
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 61,
+          "skipped": 0,
+          "total": 61
+        }
+      },
+      "AZT": {
+        "comp_metrics": {
+          "auroc": 0.95936,
+          "brier": 0.07509,
+          "ece": 0.03916,
+          "err_rate": 0.11093,
+          "f1": 0.8769,
+          "fn": 86,
+          "fp": 117,
+          "n": 1830,
+          "n_errors": 203,
+          "tn": 904,
+          "tp": 723
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 1830,
+        "n_r": 809,
+        "n_s": 1021,
+        "prevalence_r": 0.44208,
+        "ref_metrics": {
+          "auroc": 0.96528,
+          "brier": 0.06884,
+          "ece": 0.01685,
+          "err_rate": 0.09344,
+          "f1": 0.89864,
+          "fn": 51,
+          "fp": 120,
+          "n": 1830,
+          "n_errors": 171,
+          "tn": 901,
+          "tp": 758
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 54,
+          "skipped": 0,
+          "total": 54
+        }
+      },
+      "BIC": {
+        "comp_metrics": {
+          "auroc": 0.92159,
+          "brier": 0.08146,
+          "ece": 0.07593,
+          "err_rate": 0.10105,
+          "f1": 0.56716,
+          "fn": 17,
+          "fp": 12,
+          "n": 287,
+          "n_errors": 29,
+          "tn": 239,
+          "tp": 19
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 287,
+        "n_r": 36,
+        "n_s": 251,
+        "prevalence_r": 0.12544,
+        "ref_metrics": {
+          "auroc": 0.86039,
+          "brier": 0.10184,
+          "ece": 0.10363,
+          "err_rate": 0.14634,
+          "f1": 0.41667,
+          "fn": 21,
+          "fp": 21,
+          "n": 287,
+          "n_errors": 42,
+          "tn": 230,
+          "tp": 15
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 46,
+          "skipped": 0,
+          "total": 46
+        }
+      },
+      "CAB": {
+        "comp_metrics": {
+          "auroc": 0.09615,
+          "brier": 0.20309,
+          "ece": 0.20201,
+          "err_rate": 0.20312,
+          "f1": 0.88696,
+          "fn": 1,
+          "fp": 12,
+          "n": 64,
+          "n_errors": 13,
+          "tn": 0,
+          "tp": 51
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 64,
+        "n_r": 52,
+        "n_s": 12,
+        "prevalence_r": 0.8125,
+        "ref_metrics": {
+          "auroc": 0.96795,
+          "brier": 0.13908,
+          "ece": 0.15214,
+          "err_rate": 0.14062,
+          "f1": 0.91892,
+          "fn": 1,
+          "fp": 8,
+          "n": 64,
+          "n_errors": 9,
+          "tn": 4,
+          "tp": 51
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 54,
+          "skipped": 0,
+          "total": 54
+        }
+      },
+      "D4T": {
+        "comp_metrics": {
+          "auroc": 0.91496,
+          "brier": 0.07667,
+          "ece": 0.02312,
+          "err_rate": 0.10861,
+          "f1": 0.52632,
+          "fn": 146,
+          "fp": 52,
+          "n": 1823,
+          "n_errors": 198,
+          "tn": 1515,
+          "tp": 110
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 1823,
+        "n_r": 256,
+        "n_s": 1567,
+        "prevalence_r": 0.14043,
+        "ref_metrics": {
+          "auroc": 0.94828,
+          "brier": 0.05753,
+          "ece": 0.01042,
+          "err_rate": 0.08228,
+          "f1": 0.68354,
+          "fn": 94,
+          "fp": 56,
+          "n": 1823,
+          "n_errors": 150,
+          "tn": 1511,
+          "tp": 162
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 67,
+          "skipped": 0,
+          "total": 67
+        }
+      },
+      "DDI": {
+        "comp_metrics": {
+          "auroc": 0.84039,
+          "brier": 0.04888,
+          "ece": 0.01072,
+          "err_rate": 0.0575,
+          "f1": 0.01869,
+          "fn": 103,
+          "fp": 2,
+          "n": 1826,
+          "n_errors": 105,
+          "tn": 1720,
+          "tp": 1
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 1826,
+        "n_r": 104,
+        "n_s": 1722,
+        "prevalence_r": 0.05696,
+        "ref_metrics": {
+          "auroc": 0.90923,
+          "brier": 0.032,
+          "ece": 0.0138,
+          "err_rate": 0.04053,
+          "f1": 0.55952,
+          "fn": 57,
+          "fp": 17,
+          "n": 1826,
+          "n_errors": 74,
+          "tn": 1705,
+          "tp": 47
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 67,
+          "skipped": 0,
+          "total": 67
+        }
+      },
+      "DOR": {
+        "comp_metrics": {
+          "auroc": 0.86736,
+          "brier": 0.14132,
+          "ece": 0.05501,
+          "err_rate": 0.19231,
+          "f1": 0.82759,
+          "fn": 18,
+          "fp": 7,
+          "n": 130,
+          "n_errors": 25,
+          "tn": 45,
+          "tp": 60
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 130,
+        "n_r": 78,
+        "n_s": 52,
+        "prevalence_r": 0.6,
+        "ref_metrics": {
+          "auroc": 0.78353,
+          "brier": 0.22185,
+          "ece": 0.20827,
+          "err_rate": 0.30769,
+          "f1": 0.75,
+          "fn": 18,
+          "fp": 22,
+          "n": 130,
+          "n_errors": 40,
+          "tn": 30,
+          "tp": 60
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 52,
+          "skipped": 0,
+          "total": 52
+        }
+      },
+      "DRV": {
+        "comp_metrics": {
+          "auroc": 0.96899,
+          "brier": 0.06301,
+          "ece": 0.03307,
+          "err_rate": 0.08661,
+          "f1": 0.85223,
+          "fn": 46,
+          "fp": 40,
+          "n": 993,
+          "n_errors": 86,
+          "tn": 659,
+          "tp": 248
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 993,
+        "n_r": 294,
+        "n_s": 699,
+        "prevalence_r": 0.29607,
+        "ref_metrics": {
+          "auroc": 0.98102,
+          "brier": 0.05043,
+          "ece": 0.02995,
+          "err_rate": 0.07049,
+          "f1": 0.88525,
+          "fn": 24,
+          "fp": 46,
+          "n": 993,
+          "n_errors": 70,
+          "tn": 653,
+          "tp": 270
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 28,
+          "skipped": 0,
+          "total": 28
+        }
+      },
+      "DTG": {
+        "comp_metrics": {
+          "auroc": 0.97426,
+          "brier": 0.04787,
+          "ece": 0.03601,
+          "err_rate": 0.08649,
+          "f1": 0.74603,
+          "fn": 15,
+          "fp": 17,
+          "n": 370,
+          "n_errors": 32,
+          "tn": 291,
+          "tp": 47
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 370,
+        "n_r": 62,
+        "n_s": 308,
+        "prevalence_r": 0.16757,
+        "ref_metrics": {
+          "auroc": 0.94703,
+          "brier": 0.06049,
+          "ece": 0.07138,
+          "err_rate": 0.07297,
+          "f1": 0.7874,
+          "fn": 12,
+          "fp": 15,
+          "n": 370,
+          "n_errors": 27,
+          "tn": 293,
+          "tp": 50
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 41,
+          "skipped": 0,
+          "total": 41
+        }
+      },
+      "EFV": {
+        "comp_metrics": {
+          "auroc": 0.98427,
+          "brier": 0.03907,
+          "ece": 0.01748,
+          "err_rate": 0.05166,
+          "f1": 0.94309,
+          "fn": 49,
+          "fp": 63,
+          "n": 2168,
+          "n_errors": 112,
+          "tn": 1128,
+          "tp": 928
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 2168,
+        "n_r": 977,
+        "n_s": 1191,
+        "prevalence_r": 0.45065,
+        "ref_metrics": {
+          "auroc": 0.9831,
+          "brier": 0.04406,
+          "ece": 0.01665,
+          "err_rate": 0.06135,
+          "f1": 0.933,
+          "fn": 51,
+          "fp": 82,
+          "n": 2168,
+          "n_errors": 133,
+          "tn": 1109,
+          "tp": 926
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 55,
+          "skipped": 0,
+          "total": 55
+        }
+      },
+      "ETR": {
+        "comp_metrics": {
+          "auroc": 0.92127,
+          "brier": 0.10084,
+          "ece": 0.07806,
+          "err_rate": 0.15331,
+          "f1": 0.65463,
+          "fn": 116,
+          "fp": 37,
+          "n": 998,
+          "n_errors": 153,
+          "tn": 700,
+          "tp": 145
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 998,
+        "n_r": 261,
+        "n_s": 737,
+        "prevalence_r": 0.26152,
+        "ref_metrics": {
+          "auroc": 0.92057,
+          "brier": 0.09999,
+          "ece": 0.04103,
+          "err_rate": 0.14729,
+          "f1": 0.73797,
+          "fn": 54,
+          "fp": 93,
+          "n": 998,
+          "n_errors": 147,
+          "tn": 644,
+          "tp": 207
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 43,
+          "skipped": 0,
+          "total": 43
+        }
+      },
+      "EVG": {
+        "comp_metrics": {
+          "auroc": 0.96469,
+          "brier": 0.06668,
+          "ece": 0.03441,
+          "err_rate": 0.08886,
+          "f1": 0.9055,
+          "fn": 42,
+          "fp": 25,
+          "n": 754,
+          "n_errors": 67,
+          "tn": 366,
+          "tp": 321
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 754,
+        "n_r": 363,
+        "n_s": 391,
+        "prevalence_r": 0.48143,
+        "ref_metrics": {
+          "auroc": 0.97089,
+          "brier": 0.07101,
+          "ece": 0.05505,
+          "err_rate": 0.11273,
+          "f1": 0.88276,
+          "fn": 43,
+          "fp": 42,
+          "n": 754,
+          "n_errors": 85,
+          "tn": 349,
+          "tp": 320
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 56,
+          "skipped": 0,
+          "total": 56
+        }
+      },
+      "FPV": {
+        "comp_metrics": {
+          "auroc": 0.96745,
+          "brier": 0.07042,
+          "ece": 0.04481,
+          "err_rate": 0.09747,
+          "f1": 0.88208,
+          "fn": 103,
+          "fp": 97,
+          "n": 2052,
+          "n_errors": 200,
+          "tn": 1104,
+          "tp": 748
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 2052,
+        "n_r": 851,
+        "n_s": 1201,
+        "prevalence_r": 0.41472,
+        "ref_metrics": {
+          "auroc": 0.97532,
+          "brier": 0.05913,
+          "ece": 0.01585,
+          "err_rate": 0.07846,
+          "f1": 0.9072,
+          "fn": 64,
+          "fp": 97,
+          "n": 2052,
+          "n_errors": 161,
+          "tn": 1104,
+          "tp": 787
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 61,
+          "skipped": 0,
+          "total": 61
+        }
+      },
+      "IDV": {
+        "comp_metrics": {
+          "auroc": 0.97922,
+          "brier": 0.05365,
+          "ece": 0.03511,
+          "err_rate": 0.07483,
+          "f1": 0.92193,
+          "fn": 84,
+          "fp": 73,
+          "n": 2098,
+          "n_errors": 157,
+          "tn": 1014,
+          "tp": 927
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 2098,
+        "n_r": 1011,
+        "n_s": 1087,
+        "prevalence_r": 0.48189,
+        "ref_metrics": {
+          "auroc": 0.9831,
+          "brier": 0.04783,
+          "ece": 0.01436,
+          "err_rate": 0.06435,
+          "f1": 0.93462,
+          "fn": 46,
+          "fp": 89,
+          "n": 2098,
+          "n_errors": 135,
+          "tn": 998,
+          "tp": 965
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 68,
+          "skipped": 0,
+          "total": 68
+        }
+      },
+      "LPV": {
+        "comp_metrics": {
+          "auroc": 0.98659,
+          "brier": 0.03881,
+          "ece": 0.01825,
+          "err_rate": 0.05036,
+          "f1": 0.95019,
+          "fn": 50,
+          "fp": 41,
+          "n": 1807,
+          "n_errors": 91,
+          "tn": 848,
+          "tp": 868
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 1807,
+        "n_r": 918,
+        "n_s": 889,
+        "prevalence_r": 0.50802,
+        "ref_metrics": {
+          "auroc": 0.98733,
+          "brier": 0.03879,
+          "ece": 0.01592,
+          "err_rate": 0.05257,
+          "f1": 0.94895,
+          "fn": 35,
+          "fp": 60,
+          "n": 1807,
+          "n_errors": 95,
+          "tn": 829,
+          "tp": 883
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 63,
+          "skipped": 0,
+          "total": 63
+        }
+      },
+      "NFV": {
+        "comp_metrics": {
+          "auroc": 0.98105,
+          "brier": 0.04446,
+          "ece": 0.02316,
+          "err_rate": 0.06142,
+          "f1": 0.94428,
+          "fn": 77,
+          "fp": 54,
+          "n": 2133,
+          "n_errors": 131,
+          "tn": 892,
+          "tp": 1110
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 2133,
+        "n_r": 1187,
+        "n_s": 946,
+        "prevalence_r": 0.55649,
+        "ref_metrics": {
+          "auroc": 0.98514,
+          "brier": 0.03662,
+          "ece": 0.0145,
+          "err_rate": 0.04641,
+          "f1": 0.95897,
+          "fn": 30,
+          "fp": 69,
+          "n": 2133,
+          "n_errors": 99,
+          "tn": 877,
+          "tp": 1157
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 76,
+          "skipped": 0,
+          "total": 76
+        }
+      },
+      "NVP": {
+        "comp_metrics": {
+          "auroc": 0.98585,
+          "brier": 0.02789,
+          "ece": 0.0056,
+          "err_rate": 0.03509,
+          "f1": 0.96446,
+          "fn": 51,
+          "fp": 21,
+          "n": 2052,
+          "n_errors": 72,
+          "tn": 1003,
+          "tp": 977
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 2052,
+        "n_r": 1028,
+        "n_s": 1024,
+        "prevalence_r": 0.50097,
+        "ref_metrics": {
+          "auroc": 0.98823,
+          "brier": 0.02741,
+          "ece": 0.01571,
+          "err_rate": 0.03363,
+          "f1": 0.96613,
+          "fn": 44,
+          "fp": 25,
+          "n": 2052,
+          "n_errors": 69,
+          "tn": 999,
+          "tp": 984
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 54,
+          "skipped": 0,
+          "total": 54
+        }
+      },
+      "RAL": {
+        "comp_metrics": {
+          "auroc": 0.97991,
+          "brier": 0.04108,
+          "ece": 0.02019,
+          "err_rate": 0.04914,
+          "f1": 0.93823,
+          "fn": 20,
+          "fp": 17,
+          "n": 753,
+          "n_errors": 37,
+          "tn": 435,
+          "tp": 281
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 753,
+        "n_r": 301,
+        "n_s": 452,
+        "prevalence_r": 0.39973,
+        "ref_metrics": {
+          "auroc": 0.98678,
+          "brier": 0.03626,
+          "ece": 0.01888,
+          "err_rate": 0.04781,
+          "f1": 0.94175,
+          "fn": 10,
+          "fp": 26,
+          "n": 753,
+          "n_errors": 36,
+          "tn": 426,
+          "tp": 291
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 54,
+          "skipped": 0,
+          "total": 54
+        }
+      },
+      "RPV": {
+        "comp_metrics": {
+          "auroc": 0.87057,
+          "brier": 0.13732,
+          "ece": 0.09176,
+          "err_rate": 0.17042,
+          "f1": 0.76444,
+          "fn": 20,
+          "fp": 33,
+          "n": 311,
+          "n_errors": 53,
+          "tn": 172,
+          "tp": 86
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 311,
+        "n_r": 106,
+        "n_s": 205,
+        "prevalence_r": 0.34084,
+        "ref_metrics": {
+          "auroc": 0.91312,
+          "brier": 0.10645,
+          "ece": 0.06157,
+          "err_rate": 0.14469,
+          "f1": 0.79452,
+          "fn": 19,
+          "fp": 26,
+          "n": 311,
+          "n_errors": 45,
+          "tn": 179,
+          "tp": 87
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 53,
+          "skipped": 0,
+          "total": 53
+        }
+      },
+      "SQV": {
+        "comp_metrics": {
+          "auroc": 0.96737,
+          "brier": 0.07066,
+          "ece": 0.02935,
+          "err_rate": 0.09501,
+          "f1": 0.88581,
+          "fn": 101,
+          "fp": 97,
+          "n": 2084,
+          "n_errors": 198,
+          "tn": 1118,
+          "tp": 768
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 2084,
+        "n_r": 869,
+        "n_s": 1215,
+        "prevalence_r": 0.41699,
+        "ref_metrics": {
+          "auroc": 0.98017,
+          "brier": 0.05385,
+          "ece": 0.01233,
+          "err_rate": 0.07246,
+          "f1": 0.91493,
+          "fn": 57,
+          "fp": 94,
+          "n": 2084,
+          "n_errors": 151,
+          "tn": 1121,
+          "tp": 812
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 53,
+          "skipped": 0,
+          "total": 53
+        }
+      },
+      "TDF": {
+        "comp_metrics": {
+          "auroc": 0.87519,
+          "brier": 0.06376,
+          "ece": 0.01163,
+          "err_rate": 0.08328,
+          "f1": 0.2659,
+          "fn": 114,
+          "fp": 13,
+          "n": 1525,
+          "n_errors": 127,
+          "tn": 1375,
+          "tp": 23
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 1525,
+        "n_r": 137,
+        "n_s": 1388,
+        "prevalence_r": 0.08984,
+        "ref_metrics": {
+          "auroc": 0.9145,
+          "brier": 0.05415,
+          "ece": 0.00853,
+          "err_rate": 0.07279,
+          "f1": 0.4532,
+          "fn": 91,
+          "fp": 20,
+          "n": 1525,
+          "n_errors": 111,
+          "tn": 1368,
+          "tp": 46
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 58,
+          "skipped": 0,
+          "total": 58
+        }
+      },
+      "TPV": {
+        "comp_metrics": {
+          "auroc": 0.92863,
+          "brier": 0.08802,
+          "ece": 0.0295,
+          "err_rate": 0.13051,
+          "f1": 0.68379,
+          "fn": 98,
+          "fp": 62,
+          "n": 1226,
+          "n_errors": 160,
+          "tn": 893,
+          "tp": 173
+        },
+        "comp_model": "hivdb_9_8_calibrated",
+        "n_eval": 1226,
+        "n_r": 271,
+        "n_s": 955,
+        "prevalence_r": 0.22104,
+        "ref_metrics": {
+          "auroc": 0.94458,
+          "brier": 0.07745,
+          "ece": 0.01409,
+          "err_rate": 0.1093,
+          "f1": 0.74621,
+          "fn": 74,
+          "fp": 60,
+          "n": 1226,
+          "n_errors": 134,
+          "tn": 895,
+          "tp": 197
+        },
+        "ref_model": "v8_mechanistic_full",
+        "xml_clauses": {
+          "parsed": 30,
+          "skipped": 0,
+          "total": 30
+        }
+      }
+    },
+    "hiv_scored_ids_per_arm": {
+      "n_input": 5567,
+      "n_with_any_label": 5567,
+      "per_model": {
+        "baseline_l2_logistic": {
+          "n_scored_ids": 5567,
+          "n_scored_obs": 32313
+        },
+        "hivdb_9_8_calibrated": {
+          "n_scored_ids": 5567,
+          "n_scored_obs": 32313
+        },
+        "v8_mechanistic_curated_only": {
+          "n_scored_ids": 5567,
+          "n_scored_obs": 32313
+        },
+        "v8_mechanistic_full": {
+          "n_scored_ids": 5567,
+          "n_scored_obs": 32313
+        },
+        "v8_mechanistic_no_curated": {
+          "n_scored_ids": 5567,
+          "n_scored_obs": 32313
+        },
+        "v8_mechanistic_no_drug_moa": {
+          "n_scored_ids": 5567,
+          "n_scored_obs": 32313
+        },
+        "v8_mechanistic_no_kg": {
+          "n_scored_ids": 5567,
+          "n_scored_obs": 32313
+        },
+        "v8_mechanistic_no_res_mech": {
+          "n_scored_ids": 5567,
+          "n_scored_obs": 32313
+        },
+        "v8_mechanistic_no_rgcn": {
+          "n_scored_ids": 5567,
+          "n_scored_obs": 32313
+        },
+        "v8_mechanistic_shuffled": {
+          "n_scored_ids": 5567,
+          "n_scored_obs": 32313
+        }
+      }
+    },
+    "hiv_strict_20k": {
+      "fixed_all_cluster_drugs": [],
+      "models": {
+        "baseline_l2_logistic": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_ci95": [
+            0.0709,
+            0.09654
+          ],
+          "macro_auroc": 0.9004,
+          "macro_brier": 0.08199,
+          "macro_ece": 0.05326,
+          "macro_err_rate": 0.10863,
+          "macro_f1": 0.7779,
+          "n_boot": 20000,
+          "n_drugs": 24,
+          "n_obs": 32313,
+          "total_errors": 2578
+        },
+        "hivdb_9_8_calibrated": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_ci95": [
+            0.0642,
+            0.09154
+          ],
+          "macro_auroc": 0.9095,
+          "macro_brier": 0.0745,
+          "macro_ece": 0.0435,
+          "macro_err_rate": 0.0981,
+          "macro_f1": 0.7812,
+          "n_boot": 20000,
+          "n_drugs": 24,
+          "n_obs": 32313,
+          "total_errors": 2695
+        },
+        "v8_mechanistic_curated_only": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_ci95": [
+            0.06029,
+            0.08629
+          ],
+          "macro_auroc": 0.937,
+          "macro_brier": 0.07135,
+          "macro_ece": 0.03915,
+          "macro_err_rate": 0.09496,
+          "macro_f1": 0.8101,
+          "n_boot": 20000,
+          "n_drugs": 24,
+          "n_obs": 32313,
+          "total_errors": 2421
+        },
+        "v8_mechanistic_full": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_ci95": [
+            0.05874,
+            0.08343
+          ],
+          "macro_auroc": 0.9505,
+          "macro_brier": 0.06937,
+          "macro_ece": 0.04002,
+          "macro_err_rate": 0.09352,
+          "macro_f1": 0.8246,
+          "n_boot": 20000,
+          "n_drugs": 24,
+          "n_obs": 32313,
+          "total_errors": 2398
+        },
+        "v8_mechanistic_no_curated": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_ci95": [
+            0.06247,
+            0.08822
+          ],
+          "macro_auroc": 0.9308,
+          "macro_brier": 0.0735,
+          "macro_ece": 0.03989,
+          "macro_err_rate": 0.09659,
+          "macro_f1": 0.8147,
+          "n_boot": 20000,
+          "n_drugs": 24,
+          "n_obs": 32313,
+          "total_errors": 2560
+        },
+        "v8_mechanistic_no_drug_moa": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_ci95": [
+            0.05881,
+            0.08492
+          ],
+          "macro_auroc": 0.9336,
+          "macro_brier": 0.06963,
+          "macro_ece": 0.03778,
+          "macro_err_rate": 0.09391,
+          "macro_f1": 0.8232,
+          "n_boot": 20000,
+          "n_drugs": 24,
+          "n_obs": 32313,
+          "total_errors": 2364
+        },
+        "v8_mechanistic_no_kg": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_ci95": [
+            0.07703,
+            0.10741
+          ],
+          "macro_auroc": 0.9094,
+          "macro_brier": 0.09107,
+          "macro_ece": 0.05442,
+          "macro_err_rate": 0.12051,
+          "macro_f1": 0.7647,
+          "n_boot": 20000,
+          "n_drugs": 24,
+          "n_obs": 32313,
+          "total_errors": 3029
+        },
+        "v8_mechanistic_no_res_mech": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_ci95": [
+            0.05953,
+            0.08558
+          ],
+          "macro_auroc": 0.93,
+          "macro_brier": 0.07066,
+          "macro_ece": 0.04095,
+          "macro_err_rate": 0.09455,
+          "macro_f1": 0.8191,
+          "n_boot": 20000,
+          "n_drugs": 24,
+          "n_obs": 32313,
+          "total_errors": 2410
+        },
+        "v8_mechanistic_no_rgcn": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_ci95": [
+            0.05833,
+            0.08406
+          ],
+          "macro_auroc": 0.9343,
+          "macro_brier": 0.06958,
+          "macro_ece": 0.03877,
+          "macro_err_rate": 0.09382,
+          "macro_f1": 0.82,
+          "n_boot": 20000,
+          "n_drugs": 24,
+          "n_obs": 32313,
+          "total_errors": 2416
+        },
+        "v8_mechanistic_shuffled": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_ci95": [
+            0.07449,
+            0.10181
+          ],
+          "macro_auroc": 0.9031,
+          "macro_brier": 0.08611,
+          "macro_ece": 0.05302,
+          "macro_err_rate": 0.11566,
+          "macro_f1": 0.7849,
+          "n_boot": 20000,
+          "n_drugs": 24,
+          "n_obs": 32313,
+          "total_errors": 2815
+        }
+      },
+      "n_clusters": 4451,
+      "n_eval_samples": 5567,
+      "paired_contrasts": {
+        "v8_mechanistic_full_minus_baseline_l2_logistic": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_1": 0.06937,
+          "brier_2": 0.08199,
+          "ci95_high": -0.006378,
+          "ci95_low": -0.021102,
+          "error_diff_1_minus_2": -180,
+          "errors_1": 2398,
+          "errors_2": 2578,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 24,
+          "n_common_obs": 32313,
+          "obs_diff": -0.012622
+        },
+        "v8_mechanistic_full_minus_hivdb_9_8_calibrated": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_1": 0.06937,
+          "brier_2": 0.0745,
+          "ci95_high": 0.000572,
+          "ci95_low": -0.015579,
+          "error_diff_1_minus_2": -297,
+          "errors_1": 2398,
+          "errors_2": 2695,
+          "excludes_zero": false,
+          "n_boot": 20000,
+          "n_common_drugs": 24,
+          "n_common_obs": 32313,
+          "obs_diff": -0.005134
+        },
+        "v8_mechanistic_full_minus_v8_mechanistic_no_kg": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_1": 0.06937,
+          "brier_2": 0.09107,
+          "ci95_high": -0.015478,
+          "ci95_low": -0.028976,
+          "error_diff_1_minus_2": -631,
+          "errors_1": 2398,
+          "errors_2": 3029,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 24,
+          "n_common_obs": 32313,
+          "obs_diff": -0.021704
+        },
+        "v8_mechanistic_full_minus_v8_mechanistic_shuffled": {
+          "boot_draws_missing_any_drug": 2,
+          "brier_1": 0.06937,
+          "brier_2": 0.08611,
+          "ci95_high": -0.012931,
+          "ci95_low": -0.021502,
+          "error_diff_1_minus_2": -417,
+          "errors_1": 2398,
+          "errors_2": 2815,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 24,
+          "n_common_obs": 32313,
+          "obs_diff": -0.016745
+        }
+      }
+    },
+    "hivdb_xml_clause_audit": {
+      "parsed_clauses": 1277,
+      "parsed_fraction": 1.0,
+      "per_drug": {
+        "3TC": {
+          "parsed": 24,
+          "skipped": 0,
+          "total": 24
+        },
+        "ABC": {
+          "parsed": 59,
+          "skipped": 0,
+          "total": 59
+        },
+        "ATV": {
+          "parsed": 61,
+          "skipped": 0,
+          "total": 61
+        },
+        "AZT": {
+          "parsed": 54,
+          "skipped": 0,
+          "total": 54
+        },
+        "BIC": {
+          "parsed": 46,
+          "skipped": 0,
+          "total": 46
+        },
+        "CAB": {
+          "parsed": 54,
+          "skipped": 0,
+          "total": 54
+        },
+        "D4T": {
+          "parsed": 67,
+          "skipped": 0,
+          "total": 67
+        },
+        "DDI": {
+          "parsed": 67,
+          "skipped": 0,
+          "total": 67
+        },
+        "DOR": {
+          "parsed": 52,
+          "skipped": 0,
+          "total": 52
+        },
+        "DRV": {
+          "parsed": 28,
+          "skipped": 0,
+          "total": 28
+        },
+        "DTG": {
+          "parsed": 41,
+          "skipped": 0,
+          "total": 41
+        },
+        "EFV": {
+          "parsed": 55,
+          "skipped": 0,
+          "total": 55
+        },
+        "ETR": {
+          "parsed": 43,
+          "skipped": 0,
+          "total": 43
+        },
+        "EVG": {
+          "parsed": 56,
+          "skipped": 0,
+          "total": 56
+        },
+        "FPV": {
+          "parsed": 61,
+          "skipped": 0,
+          "total": 61
+        },
+        "IDV": {
+          "parsed": 68,
+          "skipped": 0,
+          "total": 68
+        },
+        "LPV": {
+          "parsed": 63,
+          "skipped": 0,
+          "total": 63
+        },
+        "NFV": {
+          "parsed": 76,
+          "skipped": 0,
+          "total": 76
+        },
+        "NVP": {
+          "parsed": 54,
+          "skipped": 0,
+          "total": 54
+        },
+        "RAL": {
+          "parsed": 54,
+          "skipped": 0,
+          "total": 54
+        },
+        "RPV": {
+          "parsed": 53,
+          "skipped": 0,
+          "total": 53
+        },
+        "SQV": {
+          "parsed": 53,
+          "skipped": 0,
+          "total": 53
+        },
+        "TDF": {
+          "parsed": 58,
+          "skipped": 0,
+          "total": 58
+        },
+        "TPV": {
+          "parsed": 30,
+          "skipped": 0,
+          "total": 30
+        }
+      },
+      "sample_skipped_clauses": [],
+      "skipped_clauses": 0,
+      "total_clauses": 1277
+    },
+    "pa_endpoint_dictionary": {
+      "amikacin": {
+        "comp_metrics": {
+          "auroc": 0.7256,
+          "brier": 0.25714,
+          "ece": 0.25714,
+          "err_rate": 0.25714,
+          "f1": 0.53776,
+          "fn": 39,
+          "fp": 114,
+          "n": 595,
+          "n_errors": 153,
+          "tn": 353,
+          "tp": 89
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 595,
+        "n_r": 128,
+        "n_s": 467,
+        "prevalence_r": 0.21513,
+        "ref_metrics": {
+          "auroc": 0.90959,
+          "brier": 0.08751,
+          "ece": 0.04507,
+          "err_rate": 0.10924,
+          "f1": 0.7234,
+          "fn": 43,
+          "fp": 22,
+          "n": 595,
+          "n_errors": 65,
+          "tn": 445,
+          "tp": 85
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      },
+      "aztreonam": {
+        "comp_metrics": {
+          "auroc": 0.58333,
+          "brier": 0.41322,
+          "ece": 0.41322,
+          "err_rate": 0.41322,
+          "f1": 0.28571,
+          "fn": 100,
+          "fp": 0,
+          "n": 242,
+          "n_errors": 100,
+          "tn": 122,
+          "tp": 20
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 242,
+        "n_r": 120,
+        "n_s": 122,
+        "prevalence_r": 0.49587,
+        "ref_metrics": {
+          "auroc": 0.7251,
+          "brier": 0.22072,
+          "ece": 0.10702,
+          "err_rate": 0.30992,
+          "f1": 0.72119,
+          "fn": 23,
+          "fp": 52,
+          "n": 242,
+          "n_errors": 75,
+          "tn": 70,
+          "tp": 97
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      },
+      "cefepime": {
+        "comp_metrics": {
+          "auroc": 0.71581,
+          "brier": 0.28514,
+          "ece": 0.28514,
+          "err_rate": 0.28514,
+          "f1": 0.62827,
+          "fn": 65,
+          "fp": 6,
+          "n": 249,
+          "n_errors": 71,
+          "tn": 118,
+          "tp": 60
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 249,
+        "n_r": 125,
+        "n_s": 124,
+        "prevalence_r": 0.50201,
+        "ref_metrics": {
+          "auroc": 0.83594,
+          "brier": 0.17164,
+          "ece": 0.07859,
+          "err_rate": 0.26104,
+          "f1": 0.75836,
+          "fn": 23,
+          "fp": 42,
+          "n": 249,
+          "n_errors": 65,
+          "tn": 82,
+          "tp": 102
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      },
+      "ceftazidime": {
+        "comp_metrics": {
+          "auroc": 0.69218,
+          "brier": 0.31122,
+          "ece": 0.31122,
+          "err_rate": 0.31122,
+          "f1": 0.60518,
+          "fn": 211,
+          "fp": 33,
+          "n": 784,
+          "n_errors": 244,
+          "tn": 353,
+          "tp": 187
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 784,
+        "n_r": 398,
+        "n_s": 386,
+        "prevalence_r": 0.50765,
+        "ref_metrics": {
+          "auroc": 0.8117,
+          "brier": 0.1786,
+          "ece": 0.05507,
+          "err_rate": 0.27679,
+          "f1": 0.73697,
+          "fn": 94,
+          "fp": 123,
+          "n": 784,
+          "n_errors": 217,
+          "tn": 263,
+          "tp": 304
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      },
+      "ceftazidime/avibactam": {
+        "comp_metrics": {
+          "auroc": 0.79207,
+          "brier": 0.20065,
+          "ece": 0.20065,
+          "err_rate": 0.20065,
+          "f1": 0.76336,
+          "fn": 39,
+          "fp": 23,
+          "n": 309,
+          "n_errors": 62,
+          "tn": 147,
+          "tp": 100
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 309,
+        "n_r": 139,
+        "n_s": 170,
+        "prevalence_r": 0.44984,
+        "ref_metrics": {
+          "auroc": 0.86403,
+          "brier": 0.1536,
+          "ece": 0.11846,
+          "err_rate": 0.19741,
+          "f1": 0.75697,
+          "fn": 44,
+          "fp": 17,
+          "n": 309,
+          "n_errors": 61,
+          "tn": 153,
+          "tp": 95
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      },
+      "ceftolozane/tazobactam": {
+        "comp_metrics": {
+          "auroc": 0.83533,
+          "brier": 0.16602,
+          "ece": 0.16602,
+          "err_rate": 0.16602,
+          "f1": 0.82449,
+          "fn": 31,
+          "fp": 12,
+          "n": 259,
+          "n_errors": 43,
+          "tn": 115,
+          "tp": 101
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 259,
+        "n_r": 132,
+        "n_s": 127,
+        "prevalence_r": 0.50965,
+        "ref_metrics": {
+          "auroc": 0.88702,
+          "brier": 0.14248,
+          "ece": 0.09998,
+          "err_rate": 0.17761,
+          "f1": 0.81148,
+          "fn": 33,
+          "fp": 13,
+          "n": 259,
+          "n_errors": 46,
+          "tn": 114,
+          "tp": 99
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      },
+      "ciprofloxacin": {
+        "comp_metrics": {
+          "auroc": 0.8606,
+          "brier": 0.12859,
+          "ece": 0.12859,
+          "err_rate": 0.12859,
+          "f1": 0.89796,
+          "fn": 40,
+          "fp": 45,
+          "n": 661,
+          "n_errors": 85,
+          "tn": 202,
+          "tp": 374
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 661,
+        "n_r": 414,
+        "n_s": 247,
+        "prevalence_r": 0.62632,
+        "ref_metrics": {
+          "auroc": 0.93836,
+          "brier": 0.08823,
+          "ece": 0.04028,
+          "err_rate": 0.11952,
+          "f1": 0.90825,
+          "fn": 23,
+          "fp": 56,
+          "n": 661,
+          "n_errors": 79,
+          "tn": 191,
+          "tp": 391
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      },
+      "gentamicin": {
+        "comp_metrics": {
+          "auroc": 0.8447,
+          "brier": 0.14719,
+          "ece": 0.14719,
+          "err_rate": 0.14719,
+          "f1": 0.82105,
+          "fn": 21,
+          "fp": 13,
+          "n": 231,
+          "n_errors": 34,
+          "tn": 119,
+          "tp": 78
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 231,
+        "n_r": 99,
+        "n_s": 132,
+        "prevalence_r": 0.42857,
+        "ref_metrics": {
+          "auroc": 0.97,
+          "brier": 0.06621,
+          "ece": 0.06063,
+          "err_rate": 0.08658,
+          "f1": 0.89691,
+          "fn": 12,
+          "fp": 8,
+          "n": 231,
+          "n_errors": 20,
+          "tn": 124,
+          "tp": 87
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      },
+      "imipenem": {
+        "comp_metrics": {
+          "auroc": 0.66653,
+          "brier": 0.42857,
+          "ece": 0.42857,
+          "err_rate": 0.42857,
+          "f1": 0.55799,
+          "fn": 134,
+          "fp": 7,
+          "n": 329,
+          "n_errors": 141,
+          "tn": 99,
+          "tp": 89
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 329,
+        "n_r": 223,
+        "n_s": 106,
+        "prevalence_r": 0.67781,
+        "ref_metrics": {
+          "auroc": 0.87444,
+          "brier": 0.14024,
+          "ece": 0.08863,
+          "err_rate": 0.22796,
+          "f1": 0.84076,
+          "fn": 25,
+          "fp": 50,
+          "n": 329,
+          "n_errors": 75,
+          "tn": 56,
+          "tp": 198
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      },
+      "levofloxacin": {
+        "comp_metrics": {
+          "auroc": 0.8914,
+          "brier": 0.11186,
+          "ece": 0.11186,
+          "err_rate": 0.11186,
+          "f1": 0.88889,
+          "fn": 50,
+          "fp": 16,
+          "n": 590,
+          "n_errors": 66,
+          "tn": 260,
+          "tp": 264
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 590,
+        "n_r": 314,
+        "n_s": 276,
+        "prevalence_r": 0.5322,
+        "ref_metrics": {
+          "auroc": 0.95076,
+          "brier": 0.07192,
+          "ece": 0.02155,
+          "err_rate": 0.08305,
+          "f1": 0.92332,
+          "fn": 19,
+          "fp": 30,
+          "n": 590,
+          "n_errors": 49,
+          "tn": 246,
+          "tp": 295
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      },
+      "meropenem": {
+        "comp_metrics": {
+          "auroc": 0.61694,
+          "brier": 0.4256,
+          "ece": 0.4256,
+          "err_rate": 0.4256,
+          "f1": 0.42475,
+          "fn": 390,
+          "fp": 19,
+          "n": 961,
+          "n_errors": 409,
+          "tn": 401,
+          "tp": 151
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 961,
+        "n_r": 541,
+        "n_s": 420,
+        "prevalence_r": 0.56296,
+        "ref_metrics": {
+          "auroc": 0.90479,
+          "brier": 0.11903,
+          "ece": 0.02186,
+          "err_rate": 0.15505,
+          "f1": 0.86589,
+          "fn": 60,
+          "fp": 89,
+          "n": 961,
+          "n_errors": 149,
+          "tn": 331,
+          "tp": 481
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      },
+      "piperacillin/tazobactam": {
+        "comp_metrics": {
+          "auroc": 0.5,
+          "brier": 0.41232,
+          "ece": 0.41232,
+          "err_rate": 0.41232,
+          "f1": 0.0,
+          "fn": 87,
+          "fp": 0,
+          "n": 211,
+          "n_errors": 87,
+          "tn": 124,
+          "tp": 0
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 211,
+        "n_r": 87,
+        "n_s": 124,
+        "prevalence_r": 0.41232,
+        "ref_metrics": {
+          "auroc": 0.86031,
+          "brier": 0.15339,
+          "ece": 0.06517,
+          "err_rate": 0.22749,
+          "f1": 0.73034,
+          "fn": 22,
+          "fp": 26,
+          "n": 211,
+          "n_errors": 48,
+          "tn": 98,
+          "tp": 65
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      },
+      "tobramycin": {
+        "comp_metrics": {
+          "auroc": 0.8773,
+          "brier": 0.10673,
+          "ece": 0.10673,
+          "err_rate": 0.10673,
+          "f1": 0.84634,
+          "fn": 39,
+          "fp": 26,
+          "n": 609,
+          "n_errors": 65,
+          "tn": 365,
+          "tp": 179
+        },
+        "comp_model": "card_rgi_filtered",
+        "n_eval": 609,
+        "n_r": 218,
+        "n_s": 391,
+        "prevalence_r": 0.35796,
+        "ref_metrics": {
+          "auroc": 0.95971,
+          "brier": 0.05868,
+          "ece": 0.04272,
+          "err_rate": 0.0624,
+          "f1": 0.91163,
+          "fn": 22,
+          "fp": 16,
+          "n": 609,
+          "n_errors": 38,
+          "tn": 375,
+          "tp": 196
+        },
+        "ref_model": "v9_sio_do_no_curated"
+      }
+    },
+    "pa_scored_ids_per_arm": {
+      "n_input": 1387,
+      "n_with_any_label": 1387,
+      "per_model": {
+        "amrfinder_4_2_7_raw": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "ardap_rules": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "baseline_l2_logistic": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "baseline_rf": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "card_rgi_filtered": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "card_rgi_raw": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "resfinder_90": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "v8_mechanistic_no_kg": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "v9_do_zeroshot_only": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "v9_sio_do_full": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "v9_sio_do_no_curated": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "v9_sio_do_shuffled": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "v9_sio_kg_only_full": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        },
+        "v9_sio_kg_only_no_curated": {
+          "n_scored_ids": 1387,
+          "n_scored_obs": 6030
+        }
+      }
+    }
+  },
+  "r3_sa": {
+    "elapsed_s": 137.6,
+    "endpoint_dictionary": {
+      "sa_public_12d": {
+        "benzylpenicillin": {
+          "comp_metrics": {
+            "auroc": 0.9671,
+            "brier": 0.02185,
+            "ece": 0.04286,
+            "err_rate": 0.0215,
+            "f1": 0.98743,
+            "fn": 17,
+            "fp": 8,
+            "n": 1163,
+            "n_errors": 25,
+            "tn": 156,
+            "tp": 982
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 1163,
+          "n_r": 999,
+          "n_s": 164,
+          "prevalence_r": 0.85899,
+          "raw_pheno_counts": {
+            "resistant": 1002,
+            "susceptible": 165
+          },
+          "ref_metrics": {
+            "auroc": 0.97684,
+            "brier": 0.0206,
+            "ece": 0.01724,
+            "err_rate": 0.02236,
+            "f1": 0.98696,
+            "fn": 15,
+            "fp": 11,
+            "n": 1163,
+            "n_errors": 26,
+            "tn": 153,
+            "tp": 984
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "cefoxitin": {
+          "comp_metrics": {
+            "auroc": 0.87037,
+            "brier": 0.00938,
+            "ece": 0.04236,
+            "err_rate": 0.00764,
+            "f1": 0.99608,
+            "fn": 0,
+            "fp": 7,
+            "n": 916,
+            "n_errors": 7,
+            "tn": 20,
+            "tp": 889
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 916,
+          "n_r": 889,
+          "n_s": 27,
+          "prevalence_r": 0.97052,
+          "raw_pheno_counts": {
+            "resistant": 916,
+            "susceptible": 34
+          },
+          "ref_metrics": {
+            "auroc": 0.79082,
+            "brier": 0.34202,
+            "ece": 0.56214,
+            "err_rate": 0.75873,
+            "f1": 0.36297,
+            "fn": 691,
+            "fp": 4,
+            "n": 916,
+            "n_errors": 695,
+            "tn": 23,
+            "tp": 198
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "ciprofloxacin": {
+          "comp_metrics": {
+            "auroc": 0.98708,
+            "brier": 0.01245,
+            "ece": 0.03895,
+            "err_rate": 0.01105,
+            "f1": 0.98578,
+            "fn": 16,
+            "fp": 5,
+            "n": 1900,
+            "n_errors": 21,
+            "tn": 1151,
+            "tp": 728
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 1900,
+          "n_r": 744,
+          "n_s": 1156,
+          "prevalence_r": 0.39158,
+          "raw_pheno_counts": {
+            "resistant": 744,
+            "susceptible": 1160
+          },
+          "ref_metrics": {
+            "auroc": 0.98746,
+            "brier": 0.01387,
+            "ece": 0.01385,
+            "err_rate": 0.01211,
+            "f1": 0.98441,
+            "fn": 18,
+            "fp": 5,
+            "n": 1900,
+            "n_errors": 23,
+            "tn": 1151,
+            "tp": 726
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "clindamycin": {
+          "comp_metrics": {
+            "auroc": 0.9772,
+            "brier": 0.02504,
+            "ece": 0.02818,
+            "err_rate": 0.02504,
+            "f1": 0.96465,
+            "fn": 3,
+            "fp": 11,
+            "n": 559,
+            "n_errors": 14,
+            "tn": 354,
+            "tp": 191
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 559,
+          "n_r": 194,
+          "n_s": 365,
+          "prevalence_r": 0.34705,
+          "raw_pheno_counts": {
+            "resistant": 194,
+            "susceptible": 369
+          },
+          "ref_metrics": {
+            "auroc": 0.98023,
+            "brier": 0.02919,
+            "ece": 0.02717,
+            "err_rate": 0.02862,
+            "f1": 0.95939,
+            "fn": 5,
+            "fp": 11,
+            "n": 559,
+            "n_errors": 16,
+            "tn": 354,
+            "tp": 189
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "erythromycin": {
+          "comp_metrics": {
+            "auroc": 0.97595,
+            "brier": 0.02076,
+            "ece": 0.02972,
+            "err_rate": 0.02028,
+            "f1": 0.96997,
+            "fn": 24,
+            "fp": 16,
+            "n": 1972,
+            "n_errors": 40,
+            "tn": 1286,
+            "tp": 646
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 1972,
+          "n_r": 670,
+          "n_s": 1302,
+          "prevalence_r": 0.33976,
+          "raw_pheno_counts": {
+            "resistant": 670,
+            "susceptible": 1306
+          },
+          "ref_metrics": {
+            "auroc": 0.98748,
+            "brier": 0.02884,
+            "ece": 0.04291,
+            "err_rate": 0.02181,
+            "f1": 0.9676,
+            "fn": 28,
+            "fp": 15,
+            "n": 1972,
+            "n_errors": 43,
+            "tn": 1287,
+            "tp": 642
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "fusidic_acid": {
+          "comp_metrics": {
+            "auroc": 0.98261,
+            "brier": 0.0107,
+            "ece": 0.04088,
+            "err_rate": 0.00912,
+            "f1": 0.9742,
+            "fn": 10,
+            "fp": 7,
+            "n": 1865,
+            "n_errors": 17,
+            "tn": 1527,
+            "tp": 321
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 1865,
+          "n_r": 331,
+          "n_s": 1534,
+          "prevalence_r": 0.17748,
+          "raw_pheno_counts": {
+            "resistant": 331,
+            "susceptible": 1538
+          },
+          "ref_metrics": {
+            "auroc": 0.98329,
+            "brier": 0.00983,
+            "ece": 0.01735,
+            "err_rate": 0.00804,
+            "f1": 0.97738,
+            "fn": 7,
+            "fp": 8,
+            "n": 1865,
+            "n_errors": 15,
+            "tn": 1526,
+            "tp": 324
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "gentamicin": {
+          "comp_metrics": {
+            "auroc": 0.98819,
+            "brier": 0.00385,
+            "ece": 0.0485,
+            "err_rate": 0.0015,
+            "f1": 0.98805,
+            "fn": 3,
+            "fp": 0,
+            "n": 1997,
+            "n_errors": 3,
+            "tn": 1870,
+            "tp": 124
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 1997,
+          "n_r": 127,
+          "n_s": 1870,
+          "prevalence_r": 0.0636,
+          "raw_pheno_counts": {
+            "resistant": 127,
+            "susceptible": 1874
+          },
+          "ref_metrics": {
+            "auroc": 0.98734,
+            "brier": 0.00686,
+            "ece": 0.02481,
+            "err_rate": 0.00351,
+            "f1": 0.97233,
+            "fn": 4,
+            "fp": 3,
+            "n": 1997,
+            "n_errors": 7,
+            "tn": 1867,
+            "tp": 123
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "methicillin": {
+          "comp_metrics": {
+            "auroc": 0.99346,
+            "brier": 0.00827,
+            "ece": 0.04359,
+            "err_rate": 0.00641,
+            "f1": 0.99292,
+            "fn": 5,
+            "fp": 4,
+            "n": 1403,
+            "n_errors": 9,
+            "tn": 763,
+            "tp": 631
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 1403,
+          "n_r": 636,
+          "n_s": 767,
+          "prevalence_r": 0.45331,
+          "raw_pheno_counts": {
+            "resistant": 636,
+            "susceptible": 767
+          },
+          "ref_metrics": {
+            "auroc": 0.99423,
+            "brier": 0.00734,
+            "ece": 0.01353,
+            "err_rate": 0.00641,
+            "f1": 0.99292,
+            "fn": 5,
+            "fp": 4,
+            "n": 1403,
+            "n_errors": 9,
+            "tn": 763,
+            "tp": 631
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "oxacillin": {
+          "comp_metrics": {
+            "auroc": 0.89557,
+            "brier": 0.12952,
+            "ece": 0.13831,
+            "err_rate": 0.14113,
+            "f1": 0.76821,
+            "fn": 2,
+            "fp": 33,
+            "n": 248,
+            "n_errors": 35,
+            "tn": 155,
+            "tp": 58
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 248,
+          "n_r": 60,
+          "n_s": 188,
+          "prevalence_r": 0.24194,
+          "raw_pheno_counts": {
+            "resistant": 65,
+            "susceptible": 206
+          },
+          "ref_metrics": {
+            "auroc": 0.92926,
+            "brier": 0.13366,
+            "ece": 0.14556,
+            "err_rate": 0.14113,
+            "f1": 0.76821,
+            "fn": 2,
+            "fp": 33,
+            "n": 248,
+            "n_errors": 35,
+            "tn": 155,
+            "tp": 58
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "rifampicin": {
+          "comp_metrics": {
+            "auroc": 0.6734,
+            "brier": 0.0103,
+            "ece": 0.04286,
+            "err_rate": 0.00867,
+            "f1": 0.48485,
+            "fn": 15,
+            "fp": 2,
+            "n": 1961,
+            "n_errors": 17,
+            "tn": 1936,
+            "tp": 8
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 1961,
+          "n_r": 23,
+          "n_s": 1938,
+          "prevalence_r": 0.01173,
+          "raw_pheno_counts": {
+            "resistant": 23,
+            "susceptible": 1942
+          },
+          "ref_metrics": {
+            "auroc": 0.99892,
+            "brier": 0.0015,
+            "ece": 0.00679,
+            "err_rate": 0.00153,
+            "f1": 0.93878,
+            "fn": 0,
+            "fp": 3,
+            "n": 1961,
+            "n_errors": 3,
+            "tn": 1935,
+            "tp": 23
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "tetracycline": {
+          "comp_metrics": {
+            "auroc": 0.93552,
+            "brier": 0.01798,
+            "ece": 0.03681,
+            "err_rate": 0.01721,
+            "f1": 0.90149,
+            "fn": 21,
+            "fp": 12,
+            "n": 1918,
+            "n_errors": 33,
+            "tn": 1734,
+            "tp": 151
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 1918,
+          "n_r": 172,
+          "n_s": 1746,
+          "prevalence_r": 0.08968,
+          "raw_pheno_counts": {
+            "resistant": 172,
+            "susceptible": 1750
+          },
+          "ref_metrics": {
+            "auroc": 0.97353,
+            "brier": 0.01164,
+            "ece": 0.01533,
+            "err_rate": 0.01147,
+            "f1": 0.93605,
+            "fn": 11,
+            "fp": 11,
+            "n": 1918,
+            "n_errors": 22,
+            "tn": 1735,
+            "tp": 161
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "trimethoprim": {
+          "comp_metrics": {
+            "auroc": 0.71429,
+            "brier": 0.02009,
+            "ece": 0.03046,
+            "err_rate": 0.01954,
+            "f1": 0.6,
+            "fn": 12,
+            "fp": 0,
+            "n": 614,
+            "n_errors": 12,
+            "tn": 593,
+            "tp": 9
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 614,
+          "n_r": 21,
+          "n_s": 593,
+          "prevalence_r": 0.0342,
+          "raw_pheno_counts": {
+            "resistant": 21,
+            "susceptible": 593
+          },
+          "ref_metrics": {
+            "auroc": 0.88938,
+            "brier": 0.01847,
+            "ece": 0.02124,
+            "err_rate": 0.02443,
+            "f1": 0.44444,
+            "fn": 15,
+            "fp": 0,
+            "n": 614,
+            "n_errors": 15,
+            "tn": 593,
+            "tp": 6
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        }
+      },
+      "sa_saudi_12d": {
+        "benzylpenicillin": {
+          "comp_metrics": {
+            "auroc": 0.97727,
+            "brier": 0.04278,
+            "ece": 0.08873,
+            "err_rate": 0.04475,
+            "f1": 0.97674,
+            "fn": 26,
+            "fp": 0,
+            "n": 581,
+            "n_errors": 26,
+            "tn": 9,
+            "tp": 546
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 581,
+          "n_r": 572,
+          "n_s": 9,
+          "prevalence_r": 0.98451,
+          "raw_pheno_counts": {
+            "I": 1,
+            "R": 572,
+            "S": 9
+          },
+          "ref_metrics": {
+            "auroc": 0.99476,
+            "brier": 0.01681,
+            "ece": 0.02739,
+            "err_rate": 0.03787,
+            "f1": 0.98039,
+            "fn": 22,
+            "fp": 0,
+            "n": 581,
+            "n_errors": 22,
+            "tn": 9,
+            "tp": 550
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "cefoxitin": {
+          "comp_metrics": {
+            "auroc": 0.9536,
+            "brier": 0.02415,
+            "ece": 0.03969,
+            "err_rate": 0.02405,
+            "f1": 0.98608,
+            "fn": 8,
+            "fp": 6,
+            "n": 582,
+            "n_errors": 14,
+            "tn": 72,
+            "tp": 496
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 582,
+          "n_r": 504,
+          "n_s": 78,
+          "prevalence_r": 0.86598,
+          "raw_pheno_counts": {
+            "R": 504,
+            "S": 78
+          },
+          "ref_metrics": {
+            "auroc": 0.95953,
+            "brier": 0.30227,
+            "ece": 0.49663,
+            "err_rate": 0.68041,
+            "f1": 0.35505,
+            "fn": 395,
+            "fp": 1,
+            "n": 582,
+            "n_errors": 396,
+            "tn": 77,
+            "tp": 109
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "clindamycin": {
+          "comp_metrics": {
+            "auroc": 0.84966,
+            "brier": 0.12621,
+            "ece": 0.09588,
+            "err_rate": 0.13746,
+            "f1": 0.69697,
+            "fn": 19,
+            "fp": 61,
+            "n": 582,
+            "n_errors": 80,
+            "tn": 410,
+            "tp": 92
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 582,
+          "n_r": 111,
+          "n_s": 471,
+          "prevalence_r": 0.19072,
+          "raw_pheno_counts": {
+            "R": 119,
+            "S": 577
+          },
+          "ref_metrics": {
+            "auroc": 0.87779,
+            "brier": 0.08726,
+            "ece": 0.07115,
+            "err_rate": 0.09622,
+            "f1": 0.76667,
+            "fn": 19,
+            "fp": 37,
+            "n": 582,
+            "n_errors": 56,
+            "tn": 434,
+            "tp": 92
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "cotrimoxazole": {
+          "comp_metrics": {
+            "auroc": 0.91868,
+            "brier": 0.05817,
+            "ece": 0.03711,
+            "err_rate": 0.06186,
+            "f1": 0.86364,
+            "fn": 15,
+            "fp": 21,
+            "n": 582,
+            "n_errors": 36,
+            "tn": 432,
+            "tp": 114
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 582,
+          "n_r": 129,
+          "n_s": 453,
+          "prevalence_r": 0.22165,
+          "raw_pheno_counts": {
+            "R": 129,
+            "S": 453
+          },
+          "ref_metrics": {
+            "auroc": 0.90082,
+            "brier": 0.09174,
+            "ece": 0.06246,
+            "err_rate": 0.1134,
+            "f1": 0.69444,
+            "fn": 54,
+            "fp": 12,
+            "n": 582,
+            "n_errors": 66,
+            "tn": 441,
+            "tp": 75
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "erythromycin": {
+          "comp_metrics": {
+            "auroc": 0.89298,
+            "brier": 0.09266,
+            "ece": 0.05017,
+            "err_rate": 0.10017,
+            "f1": 0.8314,
+            "fn": 20,
+            "fp": 38,
+            "n": 579,
+            "n_errors": 58,
+            "tn": 378,
+            "tp": 143
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 579,
+          "n_r": 163,
+          "n_s": 416,
+          "prevalence_r": 0.28152,
+          "raw_pheno_counts": {
+            "I": 3,
+            "R": 163,
+            "S": 416
+          },
+          "ref_metrics": {
+            "auroc": 0.90193,
+            "brier": 0.09434,
+            "ece": 0.07234,
+            "err_rate": 0.09845,
+            "f1": 0.83478,
+            "fn": 19,
+            "fp": 38,
+            "n": 579,
+            "n_errors": 57,
+            "tn": 378,
+            "tp": 144
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "fusidic_acid": {
+          "comp_metrics": {
+            "auroc": 0.91977,
+            "brier": 0.074,
+            "ece": 0.02945,
+            "err_rate": 0.07945,
+            "f1": 0.93575,
+            "fn": 28,
+            "fp": 18,
+            "n": 579,
+            "n_errors": 46,
+            "tn": 198,
+            "tp": 335
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 579,
+          "n_r": 363,
+          "n_s": 216,
+          "prevalence_r": 0.62694,
+          "raw_pheno_counts": {
+            "R": 363,
+            "S": 216
+          },
+          "ref_metrics": {
+            "auroc": 0.93711,
+            "brier": 0.06615,
+            "ece": 0.04389,
+            "err_rate": 0.06736,
+            "f1": 0.94606,
+            "fn": 21,
+            "fp": 18,
+            "n": 579,
+            "n_errors": 39,
+            "tn": 198,
+            "tp": 342
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "gentamicin": {
+          "comp_metrics": {
+            "auroc": 0.90703,
+            "brier": 0.05353,
+            "ece": 0.03729,
+            "err_rate": 0.0567,
+            "f1": 0.83902,
+            "fn": 15,
+            "fp": 18,
+            "n": 582,
+            "n_errors": 33,
+            "tn": 463,
+            "tp": 86
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 582,
+          "n_r": 101,
+          "n_s": 481,
+          "prevalence_r": 0.17354,
+          "raw_pheno_counts": {
+            "R": 101,
+            "S": 481
+          },
+          "ref_metrics": {
+            "auroc": 0.91481,
+            "brier": 0.05632,
+            "ece": 0.02344,
+            "err_rate": 0.06701,
+            "f1": 0.8134,
+            "fn": 16,
+            "fp": 23,
+            "n": 582,
+            "n_errors": 39,
+            "tn": 458,
+            "tp": 85
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "levofloxacin": {
+          "comp_metrics": {
+            "auroc": 0.90353,
+            "brier": 0.09,
+            "ece": 0.04809,
+            "err_rate": 0.09722,
+            "f1": 0.8607,
+            "fn": 18,
+            "fp": 38,
+            "n": 576,
+            "n_errors": 56,
+            "tn": 347,
+            "tp": 173
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 576,
+          "n_r": 191,
+          "n_s": 385,
+          "prevalence_r": 0.3316,
+          "raw_pheno_counts": {
+            "I": 6,
+            "R": 191,
+            "S": 385
+          },
+          "ref_metrics": {
+            "auroc": 0.92255,
+            "brier": 0.06768,
+            "ece": 0.06731,
+            "err_rate": 0.06771,
+            "f1": 0.8987,
+            "fn": 18,
+            "fp": 21,
+            "n": 576,
+            "n_errors": 39,
+            "tn": 364,
+            "tp": 173
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "moxifloxacin": {
+          "comp_metrics": {
+            "auroc": 0.90044,
+            "brier": 0.09334,
+            "ece": 0.06664,
+            "err_rate": 0.10093,
+            "f1": 0.82911,
+            "fn": 14,
+            "fp": 40,
+            "n": 535,
+            "n_errors": 54,
+            "tn": 350,
+            "tp": 131
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 535,
+          "n_r": 145,
+          "n_s": 390,
+          "prevalence_r": 0.27103,
+          "raw_pheno_counts": {
+            "I": 47,
+            "R": 145,
+            "S": 390
+          },
+          "ref_metrics": {
+            "auroc": 0.91978,
+            "brier": 0.06858,
+            "ece": 0.06619,
+            "err_rate": 0.0729,
+            "f1": 0.87043,
+            "fn": 14,
+            "fp": 25,
+            "n": 535,
+            "n_errors": 39,
+            "tn": 365,
+            "tp": 131
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "oxacillin": {
+          "comp_metrics": {
+            "auroc": 0.93477,
+            "brier": 0.03038,
+            "ece": 0.03623,
+            "err_rate": 0.03098,
+            "f1": 0.98204,
+            "fn": 9,
+            "fp": 9,
+            "n": 581,
+            "n_errors": 18,
+            "tn": 71,
+            "tp": 492
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 581,
+          "n_r": 501,
+          "n_s": 80,
+          "prevalence_r": 0.86231,
+          "raw_pheno_counts": {
+            "I": 1,
+            "R": 501,
+            "S": 80
+          },
+          "ref_metrics": {
+            "auroc": 0.94585,
+            "brier": 0.02942,
+            "ece": 0.0206,
+            "err_rate": 0.03098,
+            "f1": 0.98204,
+            "fn": 9,
+            "fp": 9,
+            "n": 581,
+            "n_errors": 18,
+            "tn": 71,
+            "tp": 492
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "tetracycline": {
+          "comp_metrics": {
+            "auroc": 0.89456,
+            "brier": 0.0458,
+            "ece": 0.01375,
+            "err_rate": 0.04811,
+            "f1": 0.85567,
+            "fn": 20,
+            "fp": 8,
+            "n": 582,
+            "n_errors": 28,
+            "tn": 471,
+            "tp": 83
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 582,
+          "n_r": 103,
+          "n_s": 479,
+          "prevalence_r": 0.17698,
+          "raw_pheno_counts": {
+            "R": 103,
+            "S": 479
+          },
+          "ref_metrics": {
+            "auroc": 0.90587,
+            "brier": 0.04912,
+            "ece": 0.01648,
+            "err_rate": 0.05155,
+            "f1": 0.84536,
+            "fn": 21,
+            "fp": 9,
+            "n": 582,
+            "n_errors": 30,
+            "tn": 470,
+            "tp": 82
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        },
+        "tobramycin": {
+          "comp_metrics": {
+            "auroc": 0.90651,
+            "brier": 0.06291,
+            "ece": 0.03262,
+            "err_rate": 0.06713,
+            "f1": 0.84942,
+            "fn": 18,
+            "fp": 21,
+            "n": 581,
+            "n_errors": 39,
+            "tn": 432,
+            "tp": 110
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 581,
+          "n_r": 128,
+          "n_s": 453,
+          "prevalence_r": 0.22031,
+          "raw_pheno_counts": {
+            "I": 1,
+            "R": 128,
+            "S": 453
+          },
+          "ref_metrics": {
+            "auroc": 0.92496,
+            "brier": 0.06591,
+            "ece": 0.04522,
+            "err_rate": 0.07573,
+            "f1": 0.83333,
+            "fn": 18,
+            "fp": 26,
+            "n": 581,
+            "n_errors": 44,
+            "tn": 427,
+            "tp": 110
+          },
+          "ref_model": "v9_sio_do_full_cal"
+        }
+      },
+      "sa_saudi_lastline_6d": {
+        "linezolid": {
+          "comp_metrics": {
+            "auroc": NaN,
+            "brier": 0.0025,
+            "ece": 0.05,
+            "err_rate": 0.0,
+            "f1": NaN,
+            "fn": 0,
+            "fp": 0,
+            "n": 582,
+            "n_errors": 0,
+            "tn": 582,
+            "tp": 0
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 582,
+          "n_r": 0,
+          "n_s": 582,
+          "prevalence_r": 0.0,
+          "raw_pheno_counts": {
+            "S": 582
+          },
+          "ref_metrics": {
+            "auroc": NaN,
+            "brier": 6e-05,
+            "ece": 0.00797,
+            "err_rate": 0.0,
+            "f1": NaN,
+            "fn": 0,
+            "fp": 0,
+            "n": 582,
+            "n_errors": 0,
+            "tn": 582,
+            "tp": 0
+          },
+          "ref_model": "v9_dual_sio_do_full"
+        },
+        "nitrofurantoin": {
+          "comp_metrics": {
+            "auroc": 0.5,
+            "brier": 0.00407,
+            "ece": 0.04826,
+            "err_rate": 0.00174,
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "n": 575,
+            "n_errors": 1,
+            "tn": 574,
+            "tp": 0
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 575,
+          "n_r": 1,
+          "n_s": 574,
+          "prevalence_r": 0.00174,
+          "raw_pheno_counts": {
+            "I": 7,
+            "R": 1,
+            "S": 574
+          },
+          "ref_metrics": {
+            "auroc": 0.5,
+            "brier": 0.0018,
+            "ece": 0.00826,
+            "err_rate": 0.00174,
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "n": 575,
+            "n_errors": 1,
+            "tn": 574,
+            "tp": 0
+          },
+          "ref_model": "v9_dual_sio_do_full"
+        },
+        "rifampicin": {
+          "comp_metrics": {
+            "auroc": 1.0,
+            "brier": 0.0025,
+            "ece": 0.05,
+            "err_rate": 0.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "n": 582,
+            "n_errors": 0,
+            "tn": 581,
+            "tp": 1
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 582,
+          "n_r": 1,
+          "n_s": 581,
+          "prevalence_r": 0.00172,
+          "raw_pheno_counts": {
+            "R": 1,
+            "S": 581
+          },
+          "ref_metrics": {
+            "auroc": 1.0,
+            "brier": 6e-05,
+            "ece": 0.00536,
+            "err_rate": 0.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "n": 582,
+            "n_errors": 0,
+            "tn": 581,
+            "tp": 1
+          },
+          "ref_model": "v9_dual_sio_do_full"
+        },
+        "teicoplanin": {
+          "comp_metrics": {
+            "auroc": NaN,
+            "brier": 0.9025,
+            "ece": 0.95,
+            "err_rate": 1.0,
+            "f1": 0.0,
+            "fn": 0,
+            "fp": 582,
+            "n": 582,
+            "n_errors": 582,
+            "tn": 0,
+            "tp": 0
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 582,
+          "n_r": 0,
+          "n_s": 582,
+          "prevalence_r": 0.0,
+          "raw_pheno_counts": {
+            "S": 582
+          },
+          "ref_metrics": {
+            "auroc": NaN,
+            "brier": 0.0001,
+            "ece": 0.01,
+            "err_rate": 0.0,
+            "f1": NaN,
+            "fn": 0,
+            "fp": 0,
+            "n": 582,
+            "n_errors": 0,
+            "tn": 582,
+            "tp": 0
+          },
+          "ref_model": "v9_dual_sio_do_full"
+        },
+        "tigecycline": {
+          "comp_metrics": {
+            "auroc": NaN,
+            "brier": 0.0025,
+            "ece": 0.05,
+            "err_rate": 0.0,
+            "f1": NaN,
+            "fn": 0,
+            "fp": 0,
+            "n": 582,
+            "n_errors": 0,
+            "tn": 582,
+            "tp": 0
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 582,
+          "n_r": 0,
+          "n_s": 582,
+          "prevalence_r": 0.0,
+          "raw_pheno_counts": {
+            "S": 582
+          },
+          "ref_metrics": {
+            "auroc": NaN,
+            "brier": 3e-05,
+            "ece": 0.005,
+            "err_rate": 0.0,
+            "f1": NaN,
+            "fn": 0,
+            "fp": 0,
+            "n": 582,
+            "n_errors": 0,
+            "tn": 582,
+            "tp": 0
+          },
+          "ref_model": "v9_dual_sio_do_full"
+        },
+        "vancomycin": {
+          "comp_metrics": {
+            "auroc": NaN,
+            "brier": 0.9025,
+            "ece": 0.95,
+            "err_rate": 1.0,
+            "f1": 0.0,
+            "fn": 0,
+            "fp": 582,
+            "n": 582,
+            "n_errors": 582,
+            "tn": 0,
+            "tp": 0
+          },
+          "comp_model": "card_rgi_6_0_8_filtered",
+          "n_eval": 582,
+          "n_r": 0,
+          "n_s": 582,
+          "prevalence_r": 0.0,
+          "raw_pheno_counts": {
+            "S": 582
+          },
+          "ref_metrics": {
+            "auroc": NaN,
+            "brier": 9e-05,
+            "ece": 0.00958,
+            "err_rate": 0.0,
+            "f1": NaN,
+            "fn": 0,
+            "fp": 0,
+            "n": 582,
+            "n_errors": 0,
+            "tn": 582,
+            "tp": 0
+          },
+          "ref_model": "v9_dual_sio_do_full"
+        }
+      }
+    },
+    "loo_cluster_stability": {
+      "public_11d_do_vs_kg": {
+        "frac_loo_negative": 1.0,
+        "full_obs_diff": -0.000721,
+        "max_loo_diff": -0.000309,
+        "min_loo_diff": -0.000975,
+        "most_influential_cluster": {
+          "cluster": "1280.10000",
+          "loo_diff": -0.000309,
+          "n_samples": 893,
+          "shift_from_full": 0.000412
+        },
+        "n_clusters": 43
+      },
+      "public_12d_do_vs_kg": {
+        "frac_loo_negative": 1.0,
+        "full_obs_diff": -0.009407,
+        "max_loo_diff": -0.007942,
+        "min_loo_diff": -0.009922,
+        "most_influential_cluster": {
+          "cluster": "1280.10000",
+          "loo_diff": -0.007942,
+          "n_samples": 925,
+          "shift_from_full": 0.001465
+        },
+        "n_clusters": 43
+      },
+      "saudi_11d_do_vs_kg": {
+        "frac_loo_negative": 1.0,
+        "full_obs_diff": -0.001767,
+        "max_loo_diff": -0.001206,
+        "min_loo_diff": -0.002312,
+        "most_influential_cluster": {
+          "cluster": "CL11",
+          "loo_diff": -0.001206,
+          "n_samples": 11,
+          "shift_from_full": 0.000562
+        },
+        "n_clusters": 29
+      },
+      "saudi_12d_do_vs_kg": {
+        "frac_loo_negative": 1.0,
+        "full_obs_diff": -0.008308,
+        "max_loo_diff": -0.007317,
+        "min_loo_diff": -0.009448,
+        "most_influential_cluster": {
+          "cluster": "CL0",
+          "loo_diff": -0.009448,
+          "n_samples": 101,
+          "shift_from_full": -0.00114
+        },
+        "n_clusters": 29
+      },
+      "saudi_12d_dual_do_vs_kg": {
+        "frac_loo_negative": 1.0,
+        "full_obs_diff": -0.001536,
+        "max_loo_diff": -0.001015,
+        "min_loo_diff": -0.002026,
+        "most_influential_cluster": {
+          "cluster": "CL11",
+          "loo_diff": -0.001015,
+          "n_samples": 11,
+          "shift_from_full": 0.000521
+        },
+        "n_clusters": 29
+      }
+    },
+    "per_seed_stability": {
+      "seed_diffs_do_minus_kg": {
+        "public_11d_brier": {
+          "do_seed_sd": 0.00032,
+          "kg_seed_sd": 0.00051,
+          "max": -0.00033,
+          "mean": -0.00055,
+          "min": -0.0007,
+          "per_seed": [
+            -0.00033,
+            -0.00063,
+            -0.0007
+          ],
+          "sd": 0.0002
+        },
+        "public_12d_brier": {
+          "do_seed_sd": 0.00102,
+          "kg_seed_sd": 0.00308,
+          "max": -0.00505,
+          "mean": -0.00923,
+          "min": -0.01249,
+          "per_seed": [
+            -0.00505,
+            -0.01249,
+            -0.01014
+          ],
+          "sd": 0.0038
+        },
+        "saudi_11d_brier": {
+          "do_seed_sd": 0.00097,
+          "kg_seed_sd": 0.00129,
+          "max": -0.0017,
+          "mean": -0.00227,
+          "min": -0.00273,
+          "per_seed": [
+            -0.00239,
+            -0.00273,
+            -0.0017
+          ],
+          "sd": 0.00052
+        },
+        "saudi_12d_brier": {
+          "do_seed_sd": 0.00203,
+          "kg_seed_sd": 0.00206,
+          "max": -0.00632,
+          "mean": -0.00867,
+          "min": -0.01041,
+          "per_seed": [
+            -0.00632,
+            -0.01041,
+            -0.00928
+          ],
+          "sd": 0.00211
+        }
+      },
+      "v9_sio_do_full": {
+        "seed_0": {
+          "public_11d_brier": 0.02577,
+          "public_12d_brier": 0.05318,
+          "saudi_11d_brier": 0.0628,
+          "saudi_12d_brier": 0.08431
+        },
+        "seed_1": {
+          "public_11d_brier": 0.02638,
+          "public_12d_brier": 0.05136,
+          "saudi_11d_brier": 0.06472,
+          "saudi_12d_brier": 0.08144
+        },
+        "seed_2": {
+          "public_11d_brier": 0.02626,
+          "public_12d_brier": 0.05308,
+          "saudi_11d_brier": 0.06354,
+          "saudi_12d_brier": 0.08536
+        }
+      },
+      "v9_sio_kg_only_full": {
+        "seed_0": {
+          "public_11d_brier": 0.0261,
+          "public_12d_brier": 0.05823,
+          "saudi_11d_brier": 0.06519,
+          "saudi_12d_brier": 0.09063
+        },
+        "seed_1": {
+          "public_11d_brier": 0.02701,
+          "public_12d_brier": 0.06385,
+          "saudi_11d_brier": 0.06745,
+          "saudi_12d_brier": 0.09185
+        },
+        "seed_2": {
+          "public_11d_brier": 0.02696,
+          "public_12d_brier": 0.06322,
+          "saudi_11d_brier": 0.06524,
+          "saudi_12d_brier": 0.09464
+        }
+      }
+    },
+    "public_hybrid_20k": {
+      "all_11d": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.0251,
+        "brier_2": 0.02464,
+        "ci95_high": 0.001066,
+        "ci95_low": -0.000246,
+        "error_diff_1_minus_2": 2,
+        "errors_1": 209,
+        "errors_2": 207,
+        "excludes_zero": false,
+        "n_boot": 20000,
+        "n_common_drugs": 11,
+        "n_common_obs": 15600,
+        "obs_diff": 0.000459
+      },
+      "all_12d": {
+        "boot_draws_missing_any_drug": 0,
+        "brier_1": 0.02381,
+        "brier_2": 0.02339,
+        "ci95_high": 0.000977,
+        "ci95_low": -0.000226,
+        "error_diff_1_minus_2": 2,
+        "errors_1": 217,
+        "errors_2": 215,
+        "excludes_zero": false,
+        "n_boot": 20000,
+        "n_common_drugs": 12,
+        "n_common_obs": 16516,
+        "obs_diff": 0.00042
+      }
+    },
+    "saudi_668_matched_recon_baseline": {
+      "benzylpenicillin": {
+        "marginal_majority_all_668": 0.9491,
+        "marginal_majority_matched_nonsingleton": 0.9491,
+        "n_all_qc": 668,
+        "n_nonsingleton": 668,
+        "n_profiles": 4,
+        "within_profile_purity": 0.98503
+      },
+      "clindamycin": {
+        "marginal_majority_all_668": 0.78892,
+        "marginal_majority_matched_nonsingleton": 0.79129,
+        "n_all_qc": 668,
+        "n_nonsingleton": 666,
+        "n_profiles": 7,
+        "within_profile_purity": 1.0
+      },
+      "erythromycin": {
+        "marginal_majority_all_668": 0.69311,
+        "marginal_majority_matched_nonsingleton": 0.69624,
+        "n_all_qc": 668,
+        "n_nonsingleton": 665,
+        "n_profiles": 9,
+        "within_profile_purity": 1.0
+      },
+      "gentamicin": {
+        "marginal_majority_all_668": 0.82934,
+        "marginal_majority_matched_nonsingleton": 0.82934,
+        "n_all_qc": 668,
+        "n_nonsingleton": 668,
+        "n_profiles": 2,
+        "within_profile_purity": 0.99251
+      },
+      "levofloxacin": {
+        "marginal_majority_all_668": 0.64521,
+        "marginal_majority_matched_nonsingleton": 0.64521,
+        "n_all_qc": 668,
+        "n_nonsingleton": 668,
+        "n_profiles": 4,
+        "within_profile_purity": 1.0
+      },
+      "oxacillin": {
+        "marginal_majority_all_668": 0.86527,
+        "marginal_majority_matched_nonsingleton": 0.86637,
+        "n_all_qc": 668,
+        "n_nonsingleton": 666,
+        "n_profiles": 4,
+        "within_profile_purity": 1.0
+      },
+      "tetracycline": {
+        "marginal_majority_all_668": 0.84731,
+        "marginal_majority_matched_nonsingleton": 0.84731,
+        "n_all_qc": 668,
+        "n_nonsingleton": 668,
+        "n_profiles": 7,
+        "within_profile_purity": 1.0
+      }
+    },
+    "saudi_pair_completeness": {
+      "file_3294_partners_per_recipient": {
+        "max": 3294,
+        "median": 3294.0,
+        "min": 3294
+      },
+      "n_saudi_eval": 582,
+      "train_1750_partners_per_recipient": {
+        "max": 1750,
+        "median": 1750.0,
+        "min": 1750,
+        "n_recipients_with_all_1750": 582
+      }
+    },
+    "saudi_swap_dispersion": {
+      "v9_sio_do_full": {
+        "do_z(blaZ)": {
+          "circuit_only": {
+            "max": 0.36105,
+            "mean": 0.26062,
+            "median": 0.30434,
+            "min": 0.01969,
+            "pct_positive": 1.0,
+            "q25": 0.23832,
+            "q75": 0.33474,
+            "sd": 0.10864
+          },
+          "full_input": {
+            "mean": 0.55667,
+            "median": 0.56683,
+            "q25": 0.51181,
+            "q75": 0.75522
+          },
+          "n_recipients": 40,
+          "target_drug": "benzylpenicillin"
+        },
+        "do_z(ermC)": {
+          "circuit_only": {
+            "max": 0.3381,
+            "mean": 0.07792,
+            "median": 0.04845,
+            "min": 0.00391,
+            "pct_positive": 1.0,
+            "q25": 0.02443,
+            "q75": 0.08235,
+            "sd": 0.07697
+          },
+          "full_input": {
+            "mean": 0.81538,
+            "median": 0.84261,
+            "q25": 0.789,
+            "q75": 0.86374
+          },
+          "n_recipients": 398,
+          "target_drug": "clindamycin"
+        },
+        "do_z(gyrA_S84L+parC_S80F)": {
+          "circuit_only": {
+            "max": 0.06766,
+            "mean": 0.00882,
+            "median": 0.00832,
+            "min": 0.00122,
+            "pct_positive": 1.0,
+            "q25": 0.00517,
+            "q75": 0.01109,
+            "sd": 0.0058
+          },
+          "full_input": {
+            "mean": 0.96906,
+            "median": 0.9693,
+            "q25": 0.96467,
+            "q75": 0.97242
+          },
+          "n_recipients": 366,
+          "target_drug": "ciprofloxacin"
+        },
+        "do_z(mecA)": {
+          "circuit_only": {
+            "max": 0.32637,
+            "mean": 0.12124,
+            "median": 0.07568,
+            "min": 0.0113,
+            "pct_positive": 1.0,
+            "q25": 0.05519,
+            "q75": 0.19838,
+            "sd": 0.08428
+          },
+          "full_input": {
+            "mean": 0.92121,
+            "median": 0.93845,
+            "q25": 0.88515,
+            "q75": 0.95279
+          },
+          "n_recipients": 80,
+          "target_drug": "oxacillin"
+        },
+        "do_z(msrA)": {
+          "circuit_only": {
+            "max": 0.34687,
+            "mean": 0.10645,
+            "median": 0.09994,
+            "min": 0.00556,
+            "pct_positive": 1.0,
+            "q25": 0.04667,
+            "q75": 0.14369,
+            "sd": 0.07745
+          },
+          "full_input": {
+            "mean": 0.8825,
+            "median": 0.89087,
+            "q25": 0.87058,
+            "q75": 0.90279
+          },
+          "n_recipients": 398,
+          "target_drug": "erythromycin"
+        }
+      },
+      "v9_sio_do_no_curated": {
+        "do_z(blaZ)": {
+          "circuit_only": {
+            "max": 0.61285,
+            "mean": 0.40663,
+            "median": 0.44501,
+            "min": 0.01284,
+            "pct_positive": 1.0,
+            "q25": 0.40313,
+            "q75": 0.5167,
+            "sd": 0.18339
+          },
+          "full_input": {
+            "mean": 0.53985,
+            "median": 0.57563,
+            "q25": 0.4579,
+            "q75": 0.79172
+          },
+          "n_recipients": 40,
+          "target_drug": "benzylpenicillin"
+        },
+        "do_z(ermC)": {
+          "circuit_only": {
+            "max": 0.52154,
+            "mean": 0.22168,
+            "median": 0.19662,
+            "min": 0.03908,
+            "pct_positive": 1.0,
+            "q25": 0.14005,
+            "q75": 0.3268,
+            "sd": 0.1197
+          },
+          "full_input": {
+            "mean": 0.82033,
+            "median": 0.81999,
+            "q25": 0.80572,
+            "q75": 0.83632
+          },
+          "n_recipients": 398,
+          "target_drug": "clindamycin"
+        },
+        "do_z(gyrA_S84L+parC_S80F)": {
+          "circuit_only": {
+            "max": 0.04232,
+            "mean": 0.00565,
+            "median": 0.00439,
+            "min": 0.0007,
+            "pct_positive": 1.0,
+            "q25": 0.00249,
+            "q75": 0.00651,
+            "sd": 0.00515
+          },
+          "full_input": {
+            "mean": 0.99164,
+            "median": 0.99194,
+            "q25": 0.99064,
+            "q75": 0.99373
+          },
+          "n_recipients": 366,
+          "target_drug": "ciprofloxacin"
+        },
+        "do_z(mecA)": {
+          "circuit_only": {
+            "max": 0.55559,
+            "mean": 0.18025,
+            "median": 0.09849,
+            "min": 0.01381,
+            "pct_positive": 1.0,
+            "q25": 0.06047,
+            "q75": 0.24612,
+            "sd": 0.15162
+          },
+          "full_input": {
+            "mean": 0.96167,
+            "median": 0.98391,
+            "q25": 0.96178,
+            "q75": 0.9893
+          },
+          "n_recipients": 80,
+          "target_drug": "oxacillin"
+        },
+        "do_z(msrA)": {
+          "circuit_only": {
+            "max": 0.36097,
+            "mean": 0.14445,
+            "median": 0.1399,
+            "min": 0.01675,
+            "pct_positive": 1.0,
+            "q25": 0.08159,
+            "q75": 0.21787,
+            "sd": 0.07448
+          },
+          "full_input": {
+            "mean": 0.65125,
+            "median": 0.6695,
+            "q25": 0.62816,
+            "q75": 0.69951
+          },
+          "n_recipients": 398,
+          "target_drug": "erythromycin"
+        }
+      }
+    },
+    "scored_ids_per_arm": {
+      "sa_public_11d": {
+        "n_qc_input": 2574,
+        "n_with_any_label": 2505,
+        "per_model": {
+          "amr_gnn_inductive": {
+            "n_scored_ids": 2505,
+            "n_scored_obs": 15600
+          },
+          "amrfinder_4_2_7_raw_rules": {
+            "n_scored_ids": 2505,
+            "n_scored_obs": 15600
+          },
+          "card_rgi_6_0_8_filtered": {
+            "n_scored_ids": 2505,
+            "n_scored_obs": 15600
+          },
+          "fistarol_copynum_gbt": {
+            "n_scored_ids": 2505,
+            "n_scored_obs": 15600
+          },
+          "v8_mechanistic_no_kg_cal": {
+            "n_scored_ids": 2505,
+            "n_scored_obs": 15600
+          },
+          "v8_mechanistic_no_rgcn_cal": {
+            "n_scored_ids": 2505,
+            "n_scored_obs": 15600
+          },
+          "v9_dual_kg_only_full": {
+            "n_scored_ids": 2505,
+            "n_scored_obs": 15600
+          },
+          "v9_dual_sio_do_full": {
+            "n_scored_ids": 2505,
+            "n_scored_obs": 15600
+          },
+          "v9_sio_do_full_cal": {
+            "n_scored_ids": 2505,
+            "n_scored_obs": 15600
+          },
+          "v9_sio_do_no_rgcn_cal": {
+            "n_scored_ids": 2505,
+            "n_scored_obs": 15600
+          },
+          "v9_sio_kg_only_full_cal": {
+            "n_scored_ids": 2505,
+            "n_scored_obs": 15600
+          },
+          "v9_sio_kg_only_no_rgcn_cal": {
+            "n_scored_ids": 2505,
+            "n_scored_obs": 15600
+          }
+        }
+      },
+      "sa_public_12d": {
+        "n_qc_input": 2574,
+        "n_with_any_label": 2559,
+        "per_model": {
+          "amr_gnn_inductive": {
+            "n_scored_ids": 2559,
+            "n_scored_obs": 16516
+          },
+          "amrfinder_4_2_7_raw_rules": {
+            "n_scored_ids": 2559,
+            "n_scored_obs": 16516
+          },
+          "card_rgi_6_0_8_filtered": {
+            "n_scored_ids": 2559,
+            "n_scored_obs": 16516
+          },
+          "fistarol_copynum_gbt": {
+            "n_scored_ids": 2559,
+            "n_scored_obs": 16516
+          },
+          "v8_mechanistic_no_kg_cal": {
+            "n_scored_ids": 2559,
+            "n_scored_obs": 16516
+          },
+          "v8_mechanistic_no_rgcn_cal": {
+            "n_scored_ids": 2559,
+            "n_scored_obs": 16516
+          },
+          "v9_dual_kg_only_full": {
+            "n_scored_ids": 2559,
+            "n_scored_obs": 16516
+          },
+          "v9_dual_sio_do_full": {
+            "n_scored_ids": 2559,
+            "n_scored_obs": 16516
+          },
+          "v9_sio_do_full_cal": {
+            "n_scored_ids": 2559,
+            "n_scored_obs": 16516
+          },
+          "v9_sio_do_no_rgcn_cal": {
+            "n_scored_ids": 2559,
+            "n_scored_obs": 16516
+          },
+          "v9_sio_kg_only_full_cal": {
+            "n_scored_ids": 2559,
+            "n_scored_obs": 16516
+          },
+          "v9_sio_kg_only_no_rgcn_cal": {
+            "n_scored_ids": 2559,
+            "n_scored_obs": 16516
+          }
+        }
+      },
+      "sa_saudi_11d": {
+        "n_qc_input": 582,
+        "n_with_any_label": 582,
+        "per_model": {
+          "amr_gnn_inductive": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "amrfinder_4_2_7_raw_rules": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "card_rgi_6_0_8_filtered": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "catalogue_18drug_clsi_meca": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "fistarol_ext14_presence_gbt": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "resfinder_abricate_90": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "v6_no_kg_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "v8_mechanistic_full_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "v9_dual_kg_only_full": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "v9_dual_sio_do_full": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "v9_sio_do_full_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "v9_sio_do_no_curated_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "v9_sio_do_no_rgcn_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "v9_sio_do_shuffled_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "v9_sio_kg_only_full_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          },
+          "v9_sio_kg_only_no_rgcn_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6340
+          }
+        }
+      },
+      "sa_saudi_12d": {
+        "n_qc_input": 582,
+        "n_with_any_label": 582,
+        "per_model": {
+          "amr_gnn_inductive": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "amrfinder_4_2_7_raw_rules": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "card_rgi_6_0_8_filtered": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "catalogue_18drug_clsi_meca": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "fistarol_ext14_presence_gbt": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "resfinder_abricate_90": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "v6_no_kg_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "v8_mechanistic_full_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "v9_dual_kg_only_full": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "v9_dual_sio_do_full": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "v9_sio_do_full_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "v9_sio_do_no_curated_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "v9_sio_do_no_rgcn_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "v9_sio_do_shuffled_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "v9_sio_kg_only_full_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          },
+          "v9_sio_kg_only_no_rgcn_cal": {
+            "n_scored_ids": 582,
+            "n_scored_obs": 6922
+          }
+        }
+      }
+    }
+  },
+  "r3_tb": {
+    "elapsed_s": 8.6,
+    "endpoint_dictionary_16d": {
+      "AMI": {
+        "comp_metrics": {
+          "auroc": 0.92728,
+          "brier": 0.02342,
+          "ece": 0.00621,
+          "err_rate": 0.02489,
+          "f1": 0.8249,
+          "fn": 324,
+          "fp": 143,
+          "n": 18762,
+          "n_errors": 467,
+          "tn": 17195,
+          "tp": 1100
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 18762,
+        "n_r": 1424,
+        "n_s": 17338,
+        "n_who_abstained": 1317,
+        "n_who_called": 17445,
+        "prevalence_r": 0.0759,
+        "ref_metrics": {
+          "auroc": 0.9279,
+          "brier": 0.02328,
+          "ece": 0.00567,
+          "err_rate": 0.02425,
+          "f1": 0.82875,
+          "fn": 323,
+          "fp": 132,
+          "n": 18762,
+          "n_errors": 455,
+          "tn": 17206,
+          "tp": 1101
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "BDQ": {
+        "comp_metrics": {
+          "auroc": 0.91658,
+          "brier": 0.03638,
+          "ece": 0.00661,
+          "err_rate": 0.04653,
+          "f1": 0.58562,
+          "fn": 460,
+          "fp": 99,
+          "n": 12015,
+          "n_errors": 559,
+          "tn": 11061,
+          "tp": 395
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 12015,
+        "n_r": 855,
+        "n_s": 11160,
+        "n_who_abstained": 372,
+        "n_who_called": 11643,
+        "prevalence_r": 0.07116,
+        "ref_metrics": {
+          "auroc": 0.90902,
+          "brier": 0.03747,
+          "ece": 0.00828,
+          "err_rate": 0.04661,
+          "f1": 0.57704,
+          "fn": 473,
+          "fp": 87,
+          "n": 12015,
+          "n_errors": 560,
+          "tn": 11073,
+          "tp": 382
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "CAP": {
+        "comp_metrics": {
+          "auroc": 0.90083,
+          "brier": 0.03762,
+          "ece": 0.00729,
+          "err_rate": 0.04242,
+          "f1": 0.73877,
+          "fn": 308,
+          "fp": 221,
+          "n": 12472,
+          "n_errors": 529,
+          "tn": 11195,
+          "tp": 748
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 12472,
+        "n_r": 1056,
+        "n_s": 11416,
+        "n_who_abstained": 458,
+        "n_who_called": 12014,
+        "prevalence_r": 0.08467,
+        "ref_metrics": {
+          "auroc": 0.90502,
+          "brier": 0.03688,
+          "ece": 0.00508,
+          "err_rate": 0.04233,
+          "f1": 0.73887,
+          "fn": 309,
+          "fp": 219,
+          "n": 12472,
+          "n_errors": 528,
+          "tn": 11197,
+          "tp": 747
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "CFZ": {
+        "comp_metrics": {
+          "auroc": 0.77237,
+          "brier": 0.02605,
+          "ece": 0.00338,
+          "err_rate": 0.02942,
+          "f1": 0.14035,
+          "fn": 362,
+          "fp": 30,
+          "n": 13323,
+          "n_errors": 392,
+          "tn": 12899,
+          "tp": 32
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 13323,
+        "n_r": 394,
+        "n_s": 12929,
+        "n_who_abstained": 437,
+        "n_who_called": 12886,
+        "prevalence_r": 0.02957,
+        "ref_metrics": {
+          "auroc": 0.75914,
+          "brier": 0.02647,
+          "ece": 0.00407,
+          "err_rate": 0.02942,
+          "f1": 0.03922,
+          "fn": 386,
+          "fp": 6,
+          "n": 13323,
+          "n_errors": 392,
+          "tn": 12923,
+          "tp": 8
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "DLM": {
+        "comp_metrics": {
+          "auroc": 0.69122,
+          "brier": 0.01104,
+          "ece": 0.00238,
+          "err_rate": 0.01176,
+          "f1": 0.27545,
+          "fn": 107,
+          "fp": 14,
+          "n": 10290,
+          "n_errors": 121,
+          "tn": 10146,
+          "tp": 23
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 10290,
+        "n_r": 130,
+        "n_s": 10160,
+        "n_who_abstained": 2388,
+        "n_who_called": 7902,
+        "prevalence_r": 0.01263,
+        "ref_metrics": {
+          "auroc": 0.68608,
+          "brier": 0.01059,
+          "ece": 0.00168,
+          "err_rate": 0.01059,
+          "f1": 0.33939,
+          "fn": 102,
+          "fp": 7,
+          "n": 10290,
+          "n_errors": 109,
+          "tn": 10153,
+          "tp": 28
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "EMB": {
+        "comp_metrics": {
+          "auroc": 0.95685,
+          "brier": 0.0527,
+          "ece": 0.00576,
+          "err_rate": 0.07399,
+          "f1": 0.77136,
+          "fn": 846,
+          "fp": 1472,
+          "n": 31330,
+          "n_errors": 2318,
+          "tn": 25102,
+          "tp": 3910
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 31330,
+        "n_r": 4756,
+        "n_s": 26574,
+        "n_who_abstained": 1713,
+        "n_who_called": 29617,
+        "prevalence_r": 0.1518,
+        "ref_metrics": {
+          "auroc": 0.95628,
+          "brier": 0.05274,
+          "ece": 0.00307,
+          "err_rate": 0.07415,
+          "f1": 0.77052,
+          "fn": 856,
+          "fp": 1467,
+          "n": 31330,
+          "n_errors": 2323,
+          "tn": 25107,
+          "tp": 3900
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "ETH": {
+        "comp_metrics": {
+          "auroc": 0.87152,
+          "brier": 0.09794,
+          "ece": 0.02972,
+          "err_rate": 0.12921,
+          "f1": 0.60289,
+          "fn": 1280,
+          "fp": 588,
+          "n": 14457,
+          "n_errors": 1868,
+          "tn": 11171,
+          "tp": 1418
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 14457,
+        "n_r": 2698,
+        "n_s": 11759,
+        "n_who_abstained": 2007,
+        "n_who_called": 12450,
+        "prevalence_r": 0.18662,
+        "ref_metrics": {
+          "auroc": 0.87191,
+          "brier": 0.097,
+          "ece": 0.02757,
+          "err_rate": 0.12914,
+          "f1": 0.59439,
+          "fn": 1330,
+          "fp": 537,
+          "n": 14457,
+          "n_errors": 1867,
+          "tn": 11222,
+          "tp": 1368
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "INH": {
+        "comp_metrics": {
+          "auroc": 0.96128,
+          "brier": 0.04468,
+          "ece": 0.01548,
+          "err_rate": 0.05164,
+          "f1": 0.92867,
+          "fn": 1336,
+          "fp": 438,
+          "n": 34356,
+          "n_errors": 1774,
+          "tn": 21034,
+          "tp": 11548
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 34356,
+        "n_r": 12884,
+        "n_s": 21472,
+        "n_who_abstained": 1256,
+        "n_who_called": 33100,
+        "prevalence_r": 0.37501,
+        "ref_metrics": {
+          "auroc": 0.96053,
+          "brier": 0.04503,
+          "ece": 0.01167,
+          "err_rate": 0.0526,
+          "f1": 0.92702,
+          "fn": 1407,
+          "fp": 400,
+          "n": 34356,
+          "n_errors": 1807,
+          "tn": 21072,
+          "tp": 11477
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "KAN": {
+        "comp_metrics": {
+          "auroc": 0.91574,
+          "brier": 0.03876,
+          "ece": 0.00593,
+          "err_rate": 0.04501,
+          "f1": 0.71902,
+          "fn": 671,
+          "fp": 152,
+          "n": 18283,
+          "n_errors": 823,
+          "tn": 16407,
+          "tp": 1053
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 18283,
+        "n_r": 1724,
+        "n_s": 16559,
+        "n_who_abstained": 1124,
+        "n_who_called": 17159,
+        "prevalence_r": 0.0943,
+        "ref_metrics": {
+          "auroc": 0.91493,
+          "brier": 0.03885,
+          "ece": 0.00407,
+          "err_rate": 0.04512,
+          "f1": 0.71284,
+          "fn": 700,
+          "fp": 125,
+          "n": 18283,
+          "n_errors": 825,
+          "tn": 16434,
+          "tp": 1024
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "LEV": {
+        "comp_metrics": {
+          "auroc": 0.93955,
+          "brier": 0.04714,
+          "ece": 0.0107,
+          "err_rate": 0.0532,
+          "f1": 0.85422,
+          "fn": 338,
+          "fp": 261,
+          "n": 11259,
+          "n_errors": 599,
+          "tn": 8905,
+          "tp": 1755
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 11259,
+        "n_r": 2093,
+        "n_s": 9166,
+        "n_who_abstained": 766,
+        "n_who_called": 10493,
+        "prevalence_r": 0.1859,
+        "ref_metrics": {
+          "auroc": 0.94006,
+          "brier": 0.04685,
+          "ece": 0.00895,
+          "err_rate": 0.05178,
+          "f1": 0.85735,
+          "fn": 341,
+          "fp": 242,
+          "n": 11259,
+          "n_errors": 583,
+          "tn": 8924,
+          "tp": 1752
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "LZD": {
+        "comp_metrics": {
+          "auroc": 0.84648,
+          "brier": 0.01162,
+          "ece": 0.00241,
+          "err_rate": 0.01265,
+          "f1": 0.51707,
+          "fn": 153,
+          "fp": 45,
+          "n": 15653,
+          "n_errors": 198,
+          "tn": 15349,
+          "tp": 106
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 15653,
+        "n_r": 259,
+        "n_s": 15394,
+        "n_who_abstained": 1171,
+        "n_who_called": 14482,
+        "prevalence_r": 0.01655,
+        "ref_metrics": {
+          "auroc": 0.82459,
+          "brier": 0.01152,
+          "ece": 0.00197,
+          "err_rate": 0.01233,
+          "f1": 0.51629,
+          "fn": 156,
+          "fp": 37,
+          "n": 15653,
+          "n_errors": 193,
+          "tn": 15357,
+          "tp": 103
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "MXF": {
+        "comp_metrics": {
+          "auroc": 0.93829,
+          "brier": 0.05541,
+          "ece": 0.00874,
+          "err_rate": 0.07413,
+          "f1": 0.77708,
+          "fn": 452,
+          "fp": 797,
+          "n": 16849,
+          "n_errors": 1249,
+          "tn": 13423,
+          "tp": 2177
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 16849,
+        "n_r": 2629,
+        "n_s": 14220,
+        "n_who_abstained": 1218,
+        "n_who_called": 15631,
+        "prevalence_r": 0.15603,
+        "ref_metrics": {
+          "auroc": 0.93782,
+          "brier": 0.05542,
+          "ece": 0.00816,
+          "err_rate": 0.07342,
+          "f1": 0.78032,
+          "fn": 432,
+          "fp": 805,
+          "n": 16849,
+          "n_errors": 1237,
+          "tn": 13415,
+          "tp": 2197
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "OFX": {
+        "comp_metrics": {
+          "auroc": 0.94,
+          "brier": 0.04555,
+          "ece": 0.01186,
+          "err_rate": 0.05034,
+          "f1": 0.87741,
+          "fn": 375,
+          "fp": 209,
+          "n": 11602,
+          "n_errors": 584,
+          "tn": 8928,
+          "tp": 2090
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 11602,
+        "n_r": 2465,
+        "n_s": 9137,
+        "n_who_abstained": 11602,
+        "n_who_called": 0,
+        "prevalence_r": 0.21246,
+        "ref_metrics": {
+          "auroc": 0.93921,
+          "brier": 0.04489,
+          "ece": 0.00805,
+          "err_rate": 0.04956,
+          "f1": 0.87897,
+          "fn": 377,
+          "fp": 198,
+          "n": 11602,
+          "n_errors": 575,
+          "tn": 8939,
+          "tp": 2088
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "PZA": {
+        "comp_metrics": {
+          "auroc": 0.94353,
+          "brier": 0.05118,
+          "ece": 0.0134,
+          "err_rate": 0.06095,
+          "f1": 0.77319,
+          "fn": 791,
+          "fp": 434,
+          "n": 20097,
+          "n_errors": 1225,
+          "tn": 16784,
+          "tp": 2088
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 20097,
+        "n_r": 2879,
+        "n_s": 17218,
+        "n_who_abstained": 371,
+        "n_who_called": 19726,
+        "prevalence_r": 0.14326,
+        "ref_metrics": {
+          "auroc": 0.94339,
+          "brier": 0.05136,
+          "ece": 0.01254,
+          "err_rate": 0.06125,
+          "f1": 0.77367,
+          "fn": 775,
+          "fp": 456,
+          "n": 20097,
+          "n_errors": 1231,
+          "tn": 16762,
+          "tp": 2104
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "RIF": {
+        "comp_metrics": {
+          "auroc": 0.98324,
+          "brier": 0.02257,
+          "ece": 0.00331,
+          "err_rate": 0.02543,
+          "f1": 0.95759,
+          "fn": 531,
+          "fp": 343,
+          "n": 34373,
+          "n_errors": 874,
+          "tn": 23633,
+          "tp": 9866
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 34373,
+        "n_r": 10397,
+        "n_s": 23976,
+        "n_who_abstained": 813,
+        "n_who_called": 33560,
+        "prevalence_r": 0.30248,
+        "ref_metrics": {
+          "auroc": 0.98365,
+          "brier": 0.02248,
+          "ece": 0.00248,
+          "err_rate": 0.02517,
+          "f1": 0.95803,
+          "fn": 525,
+          "fp": 340,
+          "n": 34373,
+          "n_errors": 865,
+          "tn": 23636,
+          "tp": 9872
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "STM": {
+        "comp_metrics": {
+          "auroc": 0.95694,
+          "brier": 0.06664,
+          "ece": 0.01817,
+          "err_rate": 0.08781,
+          "f1": 0.86247,
+          "fn": 608,
+          "fp": 594,
+          "n": 13689,
+          "n_errors": 1202,
+          "tn": 8718,
+          "tp": 3769
+        },
+        "comp_model": "v9_sio_kg_only_full",
+        "n_eval": 13689,
+        "n_r": 4377,
+        "n_s": 9312,
+        "n_who_abstained": 2055,
+        "n_who_called": 11634,
+        "prevalence_r": 0.31975,
+        "ref_metrics": {
+          "auroc": 0.95661,
+          "brier": 0.06638,
+          "ece": 0.01535,
+          "err_rate": 0.08883,
+          "f1": 0.85936,
+          "fn": 662,
+          "fp": 554,
+          "n": 13689,
+          "n_errors": 1216,
+          "tn": 8758,
+          "tp": 3715
+        },
+        "ref_model": "v9_sio_do_full"
+      }
+    },
+    "endpoint_dictionary_cm15": {
+      "AMI": {
+        "comp_metrics": {
+          "auroc": 0.93293,
+          "brier": 0.02488,
+          "ece": 0.02488,
+          "err_rate": 0.02488,
+          "f1": 0.84972,
+          "fn": 163,
+          "fp": 271,
+          "n": 17445,
+          "n_errors": 434,
+          "tn": 15784,
+          "tp": 1227
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 17445,
+        "n_r": 1390,
+        "n_s": 16055,
+        "prevalence_r": 0.07968,
+        "ref_metrics": {
+          "auroc": 0.9328,
+          "brier": 0.02314,
+          "ece": 0.00566,
+          "err_rate": 0.02419,
+          "f1": 0.83893,
+          "fn": 291,
+          "fp": 131,
+          "n": 17445,
+          "n_errors": 422,
+          "tn": 15924,
+          "tp": 1099
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "BDQ": {
+        "comp_metrics": {
+          "auroc": 0.74953,
+          "brier": 0.04011,
+          "ece": 0.04011,
+          "err_rate": 0.04011,
+          "f1": 0.6255,
+          "fn": 379,
+          "fp": 88,
+          "n": 11643,
+          "n_errors": 467,
+          "tn": 10786,
+          "tp": 390
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 11643,
+        "n_r": 769,
+        "n_s": 10874,
+        "prevalence_r": 0.06605,
+        "ref_metrics": {
+          "auroc": 0.90305,
+          "brier": 0.0359,
+          "ece": 0.00714,
+          "err_rate": 0.04397,
+          "f1": 0.56463,
+          "fn": 437,
+          "fp": 75,
+          "n": 11643,
+          "n_errors": 512,
+          "tn": 10799,
+          "tp": 332
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "CAP": {
+        "comp_metrics": {
+          "auroc": 0.89402,
+          "brier": 0.03737,
+          "ece": 0.03737,
+          "err_rate": 0.03737,
+          "f1": 0.7871,
+          "fn": 193,
+          "fp": 256,
+          "n": 12014,
+          "n_errors": 449,
+          "tn": 10735,
+          "tp": 830
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 12014,
+        "n_r": 1023,
+        "n_s": 10991,
+        "prevalence_r": 0.08515,
+        "ref_metrics": {
+          "auroc": 0.90541,
+          "brier": 0.0364,
+          "ece": 0.00498,
+          "err_rate": 0.04153,
+          "f1": 0.74709,
+          "fn": 286,
+          "fp": 213,
+          "n": 12014,
+          "n_errors": 499,
+          "tn": 10778,
+          "tp": 737
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "CFZ": {
+        "comp_metrics": {
+          "auroc": 0.54727,
+          "brier": 0.03228,
+          "ece": 0.03228,
+          "err_rate": 0.03228,
+          "f1": 0.15102,
+          "fn": 327,
+          "fp": 89,
+          "n": 12886,
+          "n_errors": 416,
+          "tn": 12433,
+          "tp": 37
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 12886,
+        "n_r": 364,
+        "n_s": 12522,
+        "prevalence_r": 0.02825,
+        "ref_metrics": {
+          "auroc": 0.75985,
+          "brier": 0.02543,
+          "ece": 0.00328,
+          "err_rate": 0.02825,
+          "f1": 0.03191,
+          "fn": 358,
+          "fp": 6,
+          "n": 12886,
+          "n_errors": 364,
+          "tn": 12516,
+          "tp": 6
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "DLM": {
+        "comp_metrics": {
+          "auroc": 0.6159,
+          "brier": 0.01025,
+          "ece": 0.01025,
+          "err_rate": 0.01025,
+          "f1": 0.34146,
+          "fn": 69,
+          "fp": 12,
+          "n": 7902,
+          "n_errors": 81,
+          "tn": 7800,
+          "tp": 21
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 7902,
+        "n_r": 90,
+        "n_s": 7812,
+        "prevalence_r": 0.01139,
+        "ref_metrics": {
+          "auroc": 0.68899,
+          "brier": 0.00946,
+          "ece": 0.00219,
+          "err_rate": 0.00936,
+          "f1": 0.35088,
+          "fn": 70,
+          "fp": 4,
+          "n": 7902,
+          "n_errors": 74,
+          "tn": 7808,
+          "tp": 20
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "EMB": {
+        "comp_metrics": {
+          "auroc": 0.93013,
+          "brier": 0.07789,
+          "ece": 0.07789,
+          "err_rate": 0.07789,
+          "f1": 0.78352,
+          "fn": 259,
+          "fp": 2048,
+          "n": 29617,
+          "n_errors": 2307,
+          "tn": 23135,
+          "tp": 4175
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 29617,
+        "n_r": 4434,
+        "n_s": 25183,
+        "prevalence_r": 0.14971,
+        "ref_metrics": {
+          "auroc": 0.95722,
+          "brier": 0.05095,
+          "ece": 0.00353,
+          "err_rate": 0.07104,
+          "f1": 0.77936,
+          "fn": 718,
+          "fp": 1386,
+          "n": 29617,
+          "n_errors": 2104,
+          "tn": 23797,
+          "tp": 3716
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "ETH": {
+        "comp_metrics": {
+          "auroc": 0.90017,
+          "brier": 0.10064,
+          "ece": 0.10064,
+          "err_rate": 0.10064,
+          "f1": 0.76584,
+          "fn": 224,
+          "fp": 1029,
+          "n": 12450,
+          "n_errors": 1253,
+          "tn": 9148,
+          "tp": 2049
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 12450,
+        "n_r": 2273,
+        "n_s": 10177,
+        "prevalence_r": 0.18257,
+        "ref_metrics": {
+          "auroc": 0.88118,
+          "brier": 0.0914,
+          "ece": 0.03144,
+          "err_rate": 0.12088,
+          "f1": 0.61,
+          "fn": 1096,
+          "fp": 409,
+          "n": 12450,
+          "n_errors": 1505,
+          "tn": 9768,
+          "tp": 1177
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "INH": {
+        "comp_metrics": {
+          "auroc": 0.97798,
+          "brier": 0.02006,
+          "ece": 0.02006,
+          "err_rate": 0.02006,
+          "f1": 0.9733,
+          "fn": 374,
+          "fp": 290,
+          "n": 33100,
+          "n_errors": 664,
+          "tn": 20333,
+          "tp": 12103
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 33100,
+        "n_r": 12477,
+        "n_s": 20623,
+        "prevalence_r": 0.37695,
+        "ref_metrics": {
+          "auroc": 0.96267,
+          "brier": 0.04092,
+          "ece": 0.01111,
+          "err_rate": 0.04595,
+          "f1": 0.93655,
+          "fn": 1251,
+          "fp": 270,
+          "n": 33100,
+          "n_errors": 1521,
+          "tn": 20353,
+          "tp": 11226
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "KAN": {
+        "comp_metrics": {
+          "auroc": 0.90729,
+          "brier": 0.03951,
+          "ece": 0.03951,
+          "err_rate": 0.03951,
+          "f1": 0.8076,
+          "fn": 269,
+          "fp": 409,
+          "n": 17159,
+          "n_errors": 678,
+          "tn": 15058,
+          "tp": 1423
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 17159,
+        "n_r": 1692,
+        "n_s": 15467,
+        "prevalence_r": 0.09861,
+        "ref_metrics": {
+          "auroc": 0.91923,
+          "brier": 0.03911,
+          "ece": 0.00429,
+          "err_rate": 0.04557,
+          "f1": 0.72348,
+          "fn": 669,
+          "fp": 113,
+          "n": 17159,
+          "n_errors": 782,
+          "tn": 15354,
+          "tp": 1023
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "LEV": {
+        "comp_metrics": {
+          "auroc": 0.94545,
+          "brier": 0.04136,
+          "ece": 0.04136,
+          "err_rate": 0.04136,
+          "f1": 0.89711,
+          "fn": 156,
+          "fp": 278,
+          "n": 10493,
+          "n_errors": 434,
+          "tn": 8167,
+          "tp": 1892
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 10493,
+        "n_r": 2048,
+        "n_s": 8445,
+        "prevalence_r": 0.19518,
+        "ref_metrics": {
+          "auroc": 0.94109,
+          "brier": 0.04657,
+          "ece": 0.00957,
+          "err_rate": 0.05108,
+          "f1": 0.867,
+          "fn": 301,
+          "fp": 235,
+          "n": 10493,
+          "n_errors": 536,
+          "tn": 8210,
+          "tp": 1747
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "LZD": {
+        "comp_metrics": {
+          "auroc": 0.74722,
+          "brier": 0.01153,
+          "ece": 0.01153,
+          "err_rate": 0.01153,
+          "f1": 0.58354,
+          "fn": 118,
+          "fp": 49,
+          "n": 14482,
+          "n_errors": 167,
+          "tn": 14198,
+          "tp": 117
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 14482,
+        "n_r": 235,
+        "n_s": 14247,
+        "prevalence_r": 0.01623,
+        "ref_metrics": {
+          "auroc": 0.83088,
+          "brier": 0.01079,
+          "ece": 0.00209,
+          "err_rate": 0.01167,
+          "f1": 0.54933,
+          "fn": 132,
+          "fp": 37,
+          "n": 14482,
+          "n_errors": 169,
+          "tn": 14210,
+          "tp": 103
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "MXF": {
+        "comp_metrics": {
+          "auroc": 0.92919,
+          "brier": 0.07888,
+          "ece": 0.07888,
+          "err_rate": 0.07888,
+          "f1": 0.79803,
+          "fn": 152,
+          "fp": 1081,
+          "n": 15631,
+          "n_errors": 1233,
+          "tn": 11962,
+          "tp": 2436
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 15631,
+        "n_r": 2588,
+        "n_s": 13043,
+        "prevalence_r": 0.16557,
+        "ref_metrics": {
+          "auroc": 0.9391,
+          "brier": 0.05743,
+          "ece": 0.00867,
+          "err_rate": 0.07651,
+          "f1": 0.78582,
+          "fn": 394,
+          "fp": 802,
+          "n": 15631,
+          "n_errors": 1196,
+          "tn": 12241,
+          "tp": 2194
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "PZA": {
+        "comp_metrics": {
+          "auroc": 0.91492,
+          "brier": 0.04502,
+          "ece": 0.04502,
+          "err_rate": 0.04502,
+          "f1": 0.8425,
+          "fn": 389,
+          "fp": 499,
+          "n": 19726,
+          "n_errors": 888,
+          "tn": 16463,
+          "tp": 2375
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 19726,
+        "n_r": 2764,
+        "n_s": 16962,
+        "prevalence_r": 0.14012,
+        "ref_metrics": {
+          "auroc": 0.94511,
+          "brier": 0.04853,
+          "ece": 0.01282,
+          "err_rate": 0.05713,
+          "f1": 0.7818,
+          "fn": 745,
+          "fp": 382,
+          "n": 19726,
+          "n_errors": 1127,
+          "tn": 16580,
+          "tp": 2019
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "RIF": {
+        "comp_metrics": {
+          "auroc": 0.97634,
+          "brier": 0.02378,
+          "ece": 0.02378,
+          "err_rate": 0.02378,
+          "f1": 0.96206,
+          "fn": 242,
+          "fp": 556,
+          "n": 33560,
+          "n_errors": 798,
+          "tn": 22644,
+          "tp": 10118
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 33560,
+        "n_r": 10360,
+        "n_s": 23200,
+        "prevalence_r": 0.3087,
+        "ref_metrics": {
+          "auroc": 0.98389,
+          "brier": 0.02237,
+          "ece": 0.00305,
+          "err_rate": 0.02485,
+          "f1": 0.95943,
+          "fn": 499,
+          "fp": 335,
+          "n": 33560,
+          "n_errors": 834,
+          "tn": 22865,
+          "tp": 9861
+        },
+        "ref_model": "v9_sio_do_full"
+      },
+      "STM": {
+        "comp_metrics": {
+          "auroc": 0.9429,
+          "brier": 0.05793,
+          "ece": 0.05793,
+          "err_rate": 0.05793,
+          "f1": 0.91134,
+          "fn": 201,
+          "fp": 473,
+          "n": 11634,
+          "n_errors": 674,
+          "tn": 7496,
+          "tp": 3464
+        },
+        "comp_model": "who_v2_official",
+        "n_eval": 11634,
+        "n_r": 3665,
+        "n_s": 7969,
+        "prevalence_r": 0.31502,
+        "ref_metrics": {
+          "auroc": 0.9671,
+          "brier": 0.04849,
+          "ece": 0.00814,
+          "err_rate": 0.06103,
+          "f1": 0.90242,
+          "fn": 382,
+          "fp": 328,
+          "n": 11634,
+          "n_errors": 710,
+          "tn": 7641,
+          "tp": 3283
+        },
+        "ref_model": "v9_sio_do_full"
+      }
+    },
+    "epistasis_paired_ci_30_who_called": {
+      "fixed_all_cluster_drugs": [
+        "BDQ"
+      ],
+      "models": {
+        "WHO_v2_official": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.0,
+            0.0
+          ],
+          "macro_auroc": NaN,
+          "macro_brier": 0.0,
+          "macro_ece": 0.0,
+          "macro_err_rate": 0.0,
+          "macro_f1": NaN,
+          "n_boot": 20000,
+          "n_drugs": 1,
+          "n_obs": 30,
+          "total_errors": 0
+        },
+        "v8_no_curated_nodo": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.41285,
+            0.48152
+          ],
+          "macro_auroc": NaN,
+          "macro_brier": 0.45307,
+          "macro_ece": 0.67098,
+          "macro_err_rate": 1.0,
+          "macro_f1": 0.0,
+          "n_boot": 20000,
+          "n_drugs": 1,
+          "n_obs": 30,
+          "total_errors": 30
+        },
+        "v8_no_curated_norgcn_nodo": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.36567,
+            0.45012
+          ],
+          "macro_auroc": NaN,
+          "macro_brier": 0.42058,
+          "macro_ece": 0.64404,
+          "macro_err_rate": 0.96667,
+          "macro_f1": 0.0,
+          "n_boot": 20000,
+          "n_drugs": 1,
+          "n_obs": 30,
+          "total_errors": 29
+        },
+        "v9_sio_do_no_curated": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.16157,
+            0.21344
+          ],
+          "macro_auroc": NaN,
+          "macro_brier": 0.19081,
+          "macro_ece": 0.42999,
+          "macro_err_rate": 0.13333,
+          "macro_f1": 0.0,
+          "n_boot": 20000,
+          "n_drugs": 1,
+          "n_obs": 30,
+          "total_errors": 4
+        },
+        "v9_sio_do_no_curated_norgcn": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.11806,
+            0.18301
+          ],
+          "macro_auroc": NaN,
+          "macro_brier": 0.14316,
+          "macro_ece": 0.37061,
+          "macro_err_rate": 0.06667,
+          "macro_f1": 0.0,
+          "n_boot": 20000,
+          "n_drugs": 1,
+          "n_obs": 30,
+          "total_errors": 2
+        }
+      },
+      "n_clusters": 17,
+      "n_eval_samples": 30,
+      "paired_contrasts": {
+        "v9_sio_do_no_curated_minus_WHO_v2_official": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.19081,
+          "brier_2": 0.0,
+          "ci95_high": 0.21344,
+          "ci95_low": 0.161573,
+          "error_diff_1_minus_2": 4,
+          "errors_1": 4,
+          "errors_2": 0,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 1,
+          "n_common_obs": 30,
+          "obs_diff": 0.190808
+        },
+        "v9_sio_do_no_curated_minus_v8_no_curated_nodo": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.19081,
+          "brier_2": 0.45307,
+          "ci95_high": -0.238263,
+          "ci95_low": -0.291551,
+          "error_diff_1_minus_2": -26,
+          "errors_1": 4,
+          "errors_2": 30,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 1,
+          "n_common_obs": 30,
+          "obs_diff": -0.262266
+        },
+        "v9_sio_do_no_curated_norgcn_minus_WHO_v2_official": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.14316,
+          "brier_2": 0.0,
+          "ci95_high": 0.183006,
+          "ci95_low": 0.118061,
+          "error_diff_1_minus_2": 2,
+          "errors_1": 2,
+          "errors_2": 0,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 1,
+          "n_common_obs": 30,
+          "obs_diff": 0.143159
+        },
+        "v9_sio_do_no_curated_norgcn_minus_v8_no_curated_norgcn_nodo": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.14316,
+          "brier_2": 0.42058,
+          "ci95_high": -0.206604,
+          "ci95_low": -0.319938,
+          "error_diff_1_minus_2": -27,
+          "errors_1": 2,
+          "errors_2": 29,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 1,
+          "n_common_obs": 30,
+          "obs_diff": -0.277426
+        }
+      }
+    },
+    "epistasis_paired_ci_32_all": {
+      "fixed_all_cluster_drugs": [
+        "BDQ"
+      ],
+      "models": {
+        "WHO_v2_official": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.0,
+            0.0
+          ],
+          "macro_auroc": NaN,
+          "macro_brier": 0.0,
+          "macro_ece": 0.0,
+          "macro_err_rate": 0.0,
+          "macro_f1": NaN,
+          "n_boot": 20000,
+          "n_drugs": 1,
+          "n_obs": 32,
+          "total_errors": 0
+        },
+        "v8_no_curated_nodo": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.33996,
+            0.4737
+          ],
+          "macro_auroc": NaN,
+          "macro_brier": 0.42509,
+          "macro_ece": 0.63364,
+          "macro_err_rate": 0.9375,
+          "macro_f1": 0.0,
+          "n_boot": 20000,
+          "n_drugs": 1,
+          "n_obs": 32,
+          "total_errors": 30
+        },
+        "v8_no_curated_norgcn_nodo": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.30349,
+            0.44361
+          ],
+          "macro_auroc": NaN,
+          "macro_brier": 0.39469,
+          "macro_ece": 0.60871,
+          "macro_err_rate": 0.90625,
+          "macro_f1": 0.0,
+          "n_boot": 20000,
+          "n_drugs": 1,
+          "n_obs": 32,
+          "total_errors": 29
+        },
+        "v9_sio_do_no_curated": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.13725,
+            0.20792
+          ],
+          "macro_auroc": NaN,
+          "macro_brier": 0.17897,
+          "macro_ece": 0.40542,
+          "macro_err_rate": 0.125,
+          "macro_f1": 0.0,
+          "n_boot": 20000,
+          "n_drugs": 1,
+          "n_obs": 32,
+          "total_errors": 4
+        },
+        "v9_sio_do_no_curated_norgcn": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_ci95": [
+            0.10485,
+            0.17433
+          ],
+          "macro_auroc": NaN,
+          "macro_brier": 0.13427,
+          "macro_ece": 0.34939,
+          "macro_err_rate": 0.0625,
+          "macro_f1": 0.0,
+          "n_boot": 20000,
+          "n_drugs": 1,
+          "n_obs": 32,
+          "total_errors": 2
+        }
+      },
+      "n_clusters": 18,
+      "n_eval_samples": 32,
+      "paired_contrasts": {
+        "v9_sio_do_no_curated_minus_WHO_v2_official": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.17897,
+          "brier_2": 0.0,
+          "ci95_high": 0.207918,
+          "ci95_low": 0.137248,
+          "error_diff_1_minus_2": 4,
+          "errors_1": 4,
+          "errors_2": 0,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 1,
+          "n_common_obs": 32,
+          "obs_diff": 0.178967
+        },
+        "v9_sio_do_no_curated_minus_v8_no_curated_nodo": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.17897,
+          "brier_2": 0.42509,
+          "ci95_high": -0.195953,
+          "ci95_low": -0.283975,
+          "error_diff_1_minus_2": -26,
+          "errors_1": 4,
+          "errors_2": 30,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 1,
+          "n_common_obs": 32,
+          "obs_diff": -0.246127
+        },
+        "v9_sio_do_no_curated_norgcn_minus_WHO_v2_official": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.13427,
+          "brier_2": 0.0,
+          "ci95_high": 0.174333,
+          "ci95_low": 0.104851,
+          "error_diff_1_minus_2": 2,
+          "errors_1": 2,
+          "errors_2": 0,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 1,
+          "n_common_obs": 32,
+          "obs_diff": 0.134272
+        },
+        "v9_sio_do_no_curated_norgcn_minus_v8_no_curated_norgcn_nodo": {
+          "boot_draws_missing_any_drug": 0,
+          "brier_1": 0.13427,
+          "brier_2": 0.39469,
+          "ci95_high": -0.17573,
+          "ci95_low": -0.31242,
+          "error_diff_1_minus_2": -27,
+          "errors_1": 2,
+          "errors_2": 29,
+          "excludes_zero": true,
+          "n_boot": 20000,
+          "n_common_drugs": 1,
+          "n_common_obs": 32,
+          "obs_diff": -0.260414
+        }
+      }
+    },
+    "scored_ids_per_arm": {
+      "tb_16d": {
+        "n_input": 38422,
+        "n_with_any_label": 38422,
+        "per_model": {
+          "v8_mechanistic_no_kg": {
+            "n_scored_ids": 38422,
+            "n_scored_obs": 288810
+          },
+          "v9_sio_do_full": {
+            "n_scored_ids": 38422,
+            "n_scored_obs": 288810
+          },
+          "v9_sio_do_no_curated": {
+            "n_scored_ids": 38422,
+            "n_scored_obs": 288810
+          },
+          "v9_sio_do_no_rgcn": {
+            "n_scored_ids": 38422,
+            "n_scored_obs": 288810
+          },
+          "v9_sio_do_shuffled": {
+            "n_scored_ids": 38422,
+            "n_scored_obs": 288810
+          },
+          "v9_sio_kg_only_full": {
+            "n_scored_ids": 38422,
+            "n_scored_obs": 288810
+          }
+        }
+      },
+      "tb_cm15": {
+        "n_input": 38422,
+        "n_with_any_label": 38262,
+        "per_model": {
+          "v8_mechanistic_no_kg": {
+            "n_scored_ids": 38262,
+            "n_scored_obs": 259742
+          },
+          "v9_sio_do_full": {
+            "n_scored_ids": 38262,
+            "n_scored_obs": 259742
+          },
+          "v9_sio_do_no_curated": {
+            "n_scored_ids": 38262,
+            "n_scored_obs": 259742
+          },
+          "v9_sio_do_no_rgcn": {
+            "n_scored_ids": 38262,
+            "n_scored_obs": 259742
+          },
+          "v9_sio_do_shuffled": {
+            "n_scored_ids": 38262,
+            "n_scored_obs": 259742
+          },
+          "v9_sio_kg_only_full": {
+            "n_scored_ids": 38262,
+            "n_scored_obs": 259742
+          },
+          "who_v2_official": {
+            "n_scored_ids": 38262,
+            "n_scored_obs": 259742
+          }
+        }
+      }
+    }
+  },
+  "schema": "causamr-r3-remediation-audit-v1",
+  "total_elapsed_s": 224.9
+}
