@@ -1,0 +1,2117 @@
+{
+  "elapsed_s": 401.8,
+  "r3_10_11_full_contrast_family_18": {
+    "pa_13d_full": {
+      "bonf_15_high": 0.00714,
+      "bonf_15_low": -0.01125,
+      "bonf_18_high": 0.00734,
+      "bonf_18_low": -0.01143,
+      "ci95_high": 0.00454,
+      "ci95_low": -0.00809,
+      "error_diff": -7,
+      "in_orig_15": true,
+      "label": "PA 13D (full)",
+      "loo_max": -6e-05,
+      "loo_min": -0.004,
+      "loo_n_neg": 259,
+      "n_clusters": 259,
+      "n_drugs": 13,
+      "n_eval": 1387,
+      "n_obs": 6030,
+      "obs_diff": -0.00155,
+      "per_drug_diff": {
+        "amikacin": 0.000954,
+        "aztreonam": 0.008068,
+        "cefepime": 0.009527,
+        "ceftazidime": -0.001036,
+        "ceftazidime/avibactam": -0.005693,
+        "ceftolozane/tazobactam": -0.004062,
+        "ciprofloxacin": -0.001278,
+        "gentamicin": 0.005611,
+        "imipenem": -0.015862,
+        "levofloxacin": -0.000308,
+        "meropenem": 0.00096,
+        "piperacillin/tazobactam": -0.004864,
+        "tobramycin": -0.012174
+      }
+    },
+    "pa_13d_no_cur": {
+      "bonf_15_high": 0.0094,
+      "bonf_15_low": -0.00971,
+      "bonf_18_high": 0.00964,
+      "bonf_18_low": -0.00982,
+      "ci95_high": 0.00668,
+      "ci95_low": -0.00627,
+      "error_diff": 49,
+      "in_orig_15": true,
+      "label": "PA 13D (no curated)",
+      "loo_max": 0.0018,
+      "loo_min": -0.002,
+      "loo_n_neg": 1,
+      "n_clusters": 259,
+      "n_drugs": 13,
+      "n_eval": 1387,
+      "n_obs": 6030,
+      "obs_diff": 0.00048,
+      "per_drug_diff": {
+        "amikacin": -0.00205,
+        "aztreonam": -0.008749,
+        "cefepime": -0.002028,
+        "ceftazidime": 0.007581,
+        "ceftazidime/avibactam": 0.003535,
+        "ceftolozane/tazobactam": 0.007069,
+        "ciprofloxacin": -0.00039,
+        "gentamicin": -0.000134,
+        "imipenem": -0.009632,
+        "levofloxacin": 0.004811,
+        "meropenem": 0.001719,
+        "piperacillin/tazobactam": 0.012187,
+        "tobramycin": -0.007628
+      }
+    },
+    "sa_pub_11d_full": {
+      "bonf_15_high": 0.00099,
+      "bonf_15_low": -0.00169,
+      "bonf_18_high": 0.00103,
+      "bonf_18_low": -0.0017,
+      "ci95_high": 0.00037,
+      "ci95_low": -0.0014,
+      "error_diff": -72,
+      "in_orig_15": true,
+      "label": "Public SA 11D (full, R-GCN)",
+      "loo_max": -0.00031,
+      "loo_min": -0.00097,
+      "loo_n_neg": 43,
+      "n_clusters": 43,
+      "n_drugs": 11,
+      "n_eval": 2505,
+      "n_obs": 15600,
+      "obs_diff": -0.00072,
+      "per_drug_diff": {
+        "benzylpenicillin": 0.001468,
+        "ciprofloxacin": -0.001304,
+        "clindamycin": 0.000398,
+        "erythromycin": 0.002504,
+        "fusidic_acid": 0.001737,
+        "gentamicin": -0.009087,
+        "methicillin": 0.000379,
+        "oxacillin": -0.002614,
+        "rifampicin": 5.1e-05,
+        "tetracycline": 0.000305,
+        "trimethoprim": -0.001768
+      }
+    },
+    "sa_pub_11d_hybrid": {
+      "bonf_15_high": 0.00147,
+      "bonf_15_low": -0.00053,
+      "bonf_18_high": 0.0015,
+      "bonf_18_low": -0.00053,
+      "ci95_high": 0.00107,
+      "ci95_low": -0.00025,
+      "error_diff": 2,
+      "in_orig_15": true,
+      "label": "Public SA 11D (hybrid)",
+      "loo_max": 0.00059,
+      "loo_min": 0.00016,
+      "loo_n_neg": 0,
+      "n_clusters": 43,
+      "n_drugs": 11,
+      "n_eval": 2505,
+      "n_obs": 15600,
+      "obs_diff": 0.00046,
+      "per_drug_diff": {
+        "benzylpenicillin": 0.001189,
+        "ciprofloxacin": -7e-05,
+        "clindamycin": 0.000864,
+        "erythromycin": 0.00238,
+        "fusidic_acid": 0.001736,
+        "gentamicin": 0.000365,
+        "methicillin": 0.00036,
+        "oxacillin": -0.000376,
+        "rifampicin": 3.2e-05,
+        "tetracycline": 0.00025,
+        "trimethoprim": -0.001686
+      }
+    },
+    "sa_pub_11d_norgcn": {
+      "bonf_15_high": 0.00098,
+      "bonf_15_low": -0.00078,
+      "bonf_18_high": 0.00101,
+      "bonf_18_low": -0.00081,
+      "ci95_high": 0.0006,
+      "ci95_low": -0.00037,
+      "error_diff": 3,
+      "in_orig_15": true,
+      "label": "Public SA 11D (no R-GCN)",
+      "loo_max": 0.00016,
+      "loo_min": -6e-05,
+      "loo_n_neg": 1,
+      "n_clusters": 43,
+      "n_drugs": 11,
+      "n_eval": 2505,
+      "n_obs": 15600,
+      "obs_diff": 0.0001,
+      "per_drug_diff": {
+        "benzylpenicillin": 0.001935,
+        "ciprofloxacin": 0.000778,
+        "clindamycin": -0.0009,
+        "erythromycin": 0.004473,
+        "fusidic_acid": -0.000321,
+        "gentamicin": -0.001906,
+        "methicillin": 0.000625,
+        "oxacillin": -0.003633,
+        "rifampicin": 7.2e-05,
+        "tetracycline": 0.001216,
+        "trimethoprim": -0.001241
+      }
+    },
+    "sa_pub_12d_full": {
+      "bonf_15_high": -0.00574,
+      "bonf_15_low": -0.01222,
+      "bonf_18_high": -0.00568,
+      "bonf_18_low": -0.01233,
+      "cefoxitin_share_pct": 93.0,
+      "ci95_high": -0.00662,
+      "ci95_low": -0.0111,
+      "error_diff": -191,
+      "in_orig_15": true,
+      "label": "Public SA 12D (full, R-GCN)",
+      "loo_max": -0.00794,
+      "loo_min": -0.00992,
+      "loo_n_neg": 43,
+      "n_clusters": 43,
+      "n_drugs": 12,
+      "n_eval": 2559,
+      "n_obs": 16516,
+      "obs_diff": -0.00941,
+      "per_drug_diff": {
+        "benzylpenicillin": 0.001468,
+        "cefoxitin": -0.104954,
+        "ciprofloxacin": -0.001304,
+        "clindamycin": 0.000398,
+        "erythromycin": 0.002504,
+        "fusidic_acid": 0.001737,
+        "gentamicin": -0.009087,
+        "methicillin": 0.000379,
+        "oxacillin": -0.002614,
+        "rifampicin": 5.1e-05,
+        "tetracycline": 0.000305,
+        "trimethoprim": -0.001768
+      }
+    },
+    "sa_pub_12d_hybrid": {
+      "bonf_15_high": 0.00135,
+      "bonf_15_low": -0.00048,
+      "bonf_18_high": 0.00137,
+      "bonf_18_low": -0.00049,
+      "cefoxitin_share_pct": 0.0,
+      "ci95_high": 0.00098,
+      "ci95_low": -0.00023,
+      "error_diff": 2,
+      "in_orig_15": true,
+      "label": "Public SA 12D (hybrid)",
+      "loo_max": 0.00054,
+      "loo_min": 0.00015,
+      "loo_n_neg": 0,
+      "n_clusters": 43,
+      "n_drugs": 12,
+      "n_eval": 2559,
+      "n_obs": 16516,
+      "obs_diff": 0.00042,
+      "per_drug_diff": {
+        "benzylpenicillin": 0.001189,
+        "cefoxitin": 0.0,
+        "ciprofloxacin": -7e-05,
+        "clindamycin": 0.000864,
+        "erythromycin": 0.00238,
+        "fusidic_acid": 0.001736,
+        "gentamicin": 0.000365,
+        "methicillin": 0.00036,
+        "oxacillin": -0.000376,
+        "rifampicin": 3.2e-05,
+        "tetracycline": 0.00025,
+        "trimethoprim": -0.001686
+      }
+    },
+    "sa_pub_12d_norgcn": {
+      "bonf_15_high": 0.00736,
+      "bonf_15_low": -0.0068,
+      "bonf_18_high": 0.00741,
+      "bonf_18_low": -0.00687,
+      "cefoxitin_share_pct": 106.1,
+      "ci95_high": 0.00601,
+      "ci95_low": -0.00568,
+      "error_diff": 86,
+      "in_orig_15": false,
+      "label": "Public SA 12D (no R-GCN)",
+      "loo_max": 0.00406,
+      "loo_min": -0.00241,
+      "loo_n_neg": 42,
+      "n_clusters": 43,
+      "n_drugs": 12,
+      "n_eval": 2559,
+      "n_obs": 16516,
+      "obs_diff": -0.0015,
+      "per_drug_diff": {
+        "benzylpenicillin": 0.001935,
+        "cefoxitin": -0.019109,
+        "ciprofloxacin": 0.000778,
+        "clindamycin": -0.0009,
+        "erythromycin": 0.004473,
+        "fusidic_acid": -0.000321,
+        "gentamicin": -0.001906,
+        "methicillin": 0.000625,
+        "oxacillin": -0.003633,
+        "rifampicin": 7.2e-05,
+        "tetracycline": 0.001216,
+        "trimethoprim": -0.001241
+      }
+    },
+    "sa_pub_bradley": {
+      "bonf_15_high": 0.00178,
+      "bonf_15_low": -0.00091,
+      "bonf_18_high": 0.00184,
+      "bonf_18_low": -0.00093,
+      "ci95_high": 0.00122,
+      "ci95_low": -0.00048,
+      "error_diff": -2,
+      "in_orig_15": true,
+      "label": "Public SA Bradley 2015 (10D)",
+      "loo_max": 0.00055,
+      "loo_min": 6e-05,
+      "loo_n_neg": 0,
+      "n_clusters": 32,
+      "n_drugs": 10,
+      "n_eval": 976,
+      "n_obs": 8622,
+      "obs_diff": 0.00026,
+      "per_drug_diff": {
+        "benzylpenicillin": 0.001525,
+        "ciprofloxacin": -0.000464,
+        "clindamycin": 0.001661,
+        "erythromycin": 0.001826,
+        "fusidic_acid": -0.000481,
+        "gentamicin": -0.000733,
+        "methicillin": 0.000503,
+        "rifampicin": 5.2e-05,
+        "tetracycline": 0.000253,
+        "trimethoprim": -0.001502
+      }
+    },
+    "sa_pub_fistarol": {
+      "bonf_15_high": 0.00274,
+      "bonf_15_low": -0.00244,
+      "bonf_18_high": 0.00279,
+      "bonf_18_low": -0.00246,
+      "ci95_high": 0.00168,
+      "ci95_low": -0.00196,
+      "error_diff": -17,
+      "in_orig_15": true,
+      "label": "Public SA Fistarol subset (5D)",
+      "loo_max": 0.00029,
+      "loo_min": -0.00118,
+      "loo_n_neg": 39,
+      "n_clusters": 43,
+      "n_drugs": 5,
+      "n_eval": 2504,
+      "n_obs": 6082,
+      "obs_diff": -0.00013,
+      "per_drug_diff": {
+        "ciprofloxacin": -0.001304,
+        "clindamycin": 0.000398,
+        "erythromycin": 0.002504,
+        "methicillin": 0.000379,
+        "oxacillin": -0.002614
+      }
+    },
+    "sa_pub_kumar": {
+      "bonf_15_high": 0.00248,
+      "bonf_15_low": -0.00497,
+      "bonf_18_high": 0.00256,
+      "bonf_18_low": -0.00514,
+      "ci95_high": 0.00126,
+      "ci95_low": -0.00332,
+      "error_diff": -26,
+      "in_orig_15": true,
+      "label": "Public SA Gladstone 2020 (6D)",
+      "loo_max": 0.00024,
+      "loo_min": -0.00122,
+      "loo_n_neg": 26,
+      "n_clusters": 27,
+      "n_drugs": 6,
+      "n_eval": 719,
+      "n_obs": 4258,
+      "obs_diff": -0.00028,
+      "per_drug_diff": {
+        "ciprofloxacin": -0.002967,
+        "erythromycin": 0.002134,
+        "fusidic_acid": 0.004608,
+        "gentamicin": -0.00558,
+        "rifampicin": 0.000133,
+        "tetracycline": -1.1e-05
+      }
+    },
+    "sa_sau_11d_full": {
+      "bonf_15_high": 0.00045,
+      "bonf_15_low": -0.00629,
+      "bonf_18_high": 0.00048,
+      "bonf_18_low": -0.00637,
+      "ci95_high": -0.00018,
+      "ci95_low": -0.00421,
+      "error_diff": -14,
+      "in_orig_15": true,
+      "label": "Saudi SA 11D (full, R-GCN)",
+      "loo_max": -0.00121,
+      "loo_min": -0.00231,
+      "loo_n_neg": 29,
+      "n_clusters": 29,
+      "n_drugs": 11,
+      "n_eval": 582,
+      "n_obs": 6340,
+      "obs_diff": -0.00177,
+      "per_drug_diff": {
+        "benzylpenicillin": -0.001883,
+        "clindamycin": 0.000104,
+        "cotrimoxazole": 0.000104,
+        "erythromycin": -0.004518,
+        "fusidic_acid": 0.000475,
+        "gentamicin": -0.004543,
+        "levofloxacin": -3.1e-05,
+        "moxifloxacin": 0.002503,
+        "oxacillin": -0.000168,
+        "tetracycline": -0.000128,
+        "tobramycin": -0.011354
+      }
+    },
+    "sa_sau_11d_hybrid": {
+      "bonf_15_high": 0.00058,
+      "bonf_15_low": -0.00584,
+      "bonf_18_high": 0.0006,
+      "bonf_18_low": -0.00593,
+      "ci95_high": -0.00012,
+      "ci95_low": -0.00394,
+      "error_diff": -13,
+      "in_orig_15": false,
+      "label": "Saudi SA 11D (hybrid)",
+      "loo_max": -0.00111,
+      "loo_min": -0.00221,
+      "loo_n_neg": 29,
+      "n_clusters": 29,
+      "n_drugs": 11,
+      "n_eval": 582,
+      "n_obs": 6340,
+      "obs_diff": -0.00168,
+      "per_drug_diff": {
+        "benzylpenicillin": -0.001912,
+        "clindamycin": -0.000241,
+        "cotrimoxazole": -0.001294,
+        "erythromycin": -0.002875,
+        "fusidic_acid": 0.000475,
+        "gentamicin": -0.001155,
+        "levofloxacin": -3.1e-05,
+        "moxifloxacin": 0.002134,
+        "oxacillin": -0.00033,
+        "tetracycline": -0.000118,
+        "tobramycin": -0.013087
+      }
+    },
+    "sa_sau_11d_norgcn": {
+      "bonf_15_high": 0.00214,
+      "bonf_15_low": -0.00312,
+      "bonf_18_high": 0.00222,
+      "bonf_18_low": -0.00316,
+      "ci95_high": 0.0012,
+      "ci95_low": -0.00204,
+      "error_diff": -14,
+      "in_orig_15": true,
+      "label": "Saudi SA 11D (no R-GCN)",
+      "loo_max": -3e-05,
+      "loo_min": -0.00098,
+      "loo_n_neg": 29,
+      "n_clusters": 29,
+      "n_drugs": 11,
+      "n_eval": 582,
+      "n_obs": 6340,
+      "obs_diff": -0.00039,
+      "per_drug_diff": {
+        "benzylpenicillin": 0.003967,
+        "clindamycin": 0.00266,
+        "cotrimoxazole": 0.002963,
+        "erythromycin": 0.000663,
+        "fusidic_acid": -0.000111,
+        "gentamicin": -0.001152,
+        "levofloxacin": -1e-06,
+        "moxifloxacin": 0.000881,
+        "oxacillin": 0.000256,
+        "tetracycline": 1.9e-05,
+        "tobramycin": -0.014463
+      }
+    },
+    "sa_sau_12d_full": {
+      "bonf_15_high": -0.00426,
+      "bonf_15_low": -0.01428,
+      "bonf_18_high": -0.00417,
+      "bonf_18_low": -0.01446,
+      "cefoxitin_share_pct": 80.5,
+      "ci95_high": -0.00535,
+      "ci95_low": -0.01225,
+      "error_diff": -110,
+      "in_orig_15": true,
+      "label": "Saudi SA 12D (full, R-GCN)",
+      "loo_max": -0.00732,
+      "loo_min": -0.00945,
+      "loo_n_neg": 29,
+      "n_clusters": 29,
+      "n_drugs": 12,
+      "n_eval": 582,
+      "n_obs": 6922,
+      "obs_diff": -0.00831,
+      "per_drug_diff": {
+        "benzylpenicillin": -0.001883,
+        "cefoxitin": -0.08026,
+        "clindamycin": 0.000104,
+        "cotrimoxazole": 0.000104,
+        "erythromycin": -0.004518,
+        "fusidic_acid": 0.000475,
+        "gentamicin": -0.004543,
+        "levofloxacin": -3.1e-05,
+        "moxifloxacin": 0.002503,
+        "oxacillin": -0.000168,
+        "tetracycline": -0.000128,
+        "tobramycin": -0.011354
+      }
+    },
+    "sa_sau_12d_hybrid": {
+      "bonf_15_high": 0.00053,
+      "bonf_15_low": -0.00536,
+      "bonf_18_high": 0.00055,
+      "bonf_18_low": -0.00543,
+      "cefoxitin_share_pct": -0.0,
+      "ci95_high": -0.00011,
+      "ci95_low": -0.00361,
+      "error_diff": -13,
+      "in_orig_15": true,
+      "label": "Saudi SA 12D (hybrid)",
+      "loo_max": -0.00102,
+      "loo_min": -0.00203,
+      "loo_n_neg": 29,
+      "n_clusters": 29,
+      "n_drugs": 12,
+      "n_eval": 582,
+      "n_obs": 6922,
+      "obs_diff": -0.00154,
+      "per_drug_diff": {
+        "benzylpenicillin": -0.001912,
+        "cefoxitin": 0.0,
+        "clindamycin": -0.000241,
+        "cotrimoxazole": -0.001294,
+        "erythromycin": -0.002875,
+        "fusidic_acid": 0.000475,
+        "gentamicin": -0.001155,
+        "levofloxacin": -3.1e-05,
+        "moxifloxacin": 0.002134,
+        "oxacillin": -0.00033,
+        "tetracycline": -0.000118,
+        "tobramycin": -0.013087
+      }
+    },
+    "sa_sau_12d_norgcn": {
+      "bonf_15_high": 0.00333,
+      "bonf_15_low": -0.00577,
+      "bonf_18_high": 0.00346,
+      "bonf_18_low": -0.0058,
+      "cefoxitin_share_pct": 84.1,
+      "ci95_high": 0.00123,
+      "ci95_low": -0.00482,
+      "error_diff": -13,
+      "in_orig_15": false,
+      "label": "Saudi SA 12D (no R-GCN)",
+      "loo_max": -0.0012,
+      "loo_min": -0.00301,
+      "loo_n_neg": 29,
+      "n_clusters": 29,
+      "n_drugs": 12,
+      "n_eval": 582,
+      "n_obs": 6922,
+      "obs_diff": -0.00227,
+      "per_drug_diff": {
+        "benzylpenicillin": 0.003967,
+        "cefoxitin": -0.022872,
+        "clindamycin": 0.00266,
+        "cotrimoxazole": 0.002963,
+        "erythromycin": 0.000663,
+        "fusidic_acid": -0.000111,
+        "gentamicin": -0.001152,
+        "levofloxacin": -1e-06,
+        "moxifloxacin": 0.000881,
+        "oxacillin": 0.000256,
+        "tetracycline": 1.9e-05,
+        "tobramycin": -0.014463
+      }
+    },
+    "tb_16d_full": {
+      "bonf_15_high": 0.00054,
+      "bonf_15_low": -0.00069,
+      "bonf_18_high": 0.00056,
+      "bonf_18_low": -0.00071,
+      "ci95_high": 0.00033,
+      "ci95_low": -0.00049,
+      "error_diff": -16,
+      "in_orig_15": true,
+      "label": "TB 16D (full)",
+      "loo_max": 2e-05,
+      "loo_min": -0.00023,
+      "loo_n_neg": 24144,
+      "n_clusters": 24145,
+      "n_drugs": 16,
+      "n_eval": 38422,
+      "n_obs": 288810,
+      "obs_diff": -9e-05,
+      "per_drug_diff": {
+        "AMI": -0.000143,
+        "BDQ": 0.001086,
+        "CAP": -0.000747,
+        "CFZ": 0.000425,
+        "DLM": -0.000448,
+        "EMB": 4.4e-05,
+        "ETH": -0.00094,
+        "INH": 0.000358,
+        "KAN": 8.9e-05,
+        "LEV": -0.000293,
+        "LZD": -9.4e-05,
+        "MXF": 9e-06,
+        "OFX": -0.00066,
+        "PZA": 0.000185,
+        "RIF": -8.8e-05,
+        "STM": -0.000256
+      }
+    }
+  },
+  "r3_12_catalogue_coding_sensitivity": {
+    "pa_13d_card": {
+      "codings": {
+        "0.0/1.0": {
+          "cat_brier": 0.2611,
+          "cat_errors": 1560,
+          "ci95": [
+            -0.155846,
+            -0.110523
+          ],
+          "diff": -0.134002,
+          "error_diff": -573,
+          "ref_brier": 0.1271,
+          "ref_errors": 987
+        },
+        "0.05/0.95": {
+          "cat_brier": 0.23749,
+          "cat_errors": 1560,
+          "ci95": [
+            -0.129803,
+            -0.089849
+          ],
+          "diff": -0.110392,
+          "error_diff": -573,
+          "ref_brier": 0.1271,
+          "ref_errors": 987
+        },
+        "0.10/0.90": {
+          "cat_brier": 0.21888,
+          "cat_errors": 1560,
+          "ci95": [
+            -0.108726,
+            -0.074042
+          ],
+          "diff": -0.091782,
+          "error_diff": -573,
+          "ref_brier": 0.1271,
+          "ref_errors": 987
+        }
+      },
+      "paper_default_coding": "0.0/1.0"
+    },
+    "sa_pub_11d_card": {
+      "codings": {
+        "0.0/1.0": {
+          "cat_brier": 0.02559,
+          "cat_errors": 226,
+          "ci95": [
+            -0.002612,
+            0.001794
+          ],
+          "diff": 3.1e-05,
+          "error_diff": -12,
+          "ref_brier": 0.02562,
+          "ref_errors": 214
+        },
+        "0.05/0.95": {
+          "cat_brier": 0.02553,
+          "cat_errors": 226,
+          "ci95": [
+            -0.00281,
+            0.002021
+          ],
+          "diff": 9e-05,
+          "error_diff": -12,
+          "ref_brier": 0.02562,
+          "ref_errors": 214
+        },
+        "0.10/0.90": {
+          "cat_brier": 0.03047,
+          "cat_errors": 226,
+          "ci95": [
+            -0.00818,
+            -0.002495
+          ],
+          "diff": -0.004852,
+          "error_diff": -12,
+          "ref_brier": 0.02562,
+          "ref_errors": 214
+        }
+      },
+      "paper_default_coding": "0.05/0.95"
+    },
+    "sa_sau_11d_amrf": {
+      "codings": {
+        "0.0/1.0": {
+          "cat_brier": 0.08939,
+          "cat_errors": 566,
+          "ci95": [
+            -0.047128,
+            -0.009772
+          ],
+          "diff": -0.026357,
+          "error_diff": -117,
+          "ref_brier": 0.06303,
+          "ref_errors": 449
+        },
+        "0.05/0.95": {
+          "cat_brier": 0.08295,
+          "cat_errors": 566,
+          "ci95": [
+            -0.038031,
+            -0.005386
+          ],
+          "diff": -0.019918,
+          "error_diff": -117,
+          "ref_brier": 0.06303,
+          "ref_errors": 449
+        },
+        "0.10/0.90": {
+          "cat_brier": 0.08151,
+          "cat_errors": 566,
+          "ci95": [
+            -0.034111,
+            -0.00584
+          ],
+          "diff": -0.018479,
+          "error_diff": -117,
+          "ref_brier": 0.06303,
+          "ref_errors": 449
+        }
+      },
+      "paper_default_coding": "0.05/0.95"
+    },
+    "sa_sau_11d_card": {
+      "codings": {
+        "0.0/1.0": {
+          "cat_brier": 0.07498,
+          "cat_errors": 474,
+          "ci95": [
+            -0.025329,
+            -0.003329
+          ],
+          "diff": -0.011948,
+          "error_diff": -25,
+          "ref_brier": 0.06303,
+          "ref_errors": 449
+        },
+        "0.05/0.95": {
+          "cat_brier": 0.06998,
+          "cat_errors": 474,
+          "ci95": [
+            -0.019399,
+            0.000966
+          ],
+          "diff": -0.00695,
+          "error_diff": -25,
+          "ref_brier": 0.06303,
+          "ref_errors": 449
+        },
+        "0.10/0.90": {
+          "cat_brier": 0.06998,
+          "cat_errors": 474,
+          "ci95": [
+            -0.018542,
+            0.000373
+          ],
+          "diff": -0.006952,
+          "error_diff": -25,
+          "ref_brier": 0.06303,
+          "ref_errors": 449
+        }
+      },
+      "paper_default_coding": "0.05/0.95"
+    },
+    "tb_cm15_who": {
+      "codings": {
+        "0.0/1.0": {
+          "cat_brier": 0.04277,
+          "cat_errors": 10943,
+          "ci95": [
+            -0.004869,
+            -0.002408
+          ],
+          "diff": -0.003641,
+          "error_diff": 1412,
+          "ref_brier": 0.03913,
+          "ref_errors": 12355
+        },
+        "0.05/0.95": {
+          "cat_brier": 0.04099,
+          "cat_errors": 10943,
+          "ci95": [
+            -0.002983,
+            -0.000745
+          ],
+          "diff": -0.001864,
+          "error_diff": 1412,
+          "ref_brier": 0.03913,
+          "ref_errors": 12355
+        },
+        "0.10/0.90": {
+          "cat_brier": 0.04421,
+          "cat_errors": 10943,
+          "ci95": [
+            -0.006226,
+            -0.00394
+          ],
+          "diff": -0.005087,
+          "error_diff": 1412,
+          "ref_brier": 0.03913,
+          "ref_errors": 12355
+        }
+      },
+      "paper_default_coding": "0.0/1.0"
+    }
+  },
+  "r3_13_tb_whov3_selection": {
+    "n_graded_positions_with_multi_alleles": 804,
+    "n_graded_tbvar_tokens": 3383,
+    "n_rare_lt3_confirmed_in_var_who_grades": 1980,
+    "n_rare_lt3_retained_via_whov3_pos": 1980,
+    "n_target_loci": 24,
+    "n_total_kept_tbvar_tokens": 8421,
+    "n_unique_graded_positions": 2193
+  },
+  "r3_14_hivdb_xml_independent_audit": {
+    "alg_date": "2025-01-05",
+    "alg_version": "9.8",
+    "clauses_failed_lhs": 0,
+    "clauses_failed_rhs": 0,
+    "clauses_parsed_lhs_and_rhs": 1277,
+    "condition_blocks_without_score_from": 0,
+    "drugs_with_multiple_rules": [],
+    "items_without_arrow": 0,
+    "n_benchmark_drugs_matched": 24,
+    "n_xml_drug_elements_total": 27,
+    "per_drug": {
+      "3TC": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 24,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 23,
+        "n_rules": 1,
+        "parsed_ok": 24,
+        "raw_score_auroc_vs_bin": 0.9697,
+        "raw_score_spearman_vs_fc": 0.8917
+      },
+      "ABC": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 59,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 39,
+        "n_rules": 1,
+        "parsed_ok": 59,
+        "raw_score_auroc_vs_bin": 0.9504,
+        "raw_score_spearman_vs_fc": 0.886
+      },
+      "ATV": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 61,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 47,
+        "n_rules": 1,
+        "parsed_ok": 61,
+        "raw_score_auroc_vs_bin": 0.9747,
+        "raw_score_spearman_vs_fc": 0.882
+      },
+      "AZT": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 54,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 49,
+        "n_rules": 1,
+        "parsed_ok": 54,
+        "raw_score_auroc_vs_bin": 0.9601,
+        "raw_score_spearman_vs_fc": 0.8425
+      },
+      "BIC": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 46,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 19,
+        "n_rules": 1,
+        "parsed_ok": 46,
+        "raw_score_auroc_vs_bin": 0.935,
+        "raw_score_spearman_vs_fc": 0.815
+      },
+      "CAB": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 54,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 5,
+        "n_rules": 1,
+        "parsed_ok": 54,
+        "raw_score_auroc_vs_bin": 0.9936,
+        "raw_score_spearman_vs_fc": 0.8622
+      },
+      "D4T": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 67,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 46,
+        "n_rules": 1,
+        "parsed_ok": 67,
+        "raw_score_auroc_vs_bin": 0.9155,
+        "raw_score_spearman_vs_fc": 0.8498
+      },
+      "DDI": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 67,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 44,
+        "n_rules": 1,
+        "parsed_ok": 67,
+        "raw_score_auroc_vs_bin": 0.842,
+        "raw_score_spearman_vs_fc": 0.7622
+      },
+      "DOR": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 52,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 18,
+        "n_rules": 1,
+        "parsed_ok": 52,
+        "raw_score_auroc_vs_bin": 0.8867,
+        "raw_score_spearman_vs_fc": 0.8201
+      },
+      "DRV": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 28,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 28,
+        "n_rules": 1,
+        "parsed_ok": 28,
+        "raw_score_auroc_vs_bin": 0.9696,
+        "raw_score_spearman_vs_fc": 0.8189
+      },
+      "DTG": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 41,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 21,
+        "n_rules": 1,
+        "parsed_ok": 41,
+        "raw_score_auroc_vs_bin": 0.981,
+        "raw_score_spearman_vs_fc": 0.6761
+      },
+      "EFV": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 55,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 36,
+        "n_rules": 1,
+        "parsed_ok": 55,
+        "raw_score_auroc_vs_bin": 0.9853,
+        "raw_score_spearman_vs_fc": 0.8773
+      },
+      "ETR": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 43,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 23,
+        "n_rules": 1,
+        "parsed_ok": 43,
+        "raw_score_auroc_vs_bin": 0.9234,
+        "raw_score_spearman_vs_fc": 0.7332
+      },
+      "EVG": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 56,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 27,
+        "n_rules": 1,
+        "parsed_ok": 56,
+        "raw_score_auroc_vs_bin": 0.9692,
+        "raw_score_spearman_vs_fc": 0.8855
+      },
+      "FPV": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 61,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 70,
+        "n_rules": 1,
+        "parsed_ok": 61,
+        "raw_score_auroc_vs_bin": 0.9681,
+        "raw_score_spearman_vs_fc": 0.8852
+      },
+      "IDV": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 68,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 55,
+        "n_rules": 1,
+        "parsed_ok": 68,
+        "raw_score_auroc_vs_bin": 0.9799,
+        "raw_score_spearman_vs_fc": 0.8678
+      },
+      "LPV": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 63,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 42,
+        "n_rules": 1,
+        "parsed_ok": 63,
+        "raw_score_auroc_vs_bin": 0.9871,
+        "raw_score_spearman_vs_fc": 0.8972
+      },
+      "NFV": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 76,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 71,
+        "n_rules": 1,
+        "parsed_ok": 76,
+        "raw_score_auroc_vs_bin": 0.9818,
+        "raw_score_spearman_vs_fc": 0.8522
+      },
+      "NVP": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 54,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 43,
+        "n_rules": 1,
+        "parsed_ok": 54,
+        "raw_score_auroc_vs_bin": 0.9876,
+        "raw_score_spearman_vs_fc": 0.8682
+      },
+      "RAL": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 54,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 27,
+        "n_rules": 1,
+        "parsed_ok": 54,
+        "raw_score_auroc_vs_bin": 0.9819,
+        "raw_score_spearman_vs_fc": 0.8558
+      },
+      "RPV": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 53,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 29,
+        "n_rules": 1,
+        "parsed_ok": 53,
+        "raw_score_auroc_vs_bin": 0.8727,
+        "raw_score_spearman_vs_fc": 0.7204
+      },
+      "SQV": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 53,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 52,
+        "n_rules": 1,
+        "parsed_ok": 53,
+        "raw_score_auroc_vs_bin": 0.9677,
+        "raw_score_spearman_vs_fc": 0.8493
+      },
+      "TDF": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 58,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 30,
+        "n_rules": 1,
+        "parsed_ok": 58,
+        "raw_score_auroc_vs_bin": 0.8782,
+        "raw_score_spearman_vs_fc": 0.6992
+      },
+      "TPV": {
+        "failed_lhs": 0,
+        "failed_rhs": 0,
+        "items": 30,
+        "n_conditions": 1,
+        "n_distinct_raw_scores": 33,
+        "n_rules": 1,
+        "parsed_ok": 30,
+        "raw_score_auroc_vs_bin": 0.9302,
+        "raw_score_spearman_vs_fc": 0.6847
+      }
+    },
+    "total_condition_blocks_across_24": 24,
+    "total_items_in_score_from": 1277,
+    "total_rule_blocks_across_24": 24,
+    "xml_sha256": "1da5fd1fd20c6be3"
+  },
+  "r3_15_upstream_exclusions": {
+    "hiv1": {
+      "3TC": {
+        "gene_entries_in_file": 2535,
+        "n_missing_fc_in_gene_file": 719,
+        "n_scored": 1816
+      },
+      "ABC": {
+        "gene_entries_in_file": 2535,
+        "n_missing_fc_in_gene_file": 827,
+        "n_scored": 1708
+      },
+      "ATV": {
+        "gene_entries_in_file": 2171,
+        "n_missing_fc_in_gene_file": 666,
+        "n_scored": 1505
+      },
+      "AZT": {
+        "gene_entries_in_file": 2535,
+        "n_missing_fc_in_gene_file": 705,
+        "n_scored": 1830
+      },
+      "BIC": {
+        "gene_entries_in_file": 861,
+        "n_missing_fc_in_gene_file": 574,
+        "n_scored": 287
+      },
+      "CAB": {
+        "gene_entries_in_file": 861,
+        "n_missing_fc_in_gene_file": 797,
+        "n_scored": 64
+      },
+      "D4T": {
+        "gene_entries_in_file": 2535,
+        "n_missing_fc_in_gene_file": 712,
+        "n_scored": 1823
+      },
+      "DDI": {
+        "gene_entries_in_file": 2535,
+        "n_missing_fc_in_gene_file": 709,
+        "n_scored": 1826
+      },
+      "DOR": {
+        "gene_entries_in_file": 2535,
+        "n_missing_fc_in_gene_file": 2405,
+        "n_scored": 130
+      },
+      "DRV": {
+        "gene_entries_in_file": 2171,
+        "n_missing_fc_in_gene_file": 1178,
+        "n_scored": 993
+      },
+      "DTG": {
+        "gene_entries_in_file": 861,
+        "n_missing_fc_in_gene_file": 491,
+        "n_scored": 370
+      },
+      "EFV": {
+        "gene_entries_in_file": 2535,
+        "n_missing_fc_in_gene_file": 367,
+        "n_scored": 2168
+      },
+      "ETR": {
+        "gene_entries_in_file": 2535,
+        "n_missing_fc_in_gene_file": 1537,
+        "n_scored": 998
+      },
+      "EVG": {
+        "gene_entries_in_file": 861,
+        "n_missing_fc_in_gene_file": 107,
+        "n_scored": 754
+      },
+      "FPV": {
+        "gene_entries_in_file": 2171,
+        "n_missing_fc_in_gene_file": 119,
+        "n_scored": 2052
+      },
+      "IDV": {
+        "gene_entries_in_file": 2171,
+        "n_missing_fc_in_gene_file": 73,
+        "n_scored": 2098
+      },
+      "LPV": {
+        "gene_entries_in_file": 2171,
+        "n_missing_fc_in_gene_file": 364,
+        "n_scored": 1807
+      },
+      "NFV": {
+        "gene_entries_in_file": 2171,
+        "n_missing_fc_in_gene_file": 38,
+        "n_scored": 2133
+      },
+      "NVP": {
+        "gene_entries_in_file": 2535,
+        "n_missing_fc_in_gene_file": 483,
+        "n_scored": 2052
+      },
+      "RAL": {
+        "gene_entries_in_file": 861,
+        "n_missing_fc_in_gene_file": 108,
+        "n_scored": 753
+      },
+      "RPV": {
+        "gene_entries_in_file": 2535,
+        "n_missing_fc_in_gene_file": 2224,
+        "n_scored": 311
+      },
+      "SQV": {
+        "gene_entries_in_file": 2171,
+        "n_missing_fc_in_gene_file": 87,
+        "n_scored": 2084
+      },
+      "TDF": {
+        "gene_entries_in_file": 2535,
+        "n_missing_fc_in_gene_file": 1010,
+        "n_scored": 1525
+      },
+      "TPV": {
+        "gene_entries_in_file": 2171,
+        "n_missing_fc_in_gene_file": 945,
+        "n_scored": 1226
+      }
+    },
+    "pa": {
+      "amikacin": {
+        "excluded_incomplete_pipeline_genomes": 1,
+        "n_conflicting_overwritten_genomes_in_1387": 1,
+        "n_duplicate_binary_rows_in_1387": 6,
+        "n_non_binary_rows_all": 491,
+        "n_non_binary_rows_in_1387": 48,
+        "n_scored_in_1387": 595,
+        "n_untested_in_1387": 792,
+        "non_binary_breakdown_in_1387": {
+          "Intermediate": 38,
+          "blank": 10
+        },
+        "raw_binary_genomes_all_bvbrc": 596,
+        "raw_rows_all_bvbrc": 1093
+      },
+      "aztreonam": {
+        "excluded_incomplete_pipeline_genomes": 1,
+        "n_conflicting_overwritten_genomes_in_1387": 0,
+        "n_duplicate_binary_rows_in_1387": 2,
+        "n_non_binary_rows_all": 434,
+        "n_non_binary_rows_in_1387": 39,
+        "n_scored_in_1387": 242,
+        "n_untested_in_1387": 1145,
+        "non_binary_breakdown_in_1387": {
+          "Intermediate": 29,
+          "blank": 10
+        },
+        "raw_binary_genomes_all_bvbrc": 243,
+        "raw_rows_all_bvbrc": 679
+      },
+      "cefepime": {
+        "excluded_incomplete_pipeline_genomes": 1,
+        "n_conflicting_overwritten_genomes_in_1387": 0,
+        "n_duplicate_binary_rows_in_1387": 1,
+        "n_non_binary_rows_all": 423,
+        "n_non_binary_rows_in_1387": 28,
+        "n_scored_in_1387": 249,
+        "n_untested_in_1387": 1138,
+        "non_binary_breakdown_in_1387": {
+          "Intermediate": 18,
+          "blank": 10
+        },
+        "raw_binary_genomes_all_bvbrc": 250,
+        "raw_rows_all_bvbrc": 674
+      },
+      "ceftazidime": {
+        "excluded_incomplete_pipeline_genomes": 1,
+        "n_conflicting_overwritten_genomes_in_1387": 0,
+        "n_duplicate_binary_rows_in_1387": 3,
+        "n_non_binary_rows_all": 903,
+        "n_non_binary_rows_in_1387": 506,
+        "n_scored_in_1387": 784,
+        "n_untested_in_1387": 603,
+        "non_binary_breakdown_in_1387": {
+          "Intermediate": 95,
+          "blank": 411
+        },
+        "raw_binary_genomes_all_bvbrc": 785,
+        "raw_rows_all_bvbrc": 1691
+      },
+      "ceftazidime/avibactam": {
+        "excluded_incomplete_pipeline_genomes": 0,
+        "n_conflicting_overwritten_genomes_in_1387": 0,
+        "n_duplicate_binary_rows_in_1387": 0,
+        "n_non_binary_rows_all": 9,
+        "n_non_binary_rows_in_1387": 9,
+        "n_scored_in_1387": 309,
+        "n_untested_in_1387": 1078,
+        "non_binary_breakdown_in_1387": {
+          "blank": 9
+        },
+        "raw_binary_genomes_all_bvbrc": 309,
+        "raw_rows_all_bvbrc": 318
+      },
+      "ceftolozane/tazobactam": {
+        "excluded_incomplete_pipeline_genomes": 0,
+        "n_conflicting_overwritten_genomes_in_1387": 0,
+        "n_duplicate_binary_rows_in_1387": 0,
+        "n_non_binary_rows_all": 6,
+        "n_non_binary_rows_in_1387": 6,
+        "n_scored_in_1387": 259,
+        "n_untested_in_1387": 1128,
+        "non_binary_breakdown_in_1387": {
+          "Intermediate": 3,
+          "blank": 3
+        },
+        "raw_binary_genomes_all_bvbrc": 259,
+        "raw_rows_all_bvbrc": 265
+      },
+      "ciprofloxacin": {
+        "excluded_incomplete_pipeline_genomes": 3,
+        "n_conflicting_overwritten_genomes_in_1387": 1,
+        "n_duplicate_binary_rows_in_1387": 5,
+        "n_non_binary_rows_all": 881,
+        "n_non_binary_rows_in_1387": 478,
+        "n_scored_in_1387": 661,
+        "n_untested_in_1387": 726,
+        "non_binary_breakdown_in_1387": {
+          "Intermediate": 67,
+          "blank": 411
+        },
+        "raw_binary_genomes_all_bvbrc": 664,
+        "raw_rows_all_bvbrc": 1550
+      },
+      "gentamicin": {
+        "excluded_incomplete_pipeline_genomes": 1,
+        "n_conflicting_overwritten_genomes_in_1387": 0,
+        "n_duplicate_binary_rows_in_1387": 5,
+        "n_non_binary_rows_all": 426,
+        "n_non_binary_rows_in_1387": 23,
+        "n_scored_in_1387": 231,
+        "n_untested_in_1387": 1156,
+        "non_binary_breakdown_in_1387": {
+          "Intermediate": 15,
+          "blank": 8
+        },
+        "raw_binary_genomes_all_bvbrc": 232,
+        "raw_rows_all_bvbrc": 663
+      },
+      "imipenem": {
+        "excluded_incomplete_pipeline_genomes": 2,
+        "n_conflicting_overwritten_genomes_in_1387": 0,
+        "n_duplicate_binary_rows_in_1387": 5,
+        "n_non_binary_rows_all": 408,
+        "n_non_binary_rows_in_1387": 33,
+        "n_scored_in_1387": 329,
+        "n_untested_in_1387": 1058,
+        "non_binary_breakdown_in_1387": {
+          "Intermediate": 23,
+          "blank": 10
+        },
+        "raw_binary_genomes_all_bvbrc": 331,
+        "raw_rows_all_bvbrc": 744
+      },
+      "levofloxacin": {
+        "excluded_incomplete_pipeline_genomes": 1,
+        "n_conflicting_overwritten_genomes_in_1387": 0,
+        "n_duplicate_binary_rows_in_1387": 1,
+        "n_non_binary_rows_all": 425,
+        "n_non_binary_rows_in_1387": 50,
+        "n_scored_in_1387": 590,
+        "n_untested_in_1387": 797,
+        "non_binary_breakdown_in_1387": {
+          "Intermediate": 42,
+          "blank": 8
+        },
+        "raw_binary_genomes_all_bvbrc": 591,
+        "raw_rows_all_bvbrc": 1017
+      },
+      "meropenem": {
+        "excluded_incomplete_pipeline_genomes": 1,
+        "n_conflicting_overwritten_genomes_in_1387": 0,
+        "n_duplicate_binary_rows_in_1387": 0,
+        "n_non_binary_rows_all": 910,
+        "n_non_binary_rows_in_1387": 507,
+        "n_scored_in_1387": 961,
+        "n_untested_in_1387": 426,
+        "non_binary_breakdown_in_1387": {
+          "Intermediate": 98,
+          "blank": 409
+        },
+        "raw_binary_genomes_all_bvbrc": 962,
+        "raw_rows_all_bvbrc": 1872
+      },
+      "piperacillin/tazobactam": {
+        "excluded_incomplete_pipeline_genomes": 0,
+        "n_conflicting_overwritten_genomes_in_1387": 0,
+        "n_duplicate_binary_rows_in_1387": 2,
+        "n_non_binary_rows_all": 442,
+        "n_non_binary_rows_in_1387": 46,
+        "n_scored_in_1387": 211,
+        "n_untested_in_1387": 1176,
+        "non_binary_breakdown_in_1387": {
+          "Intermediate": 37,
+          "blank": 9
+        },
+        "raw_binary_genomes_all_bvbrc": 211,
+        "raw_rows_all_bvbrc": 655
+      },
+      "tobramycin": {
+        "excluded_incomplete_pipeline_genomes": 1,
+        "n_conflicting_overwritten_genomes_in_1387": 0,
+        "n_duplicate_binary_rows_in_1387": 5,
+        "n_non_binary_rows_all": 815,
+        "n_non_binary_rows_in_1387": 420,
+        "n_scored_in_1387": 609,
+        "n_untested_in_1387": 778,
+        "non_binary_breakdown_in_1387": {
+          "Intermediate": 10,
+          "blank": 410
+        },
+        "raw_binary_genomes_all_bvbrc": 610,
+        "raw_rows_all_bvbrc": 1430
+      }
+    },
+    "sa_public": {
+      "benzylpenicillin": {
+        "cohort_qc_genomes": 2574,
+        "n_discordant_overwritten_genomes": 0,
+        "n_extra_duplicate_binary_rows": 4,
+        "n_non_binary_rows": {},
+        "n_scored": 1163,
+        "n_untested_in_qc": 1411,
+        "raw_rows_in_qc_genomes": 1167
+      },
+      "cefoxitin": {
+        "cohort_qc_genomes": 2574,
+        "n_discordant_overwritten_genomes": 5,
+        "n_extra_duplicate_binary_rows": 34,
+        "n_non_binary_rows": {},
+        "n_scored": 916,
+        "n_untested_in_qc": 1658,
+        "raw_rows_in_qc_genomes": 950
+      },
+      "ciprofloxacin": {
+        "cohort_qc_genomes": 2574,
+        "n_discordant_overwritten_genomes": 0,
+        "n_extra_duplicate_binary_rows": 4,
+        "n_non_binary_rows": {},
+        "n_scored": 1900,
+        "n_untested_in_qc": 674,
+        "raw_rows_in_qc_genomes": 1904
+      },
+      "clindamycin": {
+        "cohort_qc_genomes": 2574,
+        "n_discordant_overwritten_genomes": 0,
+        "n_extra_duplicate_binary_rows": 4,
+        "n_non_binary_rows": {},
+        "n_scored": 559,
+        "n_untested_in_qc": 2015,
+        "raw_rows_in_qc_genomes": 563
+      },
+      "erythromycin": {
+        "cohort_qc_genomes": 2574,
+        "n_discordant_overwritten_genomes": 0,
+        "n_extra_duplicate_binary_rows": 4,
+        "n_non_binary_rows": {},
+        "n_scored": 1972,
+        "n_untested_in_qc": 602,
+        "raw_rows_in_qc_genomes": 1976
+      },
+      "fusidic_acid": {
+        "cohort_qc_genomes": 2574,
+        "n_discordant_overwritten_genomes": 0,
+        "n_extra_duplicate_binary_rows": 4,
+        "n_non_binary_rows": {},
+        "n_scored": 1865,
+        "n_untested_in_qc": 709,
+        "raw_rows_in_qc_genomes": 1869
+      },
+      "gentamicin": {
+        "cohort_qc_genomes": 2574,
+        "n_discordant_overwritten_genomes": 0,
+        "n_extra_duplicate_binary_rows": 4,
+        "n_non_binary_rows": {},
+        "n_scored": 1997,
+        "n_untested_in_qc": 577,
+        "raw_rows_in_qc_genomes": 2001
+      },
+      "methicillin": {
+        "cohort_qc_genomes": 2574,
+        "n_discordant_overwritten_genomes": 0,
+        "n_extra_duplicate_binary_rows": 0,
+        "n_non_binary_rows": {},
+        "n_scored": 1403,
+        "n_untested_in_qc": 1171,
+        "raw_rows_in_qc_genomes": 1403
+      },
+      "oxacillin": {
+        "cohort_qc_genomes": 2574,
+        "n_discordant_overwritten_genomes": 2,
+        "n_extra_duplicate_binary_rows": 23,
+        "n_non_binary_rows": {},
+        "n_scored": 248,
+        "n_untested_in_qc": 2326,
+        "raw_rows_in_qc_genomes": 271
+      },
+      "rifampicin": {
+        "cohort_qc_genomes": 2574,
+        "n_discordant_overwritten_genomes": 0,
+        "n_extra_duplicate_binary_rows": 4,
+        "n_non_binary_rows": {},
+        "n_scored": 1961,
+        "n_untested_in_qc": 613,
+        "raw_rows_in_qc_genomes": 1965
+      },
+      "tetracycline": {
+        "cohort_qc_genomes": 2574,
+        "n_discordant_overwritten_genomes": 0,
+        "n_extra_duplicate_binary_rows": 4,
+        "n_non_binary_rows": {},
+        "n_scored": 1918,
+        "n_untested_in_qc": 656,
+        "raw_rows_in_qc_genomes": 1922
+      },
+      "trimethoprim": {
+        "cohort_qc_genomes": 2574,
+        "n_discordant_overwritten_genomes": 0,
+        "n_extra_duplicate_binary_rows": 0,
+        "n_non_binary_rows": {},
+        "n_scored": 614,
+        "n_untested_in_qc": 1960,
+        "raw_rows_in_qc_genomes": 614
+      }
+    },
+    "sa_saudi": {
+      "benzylpenicillin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 1,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 581
+      },
+      "cefoxitin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 0,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 582
+      },
+      "clindamycin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 3,
+        "n_duplicate_rows": 114,
+        "n_intermediate_excluded": 0,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 582
+      },
+      "cotrimoxazole": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 0,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 582
+      },
+      "erythromycin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 3,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 579
+      },
+      "fusidic_acid": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 0,
+        "n_missing_in_ast_cohort": 3,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 579
+      },
+      "gentamicin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 0,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 582
+      },
+      "levofloxacin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 6,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 576
+      },
+      "linezolid": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 0,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 582
+      },
+      "moxifloxacin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 47,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 535
+      },
+      "nitrofurantoin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 7,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 575
+      },
+      "oxacillin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 1,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 581
+      },
+      "rifampicin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 0,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 582
+      },
+      "teicoplanin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 0,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 582
+      },
+      "tetracycline": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 0,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 582
+      },
+      "tigecycline": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 0,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 582
+      },
+      "tobramycin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 1,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 581
+      },
+      "vancomycin": {
+        "cohort_all_qc": 668,
+        "cohort_ast_labeled_qc": 582,
+        "n_conflicting_duplicate_isolates": 0,
+        "n_duplicate_rows": 0,
+        "n_intermediate_excluded": 0,
+        "n_missing_in_ast_cohort": 0,
+        "n_qc_failed_assemblies": 18,
+        "n_scored": 582
+      }
+    },
+    "tb": {
+      "AMI": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 18762,
+        "n_untested": 19660,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 52,
+          "NONE": 6,
+          "R": 1498,
+          "S": 15947,
+          "U": 1259
+        }
+      },
+      "BDQ": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 12015,
+        "n_untested": 26407,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 1,
+          "R": 478,
+          "S": 11165,
+          "U": 371
+        }
+      },
+      "CAP": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 12472,
+        "n_untested": 25950,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 35,
+          "NONE": 5,
+          "R": 1086,
+          "S": 10928,
+          "U": 418
+        }
+      },
+      "CFZ": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 13323,
+        "n_untested": 25099,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "R": 126,
+          "S": 12760,
+          "U": 437
+        }
+      },
+      "DLM": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 10290,
+        "n_untested": 28132,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "R": 33,
+          "S": 7869,
+          "U": 2388
+        }
+      },
+      "EMB": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 31330,
+        "n_untested": 7092,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 8,
+          "NONE": 20,
+          "R": 6223,
+          "S": 23394,
+          "U": 1685
+        }
+      },
+      "ETH": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 14457,
+        "n_untested": 23965,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 10,
+          "NONE": 1,
+          "R": 3078,
+          "S": 9372,
+          "U": 1996
+        }
+      },
+      "INH": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 34356,
+        "n_untested": 4066,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 65,
+          "NONE": 20,
+          "R": 12393,
+          "S": 20707,
+          "U": 1171
+        }
+      },
+      "KAN": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 18283,
+        "n_untested": 20139,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 56,
+          "NONE": 1,
+          "R": 1832,
+          "S": 15327,
+          "U": 1067
+        }
+      },
+      "LEV": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 11259,
+        "n_untested": 27163,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 10,
+          "R": 2170,
+          "S": 8323,
+          "U": 756
+        }
+      },
+      "LZD": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 15653,
+        "n_untested": 22769,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 1,
+          "R": 166,
+          "S": 14316,
+          "U": 1170
+        }
+      },
+      "MXF": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 16849,
+        "n_untested": 21573,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 6,
+          "NONE": 2,
+          "R": 3517,
+          "S": 12114,
+          "U": 1210
+        }
+      },
+      "OFX": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 11602,
+        "n_untested": 26820,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "NONE": 11602
+        }
+      },
+      "PZA": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 20097,
+        "n_untested": 18325,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 8,
+          "NONE": 15,
+          "R": 2874,
+          "S": 16852,
+          "U": 348
+        }
+      },
+      "RIF": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 34373,
+        "n_untested": 4049,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 58,
+          "NONE": 20,
+          "R": 10674,
+          "S": 22886,
+          "U": 735
+        }
+      },
+      "STM": {
+        "cohort_labeled_isolates": 38422,
+        "n_scored": 13689,
+        "n_untested": 24733,
+        "note_upstream_conflicts": "1,659 global UKMYC/DST conflicts masked across all 16 drugs (per-drug raw parquet unavailable on host; upstream pre-pack exclusions unknown)",
+        "who_v2_breakdown": {
+          "F": 217,
+          "NONE": 15,
+          "R": 3937,
+          "S": 7697,
+          "U": 1823
+        }
+      }
+    },
+    "yeast": {
+      "YPD6AU": {
+        "cohort_strains": 970,
+        "n_missing_na": 0,
+        "n_scored": 970
+      },
+      "YPDANISO20": {
+        "cohort_strains": 970,
+        "n_missing_na": 0,
+        "n_scored": 970
+      },
+      "YPDANISO50": {
+        "cohort_strains": 970,
+        "n_missing_na": 0,
+        "n_scored": 970
+      },
+      "YPDBENOMYL200": {
+        "cohort_strains": 970,
+        "n_missing_na": 0,
+        "n_scored": 970
+      },
+      "YPDBENOMYL500": {
+        "cohort_strains": 970,
+        "n_missing_na": 0,
+        "n_scored": 970
+      },
+      "YPDCHX05": {
+        "cohort_strains": 970,
+        "n_missing_na": 0,
+        "n_scored": 970
+      },
+      "YPDCHX1": {
+        "cohort_strains": 970,
+        "n_missing_na": 0,
+        "n_scored": 970
+      },
+      "YPDFLUCONAZOLE": {
+        "cohort_strains": 970,
+        "n_missing_na": 0,
+        "n_scored": 970
+      },
+      "YPDHU": {
+        "cohort_strains": 970,
+        "n_missing_na": 0,
+        "n_scored": 970
+      },
+      "YPDNYSTATIN": {
+        "cohort_strains": 970,
+        "n_missing_na": 0,
+        "n_scored": 970
+      }
+    }
+  },
+  "r3_1_edge_provenance": {
+    "pa": {
+      "aro_elk_inferred_edges": 13,
+      "non_aro_keyword_matched_edges": 7,
+      "sample_non_aro_subjects": [
+        "PAMECH:ampc_derepression",
+        "PAMECH:ampc_regulation",
+        "PAMECH:beta_lactam_inactivation",
+        "PAMECH:efflux_activation",
+        "PAMECH:efflux_derepression",
+        "PAMECH:reduced_permeability_porin_loss",
+        "PAMECH:target_alteration"
+      ],
+      "total_tagged_edges": 20
+    },
+    "sa": {
+      "aro_elk_inferred_edges": 2153,
+      "non_aro_keyword_matched_edges": 0,
+      "sample_non_aro_subjects": [],
+      "total_tagged_edges": 2153
+    },
+    "tb": {
+      "aro_elk_inferred_edges": 16,
+      "non_aro_keyword_matched_edges": 9,
+      "sample_non_aro_subjects": [
+        "TBMECH:drug_inactivation",
+        "TBMECH:efflux_derepression",
+        "TBMECH:efflux_or_regulator",
+        "TBMECH:epistatic_efflux_suppression",
+        "TBMECH:permeability_alteration",
+        "TBMECH:prodrug_activation_loss",
+        "TBMECH:target_alteration",
+        "TBMECH:target_methylation_loss"
+      ],
+      "total_tagged_edges": 25
+    }
+  },
+  "r3_1_per_drug_role_provenance": {
+    "pa": {
+      "circuit_read_by_key": {
+        "acq_inactivator": 23,
+        "porin": 2,
+        "target": 24
+      },
+      "circuit_read_directly_asserted_in_ofn": 49,
+      "circuit_read_entries": 49,
+      "circuit_read_requiring_hierarchy_or_chain_inference": 0,
+      "total_per_drug_role_entries": 181,
+      "unused_by_do_intervention_by_key": {
+        "chr_inact_repressor": 24,
+        "chr_inactivator": 6,
+        "efflux_activator": 15,
+        "efflux_pump": 53,
+        "efflux_repressor": 34
+      }
+    },
+    "sa": {
+      "circuit_read_by_key": {
+        "acq_efflux": 6,
+        "acq_inactivator": 15,
+        "porin": 2,
+        "target": 26,
+        "target_bypass": 29
+      },
+      "circuit_read_directly_asserted_in_ofn": 78,
+      "circuit_read_entries": 78,
+      "circuit_read_requiring_hierarchy_or_chain_inference": 0,
+      "total_per_drug_role_entries": 90,
+      "unused_by_do_intervention_by_key": {
+        "efflux_activator": 4,
+        "efflux_pump": 4,
+        "efflux_repressor": 4
+      }
+    },
+    "tb": {
+      "circuit_read_by_key": {
+        "prodrug_activator": 9,
+        "sensitivity_activator": 2,
+        "target": 25
+      },
+      "circuit_read_directly_asserted_in_ofn": 36,
+      "circuit_read_entries": 36,
+      "circuit_read_requiring_hierarchy_or_chain_inference": 0,
+      "total_per_drug_role_entries": 45,
+      "unused_by_do_intervention_by_key": {
+        "chr_inactivator": 1,
+        "efflux_pump": 4,
+        "efflux_repressor": 4
+      }
+    }
+  },
+  "r3_3_saudi_cat_f1_reconciliation": {
+    "11d": {
+      "macro_f1_called_only": 0.8309,
+      "macro_f1_uniform_p_ge_0_5": 0.8255,
+      "n_no_call_in_panel": 241
+    },
+    "12d": {
+      "macro_f1_called_only": 0.844,
+      "macro_f1_uniform_p_ge_0_5": 0.8392,
+      "n_no_call_in_panel": 244
+    }
+  },
+  "r3_4_local_ofn_chains": [
+    "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 :mediates_efflux_of) :mediates_efflux_of)",
+    "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+    "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+    "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+    "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 obo:ARO_2000000) :confers_resistance_via_complex)",
+    "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000063 sio:SIO_000291) sio:SIO_000294)"
+  ],
+  "r3_4_merged_range_violations": [
+    {
+      "has_local_nelly_property": true,
+      "is_local_sio_chain_line_100": false,
+      "line": 16,
+      "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
+    },
+    {
+      "has_local_nelly_property": true,
+      "is_local_sio_chain_line_100": false,
+      "line": 175,
+      "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
+    },
+    {
+      "has_local_nelly_property": true,
+      "is_local_sio_chain_line_100": false,
+      "line": 213,
+      "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
+    },
+    {
+      "has_local_nelly_property": true,
+      "is_local_sio_chain_line_100": false,
+      "line": 262,
+      "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
+    },
+    {
+      "has_local_nelly_property": false,
+      "is_local_sio_chain_line_100": true,
+      "line": 267,
+      "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
+    },
+    {
+      "has_local_nelly_property": false,
+      "is_local_sio_chain_line_100": false,
+      "line": 274,
+      "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
+    },
+    {
+      "has_local_nelly_property": true,
+      "is_local_sio_chain_line_100": false,
+      "line": 282,
+      "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
+    }
+  ],
+  "r3_4_robot_report_error_rules": {
+    "missing_label": 49,
+    "missing_ontology_description": 1,
+    "missing_ontology_license": 1,
+    "missing_ontology_title": 1
+  },
+  "r3_4_robot_report_warn_rules": {
+    "equivalent_class_axiom_no_genus": 595,
+    "missing_definition": 184
+  },
+  "schema": "ismb2027-r3b-lossless-remediation-v1"
+}
