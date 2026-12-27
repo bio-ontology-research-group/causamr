@@ -9,6 +9,7 @@ uv.lock
 *.bbl
 *.blg
 *.log
+!ontology/robot_reports/robot_elk_reason.log
 *.out
 *.fls
 *.fdb_latexmk
