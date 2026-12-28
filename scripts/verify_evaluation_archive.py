@@ -2001,6 +2001,10 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         chk_ci("numFactTBCircOnlyCI", fc_d["ci95_low"], fc_d["ci95_high"], signed=True, req=False)
         chk("numFactTBKgOnlyDiff", fc_k["obs_diff"], "{:+.5f}")
         chk_ci("numFactTBKgOnlyCI", fc_k["ci95_low"], fc_k["ci95_high"], signed=True, req=False)
+    if "v9_sio_do_no_curated_minus_tb_owl_asserted_only_no_curated" in c["tb_epistasis_33_cfz"]["paired_contrasts"]:
+        fc_cfz = c["tb_epistasis_33_cfz"]["paired_contrasts"]["v9_sio_do_no_curated_minus_tb_owl_asserted_only_no_curated"]
+        chk("numAPTBCfzRgcnDiff", fc_cfz["obs_diff"], "{:+.5f}")
+        chk_ci("numAPTBCfzRgcnCI", fc_cfz["ci95_low"], fc_cfz["ci95_high"], signed=True, req=False)
 
     # Audit used-macro coverage against paper/main.tex, paper/supplement.tex, AND generated paper/table_s*.tex (R5.16!)
     scan_files = list(tex_files or [])
