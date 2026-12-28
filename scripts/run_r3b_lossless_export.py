@@ -323,12 +323,53 @@ def audit_r3_1_and_r3_4():
 # =============================================================================
 # 2. Lossless SA Public + Saudi + SA ELK + per-seed + distance + coding sens
 # =============================================================================
+def _build_mash_clusters_inline(pw_tsv: Path, ids: list, threshold: float = 0.005) -> dict:
+    """Self-contained Mash single-linkage clustering (replaces host-only evaluate_saudi_external_once import)."""
+    id_set = set(ids)
+    parent = {s: s for s in ids}
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    with pw_tsv.open() as f:
+        for ln in f:
+            p = ln.strip().split("\t")
+            if len(p) < 3:
+                continue
+            a, b = Path(p[0]).stem, Path(p[1]).stem
+            if a in id_set and b in id_set and float(p[2]) <= threshold:
+                ra, rb = find(a), find(b)
+                if ra != rb:
+                    parent[ra] = rb
+    return {s: find(s) for s in ids}
+
+
+def _parse_saudi_ast_inline(ast_tsv: Path, qc_pass_ids: set, count_i_as_r: bool = False) -> dict:
+    """Self-contained Saudi VITEK 2 AST parser (replaces host-only evaluate_saudi_external_once import)."""
+    out = defaultdict(dict)
+    with ast_tsv.open() as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            sid = (r.get("sample_id") or r.get("ID") or "").strip()
+            if sid not in qc_pass_ids:
+                continue
+            drug = (r.get("drug") or r.get("antibiotic") or "").strip().lower().replace(" ", "_")
+            call = (r.get("phenotype") or r.get("call") or r.get("interpretation") or "").strip().upper()
+            if call in ("R", "RESISTANT"):
+                out[drug][sid] = 1.0
+            elif call in ("S", "SUSCEPTIBLE"):
+                out[drug][sid] = 0.0
+            elif count_i_as_r and call in ("I", "INTERMEDIATE"):
+                out[drug][sid] = 1.0
+    return dict(out)
+
+
 def export_sa_and_audits():
     t0 = time.monotonic()
     saudi_root = V6 / "saudi-external"
     pb = V6 / "public-benchmarks"
-    sys.path.insert(0, str(saudi_root / "scripts"))
-    from evaluate_saudi_external_once import build_mash_clusters, parse_saudi_ast
+    build_mash_clusters = _build_mash_clusters_inline
+    parse_saudi_ast = _parse_saudi_ast_inline
 
     pack_14 = saudi_root / "public-models/sa-public-ext14-pack.json"
     pack = json.loads(pack_14.read_text())
@@ -581,6 +622,14 @@ def export_sa_and_audits():
     drugs_kumar = ["ciprofloxacin", "erythromycin", "fusidic_acid", "gentamicin", "rifampicin", "tetracycline"]
     drugs_fistarol = ["ciprofloxacin", "clindamycin", "erythromycin", "methicillin", "oxacillin"]
 
+    pub_split_manifest = {
+        "train_id_hashes": sorted(_hash_id(g) for g in train_ids),
+        "eval_id_hashes": sorted(_hash_id(g) for g in held_qc_ids),
+    }
+    saudi_split_manifest = {
+        "train_id_hashes": sorted(_hash_id(g) for g in train_ids),
+        "eval_id_hashes": sorted(_hash_id(s) for s in saudi_eval_ids),
+    }
     _write_gz_json(ARCHIVE_DIR / "sa_public_eval.json.gz", {
         "cohort": "sa_public",
         "drugs_11d": drugs_pub11,
@@ -593,10 +642,7 @@ def export_sa_and_audits():
             "kumar_2020": {"ids": kum_ids, "drugs": drugs_kumar},
             "fistarol_5d": {"ids": held_qc_ids, "drugs": drugs_fistarol},
         },
-        "split_manifest": {
-            "train_id_hashes": sorted(_hash_id(g) for g in train_ids),
-            "eval_id_hashes": sorted(_hash_id(g) for g in held_qc_ids),
-        },
+        "split_manifest": pub_split_manifest,
         "labels": pub_y12,
         "probs": {m: _clean_probs({d: {g: pm[d][g] for g in pub_y12[d] if g in pm.get(d, {})} for d in drugs_pub12}) for m, pm in pub_probs.items()},
     })
@@ -608,10 +654,7 @@ def export_sa_and_audits():
         "eval_ids": saudi_eval_ids,
         "clusters": {s: str(cl_saudi[s]) for s in saudi_eval_ids},
         "min_mash_to_train": {s: float(min_d_sau[s]) for s in saudi_eval_ids if s in min_d_sau},
-        "split_manifest": {
-            "train_id_hashes": sorted(_hash_id(g) for g in train_ids),
-            "eval_id_hashes": sorted(_hash_id(s) for s in saudi_eval_ids),
-        },
+        "split_manifest": saudi_split_manifest,
         "labels": {d: y_qc.get(d, {}) for d in all_saudi_drugs},
         "catalogue_calls": {d: {s: cat_calls_sau[d][s] for s in y_qc.get(d, {}) if s in cat_calls_sau.get(d, {})} for d in all_saudi_drugs if d in cat_calls_sau},
         "probs": {m: _clean_probs({d: {s: pm[d][s] for s in y_qc.get(d, {}) if s in pm.get(d, {})} for d in all_saudi_drugs if d in pm}) for m, pm in saudi_probs.items()},
@@ -645,12 +688,14 @@ def export_sa_and_audits():
 
     _write_gz_json(ARCHIVE_DIR / "sa_elk_ablation_eval.json.gz", {
         "cohort": "sa_elk_ablation",
+        "precision": "lossless_float64",
         "public": {
             "drugs_11d": drugs_pub11,
             "drugs_12d": drugs_pub12,
             "clusters": {g: str(cl_pub[g]) for g in held_qc_ids},
             "labels": pub_y12,
             "probs": {m: _clean_probs({d: {g: pm[d][g] for g in pub_y12[d] if g in pm.get(d, {})} for d in drugs_pub12}) for m, pm in sa_elk_pub.items()},
+            "split_manifest": pub_split_manifest,
         },
         "saudi": {
             "drugs_11d": list(DRUGS_PANEL_B11_CLEAN),
@@ -658,6 +703,7 @@ def export_sa_and_audits():
             "clusters": {s: str(cl_saudi[s]) for s in saudi_eval_ids},
             "labels": {d: y_qc.get(d, {}) for d in DRUGS_PANEL_B12},
             "probs": {m: _clean_probs({d: {s: pm[d][s] for s in y_qc.get(d, {}) if s in pm.get(d, {})} for d in DRUGS_PANEL_B12}) for m, pm in sa_elk_sau.items()},
+            "split_manifest": saudi_split_manifest,
         },
     })
 

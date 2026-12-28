@@ -166,15 +166,17 @@ def main():
     ]
     ev = evaluate_strict_panel(y_pa, probs, drugs, pack["clusters"], contrasts, n_boot=20000, seed=20261227)
 
-    # Save compact OOF predictions for portable archive
+    # Save lossless float64 OOF predictions + fold_of for portable archive (R4.17)
     ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
     with gzip.open(ARCHIVE_DIR / "pa_elk_ablation_eval.json.gz", "wt", encoding="utf-8", compresslevel=6) as f:
         json.dump({
             "cohort": "paeruginosa_elk_ablation",
+            "precision": "lossless_float64",
             "drugs": drugs,
             "clusters": {g: str(pack["clusters"][g]) for g in gids},
+            "fold_of": {g: int(pack["fold_of"][g]) for g in gids},
             "labels": y_pa,
-            "probs": {m: {d: {g: round(float(probs[m][d][g]), 6) for g in y_pa[d]} for d in drugs} for m in probs},
+            "probs": {m: {d: {g: float(probs[m][d][g]) for g in y_pa[d]} for d in drugs} for m in probs},
         }, f, separators=(",", ":"), sort_keys=True)
 
     out_json = CK / "ismb2027/audit/r3_elk_ablation_pa.json"

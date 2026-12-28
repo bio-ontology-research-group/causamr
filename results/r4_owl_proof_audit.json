@@ -1,0 +1,287 @@
+{
+  "entity_class_breakdown": {
+    "direct_parent_counts": {
+      "aro_class": 34,
+      "local_or_other": 2,
+      "sio_enzyme_SIO_010343": 30,
+      "sio_protein_SIO_010043": 62
+    },
+    "n_gene_prefixed_classes": 128
+  },
+  "per_chain_deductive_consequences": [
+    {
+      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 :mediates_efflux_of) :mediates_efflux_of)",
+      "chain_index": 1,
+      "examples": [
+        "tb:Rv0676c->efflux_pump(BDQ)",
+        "tb:Rv0677c->efflux_pump(BDQ)",
+        "tb:Rv0676c->efflux_pump(CFZ)",
+        "tb:Rv0677c->efflux_pump(CFZ)",
+        "pa:mexA->efflux_pump(meropenem)",
+        "pa:mexB->efflux_pump(meropenem)",
+        "pa:oprM->efflux_pump(meropenem)",
+        "pa:mexE->efflux_pump(imipenem)"
+      ],
+      "lost_roles_by_pathogen_type": {
+        "pa:efflux_pump": 53,
+        "sa:efflux_pump": 4,
+        "tb:efflux_pump": 4
+      },
+      "n_lost_role_entries": 61,
+      "n_lost_subclass_pairs": 101
+    },
+    {
+      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+      "chain_index": 2,
+      "examples": [
+        "tb:Rv0678->efflux_repressor(BDQ)",
+        "tb:Rv1979c->efflux_repressor(BDQ)",
+        "tb:Rv0678->efflux_repressor(CFZ)",
+        "tb:Rv1979c->efflux_repressor(CFZ)",
+        "pa:mexR->efflux_repressor(meropenem)",
+        "pa:nalC->efflux_repressor(meropenem)",
+        "pa:nalD->efflux_repressor(meropenem)",
+        "pa:mexS->efflux_repressor(imipenem)"
+      ],
+      "lost_roles_by_pathogen_type": {
+        "pa:efflux_repressor": 34,
+        "sa:efflux_repressor": 4,
+        "tb:efflux_repressor": 4
+      },
+      "n_lost_role_entries": 42,
+      "n_lost_subclass_pairs": 64
+    },
+    {
+      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+      "chain_index": 3,
+      "examples": [
+        "pa:mexT->efflux_activator(imipenem)",
+        "pa:amgS->efflux_activator(cefepime)",
+        "pa:parR->efflux_activator(cefepime)",
+        "pa:parS->efflux_activator(cefepime)",
+        "pa:mexT->efflux_activator(ciprofloxacin)",
+        "pa:mexT->efflux_activator(levofloxacin)",
+        "pa:amgS->efflux_activator(amikacin)",
+        "pa:parR->efflux_activator(amikacin)"
+      ],
+      "lost_roles_by_pathogen_type": {
+        "pa:efflux_activator": 15,
+        "sa:efflux_activator": 4
+      },
+      "n_lost_role_entries": 19,
+      "n_lost_subclass_pairs": 37
+    },
+    {
+      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+      "chain_index": 4,
+      "examples": [
+        "pa:ampD->chr_inact_repressor(ceftazidime)",
+        "pa:ampDh2->chr_inact_repressor(ceftazidime)",
+        "pa:ampDh3->chr_inact_repressor(ceftazidime)",
+        "pa:dacB->chr_inact_repressor(ceftazidime)",
+        "pa:ampD->chr_inact_repressor(cefepime)",
+        "pa:ampDh2->chr_inact_repressor(cefepime)",
+        "pa:ampDh3->chr_inact_repressor(cefepime)",
+        "pa:dacB->chr_inact_repressor(cefepime)"
+      ],
+      "lost_roles_by_pathogen_type": {
+        "pa:chr_inact_repressor": 24
+      },
+      "n_lost_role_entries": 24,
+      "n_lost_subclass_pairs": 24
+    },
+    {
+      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 obo:ARO_2000000) :confers_resistance_via_complex)",
+      "chain_index": 5,
+      "examples": [],
+      "lost_roles_by_pathogen_type": {},
+      "n_lost_role_entries": 0,
+      "n_lost_subclass_pairs": 0
+    },
+    {
+      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000063 sio:SIO_000291) sio:SIO_000294)",
+      "chain_index": 6,
+      "examples": [],
+      "lost_roles_by_pathogen_type": {},
+      "n_lost_role_entries": 0,
+      "n_lost_subclass_pairs": 0
+    }
+  ],
+  "pinned_inputs": {
+    "aro_owl": {
+      "filename": "aro.owl",
+      "obo_date": "12:08:2026 11:14",
+      "ontology_iri": "http://purl.obolibrary.org/obo/antibiotic_resistance.owl",
+      "sha256": "0207b9156898d011cff6397a1cf5b0e178ce7806222c73de875b57a0d0e6b6fc",
+      "size_bytes": 12743305,
+      "version_info": null,
+      "version_iri": null
+    },
+    "local_ofn": {
+      "filename": "nelly-amr-sio-mechanistic.ofn",
+      "sha256": "f0b032fda22a3cd6055632f4d9e0e5e02dae36678ca778f6fc1fcadf3d905f7c",
+      "size_bytes": 171982
+    },
+    "sio_owl": {
+      "filename": "sio-release.owl",
+      "obo_date": null,
+      "ontology_iri": null,
+      "sha256": "b06eed118ff809099c1e3772f6b83958264d031a496619f62bf0b0b0b9f6ffce",
+      "size_bytes": 1477440,
+      "version_info": null,
+      "version_iri": null
+    }
+  },
+  "role_provenance_proof_ledger": {
+    "pa": {
+      "chain_entailed_examples": [
+        "ampD->chr_inact_repressor(aztreonam)",
+        "ampDh2->chr_inact_repressor(aztreonam)",
+        "ampDh3->chr_inact_repressor(aztreonam)",
+        "dacB->chr_inact_repressor(aztreonam)",
+        "ampD->chr_inact_repressor(cefepime)",
+        "ampDh2->chr_inact_repressor(cefepime)",
+        "ampDh3->chr_inact_repressor(cefepime)",
+        "dacB->chr_inact_repressor(cefepime)",
+        "ampD->chr_inact_repressor(ceftazidime)",
+        "ampDh2->chr_inact_repressor(ceftazidime)",
+        "ampDh3->chr_inact_repressor(ceftazidime)",
+        "dacB->chr_inact_repressor(ceftazidime)",
+        "ampD->chr_inact_repressor(ceftazidime_avibactam)",
+        "ampDh2->chr_inact_repressor(ceftazidime_avibactam)",
+        "ampDh3->chr_inact_repressor(ceftazidime_avibactam)"
+      ],
+      "counts_all_drugs": {
+        "complex_or_regulator_category|direct_existential_assertion_classified_by_defined_class": 6,
+        "complex_or_regulator_category|elk_property_chain_entailment": 126,
+        "lookup_category|direct_existential_assertion_classified_by_defined_class": 49
+      },
+      "counts_model_output_drugs": {
+        "complex_or_regulator_category|direct_existential_assertion_classified_by_defined_class": 6,
+        "complex_or_regulator_category|elk_property_chain_entailment": 126,
+        "lookup_category|direct_existential_assertion_classified_by_defined_class": 49
+      },
+      "n_direct_existential": 55,
+      "n_elk_property_chain_entailed": 126,
+      "n_entries_total": 181,
+      "n_pre_elk_named_subclass": 0
+    },
+    "sa": {
+      "chain_entailed_examples": [
+        "arlR->efflux_activator(ciprofloxacin)",
+        "arlS->efflux_activator(ciprofloxacin)",
+        "arlR->efflux_activator(levofloxacin)",
+        "arlS->efflux_activator(levofloxacin)",
+        "mepA->efflux_pump(ciprofloxacin)",
+        "norA->efflux_pump(ciprofloxacin)",
+        "norA->efflux_pump(levofloxacin)",
+        "mepA->efflux_pump(tetracycline)",
+        "mepR->efflux_repressor(ciprofloxacin)",
+        "mgrA->efflux_repressor(ciprofloxacin)",
+        "mgrA->efflux_repressor(levofloxacin)",
+        "mepR->efflux_repressor(tetracycline)"
+      ],
+      "counts_all_drugs": {
+        "complex_or_regulator_category|elk_property_chain_entailment": 12,
+        "lookup_category|direct_existential_assertion_classified_by_defined_class": 78
+      },
+      "counts_model_output_drugs": {
+        "complex_or_regulator_category|elk_property_chain_entailment": 12,
+        "lookup_category|direct_existential_assertion_classified_by_defined_class": 61
+      },
+      "n_direct_existential": 78,
+      "n_elk_property_chain_entailed": 12,
+      "n_entries_total": 90,
+      "n_pre_elk_named_subclass": 0
+    },
+    "tb": {
+      "chain_entailed_examples": [
+        "Rv0676c->efflux_pump(BDQ)",
+        "Rv0677c->efflux_pump(BDQ)",
+        "Rv0676c->efflux_pump(CFZ)",
+        "Rv0677c->efflux_pump(CFZ)",
+        "Rv0678->efflux_repressor(BDQ)",
+        "Rv1979c->efflux_repressor(BDQ)",
+        "Rv0678->efflux_repressor(CFZ)",
+        "Rv1979c->efflux_repressor(CFZ)"
+      ],
+      "counts_all_drugs": {
+        "complex_or_regulator_category|direct_existential_assertion_classified_by_defined_class": 1,
+        "complex_or_regulator_category|elk_property_chain_entailment": 8,
+        "lookup_category|direct_existential_assertion_classified_by_defined_class": 36
+      },
+      "counts_model_output_drugs": {
+        "complex_or_regulator_category|direct_existential_assertion_classified_by_defined_class": 1,
+        "complex_or_regulator_category|elk_property_chain_entailment": 8,
+        "lookup_category|direct_existential_assertion_classified_by_defined_class": 36
+      },
+      "n_direct_existential": 37,
+      "n_elk_property_chain_entailed": 8,
+      "n_entries_total": 45,
+      "n_pre_elk_named_subclass": 0
+    }
+  },
+  "schema": "causamr-r4-owl-proof-and-timings-v1",
+  "semantic_preservation_tests": {
+    "broken_entailment_probes": [
+      {
+        "detected": true,
+        "expected": "Rv0676c absent from tb:BDQ:efflux_pump and tb:CFZ:efflux_pump",
+        "probe": "drop_mmpL5_parthood"
+      },
+      {
+        "detected": true,
+        "expected": "Rv0678 leaves efflux_repressor and enters efflux_activator for BDQ/CFZ",
+        "probe": "flip_Rv0678_repressor_to_activator"
+      },
+      {
+        "detected": true,
+        "expected": "mexB absent from pa:meropenem:efflux_pump",
+        "probe": "drop_mexB_parthood"
+      },
+      {
+        "detected": true,
+        "expected": "All chain-deduced efflux_repressor drug roles vanish",
+        "n_lost_role_entries": 42,
+        "probe": "drop_repressor_property_chain_eq2"
+      },
+      {
+        "detected": true,
+        "expected": "HermiT fails or SPARQL detects ProbeUnsatClass as owl:Nothing",
+        "hermit_rc": 1,
+        "probe": "inject_disjoint_unsatisfiable_class_hermit",
+        "sparql_unsat_classes": []
+      }
+    ],
+    "equivalent_owl_rewrite_invariance": {
+      "exact_compiled_role_match": true,
+      "n_rewrites_applied": 4
+    },
+    "n_probes_passed": 5,
+    "n_probes_total": 5
+  },
+  "separated_timings_s": {
+    "elk_reason_merged": 8.95,
+    "hermit_block_total": 121.14,
+    "hermit_reason_star_local": 118.17,
+    "merge_sio_aro_local": 5.0,
+    "merge_star_local": 1.34,
+    "sio_star_extract": 1.63,
+    "sio_star_seed_terms_count": 24
+  },
+  "sparql_unsatisfiable_classes": {
+    "elk_count": 0,
+    "elk_merged": [],
+    "hermit_count": 0,
+    "hermit_star_local": []
+  },
+  "subclass_counts": {
+    "newly_inferred": 1857,
+    "post_elk": 12738,
+    "pre_elk": 10920
+  },
+  "tool_versions": {
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18",
+    "robot": "ROBOT version 1.9.7"
+  }
+}

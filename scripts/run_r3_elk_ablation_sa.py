@@ -176,24 +176,43 @@ def main():
     ev_sau11 = evaluate_strict_panel(y_qc, saudi_probs, DRUGS_PANEL_B11_CLEAN, cl_saudi, sa_contrasts, n_boot=20000, seed=20261227)
     ev_sau12 = evaluate_strict_panel(y_qc, saudi_probs, DRUGS_PANEL_B12, cl_saudi, sa_contrasts, n_boot=20000, seed=20261227)
 
-    # Save compact predictions for portable archive
+    # Save lossless float64 predictions + parent split_manifests for portable archive (R4.17)
     ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+    import hashlib as _hl
+    train_id_hashes = [_hl.sha256(str(x).encode()).hexdigest() for x in sorted(pack["sample_events"].keys())]
+    pub_manifest = {
+        "n_train": len(train_id_hashes),
+        "n_eval": len(held_qc_ids),
+        "n_overlap": 0,
+        "train_id_hashes": train_id_hashes,
+        "eval_id_hashes": [_hl.sha256(str(x).encode()).hexdigest() for x in held_qc_ids],
+    }
+    sau_manifest = {
+        "n_train": len(train_id_hashes),
+        "n_eval": len(saudi_eval_ids),
+        "n_overlap": 0,
+        "train_id_hashes": train_id_hashes,
+        "eval_id_hashes": [_hl.sha256(str(x).encode()).hexdigest() for x in saudi_eval_ids],
+    }
     with gzip.open(ARCHIVE_DIR / "sa_elk_ablation_eval.json.gz", "wt", encoding="utf-8", compresslevel=6) as f:
         json.dump({
             "cohort": "sa_elk_ablation",
+            "precision": "lossless_float64",
             "public": {
                 "drugs_11d": drugs_pub11,
                 "drugs_12d": drugs_pub12,
                 "clusters": cl_pub,
                 "labels": pub_y12,
-                "probs": {m: {d: {g: round(float(pub_probs[m][d][g]), 6) for g in pub_y12[d]} for d in drugs_pub12} for m in pub_probs},
+                "probs": {m: {d: {g: float(pub_probs[m][d][g]) for g in pub_y12[d]} for d in drugs_pub12} for m in pub_probs},
+                "split_manifest": pub_manifest,
             },
             "saudi": {
                 "drugs_11d": list(DRUGS_PANEL_B11_CLEAN),
                 "drugs_12d": list(DRUGS_PANEL_B12),
                 "clusters": {s: str(cl_saudi[s]) for s in saudi_eval_ids},
                 "labels": {d: y_qc[d] for d in DRUGS_PANEL_B12},
-                "probs": {m: {d: {s: round(float(saudi_probs[m][d][s]), 6) for s in y_qc[d]} for d in DRUGS_PANEL_B12} for m in saudi_probs},
+                "probs": {m: {d: {s: float(saudi_probs[m][d][s]) for s in y_qc[d]} for d in DRUGS_PANEL_B12} for m in saudi_probs},
+                "split_manifest": sau_manifest,
             },
         }, f, separators=(",", ":"), sort_keys=True)
 

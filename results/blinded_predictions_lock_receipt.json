@@ -1,0 +1,46 @@
+{
+  "models_locked": [
+    "amrfinder_4_2_7_raw_rules",
+    "card_rgi_6_0_8_filtered",
+    "card_rgi_6_0_8_raw",
+    "catalogue_18drug_clsi_meca",
+    "resfinder_abricate_90",
+    "sa_owl_asserted_only_full_cal",
+    "sa_owl_asserted_only_full_raw",
+    "v8_mechanistic_no_kg_cal",
+    "v8_mechanistic_no_kg_raw",
+    "v9_dual_kg_only_full",
+    "v9_dual_sio_do_full",
+    "v9_dual_sio_do_no_rgcn",
+    "v9_sio_do_full_cal",
+    "v9_sio_do_full_raw",
+    "v9_sio_do_no_curated_cal",
+    "v9_sio_do_no_curated_raw",
+    "v9_sio_do_no_rgcn_cal",
+    "v9_sio_do_no_rgcn_raw",
+    "v9_sio_do_shuffled_cal",
+    "v9_sio_do_shuffled_raw",
+    "v9_sio_kg_only_full_cal",
+    "v9_sio_kg_only_full_raw",
+    "v9_sio_kg_only_no_rgcn_cal",
+    "v9_sio_kg_only_no_rgcn_raw"
+  ],
+  "n_distant_mash_gt_0_005": 74,
+  "n_genomes": 1312,
+  "n_mash_clusters": 47,
+  "n_qc_pass": 1312,
+  "numpy_fp64_bundle_parity": {
+    "v9_sio_do_full": {
+      "bundle_sha256": "d081adf6050b904d48004c6c697d413011dd65da5bdcdd53a5ff24642174e54e",
+      "max_abs_diff_vs_pytorch_fp64": 2.811e-10
+    },
+    "v9_sio_do_no_rgcn": {
+      "bundle_sha256": "91a86ffe78fd1078403bc4ec404fbc29731ae1f644cbef7e716805d6fad8d6d3",
+      "max_abs_diff_vs_pytorch_fp64": 5.232e-10
+    }
+  },
+  "predictions_file": "/mnt/data/u/hohndor/project-nelly/cross-kingdom/ismb2027/audit/blinded_external/blinded_external_predictions_locked.json.gz",
+  "predictions_sha256": "0f7fb41b6b8bf78c93370f546a11a720b693d4115c6418fde648114b2f797493",
+  "protocol_sha256": "99ae9f00ce70c0c750ccbee2c1df492e25df9b27d38c6ae99eadb43864731191",
+  "timestamp_utc": "2026-12-28T09:33:26Z"
+}

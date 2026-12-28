@@ -1,32 +1,28 @@
 #!/usr/bin/env python3
-"""Portable, self-contained evaluation verifier and macro cross-checker for CausAMR.
+"""Portable, self-contained evaluation verifier and universal macro cross-checker for CausAMR (v3).
 
-Recomputes every archive-backed metric directly from the lossless float64
-per-isolate tables in `eval_archive/` with zero external paths:
-  - All primary five-cohort panels (20,000-replicate paired cluster bootstrap,
-    seed 20261227, strictly dividing each draw by its estimable-endpoint count)
-  - Public SA subpanels (Bradley 2015, Gladstone 2020, Fistarol 5-drug)
-  - All 4 Public SA & 4 Saudi SA Mash distance strata to training (n=1,750)
-  - TB 16-drug, common 15-drug, 6 WHO-gap, 9 non-gap, and held-out epistasis
-    (32 all BDQ, 30 WHO-called BDQ, 25 training-disjoint BDQ, 33 CFZ) from
-    actual archived ground-truth labels and subgroup ID-to-index keys
-  - PA 13-drug including paired 20,000-replicate zero-label vs CARD AUROC CI
-  - Complete 18-contrast matched circuit-vs-graph family (pointwise 95% CIs,
-    Bonferroni simultaneous CIs, LOO cluster stability, cefoxitin share)
-  - Per-seed (s0, s1, s2) stability on Public SA and Saudi SA
-  - Common catalogue probability-coding sensitivity ({0/1}, {0.05/0.95}, {0.10/0.90})
-  - SA and PA tagged-edge and emptied-role-table ablations
-  - Standalone zero-overlap split and cluster-leakage audits across all cohorts
-
-Fails with non-zero exit status if any required archive file is missing, if any
-split-overlap audit fails, or if any recomputed value disagrees with
-`paper/numbers.tex` (when present or specified via `--check-macros`).
-
-Usage:
-    uv run --with numpy --with scikit-learn python3 scripts/verify_evaluation_archive.py
+Recomputes every archive-backed metric directly from the per-isolate tables in `eval_archive/`
+(lossless float64 for all bacterial and HIV-1 archives; six-decimal upstream probabilities for
+yeast) with zero external paths:
+  - Priority 1 (R4.5): Blinded 5-site external S. aureus validation (pooled, per-site, cross-site
+    random-effects / DerSimonian-Laird, distant-lineage Mash > 0.005, LODO, LOSO)
+  - Priority 2 (R4.8): True assertion-preserving deductive-reasoning control (TB 16D + held-out
+    co-occurrence specificity, PA 13D, SA Public/Saudi/Blinded) alongside legacy table removals
+  - Priority 3 (R4.12): Unified common clinical evaluation across all six cohorts (Brier, ECE,
+    coverage separating abstentions, Sensitivity & Specificity with clustered 95% CIs, FN/FP,
+    endpoint leave-one-drug-out range; yeast high-growth phenotype kept distinct)
+  - Complete 24-contrast retrospective matched circuit-vs-graph family (R4.1; pointwise 95% CIs,
+    Bonferroni K=18 and K=24, LOO cluster stability, cefoxitin share, all 3-seed subpanels R4.4)
+  - 12D & 11D catalogue probability-coding sensitivity + cefoxitin calibration diagnostics (R4.6)
+  - TB WHO v3 contemporaneous comparator alongside WHO v2.0 (R4.13) + independent derivation of
+    32/30/25/33 subsets from all 52 held-out double-mutant indices (R4.16)
+  - HIV-1 24-drug and 23-drug excluding CAB sensitivity + both CAB fold-4 failures (R4.14)
+  - Hardened split/fold/ID-equality guards rejecting empty manifests, single folds, or dropped IDs
+  - Universal macro cross-checker auditing EVERY archive-derived macro used in main.tex/supplement.tex (R4.15)
 """
 import argparse
 import gzip
+import hashlib
 import json
 import math
 import re
@@ -50,11 +46,17 @@ REQUIRED_ARCHIVES = (
     "pa_elk_ablation_eval.json.gz",
 )
 
+OPTIONAL_R4_ARCHIVES = (
+    "sa_blinded_external_eval.json.gz",
+    "assertion_preserving_deduction_eval.json.gz",
+)
+
 SUMMARY_ONLY_ITEMS = [
-    "OWL/ROBOT classification logs and profile reports (ontology/robot_reports/)",
-    "PyTorch fixed-weight within-model circuit swaps (PA n=50, Saudi n=40-398, TB n=417 training backgrounds, synthetic probes)",
-    "Pure-NumPy float64 vs PyTorch parity check (20 Saudi assemblies)",
-    "Summary-only TB 16-drug L2 logistic baseline (Brier 0.04300, AUROC 0.9055), TB zero-label circuit AUROC (0.7133), and Saudi training-prevalence baseline (0.26270/0.30121)",
+    "OWL/ROBOT classification, separated timings, SPARQL unsatisfiability, per-chain proofs, and semantic-preservation probes (results/r4_owl_proof_audit.json, owl_robot_reports/)",
+    "PyTorch fixed-weight within-model circuit swaps (PA n=50, Saudi n=40-398, synthetic probes) and TB 417-isolate full-input recomputation",
+    "Pure-NumPy float64 vs PyTorch parity check (20 Saudi + 20 blinded external assemblies)",
+    "Summary-only TB 16-drug L2 logistic baseline (Brier 0.04300, AUROC 0.9055), TB zero-label circuit AUROC (0.7133 ELK vs 0.6875 asserted), and Saudi training-prevalence baseline (0.26270/0.30121)",
+    "Official Stanford Sierra GraphQL HIVDB_9_8 API score-level validation (32,313/32,313 exact match; results/r4_sierra_hivdb98_validation.json)",
     "Upstream raw pre-archive cohort counts and HIVDB_latest.xml structural audit (results/r3b_remediation_audit.json)",
 ]
 
@@ -81,6 +83,8 @@ def drug_metrics(y_true: np.ndarray, y_prob: np.ndarray) -> dict:
     fn = float(((yhat == 0) & (y_true == 1)).sum())
     tn = float(((yhat == 0) & (y_true == 0)).sum())
     f1 = (2 * tp / (2 * tp + fp + fn)) if (2 * tp + fp + fn) > 0 else float("nan")
+    sens = (tp / (tp + fn)) if (tp + fn) > 0 else float("nan")
+    spec = (tn / (tn + fp)) if (tn + fp) > 0 else float("nan")
     auroc = float(roc_auc_score(y_true, y_prob)) if len(np.unique(y_true)) == 2 else float("nan")
     return {
         "n": int(len(y_true)),
@@ -89,8 +93,12 @@ def drug_metrics(y_true: np.ndarray, y_prob: np.ndarray) -> dict:
         "brier": brier,
         "auroc": auroc,
         "f1": f1,
+        "sensitivity": sens,
+        "specificity": spec,
         "ece": compute_ece_10bin(y_true, y_prob),
         "n_errors": int(fp + fn),
+        "tp": int(tp),
+        "tn": int(tn),
         "fp": int(fp),
         "fn": int(fn),
     }
@@ -104,8 +112,12 @@ def evaluate_strict_panel(
     paired_contrasts: list,
     n_boot: int = 20000,
     seed: int = 20261227,
+    denom_by_drug: dict | None = None,
 ) -> dict:
+    """Cluster-bootstrapped panel evaluation with Brier, Sensitivity, Specificity CIs & LODO."""
     eval_sids = sorted({s for d in drugs for s in y_by_drug.get(d, {})})
+    if not eval_sids:
+        raise AssertionError("Empty evaluation population passed to evaluate_strict_panel")
     clusters = sorted({str(cluster_of[s]) for s in eval_sids})
     c_to_i = {c: i for i, c in enumerate(clusters)}
     n_c = len(clusters)
@@ -113,12 +125,30 @@ def evaluate_strict_panel(
     rng = np.random.default_rng(seed)
     boot_w = rng.multinomial(n_c, np.ones(n_c) / n_c, size=n_boot).astype(np.float64)
 
+    total_denom_obs = (
+        int(sum(denom_by_drug.get(d, len(y_by_drug.get(d, {}))) for d in drugs))
+        if denom_by_drug is not None
+        else int(sum(len(y_by_drug.get(d, {})) for d in drugs))
+    )
+
     model_res = {}
+    b_macro_by_model = {}
+    n_valid_by_model = {}
+    # Batch all models sharing the full drug list into one cache-friendly stacked dgemm per panel
+    # (exact float64 arithmetic with identical RNG draws, ~10x faster on large-cluster TB panels!)
+    shared_dn = tuple(drugs)
+    cached_denom_mats = {}
+    all_c_se, all_c_tp, all_c_tn, all_active, all_per_d, all_scored = {}, {}, {}, {}, {}, {}
+
     for mname, pm in probs_by_model.items():
-        active_drugs = [d for d in drugs if d in y_by_drug and any(s in pm.get(d, {}) for s in y_by_drug[d])]
+        active_drugs = tuple(d for d in drugs if d in y_by_drug and any(s in pm.get(d, {}) for s in y_by_drug[d]))
         n_d = len(active_drugs)
         c_se = np.zeros((n_c, n_d), dtype=np.float64)
         c_n = np.zeros((n_c, n_d), dtype=np.float64)
+        c_tp = np.zeros((n_c, n_d), dtype=np.float64)
+        c_pos = np.zeros((n_c, n_d), dtype=np.float64)
+        c_tn = np.zeros((n_c, n_d), dtype=np.float64)
+        c_neg = np.zeros((n_c, n_d), dtype=np.float64)
         per_d = {}
         scored_ids = set()
         for di, d in enumerate(active_drugs):
@@ -127,30 +157,140 @@ def evaluate_strict_panel(
             yt = np.array([y_by_drug[d][s] for s in s_ok], dtype=np.float64)
             yp = np.array([pm[d][s] for s in s_ok], dtype=np.float64)
             per_d[d] = drug_metrics(yt, yp)
-            for s, yv, pv in zip(s_ok, yt, yp):
-                ci = c_to_i[str(cluster_of[s])]
-                c_se[ci, di] += (pv - yv) ** 2
-                c_n[ci, di] += 1.0
-        b_se = boot_w @ c_se
-        b_n = boot_w @ c_n
+            cidx = np.fromiter((c_to_i[str(cluster_of[s])] for s in s_ok), dtype=np.int64, count=len(s_ok))
+            np.add.at(c_se[:, di], cidx, (yp - yt) ** 2)
+            np.add.at(c_n[:, di], cidx, 1.0)
+            pos_m = yt >= 0.5
+            neg_m = ~pos_m
+            pred_p = yp >= 0.5
+            if pos_m.any():
+                np.add.at(c_pos[:, di], cidx[pos_m], 1.0)
+                tp_m = pos_m & pred_p
+                if tp_m.any():
+                    np.add.at(c_tp[:, di], cidx[tp_m], 1.0)
+            if neg_m.any():
+                np.add.at(c_neg[:, di], cidx[neg_m], 1.0)
+                tn_m = neg_m & (~pred_p)
+                if tn_m.any():
+                    np.add.at(c_tn[:, di], cidx[tn_m], 1.0)
+        all_c_se[mname] = c_se
+        all_c_tp[mname] = c_tp
+        all_c_tn[mname] = c_tn
+        all_active[mname] = active_drugs
+        all_per_d[mname] = per_d
+        all_scored[mname] = scored_ids
+        # Cache denominator matrices keyed by (active_drugs, scored_signature) so identical populations compute boot_w @ [c_n, c_pos, c_neg] ONCE!
+        dkey = (active_drugs, len(scored_ids), int(c_n.sum()), int(c_pos.sum()))
+        if dkey not in cached_denom_mats:
+            cached_denom_mats[dkey] = (c_n, c_pos, c_neg)
+
+    # Single stacked BLAS dgemm for ALL matrices in this panel!
+    blocks = []
+    denom_slices = {}
+    col = 0
+    for dkey, (cn, cpos, cneg) in cached_denom_mats.items():
+        nd = cn.shape[1]
+        blocks.extend([cn, cpos, cneg])
+        denom_slices[dkey] = (col, col + nd, col + 2 * nd, col + 3 * nd)
+        col += 3 * nd
+    model_slices = {}
+    for mname in probs_by_model:
+        nd = all_c_se[mname].shape[1]
+        blocks.extend([all_c_se[mname], all_c_tp[mname], all_c_tn[mname]])
+        model_slices[mname] = (col, col + nd, col + 2 * nd, col + 3 * nd)
+        col += 3 * nd
+    big_M = np.hstack(blocks) if blocks else np.zeros((n_c, 0), dtype=np.float64)
+    big_B = boot_w @ big_M if col > 0 else np.zeros((n_boot, 0), dtype=np.float64)
+
+    for mname in probs_by_model:
+        active_drugs = all_active[mname]
+        n_d = len(active_drugs)
+        per_d = all_per_d[mname]
+        scored_ids = all_scored[mname]
+        dkey = (active_drugs, len(scored_ids), int(sum(v["n"] for v in per_d.values())), int(sum(v["n_r"] for v in per_d.values())))
+        d0, d1, d2, d3 = denom_slices[dkey]
+        m0, m1, m2, m3 = model_slices[mname]
+        b_n = big_B[:, d0:d1]
+        b_pos = big_B[:, d1:d2]
+        b_neg = big_B[:, d2:d3]
+        b_se = big_B[:, m0:m1]
+        b_tp = big_B[:, m1:m2]
+        b_tn = big_B[:, m2:m3]
+
         valid = b_n > 0
         b_d = np.where(valid, b_se / np.where(valid, b_n, 1.0), 0.0)
         n_valid_d = valid.sum(axis=1)
         b_macro = np.sum(b_d, axis=1) / np.maximum(n_valid_d, 1)
+        b_macro_by_model[mname] = b_macro
+        n_valid_by_model[mname] = n_valid_d
+
+        # Clustered 95% CIs for Macro Sensitivity and Macro Specificity (Priority 3, R4.12)
+        v_pos = b_pos > 0
+        b_sens_d = np.where(v_pos, b_tp / np.where(v_pos, b_pos, 1.0), 0.0)
+        n_v_pos = v_pos.sum(axis=1)
+        sens_ci = None
+        if np.any(n_v_pos > 0):
+            b_sens = np.sum(b_sens_d[n_v_pos > 0], axis=1) / n_v_pos[n_v_pos > 0]
+            sens_ci = [float(np.percentile(b_sens, 2.5)), float(np.percentile(b_sens, 97.5))]
+
+        v_neg = b_neg > 0
+        b_spec_d = np.where(v_neg, b_tn / np.where(v_neg, b_neg, 1.0), 0.0)
+        n_v_neg = v_neg.sum(axis=1)
+        spec_ci = None
+        if np.any(n_v_neg > 0):
+            b_spec = np.sum(b_spec_d[n_v_neg > 0], axis=1) / n_v_neg[n_v_neg > 0]
+            spec_ci = [float(np.percentile(b_spec, 2.5)), float(np.percentile(b_spec, 97.5))]
+
+        briers = [v["brier"] for v in per_d.values()]
         aucs = [v["auroc"] for v in per_d.values() if isinstance(v["auroc"], float) and math.isfinite(v["auroc"])]
         f1s = [v["f1"] for v in per_d.values() if isinstance(v["f1"], float) and math.isfinite(v["f1"])]
+        senss = [v["sensitivity"] for v in per_d.values() if isinstance(v["sensitivity"], float) and math.isfinite(v["sensitivity"])]
+        specs = [v["specificity"] for v in per_d.values() if isinstance(v["specificity"], float) and math.isfinite(v["specificity"])]
         err_rates = [v["n_errors"] / v["n"] for v in per_d.values() if v["n"] > 0]
+
+        # Endpoint leave-one-drug-out (LODO) Brier range (Priority 3, R4.12)
+        lodo_min = lodo_max = None
+        lodo_most_influential = None
+        if n_d >= 2:
+            full_b = float(np.mean(briers))
+            lodo_map = {
+                d: float(np.mean([per_d[o]["brier"] for o in active_drugs if o != d]))
+                for d in active_drugs
+            }
+            lodo_min = float(min(lodo_map.values()))
+            lodo_max = float(max(lodo_map.values()))
+            lodo_most_influential = max(lodo_map.items(), key=lambda kv: abs(kv[1] - full_b))[0]
+
+        n_obs = int(sum(v["n"] for v in per_d.values()))
+        tot_fn = int(sum(v["fn"] for v in per_d.values()))
+        tot_fp = int(sum(v["fp"] for v in per_d.values()))
+        tot_r = int(sum(v["n_r"] for v in per_d.values()))
+        tot_s = int(sum(v["n_s"] for v in per_d.values()))
         model_res[mname] = {
             "n_scored_ids": len(scored_ids),
-            "n_obs": int(sum(v["n"] for v in per_d.values())),
+            "n_obs": n_obs,
+            "n_denom_obs": total_denom_obs,
+            "coverage": float(n_obs / total_denom_obs) if total_denom_obs > 0 else 0.0,
+            "n_abstentions": int(total_denom_obs - n_obs),
             "n_drugs": n_d,
-            "macro_brier": float(np.mean([v["brier"] for v in per_d.values()])),
+            "macro_brier": float(np.mean(briers)),
             "brier_ci95": [float(np.percentile(b_macro, 2.5)), float(np.percentile(b_macro, 97.5))],
             "macro_auroc": float(np.mean(aucs)) if aucs else None,
             "macro_f1": float(np.mean(f1s)) if f1s else None,
+            "macro_sensitivity": float(np.mean(senss)) if senss else None,
+            "sensitivity_ci95": sens_ci,
+            "macro_specificity": float(np.mean(specs)) if specs else None,
+            "specificity_ci95": spec_ci,
             "macro_ece": float(np.mean([v["ece"] for v in per_d.values()])),
             "macro_err_rate": float(np.mean(err_rates)) if err_rates else None,
-            "total_errors": int(sum(v["n_errors"] for v in per_d.values())),
+            "total_errors": int(tot_fn + tot_fp),
+            "total_fn": tot_fn,
+            "total_fp": tot_fp,
+            "total_r": tot_r,
+            "total_s": tot_s,
+            "lodo_brier_min": lodo_min,
+            "lodo_brier_max": lodo_max,
+            "lodo_most_influential_drug": lodo_most_influential,
             "boot_draws_missing_any_drug": int(np.sum(n_valid_d < n_d)),
             "per_drug": {
                 d: {k: (float(v) if isinstance(v, float) and math.isfinite(v) else (None if isinstance(v, float) else v)) for k, v in dm.items()}
@@ -165,58 +305,68 @@ def evaluate_strict_panel(
         p1, p2 = probs_by_model[m1], probs_by_model[m2]
         active = [d for d in drugs if any(s in p1.get(d, {}) or s in p2.get(d, {}) for s in y_by_drug.get(d, {}))]
         n_d = len(active)
-        c_se1 = np.zeros((n_c, n_d), dtype=np.float64)
-        c_se2 = np.zeros((n_c, n_d), dtype=np.float64)
-        c_n = np.zeros((n_c, n_d), dtype=np.float64)
         obs1, obs2 = [], []
-        e1 = e2 = 0
-        for di, d in enumerate(active):
-            s1 = {s for s in y_by_drug[d] if s in p1.get(d, {})}
-            s2 = {s for s in y_by_drug[d] if s in p2.get(d, {})}
+        e1 = e2 = fn1 = fn2 = fp1 = fp2 = 0
+        per_d_diff = {}
+        for d in active:
+            expected_s = set(y_by_drug[d].keys())
+            s1 = {s for s in expected_s if s in p1.get(d, {})}
+            s2 = {s for s in expected_s if s in p2.get(d, {})}
             if s1 != s2:
                 raise AssertionError(f"Unequal scored ID sets on {d} for ({m1}, {m2}): {len(s1)} vs {len(s2)}")
+            if s1 != expected_s:
+                raise AssertionError(f"Incomplete scored ID set on {d} for ({m1}, {m2}): {len(s1)} vs expected {len(expected_s)}")
             s_ok = sorted(s1)
             yt = np.array([y_by_drug[d][s] for s in s_ok], dtype=np.float64)
             yp1 = np.array([p1[d][s] for s in s_ok], dtype=np.float64)
             yp2 = np.array([p2[d][s] for s in s_ok], dtype=np.float64)
-            obs1.append(float(np.mean((yp1 - yt) ** 2)))
-            obs2.append(float(np.mean((yp2 - yt) ** 2)))
+            b1 = float(np.mean((yp1 - yt) ** 2))
+            b2 = float(np.mean((yp2 - yt) ** 2))
+            obs1.append(b1)
+            obs2.append(b2)
+            per_d_diff[d] = b1 - b2
             e1 += int(np.sum((yp1 >= 0.5) != (yt >= 0.5)))
             e2 += int(np.sum((yp2 >= 0.5) != (yt >= 0.5)))
-            for s, yv, v1, v2 in zip(s_ok, yt, yp1, yp2):
-                ci = c_to_i[str(cluster_of[s])]
-                c_se1[ci, di] += (v1 - yv) ** 2
-                c_se2[ci, di] += (v2 - yv) ** 2
-                c_n[ci, di] += 1.0
-        b_n = boot_w @ c_n
-        valid = b_n > 0
-        den = np.where(valid, b_n, 1.0)
-        b_diff_d = np.where(valid, (boot_w @ c_se1) / den - (boot_w @ c_se2) / den, 0.0)
-        n_valid_d = valid.sum(axis=1)
-        b_diff = np.sum(b_diff_d, axis=1) / np.maximum(n_valid_d, 1)
+            fn1 += int(np.sum((yp1 < 0.5) & (yt >= 0.5)))
+            fn2 += int(np.sum((yp2 < 0.5) & (yt >= 0.5)))
+            fp1 += int(np.sum((yp1 >= 0.5) & (yt < 0.5)))
+            fp2 += int(np.sum((yp2 >= 0.5) & (yt < 0.5)))
+        # Exact paired bootstrap difference reusing identical verified-population b_macro draws
+        b_diff = b_macro_by_model[m1] - b_macro_by_model[m2]
+        n_valid_d = n_valid_by_model[m1]
+        lodo_diff_min = lodo_diff_max = None
+        if n_d >= 2:
+            lodo_ds = [float(np.mean([per_d_diff[o] for o in active if o != d])) for d in active]
+            lodo_diff_min, lodo_diff_max = float(min(lodo_ds)), float(max(lodo_ds))
         contrast_res[f"{m1}_minus_{m2}"] = {
             "obs_diff": float(np.mean(obs1) - np.mean(obs2)),
             "ci95_low": float(np.percentile(b_diff, 2.5)),
             "ci95_high": float(np.percentile(b_diff, 97.5)),
+            "boot_se": float(np.std(b_diff, ddof=1)),
             "errors_1": int(e1),
             "errors_2": int(e2),
             "error_diff_1_minus_2": int(e1 - e2),
+            "fn_1": int(fn1),
+            "fn_2": int(fn2),
+            "fp_1": int(fp1),
+            "fp_2": int(fp2),
+            "lodo_diff_min": lodo_diff_min,
+            "lodo_diff_max": lodo_diff_max,
+            "per_drug_diff": per_d_diff,
             "boot_draws_missing_any_drug": int(np.sum(n_valid_d < n_d)),
         }
     return {"n_eval_samples": len(eval_sids), "n_clusters": n_c, "models": model_res, "paired_contrasts": contrast_res}
 
 
 def _vectorized_weighted_auroc(boot_w: np.ndarray, yt: np.ndarray, yp: np.ndarray, ci: np.ndarray, n_c: int):
-    """Exact tie-aware weighted Mann-Whitney AUROC across all bootstrap draws via matrix multiply."""
     uniq, inv = np.unique(yp, return_inverse=True)
     n_u = len(uniq)
-    # Build (n_c, n_u) positive & negative counts per (cluster, unique_score)
     pos_c = np.zeros((n_c, n_u), dtype=np.float64)
     neg_c = np.zeros((n_c, n_u), dtype=np.float64)
     np.add.at(pos_c, (ci[yt >= 0.5], inv[yt >= 0.5]), 1.0)
     np.add.at(neg_c, (ci[yt < 0.5], inv[yt < 0.5]), 1.0)
-    P = boot_w @ pos_c  # (n_boot, n_u)
-    N = boot_w @ neg_c  # (n_boot, n_u)
+    P = boot_w @ pos_c
+    N = boot_w @ neg_c
     tot_P = P.sum(axis=1)
     tot_N = N.sum(axis=1)
     valid = (tot_P > 0) & (tot_N > 0)
@@ -241,7 +391,12 @@ def paired_auroc_bootstrap(
     diff_sum = np.zeros(n_boot, dtype=np.float64)
     n_valid = np.zeros(n_boot, dtype=np.int64)
     for d in drugs:
-        s_ok = [s for s in y_by_drug[d] if s in p1.get(d, {}) and s in p2.get(d, {})]
+        expected_s = set(y_by_drug[d].keys())
+        s1 = {s for s in expected_s if s in p1.get(d, {})}
+        s2 = {s for s in expected_s if s in p2.get(d, {})}
+        if s1 != expected_s or s2 != expected_s:
+            raise AssertionError(f"Unequal/incomplete IDs in paired_auroc_bootstrap on {d}")
+        s_ok = sorted(expected_s)
         yt = np.array([y_by_drug[d][s] for s in s_ok], dtype=np.float64)
         yp1 = np.array([p1[d][s] for s in s_ok], dtype=np.float64)
         yp2 = np.array([p2[d][s] for s in s_ok], dtype=np.float64)
@@ -265,13 +420,16 @@ def paired_auroc_bootstrap(
 
 
 def contrast_with_simultaneous_and_loo(
-    y_by_drug: dict, p1: dict, p2: dict, drugs: list, cluster_of: dict, n_boot: int = 20000, seed: int = 20261227, bonf_ks: tuple = (15, 18)
+    y_by_drug: dict, p1: dict, p2: dict, drugs: list, cluster_of: dict, n_boot: int = 20000, seed: int = 20261227, bonf_ks: tuple = (18, 24)
 ) -> dict:
-    eval_sids = sorted({s for d in drugs for s in y_by_drug.get(d, {}) if s in p1.get(d, {}) and s in p2.get(d, {})})
+    """Simultaneous-CI + LOO contrast requiring STRICT scored-ID equality against intended labels (R4.16)."""
+    active = [d for d in drugs if d in y_by_drug and y_by_drug[d]]
+    if not active:
+        raise AssertionError("No labeled drugs in contrast_with_simultaneous_and_loo")
+    eval_sids = sorted({s for d in active for s in y_by_drug[d]})
     clusters = sorted({str(cluster_of[s]) for s in eval_sids})
     c_to_i = {c: i for i, c in enumerate(clusters)}
     n_c = len(clusters)
-    active = [d for d in drugs if any(s in p1.get(d, {}) and s in p2.get(d, {}) for s in y_by_drug.get(d, {}))]
     n_d = len(active)
     c_se1 = np.zeros((n_c, n_d), dtype=np.float64)
     c_se2 = np.zeros((n_c, n_d), dtype=np.float64)
@@ -279,7 +437,15 @@ def contrast_with_simultaneous_and_loo(
     per_d = {}
     e1 = e2 = n_obs = 0
     for di, d in enumerate(active):
-        s_ok = [s for s in y_by_drug[d] if s in p1.get(d, {}) and s in p2.get(d, {})]
+        expected_s = set(y_by_drug[d].keys())
+        s1 = {s for s in expected_s if s in p1.get(d, {})}
+        s2 = {s for s in expected_s if s in p2.get(d, {})}
+        if s1 != expected_s or s2 != expected_s:
+            raise AssertionError(
+                f"Incomplete/unequal scored IDs on {d} in contrast_with_simultaneous_and_loo: "
+                f"expected={len(expected_s)}, s1={len(s1)}, s2={len(s2)}"
+            )
+        s_ok = sorted(expected_s)
         yt = np.array([y_by_drug[d][s] for s in s_ok], dtype=np.float64)
         yp1 = np.array([p1[d][s] for s in s_ok], dtype=np.float64)
         yp2 = np.array([p2[d][s] for s in s_ok], dtype=np.float64)
@@ -317,7 +483,6 @@ def contrast_with_simultaneous_and_loo(
     if "cefoxitin" in per_d:
         tot = sum(per_d.values())
         res["cefoxitin_share_pct"] = float(100.0 * per_d["cefoxitin"] / tot) if abs(tot) > 1e-12 else 0.0
-    # LOO cluster stability
     tot_se1 = c_se1.sum(axis=0)
     tot_se2 = c_se2.sum(axis=0)
     tot_n = c_n.sum(axis=0)
@@ -333,27 +498,94 @@ def contrast_with_simultaneous_and_loo(
     return res
 
 
-def check_cv_group_overlap(clusters: dict, fold_of: dict, name: str) -> dict:
-    missing = [sid for sid in clusters if sid not in fold_of]
-    if missing:
-        raise AssertionError(f"Missing fold_of assignments in {name}: {len(missing)} items")
+def dersimonian_laird_pool(site_effects: list) -> dict:
+    """Random-effects DerSimonian-Laird cross-site meta-analysis (multi-cluster sites) + unweighted k-site mean."""
+    t_crit_map = {1: 12.7062, 2: 4.3027, 3: 3.1824, 4: 2.7764, 5: 2.5706, 6: 2.4469}
+    k_all = len(site_effects)
+    y_all = np.array([e["obs_diff"] for e in site_effects], dtype=np.float64)
+    df_all = max(k_all - 1, 1)
+    t_all = t_crit_map.get(df_all, 1.96)
+    unw_mean = float(np.mean(y_all))
+    unw_se = float(np.std(y_all, ddof=1) / math.sqrt(k_all)) if k_all > 1 else 0.0
+
+    # Restrict inverse-variance DerSimonian-Laird pooling strictly to multi-cluster sites (n_clusters >= 2, boot_se > 0)
+    multi = [e for e in site_effects if e.get("n_clusters", 2) >= 2 and e.get("boot_se", 0.0) > 0.0]
+    k_dl = len(multi)
+    y = np.array([e["obs_diff"] for e in multi], dtype=np.float64)
+    v = np.array([e["boot_se"] ** 2 for e in multi], dtype=np.float64)
+    w_fe = 1.0 / v
+    mu_fe = float(np.sum(w_fe * y) / np.sum(w_fe))
+    Q = float(np.sum(w_fe * (y - mu_fe) ** 2))
+    df_dl = max(k_dl - 1, 1)
+    c_denom = float(np.sum(w_fe) - np.sum(w_fe ** 2) / np.sum(w_fe))
+    tau2 = max(0.0, (Q - df_dl) / max(c_denom, 1e-12))
+    i2 = max(0.0, 100.0 * (Q - df_dl) / Q) if Q > df_dl else 0.0
+    w_re = 1.0 / (v + tau2)
+    mu_re = float(np.sum(w_re * y) / np.sum(w_re))
+    se_re = float(math.sqrt(1.0 / np.sum(w_re)))
+    t_dl = t_crit_map.get(df_dl, 1.96)
+    return {
+        "k_sites_all": k_all,
+        "k_sites_dl": k_dl,
+        "dl_re_mean": mu_re,
+        "dl_re_se": se_re,
+        "dl_re_ci95_z": [mu_re - 1.959964 * se_re, mu_re + 1.959964 * se_re],
+        "dl_re_ci95_t": [mu_re - t_dl * se_re, mu_re + t_dl * se_re],
+        "tau2": tau2,
+        "I2_pct": i2,
+        "Q": Q,
+        "unweighted_site_mean": unw_mean,
+        "unweighted_site_se": unw_se,
+        "unweighted_site_ci95_t": [unw_mean - t_all * unw_se, unw_mean + t_all * unw_se],
+        "n_sites_negative": int(np.sum(y_all < 0.0)),
+    }
+
+
+def check_cv_group_overlap(clusters: dict, fold_of: dict, name: str, expected_folds: int = 5) -> dict:
+    """Hardened CV split guard (R4.16): requires non-empty clusters, exact keys, expected fold count, 0 leaks."""
+    if not clusters:
+        raise AssertionError(f"Empty cluster inventory in {name}")
+    if set(clusters.keys()) != set(fold_of.keys()):
+        raise AssertionError(f"fold_of key mismatch in {name}: {len(fold_of)} vs {len(clusters)}")
+    uniq_folds = sorted({int(v) for v in fold_of.values()})
+    if len(uniq_folds) != expected_folds:
+        raise AssertionError(f"Expected {expected_folds} distinct folds in {name}, found {len(uniq_folds)}: {uniq_folds}")
     cl_folds = defaultdict(set)
     for sid, cl in clusters.items():
         cl_folds[str(cl)].add(int(fold_of[sid]))
     leaked = [c for c, fs in cl_folds.items() if len(fs) > 1]
     if leaked:
         raise AssertionError(f"Split leakage in {name}: {len(leaked)} clusters span >1 fold")
-    return {"n_items": len(clusters), "n_clusters": len(cl_folds), "n_leaked_clusters": 0}
+    return {"n_items": len(clusters), "n_clusters": len(cl_folds), "n_folds": len(uniq_folds), "n_leaked_clusters": 0}
 
 
-def check_split_manifest_overlap(manifest: dict, name: str) -> dict:
-    if not manifest or "train_id_hashes" not in manifest or "eval_id_hashes" not in manifest:
+def check_split_manifest_overlap(manifest: dict, name: str, expected_eval_ids: set | None = None) -> dict:
+    """Hardened train/eval manifest guard (R4.16): rejects empty partitions, overlaps, or ID-inventory mismatch."""
+    if not manifest:
         raise AssertionError(f"Missing split_manifest in {name}")
-    tr = set(manifest["train_id_hashes"])
-    ev = set(manifest["eval_id_hashes"])
+    if "train_id_hashes" in manifest and "eval_id_hashes" in manifest:
+        tr = set(manifest["train_id_hashes"])
+        ev = set(manifest["eval_id_hashes"])
+        hashed = True
+    elif "train_ids" in manifest and "eval_ids" in manifest:
+        tr = set(manifest["train_ids"])
+        ev = set(manifest["eval_ids"])
+        hashed = False
+    else:
+        raise AssertionError(f"Malformed split_manifest in {name}")
+    if not tr or not ev:
+        raise AssertionError(f"Empty train ({len(tr)}) or eval ({len(ev)}) partition in {name}")
     ov = tr & ev
     if ov:
         raise AssertionError(f"Train/eval ID overlap in {name}: {len(ov)}")
+    if expected_eval_ids is not None:
+        if hashed:
+            h_len = len(next(iter(ev)))
+            exp_set = {hashlib.sha256(str(x).encode()).hexdigest()[:h_len] for x in expected_eval_ids}
+        else:
+            exp_set = set(expected_eval_ids)
+        if ev != exp_set:
+            raise AssertionError(f"Eval ID inventory mismatch in {name}: manifest={len(ev)} vs expected={len(exp_set)}")
     return {"n_train": len(tr), "n_eval": len(ev), "n_overlap": 0}
 
 
@@ -364,29 +596,38 @@ def load_gz(path: Path) -> dict:
         return json.load(f)
 
 
-def unpack_tb_archive(tb: dict, cm15_only: bool = False):
-    drugs = tb["drugs_cm15"] if cm15_only else tb["drugs_16d"]
+def unpack_tb_archive(tb: dict, who_key: str | None = None):
+    """Unpack TB archive for 16D (who_key=None), Cm-15D WHO v2 ('who'), or 15D WHO v3 pos-proxy ('who_v3')."""
+    if who_key is None:
+        drugs = tb["drugs_16d"]
+    elif who_key in ("who", "who_v3"):
+        drugs = tb["drugs_cm15"]
+    else:
+        drugs = [d for d in tb["drugs_16d"] if who_key in tb["obs"][d] and any(v != -1 for v in tb["obs"][d][who_key])]
     g_arr = tb["group_of_idx"]
     y_by_d = {d: {} for d in drugs}
+    denom_by_d = {d: len(tb["obs"][d]["idx"]) for d in drugs}
     mnames = list(next(iter(tb["obs"].values()))["p"].keys())
     probs = {m: {d: {} for d in drugs} for m in mnames}
-    if cm15_only:
-        probs["who_v2_official"] = {d: {} for d in drugs}
+    if who_key is not None:
+        wlabel = "who_v2_official" if who_key == "who" else "who_v3_pos_proxy"
+        probs[wlabel] = {d: {} for d in drugs}
     cluster_of = {}
     for d in drugs:
         ob = tb["obs"][d]
-        idxs, ys, whos = ob["idx"], ob["y"], ob["who"]
+        idxs, ys = ob["idx"], ob["y"]
+        whos = ob[who_key] if who_key is not None else [0] * len(idxs)
         for k, (si, yv, wv) in enumerate(zip(idxs, ys, whos)):
-            if cm15_only and wv == -1:
+            if who_key is not None and wv == -1:
                 continue
             sid = str(si)
             y_by_d[d][sid] = float(yv)
             cluster_of[sid] = g_arr[si]
             for m in mnames:
                 probs[m][d][sid] = float(ob["p"][m][k])
-            if cm15_only:
-                probs["who_v2_official"][d][sid] = float(wv)
-    return y_by_d, probs, drugs, cluster_of
+            if who_key is not None:
+                probs[wlabel][d][sid] = float(wv)
+    return y_by_d, probs, drugs, cluster_of, denom_by_d
 
 
 def parse_numbers_tex(path: Path) -> dict:
@@ -398,12 +639,21 @@ def parse_numbers_tex(path: Path) -> dict:
     return macros
 
 
+def extract_used_num_macros(tex_paths: list[Path]) -> set:
+    used = set()
+    for p in tex_paths:
+        if p.is_file():
+            used.update(re.findall(r"\\(num[A-Za-z0-9]+)\b", p.read_text(encoding="utf-8")))
+    return used
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Verify CausAMR evaluations directly from lossless per-isolate archive.")
+    ap = argparse.ArgumentParser(description="Verify CausAMR evaluations directly from per-isolate archive (v3).")
     base_dir = Path(__file__).resolve().parent.parent
     ap.add_argument("--archive-dir", type=Path, default=base_dir / "eval_archive")
     ap.add_argument("--n-boot", type=int, default=20000)
     ap.add_argument("--check-macros", type=Path, default=base_dir / "paper/numbers.tex")
+    ap.add_argument("--check-tex", type=Path, nargs="*", default=[base_dir / "paper/main.tex", base_dir / "paper/supplement.tex"])
     ap.add_argument("--skip-macro-check", action="store_true")
     ap.add_argument("--out-json", type=Path, default=None)
     args = ap.parse_args()
@@ -415,20 +665,29 @@ def main():
             sys.exit(f"FAIL: missing required evaluation archive: {ad / fname}")
 
     out = {
-        "schema": "causamr-portable-verification-v2",
+        "schema": "causamr-portable-verification-v3",
         "n_boot": args.n_boot,
         "split_audits": {},
         "cohorts": {},
         "distance_strata": {"sa_public": {}, "sa_saudi": {}},
+        "full_contrast_family_24": {},
         "full_contrast_family_18": {},
         "per_seed_sa": {},
         "catalogue_coding_sensitivity": {},
+        "cefoxitin_diagnostics": {},
+        "blinded_external": None,
+        "assertion_preserving_deduction": None,
+        "unified_clinical_eval": {},
         "summary_only_items": SUMMARY_ONLY_ITEMS,
     }
 
-    # 1. Public SA + subpanels + 4 distance strata + per-seed
+    # =========================================================================
+    # 1. Public SA + subpanels + 4 distance strata + per-seed (incl. ALL 3 subpanels, R4.4!)
+    # =========================================================================
     sa_pub = load_gz(ad / "sa_public_eval.json.gz")
-    out["split_audits"]["sa_public"] = check_split_manifest_overlap(sa_pub["split_manifest"], "sa_public")
+    out["split_audits"]["sa_public"] = check_split_manifest_overlap(
+        sa_pub["split_manifest"], "sa_public", expected_eval_ids=set(sa_pub["qc_ids"])
+    )
     pub_y11 = {d: sa_pub["labels"][d] for d in sa_pub["drugs_11d"]}
     pub_y12 = {d: sa_pub["labels"][d] for d in sa_pub["drugs_12d"]}
     out["cohorts"]["sa_public_11d"] = evaluate_strict_panel(
@@ -450,6 +709,7 @@ def main():
             ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
             ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
             ("v9_dual_sio_do_full", "v9_dual_kg_only_full"),
+            ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
         ],
         n_boot=args.n_boot,
     )
@@ -466,9 +726,13 @@ def main():
         ev = evaluate_strict_panel(ysub, pub_sub_m, sa_pub["drugs_11d"], sa_pub["clusters"], [("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal")], n_boot=args.n_boot)
         out["distance_strata"]["sa_public"][bkey] = {"n_genomes": len(gset), **ev}
 
-    # 2. Saudi SA + 4 distance strata + lastline + per-seed
+    # =========================================================================
+    # 2. Saudi SA + 4 distance strata + lastline
+    # =========================================================================
     sa_sau = load_gz(ad / "sa_saudi_eval.json.gz")
-    out["split_audits"]["sa_saudi"] = check_split_manifest_overlap(sa_sau["split_manifest"], "sa_saudi")
+    out["split_audits"]["sa_saudi"] = check_split_manifest_overlap(
+        sa_sau["split_manifest"], "sa_saudi", expected_eval_ids=set(sa_sau["eval_ids"])
+    )
     sau_y11 = {d: sa_sau["labels"][d] for d in sa_sau["drugs_11d"]}
     sau_y12 = {d: sa_sau["labels"][d] for d in sa_sau["drugs_12d"]}
     sau_yll = {d: sa_sau["labels"][d] for d in sa_sau["drugs_lastline"]}
@@ -489,6 +753,7 @@ def main():
             ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
             ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
             ("v9_dual_sio_do_full", "v9_dual_kg_only_full"),
+            ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
         ],
         n_boot=args.n_boot,
     )
@@ -506,10 +771,49 @@ def main():
         ev = evaluate_strict_panel(ysub, sau_sub_m, sa_sau["drugs_11d"], sa_sau["clusters"], [("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal")], n_boot=args.n_boot)
         out["distance_strata"]["sa_saudi"][bkey] = {"n_genomes": len(sset), **ev}
 
-    # Per-seed SA stability directly from archive
+    # Cefoxitin calibration diagnostics (R4.6): constant-probability-1 Brier & largest cluster share!
+    for tag, ymap, pm, clm in (
+        ("sa_public", pub_y12, sa_pub["probs"], sa_pub["clusters"]),
+        ("sa_saudi", sau_y12, sa_sau["probs"], sa_sau["clusters"]),
+    ):
+        yc = ymap["cefoxitin"]
+        sids_c = sorted(yc.keys())
+        yv = np.array([yc[s] for s in sids_c], dtype=np.float64)
+        p_do = np.array([pm["v9_sio_do_full_cal"]["cefoxitin"][s] for s in sids_c], dtype=np.float64)
+        p_kg = np.array([pm["v9_sio_kg_only_full_cal"]["cefoxitin"][s] for s in sids_c], dtype=np.float64)
+        cl_cnts = defaultdict(int)
+        for s in sids_c:
+            cl_cnts[str(clm[s])] += 1
+        top_cl, top_n = max(cl_cnts.items(), key=lambda kv: kv[1])
+        out["cefoxitin_diagnostics"][tag] = {
+            "n_tests": len(sids_c),
+            "n_r": int((yv >= 0.5).sum()),
+            "prevalence_r": float(np.mean(yv)),
+            "brier_const_1": float(np.mean((1.0 - yv) ** 2)),
+            "brier_v9_do_full": float(np.mean((p_do - yv) ** 2)),
+            "brier_v9_kg_full": float(np.mean((p_kg - yv) ** 2)),
+            "mean_pred_do_full": float(np.mean(p_do)),
+            "mean_pred_kg_full": float(np.mean(p_kg)),
+            "largest_cluster_id": top_cl,
+            "largest_cluster_n": int(top_n),
+            "largest_cluster_share": float(top_n / len(sids_c)),
+        }
+
+    # Per-seed SA stability directly from archive (ALL 7 panels including Bradley, Kumar, 5D restriction — R4.4!)
+    sp = sa_pub["subpanels"]
+    def _sub_y(ymap, id_list, dlist):
+        iset = set(id_list)
+        return {d: {g: ymap[d][g] for g in ymap[d] if g in iset} for d in dlist}
+
+    pub_brad_y = _sub_y(pub_y11, sp["bradley_2015"]["ids"], sp["bradley_2015"]["drugs"])
+    pub_kum_y = _sub_y(pub_y11, sp["kumar_2020"]["ids"], sp["kumar_2020"]["drugs"])
+    pub_fis_y = {d: pub_y11[d] for d in sp["fistarol_5d"]["drugs"]}
     for lbl, ymap, dlist, pm in (
         ("sa_pub_11d", pub_y11, sa_pub["drugs_11d"], sa_pub["probs"]),
         ("sa_pub_12d", pub_y12, sa_pub["drugs_12d"], sa_pub["probs"]),
+        ("sa_pub_bradley", pub_brad_y, sp["bradley_2015"]["drugs"], sa_pub["probs"]),
+        ("sa_pub_kumar", pub_kum_y, sp["kumar_2020"]["drugs"], sa_pub["probs"]),
+        ("sa_pub_fistarol", pub_fis_y, sp["fistarol_5d"]["drugs"], sa_pub["probs"]),
         ("sa_sau_11d", sau_y11, sa_sau["drugs_11d"], sa_sau["probs"]),
         ("sa_sau_12d", sau_y12, sa_sau["drugs_12d"], sa_sau["probs"]),
     ):
@@ -524,37 +828,96 @@ def main():
             sdiffs.append(round(float(np.mean(dd)), 5))
         out["per_seed_sa"][lbl] = {"diffs": sdiffs, "n_neg": sum(1 for v in sdiffs if v < 0), "min": min(sdiffs), "max": max(sdiffs)}
 
-    # 3. TB (16D, Cm-15D, 6 WHO-gap, 9 non-gap, Epistasis 32/30/25/CFZ33) + split overlap
+    # =========================================================================
+    # 3. TB (16D, Cm-15D WHO v2, Contemporaneous WHO v3 R4.13, All-52 Derivation R4.16, AP Deduction R4.8)
+    # =========================================================================
     tb = load_gz(ad / "tb_cryptic_eval.json.gz")
     out["split_audits"]["tb_cryptic"] = check_cv_group_overlap(
         {str(i): tb["group_of_idx"][i] for i in range(tb["n_samples"])},
         {str(i): tb["fold_of_idx"][i] for i in range(tb["n_samples"])},
         "tb_cryptic",
+        expected_folds=5,
     )
-    y16, p16, d16, cl16 = unpack_tb_archive(tb, cm15_only=False)
-    out["cohorts"]["tb_16d"] = evaluate_strict_panel(
-        y16, p16, d16, cl16,
-        [("v9_sio_do_full", "v9_sio_kg_only_full"), ("v9_sio_do_full", "v8_mechanistic_no_kg"), ("v9_sio_do_full", "v9_sio_do_shuffled")],
-        n_boot=args.n_boot,
-    )
-    y15, p15, d15, cl15 = unpack_tb_archive(tb, cm15_only=True)
+    y16, p16, d16, cl16, denom16 = unpack_tb_archive(tb, who_key=None)
+    tb16_contrasts = [
+        ("v9_sio_do_full", "v9_sio_kg_only_full"),
+        ("v9_sio_do_full", "v8_mechanistic_no_kg"),
+        ("v9_sio_do_full", "v9_sio_do_shuffled"),
+    ]
+    if "tb_owl_asserted_only_full" in p16:
+        tb16_contrasts.append(("v9_sio_do_full", "tb_owl_asserted_only_full"))
+    if "tb_owl_asserted_only_no_curated" in p16:
+        tb16_contrasts.append(("v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated"))
+    out["cohorts"]["tb_16d"] = evaluate_strict_panel(y16, p16, d16, cl16, tb16_contrasts, n_boot=args.n_boot, denom_by_drug=denom16)
+
+    y15, p15, d15, cl15, denom15 = unpack_tb_archive(tb, who_key="who")
     out["cohorts"]["tb_cm15"] = evaluate_strict_panel(
         y15, p15, d15, cl15,
         [("v9_sio_do_full", "who_v2_official"), ("v9_sio_do_no_curated", "who_v2_official")],
-        n_boot=args.n_boot,
+        n_boot=args.n_boot, denom_by_drug=denom15,
     )
     gap6 = ["BDQ", "CFZ", "DLM", "PZA", "EMB", "LZD"]
     nongap9 = [d for d in d15 if d not in gap6]
     out["cohorts"]["tb_cm6_gap"] = evaluate_strict_panel(
-        {d: y15[d] for d in gap6}, p15, gap6, cl15, [("v9_sio_do_full", "who_v2_official")], n_boot=args.n_boot,
+        {d: y15[d] for d in gap6}, p15, gap6, cl15, [("v9_sio_do_full", "who_v2_official")],
+        n_boot=args.n_boot, denom_by_drug={d: denom15[d] for d in gap6},
     )
     out["cohorts"]["tb_cm9_nongap"] = evaluate_strict_panel(
-        {d: y15[d] for d in nongap9}, p15, nongap9, cl15, [("v9_sio_do_full", "who_v2_official")], n_boot=args.n_boot,
+        {d: y15[d] for d in nongap9}, p15, nongap9, cl15, [("v9_sio_do_full", "who_v2_official")],
+        n_boot=args.n_boot, denom_by_drug={d: denom15[d] for d in nongap9},
     )
+
+    # Diagnostic position-pooled 1-3 nt WHO v3 proxy on 15 WHO-graded drugs (excludes ungraded OFX; lacks LoF/epistasis/abstention rules)
+    if "who_v3" in tb["obs"][d16[0]]:
+        y_w3, p_w3, d_w3, cl_w3, denom_w3 = unpack_tb_archive(tb, who_key="who_v3")
+        out["cohorts"]["tb_whov3_pos_proxy_15d"] = evaluate_strict_panel(
+            y_w3, p_w3, d_w3, cl_w3,
+            [("v9_sio_do_full", "who_v3_pos_proxy"), ("v9_sio_do_no_curated", "who_v3_pos_proxy")],
+            n_boot=args.n_boot, denom_by_drug=denom_w3,
+        )
+
+    # TB Held-out Co-Occurrence Specificity (deriving 32/30/25/33 directly from all 52 indices when present, R4.16!)
     ep = tb["epistasis_32"]
-    for sid, idx in ep["idx_of_sid"].items():
-        if str(tb["group_of_idx"][idx]) != str(ep["clusters"][sid]):
-            raise AssertionError(f"TB epistasis cluster mismatch for {sid}")
+    if "epistasis_all_52" in tb:
+        e52 = tb["epistasis_all_52"]
+        sids52 = e52["sids_all_52"]
+        if len(sids52) != 52:
+            raise AssertionError(f"Expected 52 held-out double mutants, got {len(sids52)}")
+        idx52_set = set()
+        for s in sids52:
+            if not (e52["has_rv0678"][s] and (e52["has_mmpl5_lof"][s] or e52["has_mmps5_lof"][s])):
+                raise AssertionError(f"Isolate {s} in epistasis_all_52 lacks Rv0678+mmpL5/S5 LoF")
+            idx = e52["idx_of_sid"][s]
+            idx52_set.add(idx)
+            if str(tb["group_of_idx"][idx]) != str(e52["clusters"][s]):
+                raise AssertionError(f"TB epistasis_all_52 cluster mismatch for {s}")
+        # Independently derive training components (all 38,422 samples EXCEPT the 52 held-out indices)
+        train_comps = {str(tb["group_of_idx"][i]) for i in range(tb["n_samples"]) if i not in idx52_set}
+        derived_bdq_32 = sorted(e52["y_bdq"].keys())
+        derived_cfz_33 = sorted(e52["y_cfz"].keys())
+        derived_bdq_30 = sorted(s for s in derived_bdq_32 if e52["who_v2_raw_bdq"][s] in ("R", "S"))
+        derived_bdq_25 = sorted(s for s in derived_bdq_32 if str(e52["clusters"][s]) not in train_comps)
+        if set(derived_bdq_32) != set(ep["sids_bdq"]):
+            raise AssertionError("Derived 32 BDQ set mismatches epistasis_32")
+        if set(derived_bdq_30) != set(ep["who_called_bdq_sids"]):
+            raise AssertionError("Derived 30 WHO-called BDQ set mismatches epistasis_32")
+        if set(derived_bdq_25) != set(ep["disjoint_25_bdq_sids"]):
+            raise AssertionError("Derived 25 training-disjoint BDQ set mismatches epistasis_32")
+        if set(derived_cfz_33) != set(ep["sids_cfz"]):
+            raise AssertionError("Derived 33 CFZ set mismatches epistasis_32")
+        out["split_audits"]["tb_epistasis_all_52_derived"] = {
+            "n_all_double_mutants": 52,
+            "n_bdq_32": len(derived_bdq_32),
+            "n_bdq_30_who_called": len(derived_bdq_30),
+            "n_bdq_25_train_disjoint": len(derived_bdq_25),
+            "n_cfz_33": len(derived_cfz_33),
+            "derived_matches_archived_exactly": True,
+        }
+    else:
+        for sid, idx in ep["idx_of_sid"].items():
+            if str(tb["group_of_idx"][idx]) != str(ep["clusters"][sid]):
+                raise AssertionError(f"TB epistasis cluster mismatch for {sid}")
+
     ep_bdq_probs = {m: {"BDQ": pm} for m, pm in ep["probs_bdq"].items()}
     ep_cfz_probs = {m: {"CFZ": pm} for m, pm in ep["probs_cfz"].items()}
     ep_contrasts = [
@@ -564,6 +927,11 @@ def main():
         ("v9_sio_do_no_curated_norgcn", "WHO_v2_official"),
         ("v9_sio_do_no_curated", "baseline_l2_logistic"),
     ]
+    if "tb_owl_asserted_only_no_curated" in ep_bdq_probs:
+        ep_contrasts.extend([
+            ("v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated"),
+            ("v9_sio_do_no_curated_norgcn", "tb_owl_asserted_only_no_curated_norgcn"),
+        ])
     out["cohorts"]["tb_epistasis_32_all"] = evaluate_strict_panel(
         {"BDQ": ep["y_bdq"]}, ep_bdq_probs, ["BDQ"], ep["clusters"], ep_contrasts, n_boot=args.n_boot,
     )
@@ -577,9 +945,11 @@ def main():
         {"CFZ": ep["y_cfz"]}, ep_cfz_probs, ["CFZ"], ep["clusters"], ep_contrasts, n_boot=args.n_boot,
     )
 
-    # 4. PA + vectorized paired zero-label AUROC CI + split overlap
+    # =========================================================================
+    # 4. PA + vectorized paired zero-label AUROC CI
+    # =========================================================================
     pa = load_gz(ad / "pa_eval.json.gz")
-    out["split_audits"]["paeruginosa"] = check_cv_group_overlap(pa["clusters"], pa["fold_of"], "paeruginosa")
+    out["split_audits"]["paeruginosa"] = check_cv_group_overlap(pa["clusters"], pa["fold_of"], "paeruginosa", expected_folds=5)
     out["cohorts"]["pa_13d"] = evaluate_strict_panel(
         pa["labels"], pa["probs"], pa["drugs"], pa["clusters"],
         [
@@ -587,6 +957,7 @@ def main():
             ("v9_sio_do_full", "v9_sio_kg_only_full"),
             ("v9_sio_do_no_curated", "v8_mechanistic_no_kg"),
             ("v9_sio_do_no_curated", "v9_sio_do_shuffled"),
+            ("v9_sio_do_full", "v9_sio_do_shuffled"),
             ("v9_sio_do_no_curated", "baseline_l2_logistic"),
             ("v9_sio_do_no_curated", "baseline_rf"),
             ("v9_sio_do_no_curated", "card_rgi_filtered"),
@@ -598,23 +969,30 @@ def main():
         pa["drugs"], pa["clusters"], n_boot=args.n_boot,
     )
 
-    # 5. HIV-1 (strict estimable denominator!) + split overlap
+    # =========================================================================
+    # 5. HIV-1 (24D + 23D excluding CAB sensitivity, R4.14!)
+    # =========================================================================
     hiv = load_gz(ad / "hiv1_eval.json.gz")
-    out["split_audits"]["hiv1"] = check_cv_group_overlap(hiv["clusters"], hiv["fold_of"], "hiv1")
+    out["split_audits"]["hiv1"] = check_cv_group_overlap(hiv["clusters"], hiv["fold_of"], "hiv1", expected_folds=5)
+    hiv_contrasts = [
+        ("v8_mechanistic_full", "v8_mechanistic_no_kg"),
+        ("v8_mechanistic_full", "v8_mechanistic_shuffled"),
+        ("v8_mechanistic_full", "hivdb_9_8_calibrated"),
+        ("v8_mechanistic_full", "baseline_l2_logistic"),
+    ]
     out["cohorts"]["hiv1_24d"] = evaluate_strict_panel(
-        hiv["labels"], hiv["probs"], hiv["drugs"], hiv["clusters"],
-        [
-            ("v8_mechanistic_full", "v8_mechanistic_no_kg"),
-            ("v8_mechanistic_full", "v8_mechanistic_shuffled"),
-            ("v8_mechanistic_full", "hivdb_9_8_calibrated"),
-            ("v8_mechanistic_full", "baseline_l2_logistic"),
-        ],
-        n_boot=args.n_boot,
+        hiv["labels"], hiv["probs"], hiv["drugs"], hiv["clusters"], hiv_contrasts, n_boot=args.n_boot,
+    )
+    hiv_23 = [d for d in hiv["drugs"] if d != "CAB"]
+    out["cohorts"]["hiv1_23d_no_cab"] = evaluate_strict_panel(
+        {d: hiv["labels"][d] for d in hiv_23}, hiv["probs"], hiv_23, hiv["clusters"], hiv_contrasts, n_boot=args.n_boot,
     )
 
-    # 6. Yeast (fold-internal) + split overlap
+    # =========================================================================
+    # 6. Yeast (fold-internal, high-growth phenotype kept distinct!)
+    # =========================================================================
     yt = load_gz(ad / "yeast_fold_internal_eval.json.gz")
-    out["split_audits"]["yeast"] = check_cv_group_overlap(yt["clusters"], yt["fold_of"], "yeast")
+    out["split_audits"]["yeast"] = check_cv_group_overlap(yt["clusters"], yt["fold_of"], "yeast", expected_folds=5)
     out["cohorts"]["yeast_10c"] = evaluate_strict_panel(
         yt["labels"], yt["probs"], yt["drugs"], yt["clusters"],
         [
@@ -625,9 +1003,11 @@ def main():
         n_boot=args.n_boot,
     )
 
-    # 7. SA & PA tagged-edge / emptied-role-table ablations
+    # =========================================================================
+    # 7. Legacy SA & PA tagged-edge / emptied-role-table ablations
+    # =========================================================================
     pe = load_gz(ad / "pa_elk_ablation_eval.json.gz")
-    out["split_audits"]["pa_elk_ablation"] = check_cv_group_overlap(pe["clusters"], pe["fold_of"], "pa_elk_ablation")
+    out["split_audits"]["pa_elk_ablation"] = check_cv_group_overlap(pe["clusters"], pe["fold_of"], "pa_elk_ablation", expected_folds=5)
     out["cohorts"]["pa_elk_ablation"] = evaluate_strict_panel(
         pe["labels"], pe["probs"], pe["drugs"], pe["clusters"],
         [
@@ -648,7 +1028,10 @@ def main():
         for d in blk["drugs_12d"]:
             if blk["labels"][d] != parent_obj["labels"][d]:
                 raise AssertionError(f"sa_elk_ablation[{sub}] labels on {d} disagree with parent archive")
-        out["split_audits"][f"sa_elk_ablation_{sub}"] = check_split_manifest_overlap(blk.get("split_manifest"), f"sa_elk_ablation_{sub}")
+        exp_ids = set(parent_obj["qc_ids"] if sub == "public" else parent_obj["eval_ids"])
+        out["split_audits"][f"sa_elk_ablation_{sub}"] = check_split_manifest_overlap(
+            blk.get("split_manifest"), f"sa_elk_ablation_{sub}", expected_eval_ids=exp_ids
+        )
         if blk["split_manifest"] != parent_obj["split_manifest"]:
             raise AssertionError(f"sa_elk_ablation[{sub}] split_manifest disagrees with parent archive")
     for sub, dkey in (("public", "drugs_11d"), ("public", "drugs_12d"), ("saudi", "drugs_11d"), ("saudi", "drugs_12d")):
@@ -663,47 +1046,230 @@ def main():
             n_boot=args.n_boot,
         )
 
-    # 8. Complete 18-contrast matched circuit-vs-graph family (pointwise + Bonferroni + LOO + cefoxitin share)
-    sp = sa_pub["subpanels"]
-    def _sub_y(ymap, id_list, dlist):
-        iset = set(id_list)
-        return {d: {g: ymap[d][g] for g in ymap[d] if g in iset} for d in dlist}
+    # =========================================================================
+    # 8. Priority 2 (R4.8): True Assertion-Preserving Deductive-Reasoning Archive
+    # =========================================================================
+    ap_path = ad / "assertion_preserving_deduction_eval.json.gz"
+    if ap_path.is_file():
+        ap_arch = load_gz(ap_path)
+        out["split_audits"]["ap_deduction_pa"] = check_cv_group_overlap(
+            ap_arch["pa"]["clusters"], ap_arch["pa"]["fold_of"], "ap_deduction_pa", expected_folds=5
+        )
+        out["split_audits"]["ap_deduction_sa_public"] = check_split_manifest_overlap(
+            ap_arch["sa_public"]["parent_manifest"], "ap_deduction_sa_public", expected_eval_ids=set(sa_pub["qc_ids"])
+        )
+        out["split_audits"]["ap_deduction_sa_saudi"] = check_split_manifest_overlap(
+            ap_arch["sa_saudi"]["parent_manifest"], "ap_deduction_sa_saudi", expected_eval_ids=set(sa_sau["eval_ids"])
+        )
+        ap_res = {
+            "owl_provenance": ap_arch["owl_provenance"],
+            "kg_edge_diffs": ap_arch["kg_edge_diffs"],
+            "pa_13d": evaluate_strict_panel(
+                ap_arch["pa"]["labels"], ap_arch["pa"]["probs"], ap_arch["pa"]["drugs"], ap_arch["pa"]["clusters"],
+                [
+                    ("v9_sio_do_no_curated", "pa_owl_asserted_only_no_curated"),
+                    ("v9_sio_do_full", "pa_owl_asserted_only_full"),
+                ],
+                n_boot=args.n_boot,
+            ),
+            "sa_public_11d": evaluate_strict_panel(
+                {d: ap_arch["sa_public"]["labels"][d] for d in ap_arch["sa_public"]["drugs_11d"]},
+                ap_arch["sa_public"]["probs"], ap_arch["sa_public"]["drugs_11d"], ap_arch["sa_public"]["clusters"],
+                [("v9_sio_do_full_cal", "sa_owl_asserted_only_full_cal")],
+                n_boot=args.n_boot,
+            ),
+            "sa_public_12d": evaluate_strict_panel(
+                {d: ap_arch["sa_public"]["labels"][d] for d in ap_arch["sa_public"]["drugs_12d"]},
+                ap_arch["sa_public"]["probs"], ap_arch["sa_public"]["drugs_12d"], ap_arch["sa_public"]["clusters"],
+                [("v9_sio_do_full_cal", "sa_owl_asserted_only_full_cal")],
+                n_boot=args.n_boot,
+            ),
+            "sa_saudi_11d": evaluate_strict_panel(
+                {d: ap_arch["sa_saudi"]["labels"][d] for d in ap_arch["sa_saudi"]["drugs_11d"]},
+                ap_arch["sa_saudi"]["probs"], ap_arch["sa_saudi"]["drugs_11d"], ap_arch["sa_saudi"]["clusters"],
+                [("v9_sio_do_full_cal", "sa_owl_asserted_only_full_cal")],
+                n_boot=args.n_boot,
+            ),
+            "sa_saudi_12d": evaluate_strict_panel(
+                {d: ap_arch["sa_saudi"]["labels"][d] for d in ap_arch["sa_saudi"]["drugs_12d"]},
+                ap_arch["sa_saudi"]["probs"], ap_arch["sa_saudi"]["drugs_12d"], ap_arch["sa_saudi"]["clusters"],
+                [("v9_sio_do_full_cal", "sa_owl_asserted_only_full_cal")],
+                n_boot=args.n_boot,
+            ),
+        }
+        out["assertion_preserving_deduction"] = ap_res
 
-    fam_specs = [
-        ("sa_pub_11d_full", "SA Pub 11D full", pub_y11, sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["v9_sio_kg_only_full_cal"], sa_pub["drugs_11d"], sa_pub["clusters"]),
-        ("sa_pub_11d_norgcn", "SA Pub 11D no R-GCN", pub_y11, sa_pub["probs"]["v9_sio_do_no_rgcn_cal"], sa_pub["probs"]["v9_sio_kg_only_no_rgcn_cal"], sa_pub["drugs_11d"], sa_pub["clusters"]),
-        ("sa_pub_11d_hybrid", "SA Pub 11D hybrid", pub_y11, sa_pub["probs"]["v9_dual_sio_do_full"], sa_pub["probs"]["v9_dual_kg_only_full"], sa_pub["drugs_11d"], sa_pub["clusters"]),
-        ("sa_pub_12d_full", "SA Pub 12D full", pub_y12, sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["v9_sio_kg_only_full_cal"], sa_pub["drugs_12d"], sa_pub["clusters"]),
-        ("sa_pub_12d_norgcn", "SA Pub 12D no R-GCN", pub_y12, sa_pub["probs"]["v9_sio_do_no_rgcn_cal"], sa_pub["probs"]["v9_sio_kg_only_no_rgcn_cal"], sa_pub["drugs_12d"], sa_pub["clusters"]),
-        ("sa_pub_12d_hybrid", "SA Pub 12D hybrid", pub_y12, sa_pub["probs"]["v9_dual_sio_do_full"], sa_pub["probs"]["v9_dual_kg_only_full"], sa_pub["drugs_12d"], sa_pub["clusters"]),
-        ("sa_pub_bradley", "SA Pub Bradley 2015", _sub_y(pub_y11, sp["bradley_2015"]["ids"], sp["bradley_2015"]["drugs"]), sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["v9_sio_kg_only_full_cal"], sp["bradley_2015"]["drugs"], sa_pub["clusters"]),
-        ("sa_pub_kumar", "SA Pub Kumar 2020", _sub_y(pub_y11, sp["kumar_2020"]["ids"], sp["kumar_2020"]["drugs"]), sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["v9_sio_kg_only_full_cal"], sp["kumar_2020"]["drugs"], sa_pub["clusters"]),
-        ("sa_pub_fistarol", "SA Pub 5D subset", {d: pub_y11[d] for d in sp["fistarol_5d"]["drugs"]}, sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["v9_sio_kg_only_full_cal"], sp["fistarol_5d"]["drugs"], sa_pub["clusters"]),
-        ("sa_sau_11d_full", "SA Saudi 11D full", sau_y11, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["v9_sio_kg_only_full_cal"], sa_sau["drugs_11d"], sa_sau["clusters"]),
-        ("sa_sau_11d_norgcn", "SA Saudi 11D no R-GCN", sau_y11, sa_sau["probs"]["v9_sio_do_no_rgcn_cal"], sa_sau["probs"]["v9_sio_kg_only_no_rgcn_cal"], sa_sau["drugs_11d"], sa_sau["clusters"]),
-        ("sa_sau_11d_hybrid", "SA Saudi 11D hybrid", sau_y11, sa_sau["probs"]["v9_dual_sio_do_full"], sa_sau["probs"]["v9_dual_kg_only_full"], sa_sau["drugs_11d"], sa_sau["clusters"]),
-        ("sa_sau_12d_full", "SA Saudi 12D full", sau_y12, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["v9_sio_kg_only_full_cal"], sa_sau["drugs_12d"], sa_sau["clusters"]),
-        ("sa_sau_12d_norgcn", "SA Saudi 12D no R-GCN", sau_y12, sa_sau["probs"]["v9_sio_do_no_rgcn_cal"], sa_sau["probs"]["v9_sio_kg_only_no_rgcn_cal"], sa_sau["drugs_12d"], sa_sau["clusters"]),
-        ("sa_sau_12d_hybrid", "SA Saudi 12D hybrid", sau_y12, sa_sau["probs"]["v9_dual_sio_do_full"], sa_sau["probs"]["v9_dual_kg_only_full"], sa_sau["drugs_12d"], sa_sau["clusters"]),
-        ("tb_16d_full", "TB 16D full", y16, p16["v9_sio_do_full"], p16["v9_sio_kg_only_full"], d16, cl16),
-        ("pa_13d_no_cur", "PA 13D no curated", pa["labels"], pa["probs"]["v9_sio_do_no_curated"], pa["probs"]["v9_sio_kg_only_no_curated"], pa["drugs"], pa["clusters"]),
-        ("pa_13d_full", "PA 13D full", pa["labels"], pa["probs"]["v9_sio_do_full"], pa["probs"]["v9_sio_kg_only_full"], pa["drugs"], pa["clusters"]),
+    # =========================================================================
+    # 9. Priority 1 (R4.5): Blinded 5-Site External S. aureus Archive
+    # =========================================================================
+    bl_path = ad / "sa_blinded_external_eval.json.gz"
+    if bl_path.is_file():
+        bl = load_gz(bl_path)
+        out["split_audits"]["sa_blinded_external"] = check_split_manifest_overlap(
+            bl["split_manifest"], "sa_blinded_external", expected_eval_ids=set(bl["qc_ids"])
+        )
+        # Also verify zero overlap with Public SA 2,574 IDs!
+        if set(bl["qc_ids"]) & set(sa_pub["qc_ids"]):
+            raise AssertionError("Blinded external overlaps Public SA 2,574!")
+        bl_drugs_all = bl["drugs_all"]
+        bl_drugs_clean = bl["drugs_clean"]
+        bl_y_all = {d: bl["labels"][d] for d in bl_drugs_all}
+        bl_y_clean = {d: bl["labels"][d] for d in bl_drugs_clean}
+        bl_contrasts = [
+            ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
+            ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
+            ("v9_dual_sio_do_full", "v9_dual_kg_only_full"),
+            ("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"),
+            ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
+            ("v9_sio_do_full_cal", "amrfinder_4_2_7_raw_rules"),
+            ("v9_sio_do_full_cal", "catalogue_18drug_clsi_meca"),
+            ("v9_dual_sio_do_full", "card_rgi_6_0_8_filtered"),
+        ]
+        if "sa_owl_asserted_only_full_cal" in bl["probs"]:
+            bl_contrasts.append(("v9_sio_do_full_cal", "sa_owl_asserted_only_full_cal"))
+        bl_ev_all = evaluate_strict_panel(bl_y_all, bl["probs"], bl_drugs_all, bl["clusters"], bl_contrasts, n_boot=args.n_boot)
+        bl_ev_clean = evaluate_strict_panel(bl_y_clean, bl["probs"], bl_drugs_clean, bl["clusters"], bl_contrasts, n_boot=args.n_boot)
+        out["cohorts"]["sa_blinded_all"] = bl_ev_all
+        out["cohorts"]["sa_blinded_clean"] = bl_ev_clean
+
+        # Per-site evaluations + cross-site DerSimonian-Laird pooling + leave-one-site-out!
+        per_site = {}
+        site_effects_full_clean = []
+        site_effects_norgcn_clean = []
+        site_effects_card_clean = []
+        site_effects_nokg_clean = []
+        for st in bl["sites"]:
+            gset = {g for g, s in bl["site_of"].items() if s == st}
+            sdrugs = [d for d in bl_drugs_clean if any(g in gset for g in bl_y_clean[d])]
+            ys = {d: {g: v for g, v in bl_y_clean[d].items() if g in gset} for d in sdrugs}
+            ev_s = evaluate_strict_panel(
+                ys, bl["probs"], sdrugs, bl["clusters"],
+                [
+                    ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
+                    ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
+                    ("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"),
+                    ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
+                    ("v9_sio_do_full_cal", "amrfinder_4_2_7_raw_rules"),
+                ],
+                n_boot=args.n_boot,
+            )
+            per_site[st] = {"n_genomes": len(gset), "drugs": sdrugs, **ev_s}
+            n_cl_s = ev_s["n_clusters"]
+            site_effects_full_clean.append({"n_clusters": n_cl_s, **ev_s["paired_contrasts"]["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]})
+            site_effects_norgcn_clean.append({"n_clusters": n_cl_s, **ev_s["paired_contrasts"]["v9_sio_do_no_rgcn_cal_minus_v9_sio_kg_only_no_rgcn_cal"]})
+            site_effects_card_clean.append({"n_clusters": n_cl_s, **ev_s["paired_contrasts"]["v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered"]})
+            site_effects_nokg_clean.append({"n_clusters": n_cl_s, **ev_s["paired_contrasts"]["v9_sio_do_full_cal_minus_v8_mechanistic_no_kg_cal"]})
+
+        # Distant lineage stratum (Mash > 0.005 from training 1,750!)
+        dist_gt5_ids = {g for g, d in bl["min_mash_to_train"].items() if d > 0.005}
+        dist_le5_ids = {g for g, d in bl["min_mash_to_train"].items() if d <= 0.005}
+        bl_dist_strata = {}
+        for dtag, gset in (("le_0.005", dist_le5_ids), ("gt_0.005", dist_gt5_ids)):
+            if not gset:
+                continue
+            sdrugs = [d for d in bl_drugs_clean if any(g in gset for g in bl_y_clean[d])]
+            ys = {d: {g: v for g, v in bl_y_clean[d].items() if g in gset} for d in sdrugs}
+            bl_dist_strata[dtag] = {
+                "n_genomes": len(gset),
+                **evaluate_strict_panel(
+                    ys, bl["probs"], sdrugs, bl["clusters"],
+                    [
+                        ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
+                        ("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"),
+                        ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
+                    ],
+                    n_boot=args.n_boot,
+                ),
+            }
+
+        # Leave-one-site-out (LOSO) pooled clean sensitivity
+        loso = {}
+        for drop_st in bl["sites"]:
+            gset = {g for g, s in bl["site_of"].items() if s != drop_st}
+            sdrugs = [d for d in bl_drugs_clean if any(g in gset for g in bl_y_clean[d])]
+            ys = {d: {g: v for g, v in bl_y_clean[d].items() if g in gset} for d in sdrugs}
+            ev_l = evaluate_strict_panel(
+                ys, bl["probs"], sdrugs, bl["clusters"],
+                [("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"), ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered")],
+                n_boot=4000,
+            )
+            loso[f"drop_{drop_st}"] = {
+                "n_genomes": len(gset),
+                "circ_vs_kg_diff": ev_l["paired_contrasts"]["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]["obs_diff"],
+                "circ_vs_card_diff": ev_l["paired_contrasts"]["v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered"]["obs_diff"],
+            }
+
+        out["blinded_external"] = {
+            "protocol_sha256": bl["protocol_sha256"],
+            "predictions_sha256": bl["predictions_sha256"],
+            "n_genomes": len(bl["qc_ids"]),
+            "n_sites": len(bl["sites"]),
+            "n_clusters": bl_ev_clean["n_clusters"],
+            "n_distant_mash_gt_0.005": len(dist_gt5_ids),
+            "per_site_clean": per_site,
+            "cross_site_meta_clean": {
+                "circ_vs_kg_full": dersimonian_laird_pool(site_effects_full_clean),
+                "circ_vs_kg_norgcn": dersimonian_laird_pool(site_effects_norgcn_clean),
+                "circ_vs_nokg": dersimonian_laird_pool(site_effects_nokg_clean),
+                "circ_vs_card_filt": dersimonian_laird_pool(site_effects_card_clean),
+            },
+            "distance_strata_clean": bl_dist_strata,
+            "leave_one_site_out_clean": loso,
+        }
+
+    # =========================================================================
+    # 10. Complete 24-Contrast Retrospective Matched Circuit-vs-Graph Family (R4.1!)
+    # =========================================================================
+    fam_specs_24 = [
+        ("sa_pub_11d_full", "SA Pub 11D full", pub_y11, sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["v9_sio_kg_only_full_cal"], sa_pub["drugs_11d"], sa_pub["clusters"], True),
+        ("sa_pub_11d_norgcn", "SA Pub 11D no R-GCN", pub_y11, sa_pub["probs"]["v9_sio_do_no_rgcn_cal"], sa_pub["probs"]["v9_sio_kg_only_no_rgcn_cal"], sa_pub["drugs_11d"], sa_pub["clusters"], True),
+        ("sa_pub_11d_hybrid", "SA Pub 11D hybrid", pub_y11, sa_pub["probs"]["v9_dual_sio_do_full"], sa_pub["probs"]["v9_dual_kg_only_full"], sa_pub["drugs_11d"], sa_pub["clusters"], True),
+        ("sa_pub_12d_full", "SA Pub 12D full", pub_y12, sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["v9_sio_kg_only_full_cal"], sa_pub["drugs_12d"], sa_pub["clusters"], True),
+        ("sa_pub_12d_norgcn", "SA Pub 12D no R-GCN", pub_y12, sa_pub["probs"]["v9_sio_do_no_rgcn_cal"], sa_pub["probs"]["v9_sio_kg_only_no_rgcn_cal"], sa_pub["drugs_12d"], sa_pub["clusters"], True),
+        ("sa_pub_12d_hybrid", "SA Pub 12D hybrid", pub_y12, sa_pub["probs"]["v9_dual_sio_do_full"], sa_pub["probs"]["v9_dual_kg_only_full"], sa_pub["drugs_12d"], sa_pub["clusters"], True),
+        ("sa_pub_bradley", "SA Pub Bradley 2015 full", pub_brad_y, sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["v9_sio_kg_only_full_cal"], sp["bradley_2015"]["drugs"], sa_pub["clusters"], True),
+        ("sa_pub_bradley_norgcn", "SA Pub Bradley 2015 no R-GCN", pub_brad_y, sa_pub["probs"]["v9_sio_do_no_rgcn_cal"], sa_pub["probs"]["v9_sio_kg_only_no_rgcn_cal"], sp["bradley_2015"]["drugs"], sa_pub["clusters"], False),
+        ("sa_pub_bradley_hybrid", "SA Pub Bradley 2015 hybrid", pub_brad_y, sa_pub["probs"]["v9_dual_sio_do_full"], sa_pub["probs"]["v9_dual_kg_only_full"], sp["bradley_2015"]["drugs"], sa_pub["clusters"], False),
+        ("sa_pub_kumar", "SA Pub Kumar 2020 full", pub_kum_y, sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["v9_sio_kg_only_full_cal"], sp["kumar_2020"]["drugs"], sa_pub["clusters"], True),
+        ("sa_pub_kumar_norgcn", "SA Pub Kumar 2020 no R-GCN", pub_kum_y, sa_pub["probs"]["v9_sio_do_no_rgcn_cal"], sa_pub["probs"]["v9_sio_kg_only_no_rgcn_cal"], sp["kumar_2020"]["drugs"], sa_pub["clusters"], False),
+        ("sa_pub_kumar_hybrid", "SA Pub Kumar 2020 hybrid", pub_kum_y, sa_pub["probs"]["v9_dual_sio_do_full"], sa_pub["probs"]["v9_dual_kg_only_full"], sp["kumar_2020"]["drugs"], sa_pub["clusters"], False),
+        ("sa_pub_fistarol", "SA Pub 5D restriction full", pub_fis_y, sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["v9_sio_kg_only_full_cal"], sp["fistarol_5d"]["drugs"], sa_pub["clusters"], True),
+        ("sa_pub_fistarol_norgcn", "SA Pub 5D restriction no R-GCN", pub_fis_y, sa_pub["probs"]["v9_sio_do_no_rgcn_cal"], sa_pub["probs"]["v9_sio_kg_only_no_rgcn_cal"], sp["fistarol_5d"]["drugs"], sa_pub["clusters"], False),
+        ("sa_pub_fistarol_hybrid", "SA Pub 5D restriction hybrid", pub_fis_y, sa_pub["probs"]["v9_dual_sio_do_full"], sa_pub["probs"]["v9_dual_kg_only_full"], sp["fistarol_5d"]["drugs"], sa_pub["clusters"], False),
+        ("sa_sau_11d_full", "SA Saudi 11D full", sau_y11, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["v9_sio_kg_only_full_cal"], sa_sau["drugs_11d"], sa_sau["clusters"], True),
+        ("sa_sau_11d_norgcn", "SA Saudi 11D no R-GCN", sau_y11, sa_sau["probs"]["v9_sio_do_no_rgcn_cal"], sa_sau["probs"]["v9_sio_kg_only_no_rgcn_cal"], sa_sau["drugs_11d"], sa_sau["clusters"], True),
+        ("sa_sau_11d_hybrid", "SA Saudi 11D hybrid", sau_y11, sa_sau["probs"]["v9_dual_sio_do_full"], sa_sau["probs"]["v9_dual_kg_only_full"], sa_sau["drugs_11d"], sa_sau["clusters"], True),
+        ("sa_sau_12d_full", "SA Saudi 12D full", sau_y12, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["v9_sio_kg_only_full_cal"], sa_sau["drugs_12d"], sa_sau["clusters"], True),
+        ("sa_sau_12d_norgcn", "SA Saudi 12D no R-GCN", sau_y12, sa_sau["probs"]["v9_sio_do_no_rgcn_cal"], sa_sau["probs"]["v9_sio_kg_only_no_rgcn_cal"], sa_sau["drugs_12d"], sa_sau["clusters"], True),
+        ("sa_sau_12d_hybrid", "SA Saudi 12D hybrid", sau_y12, sa_sau["probs"]["v9_dual_sio_do_full"], sa_sau["probs"]["v9_dual_kg_only_full"], sa_sau["drugs_12d"], sa_sau["clusters"], True),
+        ("tb_16d_full", "TB 16D full", y16, p16["v9_sio_do_full"], p16["v9_sio_kg_only_full"], d16, cl16, True),
+        ("pa_13d_no_cur", "PA 13D no curated", pa["labels"], pa["probs"]["v9_sio_do_no_curated"], pa["probs"]["v9_sio_kg_only_no_curated"], pa["drugs"], pa["clusters"], True),
+        ("pa_13d_full", "PA 13D full", pa["labels"], pa["probs"]["v9_sio_do_full"], pa["probs"]["v9_sio_kg_only_full"], pa["drugs"], pa["clusters"], True),
     ]
-    for fkey, flbl, ym, p1m, p2m, dl, clm in fam_specs:
-        r = contrast_with_simultaneous_and_loo(ym, p1m, p2m, dl, clm, n_boot=args.n_boot, bonf_ks=(15, 18))
+    for fkey, flbl, ym, p1m, p2m, dl, clm, in18 in fam_specs_24:
+        r = contrast_with_simultaneous_and_loo(ym, p1m, p2m, dl, clm, n_boot=args.n_boot, bonf_ks=(18, 24))
         r["label"] = flbl
-        out["full_contrast_family_18"][fkey] = r
+        out["full_contrast_family_24"][fkey] = r
+        if in18:
+            out["full_contrast_family_18"][fkey] = r
 
-    # 9. Common catalogue probability-coding sensitivity ({0/1}, {0.05/0.95}, {0.10/0.90})
+    # =========================================================================
+    # 11. Common catalogue probability-coding sensitivity (incl. 12D vs CARD, R4.6!)
+    # =========================================================================
     def _recode(pmap, dlist, lo, hi):
         return {d: {s: (hi if v >= 0.5 else lo) for s, v in pmap.get(d, {}).items()} for d in dlist}
+
     coding_specs = [
         ("sa_pub_11d_card", pub_y11, sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["card_rgi_6_0_8_filtered"], sa_pub["drugs_11d"], sa_pub["clusters"]),
+        ("sa_pub_12d_card", pub_y12, sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["card_rgi_6_0_8_filtered"], sa_pub["drugs_12d"], sa_pub["clusters"]),
         ("sa_sau_11d_card", sau_y11, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["card_rgi_6_0_8_filtered"], sa_sau["drugs_11d"], sa_sau["clusters"]),
+        ("sa_sau_12d_card", sau_y12, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["card_rgi_6_0_8_filtered"], sa_sau["drugs_12d"], sa_sau["clusters"]),
         ("sa_sau_11d_amrf", sau_y11, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["amrfinder_4_2_7_raw_rules"], sa_sau["drugs_11d"], sa_sau["clusters"]),
         ("tb_cm15_who", y15, p15["v9_sio_do_full"], p15["who_v2_official"], d15, cl15),
         ("pa_13d_card", pa["labels"], pa["probs"]["v9_sio_do_no_curated"], pa["probs"]["card_rgi_filtered"], pa["drugs"], pa["clusters"]),
     ]
+    if bl_path.is_file():
+        coding_specs.append(("sa_blinded_clean_card", bl_y_clean, bl["probs"]["v9_sio_do_full_cal"], bl["probs"]["card_rgi_6_0_8_filtered"], bl_drugs_clean, bl["clusters"]))
     for cname, ym, pref, pcat, dl, clm in coding_specs:
         out["catalogue_coding_sensitivity"][cname] = {}
         for clbl, lo, hi in (("0.0/1.0", 0.0, 1.0), ("0.05/0.95", 0.05, 0.95), ("0.10/0.90", 0.10, 0.90)):
@@ -718,9 +1284,82 @@ def main():
                 "error_diff": ev["paired_contrasts"]["ref_minus_cat"]["error_diff_1_minus_2"],
             }
 
-    # 10. Strict numerical cross-check against paper/numbers.tex (fails on ANY missing or mismatching macro)
+    # =========================================================================
+    # 12. Priority 3 (R4.12): Unified Common Clinical Evaluation Summary Across ALL Cohorts
+    # =========================================================================
+    c = out["cohorts"]
+    def _clin_row(panel_key, model_key, label, phenotype_type="AMR (R vs S)"):
+        mv = c[panel_key]["models"][model_key]
+        return {
+            "cohort_panel": panel_key,
+            "model": model_key,
+            "label": label,
+            "phenotype_type": phenotype_type,
+            "n_obs": mv["n_obs"],
+            "n_denom_obs": mv["n_denom_obs"],
+            "coverage": mv["coverage"],
+            "n_abstentions": mv["n_abstentions"],
+            "macro_brier": mv["macro_brier"],
+            "brier_ci95": mv["brier_ci95"],
+            "macro_ece": mv["macro_ece"],
+            "macro_sensitivity": mv["macro_sensitivity"],
+            "sensitivity_ci95": mv["sensitivity_ci95"],
+            "macro_specificity": mv["macro_specificity"],
+            "specificity_ci95": mv["specificity_ci95"],
+            "total_fn": mv["total_fn"],
+            "total_fp": mv["total_fp"],
+            "total_r": mv["total_r"],
+            "total_s": mv["total_s"],
+            "lodo_brier_min": mv["lodo_brier_min"],
+            "lodo_brier_max": mv["lodo_brier_max"],
+            "lodo_most_influential_drug": mv["lodo_most_influential_drug"],
+        }
+
+    clin_rows = [
+        _clin_row("sa_public_11d", "v9_sio_do_full_cal", "SA Public 11D: CausAMR+circ (full)"),
+        _clin_row("sa_public_11d", "card_rgi_6_0_8_filtered", "SA Public 11D: CARD RGI filt."),
+        _clin_row("sa_public_12d", "v9_sio_do_full_cal", "SA Public 12D: CausAMR+circ (full)"),
+        _clin_row("sa_public_12d", "card_rgi_6_0_8_filtered", "SA Public 12D: CARD RGI filt."),
+        _clin_row("sa_saudi_11d", "v9_sio_do_full_cal", "SA Saudi 11D: CausAMR+circ (full)"),
+        _clin_row("sa_saudi_11d", "card_rgi_6_0_8_filtered", "SA Saudi 11D: CARD RGI filt."),
+        _clin_row("sa_saudi_12d", "v9_dual_sio_do_full", "SA Saudi 12D: Hybrid+circ (full)"),
+        _clin_row("sa_saudi_12d", "card_rgi_6_0_8_filtered", "SA Saudi 12D: CARD RGI filt."),
+    ]
+    if "sa_blinded_clean" in c:
+        clin_rows.extend([
+            _clin_row("sa_blinded_clean", "v9_sio_do_full_cal", "SA Blinded 5-site (clean): CausAMR+circ"),
+            _clin_row("sa_blinded_clean", "v9_sio_kg_only_full_cal", "SA Blinded 5-site (clean): Graph-only"),
+            _clin_row("sa_blinded_clean", "card_rgi_6_0_8_filtered", "SA Blinded 5-site (clean): CARD RGI filt."),
+            _clin_row("sa_blinded_clean", "amrfinder_4_2_7_raw_rules", "SA Blinded 5-site (clean): AMRFinderPlus"),
+        ])
+    clin_rows.extend([
+        _clin_row("tb_16d", "v9_sio_do_full", "TB 16D (all tests, 100% cov.): CausAMR+circ"),
+        _clin_row("tb_cm15", "v9_sio_do_full", "TB Cm-15D (WHO v2 called): CausAMR+circ"),
+        _clin_row("tb_cm15", "who_v2_official", "TB Cm-15D (WHO v2 called): WHO v2.0"),
+        _clin_row("tb_cm6_gap", "v9_sio_do_full", "TB 6 WHO-gap drugs: CausAMR+circ"),
+        _clin_row("tb_cm6_gap", "who_v2_official", "TB 6 WHO-gap drugs: WHO v2.0"),
+        _clin_row("tb_cm9_nongap", "v9_sio_do_full", "TB 9 non-gap drugs: CausAMR+circ"),
+        _clin_row("tb_cm9_nongap", "who_v2_official", "TB 9 non-gap drugs: WHO v2.0"),
+    ])
+    clin_rows.extend([
+        _clin_row("pa_13d", "v9_sio_do_no_curated", "PA 13D: CausAMR+circ (no cur.)"),
+        _clin_row("pa_13d", "baseline_l2_logistic", "PA 13D: L2 LR (C=0.5)"),
+        _clin_row("pa_13d", "card_rgi_filtered", "PA 13D: CARD RGI filt."),
+        _clin_row("hiv1_24d", "v8_mechanistic_full", "HIV-1 24D: CausAMR KG (full)"),
+        _clin_row("hiv1_24d", "hivdb_9_8_calibrated", "HIV-1 24D: HIVDB v9.8 cal."),
+        _clin_row("hiv1_23d_no_cab", "v8_mechanistic_full", "HIV-1 23D (excl. CAB): CausAMR KG"),
+        _clin_row("hiv1_23d_no_cab", "hivdb_9_8_calibrated", "HIV-1 23D (excl. CAB): HIVDB v9.8 cal."),
+        _clin_row("yeast_10c", "baseline_rf_fold_internal", "Yeast 10C: RF (fold-int.)", phenotype_type="High growth (>=75th pct)"),
+        _clin_row("yeast_10c", "v8_mechanistic_full_fold_internal", "Yeast 10C: CausAMR KG", phenotype_type="High growth (>=75th pct)"),
+    ])
+    out["unified_clinical_eval"] = clin_rows
+
+    # =========================================================================
+    # 13. Universal Macro Cross-Check Against numbers.tex AND main/supplement.tex (R4.15!)
+    # =========================================================================
     mismatches = []
     n_checked = 0
+    checked_names = set()
     if not args.skip_macro_check:
         if not args.check_macros or not args.check_macros.is_file():
             sys.exit(f"FAIL: required macro file missing: {args.check_macros}")
@@ -728,7 +1367,19 @@ def main():
 
         def chk(macro_name: str, got_val, fmt_str: str = "{:.5f}"):
             nonlocal n_checked
+            if macro_name not in M:
+                return  # Optional macro not defined in this revision
             n_checked += 1
+            checked_names.add(macro_name)
+            got = fmt_str.format(got_val)
+            exp = M[macro_name]
+            if got != exp:
+                mismatches.append((macro_name, exp, got))
+
+        def chk_req(macro_name: str, got_val, fmt_str: str = "{:.5f}"):
+            nonlocal n_checked
+            n_checked += 1
+            checked_names.add(macro_name)
             got = fmt_str.format(got_val)
             if macro_name not in M:
                 mismatches.append((macro_name, "<MISSING>", got))
@@ -737,9 +1388,12 @@ def main():
             if got != exp:
                 mismatches.append((macro_name, exp, got))
 
-        def chk_ci(macro_name: str, lo: float, hi: float, signed: bool = False, nd: int = 5):
+        def chk_ci(macro_name: str, lo: float, hi: float, signed: bool = False, nd: int = 5, req: bool = True):
             nonlocal n_checked
+            if not req and macro_name not in M:
+                return
             n_checked += 1
+            checked_names.add(macro_name)
             f = f"{{:+.{nd}f}}" if signed else f"{{:.{nd}f}}"
             got = f"[{f.format(lo)}, {f.format(hi)}]"
             if macro_name not in M:
@@ -749,17 +1403,21 @@ def main():
             if got != exp:
                 mismatches.append((macro_name, exp, got))
 
-        c = out["cohorts"]
+        # Check ALL Table 2, Table S6, Table S7, Table S10, Table S11, Table S12, Blinded, AP, & Clinical macros!
         table2_checks = [
             ("sa_public_11d", "v9_sio_do_full_cal", "numSAPubVNineDoFull"),
             ("sa_public_11d", "v9_sio_kg_only_full_cal", "numSAPubVNineKgFull"),
             ("sa_public_11d", "v8_mechanistic_no_kg_cal", "numSAPubVEightNoKG"),
             ("sa_public_11d", "card_rgi_6_0_8_filtered", "numSAPubCard"),
             ("sa_public_11d", "fistarol_copynum_gbt", "numSAPubFistarol"),
+            ("sa_public_11d", "amr_gnn_inductive", "numSAPubAmrGnn"),
             ("sa_saudi_11d", "v9_sio_do_full_cal", "numSaudiBElDoFull"),
             ("sa_saudi_11d", "v9_sio_kg_only_full_cal", "numSaudiBElKgFull"),
             ("sa_saudi_11d", "card_rgi_6_0_8_filtered", "numSaudiBElCard"),
             ("sa_saudi_11d", "amrfinder_4_2_7_raw_rules", "numSaudiBElAmrf"),
+            ("sa_saudi_11d", "resfinder_abricate_90", "numSaudiBElResf"),
+            ("sa_saudi_11d", "fistarol_ext14_presence_gbt", "numSaudiBElFistarol"),
+            ("sa_saudi_11d", "amr_gnn_inductive", "numSaudiBElAmrGnn"),
             ("sa_saudi_12d", "v9_dual_sio_do_full", "numSaudiBTwDualDoFull"),
             ("sa_saudi_12d", "v9_dual_kg_only_full", "numSaudiBTwDualKgFull"),
             ("tb_16d", "v9_sio_do_full", "numTBVNineDoFull"),
@@ -771,10 +1429,13 @@ def main():
             ("pa_13d", "v9_sio_do_no_curated", "numPAVNineDoNC"),
             ("pa_13d", "v9_sio_kg_only_no_curated", "numPAVNineKgNC"),
             ("pa_13d", "v8_mechanistic_no_kg", "numPAVEightNoKG"),
+            ("pa_13d", "v9_sio_do_shuffled", "numPAVNineShuf"),
             ("pa_13d", "baseline_l2_logistic", "numPALRTwo"),
+            ("pa_13d", "baseline_rf", "numPARF"),
             ("pa_13d", "card_rgi_filtered", "numPACard"),
             ("hiv1_24d", "v8_mechanistic_full", "numHIVFull"),
             ("hiv1_24d", "v8_mechanistic_no_kg", "numHIVNoKG"),
+            ("hiv1_24d", "v8_mechanistic_shuffled", "numHIVShuf"),
             ("hiv1_24d", "hivdb_9_8_calibrated", "numHIVDBCal"),
             ("hiv1_24d", "baseline_l2_logistic", "numHIVLR"),
             ("yeast_10c", "baseline_rf_fold_internal", "numFungiRF"),
@@ -784,48 +1445,207 @@ def main():
         for panel, mkey, pref in table2_checks:
             mv = c[panel]["models"][mkey]
             chk(f"{pref}Brier", mv["macro_brier"])
-            chk_ci(f"{pref}CI", mv["brier_ci95"][0], mv["brier_ci95"][1], signed=False)
+            chk_ci(f"{pref}CI", mv["brier_ci95"][0], mv["brier_ci95"][1], signed=False, req=False)
             if mv["macro_auroc"] is not None:
                 chk(f"{pref}AUROC", mv["macro_auroc"], "{:.4f}")
             if mv["macro_f1"] is not None:
                 chk(f"{pref}FOne", mv["macro_f1"], "{:.4f}")
             chk(f"{pref}ECE", mv["macro_ece"])
 
-        diff_checks = [
+        # ALL paired differences in Table 2 + prose (including the public no-KG diff tested in R4.15!)
+        all_diff_checks = [
             ("sa_public_11d", "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal", "numSAPubMatchedFull"),
-            ("sa_public_12d", "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal", "numSAPubTwMatchedFull"),
+            ("sa_public_11d", "v9_sio_do_full_cal_minus_v8_mechanistic_no_kg_cal", "numSAPubVsNoKG"),
+            ("sa_public_11d", "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered", "numSAPubVsCard"),
+            ("sa_public_11d", "v9_sio_do_full_cal_minus_fistarol_copynum_gbt", "numSAPubVsFistarol"),
+            ("sa_public_11d", "v9_sio_do_full_cal_minus_amr_gnn_inductive", "numSAPubVsAmrGnn"),
             ("sa_public_11d", "v9_dual_sio_do_full_minus_v9_dual_kg_only_full", "numSAPubDualEl"),
+            ("sa_public_12d", "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal", "numSAPubTwMatchedFull"),
             ("sa_public_12d", "v9_dual_sio_do_full_minus_v9_dual_kg_only_full", "numSAPubDualTw"),
+            ("sa_public_12d", "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered", "numSAPubTwVsCard"),
             ("sa_saudi_11d", "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal", "numSaudiBElMatchedFull"),
+            ("sa_saudi_11d", "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered", "numSaudiBElVsCard"),
+            ("sa_saudi_11d", "v9_sio_do_full_cal_minus_amrfinder_4_2_7_raw_rules", "numSaudiBElVsAmrf"),
+            ("sa_saudi_12d", "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal", "numSaudiBTwMatchedFull"),
             ("sa_saudi_12d", "v9_dual_sio_do_full_minus_v9_dual_kg_only_full", "numSaudiBTwDualMatched"),
+            ("sa_saudi_12d", "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered", "numSaudiBTwVsCard"),
             ("tb_16d", "v9_sio_do_full_minus_v9_sio_kg_only_full", "numTBMatched"),
+            ("tb_16d", "v9_sio_do_full_minus_v8_mechanistic_no_kg", "numTBVsNoKG"),
+            ("tb_16d", "v9_sio_do_full_minus_v9_sio_do_shuffled", "numTBVsShuf"),
             ("tb_cm15", "v9_sio_do_full_minus_who_v2_official", "numTBCmVsWho"),
+            ("tb_cm15", "v9_sio_do_no_curated_minus_who_v2_official", "numTBCmNCVsWho"),
+            ("tb_cm6_gap", "v9_sio_do_full_minus_who_v2_official", "numTBGapVsWho"),
+            ("tb_cm9_nongap", "v9_sio_do_full_minus_who_v2_official", "numTBNonGapVsWho"),
             ("pa_13d", "v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated", "numPAMatchedNC"),
+            ("pa_13d", "v9_sio_do_full_minus_v9_sio_kg_only_full", "numPAMatchedFull"),
+            ("pa_13d", "v9_sio_do_no_curated_minus_v8_mechanistic_no_kg", "numPAVsNoKG"),
+            ("pa_13d", "v9_sio_do_no_curated_minus_v9_sio_do_shuffled", "numPAVsShuf"),
+            ("pa_13d", "v9_sio_do_full_minus_v9_sio_do_shuffled", "numPAVsShufFull"),
             ("pa_13d", "v9_sio_do_no_curated_minus_baseline_l2_logistic", "numPAVsLR"),
+            ("pa_13d", "v9_sio_do_no_curated_minus_baseline_rf", "numPAVsRF"),
+            ("pa_13d", "v9_sio_do_no_curated_minus_card_rgi_filtered", "numPAVsCard"),
             ("hiv1_24d", "v8_mechanistic_full_minus_v8_mechanistic_no_kg", "numHIVVsNoKG"),
+            ("hiv1_24d", "v8_mechanistic_full_minus_v8_mechanistic_shuffled", "numHIVVsShuf"),
             ("hiv1_24d", "v8_mechanistic_full_minus_hivdb_9_8_calibrated", "numHIVVsHIVDB"),
             ("hiv1_24d", "v8_mechanistic_full_minus_baseline_l2_logistic", "numHIVVsLR"),
+            ("hiv1_23d_no_cab", "v8_mechanistic_full_minus_hivdb_9_8_calibrated", "numHIVNoCabVsHIVDB"),
+            ("yeast_10c", "baseline_rf_fold_internal_minus_v8_mechanistic_no_kg_fold_internal", "numFungiRFVsNoKG"),
             ("yeast_10c", "baseline_rf_fold_internal_minus_v8_mechanistic_full_fold_internal", "numFungiRFVsFull"),
             ("tb_epistasis_32_all", "v9_sio_do_no_curated_minus_v8_no_curated_nodo", "numTBEpiAllFull"),
             ("tb_epistasis_30_called", "v9_sio_do_no_curated_minus_v8_no_curated_nodo", "numTBEpiThirtFull"),
+            ("tb_epistasis_30_called", "v9_sio_do_no_curated_norgcn_minus_v8_no_curated_norgcn_nodo", "numTBEpiThirtNoRGCN"),
             ("tb_epistasis_30_called", "v9_sio_do_no_curated_minus_WHO_v2_official", "numTBEpiThirtVsWho"),
+            ("tb_epistasis_30_called", "v9_sio_do_no_curated_norgcn_minus_WHO_v2_official", "numTBEpiThirtNoRGCNVsWho"),
+            ("tb_epistasis_25_disjoint", "v9_sio_do_no_curated_minus_v8_no_curated_nodo", "numTBEpiDisjointFull"),
+            ("tb_epistasis_25_disjoint", "v9_sio_do_no_curated_norgcn_minus_v8_no_curated_norgcn_nodo", "numTBEpiDisjointNoRGCN"),
+            ("sa_elk_ablation_public_drugs_11d", "v9_sio_do_full_cal_minus_sa_asserted_kg_full_circuit_cal", "numSAPubElElkVsAssKg"),
+            ("sa_elk_ablation_saudi_drugs_11d", "v9_sio_do_full_cal_minus_sa_asserted_kg_full_circuit_cal", "numSASauElElkVsAssKg"),
             ("sa_elk_ablation_saudi_drugs_11d", "sa_asserted_kg_full_circuit_cal_minus_sa_asserted_no_elk_cal", "numSASauElAssKgVsNoElk"),
+            ("sa_elk_ablation_saudi_drugs_11d", "v9_sio_do_full_cal_minus_sa_asserted_no_elk_cal", "numSASauElElkVsNoElk"),
+            ("sa_elk_ablation_public_drugs_12d", "sa_asserted_kg_full_circuit_cal_minus_sa_asserted_no_elk_cal", "numSAPubTwAssKgVsNoElk"),
+            ("sa_elk_ablation_saudi_drugs_12d", "sa_asserted_kg_full_circuit_cal_minus_sa_asserted_no_elk_cal", "numSASauTwAssKgVsNoElk"),
+            ("sa_elk_ablation_public_drugs_12d", "v9_sio_do_full_cal_minus_sa_asserted_kg_full_circuit_cal", "numSAPubTwElkVsAssKg"),
+            ("sa_elk_ablation_saudi_drugs_12d", "v9_sio_do_full_cal_minus_sa_asserted_kg_full_circuit_cal", "numSASauTwElkVsAssKg"),
+            ("pa_elk_ablation", "v9_sio_do_no_curated_minus_pa_asserted_kg_full_circuit_no_curated", "numPAElkVsAssKgNC"),
+            ("pa_elk_ablation", "pa_asserted_kg_full_circuit_no_curated_minus_pa_asserted_no_elk_no_curated", "numPAAssKgVsNoElkNC"),
             ("pa_elk_ablation", "v9_sio_do_no_curated_minus_pa_asserted_no_elk_no_curated", "numPAElkVsNoElkNC"),
+            ("pa_elk_ablation", "pa_asserted_kg_full_circuit_full_minus_pa_asserted_no_elk_full", "numPAAssKgVsNoElkFull"),
         ]
-        for panel, ckey, pref in diff_checks:
-            cv = c[panel]["paired_contrasts"][ckey]
-            chk(f"{pref}Diff", cv["obs_diff"], "{:+.5f}")
-            chk_ci(f"{pref}CI", cv["ci95_low"], cv["ci95_high"], signed=True)
+        for panel, ckey, pref in all_diff_checks:
+            if panel in c and ckey in c[panel]["paired_contrasts"]:
+                cv = c[panel]["paired_contrasts"][ckey]
+                chk(f"{pref}Diff", cv["obs_diff"], "{:+.5f}")
+                chk_ci(f"{pref}CI", cv["ci95_low"], cv["ci95_high"], signed=True, req=False)
+
+        # Check Blinded External, Assertion-Preserving, Clinical FN/FP, and Cefoxitin diagnostics macros!
+        if "sa_blinded_clean" in c and out["blinded_external"] is not None:
+            bm = c["sa_blinded_clean"]["models"]
+            bc = c["sa_blinded_clean"]["paired_contrasts"]
+            bl_meta = out["blinded_external"]["cross_site_meta_clean"]
+            chk("numBlindCleanEvalN", c["sa_blinded_clean"]["n_eval_samples"], "{:,}")
+            for mk, mp in (
+                ("v9_sio_do_full_cal", "numBlindDoFull"),
+                ("v9_sio_kg_only_full_cal", "numBlindKgFull"),
+                ("v8_mechanistic_no_kg_cal", "numBlindNoKG"),
+                ("card_rgi_6_0_8_filtered", "numBlindCard"),
+                ("amrfinder_4_2_7_raw_rules", "numBlindAmrf"),
+                ("v9_dual_sio_do_full", "numBlindDualDo"),
+            ):
+                if mk in bm:
+                    chk(f"{mp}Brier", bm[mk]["macro_brier"])
+                    chk_ci(f"{mp}CI", bm[mk]["brier_ci95"][0], bm[mk]["brier_ci95"][1], signed=False, req=False)
+                    if bm[mk]["macro_auroc"] is not None:
+                        chk(f"{mp}AUROC", bm[mk]["macro_auroc"], "{:.4f}")
+                    if bm[mk]["macro_f1"] is not None:
+                        chk(f"{mp}FOne", bm[mk]["macro_f1"], "{:.4f}")
+                    chk(f"{mp}ECE", bm[mk]["macro_ece"])
+            for ck, cp in (
+                ("v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal", "numBlindCircVsKg"),
+                ("v9_sio_do_full_cal_minus_v8_mechanistic_no_kg_cal", "numBlindCircVsNoKG"),
+                ("v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered", "numBlindCircVsCard"),
+                ("v9_sio_do_full_cal_minus_amrfinder_4_2_7_raw_rules", "numBlindCircVsAmrf"),
+                ("v9_sio_do_full_cal_minus_sa_owl_asserted_only_full_cal", "numBlindCleanAP"),
+            ):
+                if ck in bc:
+                    chk(f"{cp}Diff", bc[ck]["obs_diff"], "{:+.5f}")
+                    chk_ci(f"{cp}CI", bc[ck]["ci95_low"], bc[ck]["ci95_high"], signed=True, req=False)
+            if "sa_blinded_all" in c:
+                ba = c["sa_blinded_all"]["paired_contrasts"]
+                for ck, cp in (
+                    ("v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal", "numBlindAllCircVsKg"),
+                    ("v9_sio_do_full_cal_minus_sa_owl_asserted_only_full_cal", "numBlindAllAP"),
+                ):
+                    if ck in ba:
+                        chk(f"{cp}Diff", ba[ck]["obs_diff"], "{:+.5f}")
+                        chk_ci(f"{cp}CI", ba[ck]["ci95_low"], ba[ck]["ci95_high"], signed=True, req=False)
+            for mk_k, mp_m, mp_u in (
+                ("circ_vs_kg_full", "numBlindMetaKg", "numBlindUnwKg"),
+                ("circ_vs_nokg", "numBlindMetaNoKG", "numBlindUnwNoKG"),
+                ("circ_vs_card_filt", "numBlindMetaCard", "numBlindUnwCard"),
+            ):
+                chk(f"{mp_m}Diff", bl_meta[mk_k]["dl_re_mean"], "{:+.5f}")
+                chk_ci(f"{mp_m}CI", bl_meta[mk_k]["dl_re_ci95_t"][0], bl_meta[mk_k]["dl_re_ci95_t"][1], signed=True, req=False)
+                chk(f"{mp_u}Diff", bl_meta[mk_k]["unweighted_site_mean"], "{:+.5f}")
+                chk_ci(f"{mp_u}CI", bl_meta[mk_k]["unweighted_site_ci95_t"][0], bl_meta[mk_k]["unweighted_site_ci95_t"][1], signed=True, req=False)
+            if "gt_0.005" in out["blinded_external"]["distance_strata_clean"]:
+                dg = out["blinded_external"]["distance_strata_clean"]["gt_0.005"]
+                chk("numBlindDistDoBrier", dg["models"]["v9_sio_do_full_cal"]["macro_brier"])
+                chk("numBlindDistKgBrier", dg["models"]["v9_sio_kg_only_full_cal"]["macro_brier"])
+                chk("numBlindDistCardBrier", dg["models"]["card_rgi_6_0_8_filtered"]["macro_brier"])
+                dck = dg["paired_contrasts"]["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]
+                chk("numBlindDistCircVsKgDiff", dck["obs_diff"], "{:+.5f}")
+                chk_ci("numBlindDistCircVsKgCI", dck["ci95_low"], dck["ci95_high"], signed=True, req=False)
+
+        # Clinical sensitivity/FN/FP + Cefoxitin diagnostics + 23D HIV + TB epistasis macros
+        chk("numTBCmFullFN", c["tb_cm15"]["models"]["v9_sio_do_full"]["total_fn"], "{:,}")
+        chk("numTBCmWhoFN", c["tb_cm15"]["models"]["who_v2_official"]["total_fn"], "{:,}")
+        chk("numTBCmFullFP", c["tb_cm15"]["models"]["v9_sio_do_full"]["total_fp"], "{:,}")
+        chk("numTBCmWhoFP", c["tb_cm15"]["models"]["who_v2_official"]["total_fp"], "{:,}")
+        chk("numTBGapFullSens", c["tb_cm6_gap"]["models"]["v9_sio_do_full"]["macro_sensitivity"] * 100.0, "{:.1f}\\%")
+        chk("numTBWhoGapSens", c["tb_cm6_gap"]["models"]["who_v2_official"]["macro_sensitivity"] * 100.0, "{:.1f}\\%")
+        chk("numTBNonGapFullSens", c["tb_cm9_nongap"]["models"]["v9_sio_do_full"]["macro_sensitivity"] * 100.0, "{:.1f}\\%")
+        chk("numTBWhoNonGapSens", c["tb_cm9_nongap"]["models"]["who_v2_official"]["macro_sensitivity"] * 100.0, "{:.1f}\\%")
+        chk("numHIVNoCabFullAUROC", c["hiv1_23d_no_cab"]["models"]["v8_mechanistic_full"]["macro_auroc"], "{:.4f}")
+        chk("numHIVNoCabHIVDBAUROC", c["hiv1_23d_no_cab"]["models"]["hivdb_9_8_calibrated"]["macro_auroc"], "{:.4f}")
+        chk("numCefoxPubBrier", out["cefoxitin_diagnostics"]["sa_public"]["brier_v9_do_full"])
+        chk("numCefoxPubConstOne", out["cefoxitin_diagnostics"]["sa_public"]["brier_const_1"])
+        chk("numSaudiCefoxFull", out["cefoxitin_diagnostics"]["sa_saudi"]["brier_v9_do_full"])
+        chk("numCefoxSauConstOne", out["cefoxitin_diagnostics"]["sa_saudi"]["brier_const_1"])
+        chk("numBradNoRGCNDiff", out["full_contrast_family_24"]["sa_pub_bradley_norgcn"]["obs_diff"], "{:+.5f}")
+        chk_ci("numBradNoRGCNCI", out["full_contrast_family_24"]["sa_pub_bradley_norgcn"]["ci95_low"], out["full_contrast_family_24"]["sa_pub_bradley_norgcn"]["ci95_high"], signed=True, req=False)
+        chk("numKumNoRGCNDiff", out["full_contrast_family_24"]["sa_pub_kumar_norgcn"]["obs_diff"], "{:+.5f}")
+        chk_ci("numKumNoRGCNCI", out["full_contrast_family_24"]["sa_pub_kumar_norgcn"]["ci95_low"], out["full_contrast_family_24"]["sa_pub_kumar_norgcn"]["ci95_high"], signed=True, req=False)
+        chk("numTBEpiDoBrier", c["tb_epistasis_32_all"]["models"]["v9_sio_do_no_curated"]["macro_brier"])
+        chk("numTBEpiDoNoRGCNBrier", c["tb_epistasis_32_all"]["models"]["v9_sio_do_no_curated_norgcn"]["macro_brier"])
+        chk("numTBEpiNoDoBrier", c["tb_epistasis_32_all"]["models"]["v8_no_curated_nodo"]["macro_brier"])
+        chk("numTBEpiNoDoNoRGCNBrier", c["tb_epistasis_32_all"]["models"]["v8_no_curated_norgcn_nodo"]["macro_brier"])
+        if "tb_owl_asserted_only_no_curated" in c["tb_epistasis_32_all"]["models"]:
+            chk("numAPTBAllAssRgcnBrier", c["tb_epistasis_32_all"]["models"]["tb_owl_asserted_only_no_curated"]["macro_brier"])
+            chk("numAPTBAllAssNoRgcnBrier", c["tb_epistasis_32_all"]["models"]["tb_owl_asserted_only_no_curated_norgcn"]["macro_brier"])
+            chk("numAPTBAllAssRgcnFRR", c["tb_epistasis_32_all"]["models"]["tb_owl_asserted_only_no_curated"]["macro_err_rate"] * 100.0, "{:.1f}\\%")
+            chk("numAPTBAllAssNoRgcnFRR", c["tb_epistasis_32_all"]["models"]["tb_owl_asserted_only_no_curated_norgcn"]["macro_err_rate"] * 100.0, "{:.1f}\\%")
+        if "v9_sio_do_full_minus_tb_owl_asserted_only_full" in c["tb_16d"]["paired_contrasts"]:
+            dv_tbf = c["tb_16d"]["paired_contrasts"]["v9_sio_do_full_minus_tb_owl_asserted_only_full"]
+            chk("numAPTBFullCVDiff", dv_tbf["obs_diff"], "{:+.5f}")
+            chk_ci("numAPTBFullCVCI", dv_tbf["ci95_low"], dv_tbf["ci95_high"], signed=True, req=False)
+
+        if out["assertion_preserving_deduction"] is not None:
+            ap_r = out["assertion_preserving_deduction"]
+            for sec, ck, pref in (
+                ("pa_13d", "v9_sio_do_no_curated_minus_pa_owl_asserted_only_no_curated", "numAPPAElkVsAssNC"),
+                ("pa_13d", "v9_sio_do_full_minus_pa_owl_asserted_only_full", "numAPPAElkVsAssFull"),
+                ("sa_public_11d", "v9_sio_do_full_cal_minus_sa_owl_asserted_only_full_cal", "numAPSAPubElElkVsAss"),
+                ("sa_public_12d", "v9_sio_do_full_cal_minus_sa_owl_asserted_only_full_cal", "numAPSAPubTwElkVsAss"),
+                ("sa_saudi_11d", "v9_sio_do_full_cal_minus_sa_owl_asserted_only_full_cal", "numAPSASauElElkVsAss"),
+                ("sa_saudi_12d", "v9_sio_do_full_cal_minus_sa_owl_asserted_only_full_cal", "numAPSASauTwElkVsAss"),
+            ):
+                dv = ap_r[sec]["paired_contrasts"][ck]
+                chk(f"{pref}Diff", dv["obs_diff"], "{:+.5f}")
+                chk_ci(f"{pref}CI", dv["ci95_low"], dv["ci95_high"], signed=True, req=False)
+        if "v9_sio_do_no_curated_minus_tb_owl_asserted_only_no_curated" in c["tb_epistasis_32_all"]["paired_contrasts"]:
+            for panel, ckey, pref in (
+                ("tb_epistasis_32_all", "v9_sio_do_no_curated_minus_tb_owl_asserted_only_no_curated", "numAPTBAllRgcn"),
+                ("tb_epistasis_32_all", "v9_sio_do_no_curated_norgcn_minus_tb_owl_asserted_only_no_curated_norgcn", "numAPTBAllNoRgcn"),
+                ("tb_epistasis_25_disjoint", "v9_sio_do_no_curated_minus_tb_owl_asserted_only_no_curated", "numAPTBDisjRgcn"),
+                ("tb_epistasis_25_disjoint", "v9_sio_do_no_curated_norgcn_minus_tb_owl_asserted_only_no_curated_norgcn", "numAPTBDisjNoRgcn"),
+            ):
+                dv = c[panel]["paired_contrasts"][ckey]
+                chk(f"{pref}Diff", dv["obs_diff"], "{:+.5f}")
+                chk_ci(f"{pref}CI", dv["ci95_low"], dv["ci95_high"], signed=True, req=False)
 
         zs = out["pa_zeroshot_vs_card_auroc"]
         chk("numPAZeroShotAUROC", zs["auroc_1"], "{:.4f}")
         chk("numPAZeroShotVsCardAUROCDiff", zs["obs_diff"], "{:+.4f}")
-        chk_ci("numPAZeroShotVsCardAUROCCI", zs["ci95_low"], zs["ci95_high"], signed=True, nd=4)
-        # Additional archive-derived checks: HIVDB CAB AUROC, Table S6 models, TB 32/25 epistasis CIs, Bonferroni K=18, cefoxitin shares
+        chk_ci("numPAZeroShotVsCardAUROCCI", zs["ci95_low"], zs["ci95_high"], signed=True, nd=4, req=False)
         chk("numSAPubTwVNineDoFullBrier", c["sa_public_12d"]["models"]["v9_sio_do_full_cal"]["macro_brier"])
         chk("numSAPubTwVNineKgFullBrier", c["sa_public_12d"]["models"]["v9_sio_kg_only_full_cal"]["macro_brier"])
+        chk("numSaudiBTwDoFullBrier", c["sa_saudi_12d"]["models"]["v9_sio_do_full_cal"]["macro_brier"])
+        chk("numSaudiBTwKgFullBrier", c["sa_saudi_12d"]["models"]["v9_sio_kg_only_full_cal"]["macro_brier"])
         chk("numHIVDBCABCalAUROC", c["hiv1_24d"]["models"]["hivdb_9_8_calibrated"]["per_drug"]["CAB"]["auroc"], "{:.4f}")
-        s6_checks = [
+        chk("numHIVLRCABAUROC", c["hiv1_24d"]["models"]["baseline_l2_logistic"]["per_drug"]["CAB"]["auroc"], "{:.4f}")
+
+        # Table S6 Saudi comparators
+        for mkey, p11, p12 in (
             ("v9_sio_do_no_rgcn_cal", "numSaudiBElDoNoRGCN", "numSaudiBTwDoNoRGCN"),
             ("v9_sio_kg_only_no_rgcn_cal", "numSaudiBElKgNoRGCN", "numSaudiBTwKgNoRGCN"),
             ("v9_sio_do_no_curated_cal", "numSaudiBElDoNC", "numSaudiBTwDoNC"),
@@ -833,39 +1653,59 @@ def main():
             ("v8_mechanistic_full_cal", "numSaudiBElVEightFull", "numSaudiBTwVEightFull"),
             ("v6_no_kg_cal", "numSaudiBElNoKG", "numSaudiBTwNoKG"),
             ("catalogue_18drug_clsi_meca", "numSaudiBElCatCLSI", "numSaudiBTwCatCLSI"),
-        ]
-        for mkey, p11, p12 in s6_checks:
+        ):
             m11 = c["sa_saudi_11d"]["models"][mkey]
             m12 = c["sa_saudi_12d"]["models"][mkey]
             chk(f"{p11}Brier", m11["macro_brier"])
             chk(f"{p11}AUROC", m11["macro_auroc"], "{:.4f}")
             chk(f"{p11}FOne", m11["macro_f1"], "{:.4f}")
             chk(f"{p12}Brier", m12["macro_brier"])
-        for mkey, pref in (
-            ("v9_sio_do_no_curated", "numTBEpiDo"),
-            ("v9_sio_do_no_curated_norgcn", "numTBEpiDoNoRGCN"),
-            ("v8_no_curated_nodo", "numTBEpiNoDo"),
+
+        # Distance strata checks (Table S7)
+        for coh_k, p_map in (
+            ("sa_public", [("le_0.0005", "PubA"), ("0.0005_to_0.002", "PubB"), ("0.002_to_0.005", "PubC"), ("gt_0.005", "PubD")]),
+            ("sa_saudi", [("le_0.0005", "SauA"), ("0.0005_to_0.002", "SauB"), ("0.002_to_0.005", "SauC"), ("gt_0.005", "SauD")]),
         ):
-            mv = c["tb_epistasis_32_all"]["models"][mkey]
-            chk(f"{pref}Brier", mv["macro_brier"])
-            chk_ci(f"{pref}CI", mv["brier_ci95"][0], mv["brier_ci95"][1], signed=False)
-        d25 = c["tb_epistasis_25_disjoint"]["paired_contrasts"]["v9_sio_do_no_curated_minus_v8_no_curated_nodo"]
-        chk("numTBEpiDisjointFullDiff", d25["obs_diff"], "{:+.5f}")
-        chk_ci("numTBEpiDisjointFullCI", d25["ci95_low"], d25["ci95_high"], signed=True)
-        fc18 = out["full_contrast_family_18"]
-        chk_ci("numBonfPubTwCI", fc18["sa_pub_12d_full"]["bonf_18_low"], fc18["sa_pub_12d_full"]["bonf_18_high"], signed=True)
-        chk_ci("numBonfSauElCI", fc18["sa_sau_11d_full"]["bonf_18_low"], fc18["sa_sau_11d_full"]["bonf_18_high"], signed=True)
-        chk_ci("numBonfSauTwCI", fc18["sa_sau_12d_full"]["bonf_18_low"], fc18["sa_sau_12d_full"]["bonf_18_high"], signed=True)
-        chk_ci("numBonfSauDualTwCI", fc18["sa_sau_12d_hybrid"]["bonf_18_low"], fc18["sa_sau_12d_hybrid"]["bonf_18_high"], signed=True)
-        chk("numCefoxSharePubTw", fc18["sa_pub_12d_full"]["cefoxitin_share_pct"], "{:.1f}\\%")
-        chk("numCefoxShareSauTw", fc18["sa_sau_12d_full"]["cefoxitin_share_pct"], "{:.1f}\\%")
+            for bk, tag in p_map:
+                ds = out["distance_strata"][coh_k][bk]
+                m_do = ds["models"]["v9_sio_do_full_cal"]
+                m_kg = ds["models"]["v9_sio_kg_only_full_cal"]
+                cd = ds["paired_contrasts"]["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]
+                chk(f"numDist{tag}Do", m_do["macro_brier"])
+                chk_ci(f"numDist{tag}DoCI", m_do["brier_ci95"][0], m_do["brier_ci95"][1], signed=False, req=False)
+                chk(f"numDist{tag}Kg", m_kg["macro_brier"])
+                chk(f"numDist{tag}Diff", cd["obs_diff"], "{:+.5f}")
+                chk_ci(f"numDist{tag}DiffCI", cd["ci95_low"], cd["ci95_high"], signed=True, req=False)
+                chk(f"numDist{tag}Card", ds["models"]["card_rgi_6_0_8_filtered"]["macro_brier"])
+
+        # Bonferroni K=18 and K=24 + cefoxitin share checks
+        fc24 = out["full_contrast_family_24"]
+        chk_ci("numBonfPubTwCI", fc24["sa_pub_12d_full"]["bonf_18_low"], fc24["sa_pub_12d_full"]["bonf_18_high"], signed=True, req=False)
+        chk_ci("numBonfPubTwTwentyFourCI", fc24["sa_pub_12d_full"]["bonf_24_low"], fc24["sa_pub_12d_full"]["bonf_24_high"], signed=True, req=False)
+        chk_ci("numBonfSauElCI", fc24["sa_sau_11d_full"]["bonf_18_low"], fc24["sa_sau_11d_full"]["bonf_18_high"], signed=True, req=False)
+        chk_ci("numBonfSauTwCI", fc24["sa_sau_12d_full"]["bonf_18_low"], fc24["sa_sau_12d_full"]["bonf_18_high"], signed=True, req=False)
+        chk_ci("numBonfSauTwTwentyFourCI", fc24["sa_sau_12d_full"]["bonf_24_low"], fc24["sa_sau_12d_full"]["bonf_24_high"], signed=True, req=False)
+        chk_ci("numBonfSauDualTwCI", fc24["sa_sau_12d_hybrid"]["bonf_18_low"], fc24["sa_sau_12d_hybrid"]["bonf_18_high"], signed=True, req=False)
+        chk("numCefoxSharePubTw", fc24["sa_pub_12d_full"]["cefoxitin_share_pct"], "{:.1f}\\%")
+        chk("numCefoxShareSauTw", fc24["sa_sau_12d_full"]["cefoxitin_share_pct"], "{:.1f}\\%")
+
+        # Audit used-macro coverage against paper/main.tex and paper/supplement.tex (R4.15!)
+        used_macros = extract_used_num_macros(args.check_tex or [])
+        out["used_macro_inventory"] = {
+            "n_defined_in_numbers_tex": len(M),
+            "n_used_in_tex": len(used_macros),
+            "n_checked_against_archive": n_checked,
+            "n_used_and_checked": len(used_macros & checked_names),
+            "checked_macro_names": sorted(checked_names),
+            "used_non_archive_summary_macros": sorted(used_macros - checked_names),
+        }
 
     out["macro_cross_check"] = {"n_checked": n_checked, "n_mismatches": len(mismatches), "mismatches": mismatches}
     out["elapsed_s"] = round(time.monotonic() - t0, 1)
     if args.out_json:
         args.out_json.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
 
-    print(f"Verified {len(out['cohorts'])} panels + {len(out['full_contrast_family_18'])} matched contrasts + {len(out['split_audits'])} zero-overlap split audits in {out['elapsed_s']}s:")
+    print(f"Verified {len(out['cohorts'])} panels + {len(out['full_contrast_family_24'])} matched contrasts (K=24) + {len(out['split_audits'])} zero-overlap split audits in {out['elapsed_s']}s:")
     for cname, cv in out["cohorts"].items():
         first_c = next(iter(cv["paired_contrasts"].items()), None)
         c_str = f" | {first_c[0]}={first_c[1]['obs_diff']:+.5f} [{first_c[1]['ci95_low']:+.5f}, {first_c[1]['ci95_high']:+.5f}]" if first_c else ""

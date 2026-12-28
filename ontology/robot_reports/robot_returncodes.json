@@ -1,1 +1,9 @@
-{"query": 0, "elk_reason": 0, "report": 0, "profile_el_local": 1, "profile_el_merged": 1}
+{
+  "elk_reason": 0,
+  "hermit_reason": 0,
+  "profile_el_local_ofn": 0,
+  "profile_el_merged_owl": 0,
+  "robot_report_mechanistic": 1,
+  "sparql_unsat_elk": 0,
+  "sparql_unsat_hermit": 0
+}

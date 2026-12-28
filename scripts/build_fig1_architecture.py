@@ -88,89 +88,102 @@ def build_fig1(out_path: Path):
         ax.axis("off")
 
     # Panel a
-    ax1.text(0.01, 0.975, "a", fontsize=12.5, fontweight="bold", va="top", ha="left", color="#0F172A")
-    ax1.text(0.055, 0.972, "Offline SIO-ARO ontology compilation (zero runtime reasoning)",
-             fontsize=9.4, fontweight="bold", va="top", ha="left", color="#0F172A")
-    ax1.add_patch(FancyBboxPatch((0.01, 0.02), 0.98, 0.89,
+    ax1.text(0.01, 0.99, "a", fontsize=12.5, fontweight="bold", va="top", ha="left", color="#0F172A")
+    ax1.text(0.055, 0.986, "Offline SIO-ARO ontology compilation (zero runtime reasoning)",
+             fontsize=9.2, fontweight="bold", va="top", ha="left", color="#0F172A")
+    ax1.add_patch(FancyBboxPatch((0.01, 0.02), 0.98, 0.87,
                                  boxstyle="round,pad=0.008,rounding_size=0.02",
                                  fc="#FAFBFD", ec="#CBD5E1", lw=0.8, zorder=0))
 
-    box(ax1, 0.04, 0.69, 0.43, 0.18, "SIO + ARO Ontologies",
+    box(ax1, 0.04, 0.67, 0.43, 0.18, "SIO + ARO Ontologies",
         f"SIO upper classes & properties\n{n_aro_distinct} distinct ARO IRIs ({n_aro_maps} maps)",
         fc="#EFF6FF", ec="#1D4ED8")
-    box(ax1, 0.53, 0.69, 0.43, 0.18, "Atomic Molecular Facts",
+    box(ax1, 0.53, 0.67, 0.43, 0.18, "Atomic Molecular Facts",
         "is part of (SIO_000068)\nregulates (SIO_001401/1402)",
         fc="#EFF6FF", ec="#1D4ED8")
 
-    box(ax1, 0.05, 0.37, 0.90, 0.23, "ROBOT + ELK (merged) & HermiT (SIO STAR + local)",
+    box(ax1, 0.05, 0.355, 0.90, 0.23, "ROBOT + ELK (merged) & HermiT (SIO STAR + local)",
         f"ELK classifies merged ontology (outside EL profile; {n_chains} chains)\n"
-        f"{n_unsat} explicit owl:Nothing links (2 XML forms)  |  +{n_inf:,} inferred pairs\n"
+        f"{n_unsat} unsatisfiable classes (SPARQL)  |  +{n_inf:,} inferred pairs\n"
         f"{n_ent}/{n_drop} removed named edges remain reachable ({n_lost} lost)",
         fc="#FEF3C7", ec="#B45309", title_y=0.80, body_y=0.36, body_size=6.55)
 
-    box(ax1, 0.04, 0.06, 0.43, 0.22, "Static Mechanistic KG",
+    box(ax1, 0.04, 0.055, 0.43, 0.215, "Static Mechanistic KG",
         f"SA: {sa_k:.1f}k  |  TB: {tb_k:.1f}k  |  PA: {pa_k:.1f}k\nTyped MoA, GO, ChEBI, ARO\nand signed curated edges",
         fc="#ECFDF5", ec="#047857", title_y=0.79, body_y=0.35, body_size=6.7)
-    box(ax1, 0.53, 0.06, 0.43, 0.22, "Directed Circuit Spec",
-        "Curated complex gates +\ncompiled per-drug role tables\n(porins, enzymes, targets, bypass)",
+    box(ax1, 0.53, 0.055, 0.43, 0.215, "Directed Circuit Spec",
+        "ELK-deduced complex gates +\ndirect existential role tables\n(porins, enzymes, targets, bypass)",
         fc="#F3E8FF", ec="#7E22CE", title_y=0.79, body_y=0.35, body_size=6.5)
 
-    arrow(ax1, 0.255, 0.69, 0.33, 0.60, color="#1D4ED8")
-    arrow(ax1, 0.745, 0.69, 0.67, 0.60, color="#1D4ED8")
-    arrow(ax1, 0.33, 0.37, 0.255, 0.28, color="#B45309")
-    arrow(ax1, 0.67, 0.37, 0.745, 0.28, color="#B45309")
+    arrow(ax1, 0.255, 0.67, 0.33, 0.585, color="#1D4ED8")
+    arrow(ax1, 0.745, 0.67, 0.67, 0.585, color="#1D4ED8")
+    arrow(ax1, 0.33, 0.355, 0.255, 0.27, color="#B45309")
+    arrow(ax1, 0.67, 0.355, 0.745, 0.27, color="#B45309")
 
     # Panel b
-    ax2.text(0.01, 0.975, "b", fontsize=12.5, fontweight="bold", va="top", ha="left", color="#0F172A")
-    ax2.text(0.048, 0.972, "Runtime mechanistic cross-attention and biophysical intervention circuit",
-             fontsize=9.4, fontweight="bold", va="top", ha="left", color="#0F172A")
-    ax2.add_patch(FancyBboxPatch((0.01, 0.02), 0.98, 0.89,
+    ax2.text(0.01, 0.99, "b", fontsize=12.5, fontweight="bold", va="top", ha="left", color="#0F172A")
+    ax2.text(0.048, 0.986, "Runtime mechanistic cross-attention and biophysical intervention circuit",
+             fontsize=9.2, fontweight="bold", va="top", ha="left", color="#0F172A")
+    ax2.add_patch(FancyBboxPatch((0.01, 0.02), 0.98, 0.87,
                                  boxstyle="round,pad=0.008,rounding_size=0.02",
                                  fc="#FAFBFD", ec="#CBD5E1", lw=0.8, zorder=0))
 
-    # Row 1
-    box(ax2, 0.035, 0.70, 0.25, 0.17, "Genomic Events V",
+    # Row 1: Genomic Events -> Pairwise Features phi & Typed KG Cross-Attention; Auxiliary Bypasses from ACTUAL inputs!
+    box(ax2, 0.035, 0.68, 0.235, 0.17, "Genomic Events V",
         "Acquired genes, SNPs,\nLoF and promoter variants",
-        fc="#F1F5F9", ec="#475569", title_size=8.2, body_size=6.7)
-    box(ax2, 0.345, 0.70, 0.30, 0.17, "Typed KG Cross-Attention",
-        "Optional 2-layer R-GCN\n4-head drug-MoA attn + $\\phi$",
-        fc="#ECFDF5", ec="#047857", title_size=8.2, body_size=6.7)
-    box(ax2, 0.705, 0.70, 0.255, 0.17, "Auxiliary Logit Terms",
-        "Curated skip $s_{\\mathrm{cur}}(V)$\nLinear event residual $r_{\\mathrm{raw}}(V)$",
-        fc="#FFF7ED", ec="#C2410C", title_size=8.1, body_size=6.5)
+        fc="#F1F5F9", ec="#475569", title_size=8.1, body_size=6.55)
+    box(ax2, 0.325, 0.68, 0.215, 0.17, "KG Features & $\\phi$",
+        "Optional 2-layer R-GCN\nPairwise compat. $\\phi(v, d)$",
+        fc="#ECFDF5", ec="#047857", title_size=8.0, body_size=6.45)
+    box(ax2, 0.595, 0.68, 0.365, 0.17, "4-Head Drug-MoA Cross-Attention",
+        "Attends events by drug query & $\\phi(v, d)$\nOutputs $\\mathbf{h}_d$ and head-mean $\\bar{\\phi}_d$",
+        fc="#DCFCE7", ec="#047857", title_size=7.9, body_size=6.45)
 
-    # Row 2
-    box(ax2, 0.035, 0.365, 0.25, 0.225, "Consequence Parser",
+    # Row 2: Consequence Parser -> Biophysical Circuit; Auxiliary Bypasses cleanly separated on the right/corridor
+    box(ax2, 0.035, 0.355, 0.235, 0.215, "Consequence Parser",
         "$\\mathbf{u}_g = [u_{\\mathrm{lof}}, u_{\\mathrm{mis}}, u_{\\mathrm{acq}}, u_{\\mathrm{prom}}]$\n"
         "Atomic molecular states\n(wild type: $\\mathrm{do}(\\emptyset) \\rightarrow \\mathbf{0}$)",
-        fc="#F3E8FF", ec="#7E22CE", title_size=8.1, body_size=6.4, title_y=0.80, body_y=0.35)
-    box(ax2, 0.345, 0.35, 0.615, 0.255, "Biophysical Circuit (Bounded Efficacy, Signed Weights)",
-        "Efflux AND-gate:  $F_{\\mathrm{comp}}(p) = E_{\\mathrm{expr}}(p)\\,\\prod_{c \\in \\mathrm{Sub}(p)}(1 - \\eta\\,u_{\\mathrm{lof},c})$\n"
-        "Drug efficacy:  $\\mathcal{E}_d(\\mathrm{do}(V)) = [F_{\\mathrm{in}} F_{\\mathrm{act}} / (1 + \\gamma_E F_{\\mathrm{eff}} + \\gamma_C C_{\\mathrm{inact}})]\\,V_{\\mathrm{targ}}$\n"
-        "Output $\\mathbf{z}_{\\mathrm{do}} \\in \\mathbb{R}^6$: total shift $\\Delta_{\\mathrm{do}}$ + 5 SIO process channels",
-        fc="#EDE9FE", ec="#6D28D9", title_size=7.9, body_size=6.45, title_y=0.82, body_y=0.36)
+        fc="#F3E8FF", ec="#7E22CE", title_size=8.0, body_size=6.25, title_y=0.80, body_y=0.35)
+    box(ax2, 0.325, 0.355, 0.435, 0.215, "Biophysical Circuit (Bounded Efficacy)",
+        "Efflux AND: $F_{\\mathrm{comp}} = E_{\\mathrm{expr}}\\,\\prod_{c}(1 - \\eta\\,u_{\\mathrm{lof},c})$\n"
+        "$\\mathcal{E}_d = [F_{\\mathrm{in}} F_{\\mathrm{act}} / (1 + \\gamma_E F_{\\mathrm{eff}} + \\gamma_C C_{\\mathrm{inact}})]\\,V_{\\mathrm{targ}}$\n"
+        "$\\mathbf{z}_{\\mathrm{do}} \\in \\mathbb{R}^6$: total $\\Delta_{\\mathrm{do}}$ + 5 SIO channels",
+        fc="#EDE9FE", ec="#6D28D9", title_size=7.8, body_size=6.2, title_y=0.81, body_y=0.35)
+    box(ax2, 0.795, 0.355, 0.165, 0.215, "Direct Bypasses",
+        "$r_{\\mathrm{raw}}(V)$ from\npooled events\n$s_{\\mathrm{cur}}(\\phi)$ from $\\phi$",
+        fc="#FFF7ED", ec="#C2410C", title_size=7.6, body_size=6.25, title_y=0.81, body_y=0.37)
 
     # Row 3
-    box(ax2, 0.035, 0.06, 0.59, 0.20, "Logit Fusion and Optional Temperature Scaling",
-        "$z_d = f_{\\mathrm{dec}}(\\mathbf{h}_d, \\phi, \\mathbf{z}_{\\mathrm{do}}) + r_{\\mathrm{raw}} + s_{\\mathrm{cur}} + b_d + \\mathrm{softplus}(w_{\\mathrm{do}})\\,\\Delta_{\\mathrm{do}}$\n"
+    box(ax2, 0.035, 0.055, 0.59, 0.20, "Logit Fusion and Optional Temperature Scaling",
+        "$z_d = f_{\\mathrm{dec}}(\\mathbf{h}_d, \\bar{\\phi}_d, \\mathbf{z}_{\\mathrm{do}}) + r_{\\mathrm{raw}} + s_{\\mathrm{cur}} + b_d + \\mathrm{softplus}(w_{\\mathrm{do}})\\,\\Delta_{\\mathrm{do}}$\n"
         "Positive additive slope in $\\Delta_{\\mathrm{do}}$; unrestricted $f_{\\mathrm{dec}}$ weights on $\\mathbf{z}_{\\mathrm{do}}$",
-        fc="#E0F2FE", ec="#0369A1", title_size=8.2, body_size=6.35, title_y=0.77, body_y=0.34)
-    box(ax2, 0.685, 0.06, 0.275, 0.20, "Pure-NumPy FP64 Export",
+        fc="#E0F2FE", ec="#0369A1", title_size=8.1, body_size=6.3, title_y=0.77, body_y=0.34)
+    box(ax2, 0.685, 0.055, 0.275, 0.20, "Pure-NumPy FP64 Export",
         f"Max diff ${parity_str}$ ({n_bundles} bundles)\nZero PyTorch runtime dep.\nStandalone JSON + .npz weights",
-        fc="#F0FDF4", ec="#15803D", title_size=8.1, body_size=6.5, title_y=0.78, body_y=0.34)
+        fc="#F0FDF4", ec="#15803D", title_size=8.0, body_size=6.45, title_y=0.78, body_y=0.34)
 
-    # Arrows routed in whitespace corridors
-    arrow(ax2, 0.285, 0.785, 0.345, 0.785, color="#047857")
-    arrow(ax2, 0.645, 0.785, 0.705, 0.785, color="#C2410C")
-    arrow(ax2, 0.160, 0.70, 0.160, 0.59, color="#7E22CE")
-    arrow(ax2, 0.285, 0.478, 0.345, 0.478, color="#6D28D9")
-    ax2.plot([0.495, 0.495, 0.315, 0.315], [0.70, 0.655, 0.655, 0.26], color="#047857", lw=1.15, zorder=3)
-    arrow(ax2, 0.315, 0.30, 0.315, 0.26, color="#047857")
-    ax2.plot([0.835, 0.835, 0.976, 0.976, 0.575, 0.575], [0.70, 0.655, 0.655, 0.305, 0.305, 0.26],
-             color="#C2410C", lw=1.1, ls="--", zorder=3)
-    arrow(ax2, 0.575, 0.295, 0.575, 0.26, color="#C2410C")
-    arrow(ax2, 0.495, 0.35, 0.495, 0.26, color="#6D28D9")
-    arrow(ax2, 0.625, 0.16, 0.685, 0.16, color="#15803D")
+    # Arrows routed STRICTLY in whitespace corridors — ZERO box crossings (R4.19)!
+    # Events -> KG Features & phi -> Cross-Attention
+    arrow(ax2, 0.270, 0.765, 0.325, 0.765, color="#047857")
+    arrow(ax2, 0.540, 0.765, 0.595, 0.765, color="#047857")
+    # Events -> Consequence Parser -> Biophysical Circuit -> Logit Fusion
+    arrow(ax2, 0.152, 0.68, 0.152, 0.57, color="#7E22CE")
+    arrow(ax2, 0.270, 0.462, 0.325, 0.462, color="#6D28D9")
+    arrow(ax2, 0.470, 0.355, 0.470, 0.255, color="#6D28D9")
+    # Cross-Attention (h_d, phi_bar_d) -> Logit Fusion via vertical gap x=0.777 (between Circuit 0.760 and Bypasses 0.795)
+    ax2.plot([0.777, 0.777, 0.545, 0.545], [0.68, 0.322, 0.322, 0.255], color="#047857", lw=1.15, zorder=3)
+    arrow(ax2, 0.545, 0.295, 0.545, 0.255, color="#047857")
+    # DIRECT BYPASS 1: r_raw directly from Genomic Events V along top (y=0.875) & right outer margin (x=0.976) -> right side of Direct Bypasses!
+    ax2.plot([0.152, 0.152, 0.976, 0.976, 0.960], [0.85, 0.875, 0.875, 0.462, 0.462], color="#C2410C", lw=1.05, ls="--", zorder=3)
+    arrow(ax2, 0.976, 0.462, 0.960, 0.462, color="#C2410C")
+    # DIRECT BYPASS 2: s_cur directly from KG Features & phi along middle corridor (y=0.625) -> top of Direct Bypasses!
+    ax2.plot([0.432, 0.432, 0.877, 0.877], [0.68, 0.625, 0.625, 0.57], color="#C2410C", lw=1.05, ls=":", zorder=3)
+    arrow(ax2, 0.877, 0.605, 0.877, 0.57, color="#C2410C")
+    # Direct Bypasses -> Logit Fusion via bottom corridor (y=0.298)
+    ax2.plot([0.877, 0.877, 0.595, 0.595], [0.355, 0.298, 0.298, 0.255], color="#C2410C", lw=1.1, ls="--", zorder=3)
+    arrow(ax2, 0.595, 0.290, 0.595, 0.255, color="#C2410C")
+    # Logit Fusion -> Pure-NumPy FP64 Export
+    arrow(ax2, 0.625, 0.155, 0.685, 0.155, color="#15803D")
 
     fig.subplots_adjust(left=0.01, right=0.99, top=0.96, bottom=0.02)
     out_path.parent.mkdir(parents=True, exist_ok=True)

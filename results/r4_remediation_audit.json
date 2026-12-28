@@ -1,0 +1,78 @@
+{
+  "pa_available_models": [
+    "amrfinder_4_2_7_raw",
+    "ardap_rules",
+    "baseline_l2_logistic",
+    "baseline_rf",
+    "card_rgi_filtered",
+    "card_rgi_raw",
+    "resfinder_90",
+    "v8_mechanistic_no_kg",
+    "v9_do_zeroshot_only",
+    "v9_sio_do_full",
+    "v9_sio_do_no_curated",
+    "v9_sio_do_shuffled",
+    "v9_sio_kg_only_full",
+    "v9_sio_kg_only_no_curated"
+  ],
+  "sa_public_source_calibration": {
+    "bradley_2015": {
+      "brier_11d_do": 0.013058616830459089,
+      "cefoxitin": null,
+      "ece_11d_do": 0.01682763745166048,
+      "n_11d_drugs": 10,
+      "n_11d_obs": 8622,
+      "n_qc": 976
+    },
+    "kumar_2020": {
+      "brier_11d_do": 0.08260058635582447,
+      "cefoxitin": {
+        "brier_card": 0.002500000000000005,
+        "brier_const_1": 0.0,
+        "brier_do": 0.3537370169530363,
+        "brier_kg": 0.4595098563472116,
+        "ece_do": 0.5859902777598127,
+        "ece_kg": 0.6698983289358678,
+        "mean_p_do": 0.4140097222401873,
+        "mean_p_kg": 0.33010167106413213,
+        "n": 773,
+        "n_r": 773,
+        "prev_r": 1.0
+      },
+      "ece_11d_do": 0.11725360954545909,
+      "n_11d_drugs": 7,
+      "n_11d_obs": 4263,
+      "n_qc": 773
+    },
+    "remaining_bvbrc_825": {
+      "brier_11d_do": 0.02793718280635731,
+      "cefoxitin": {
+        "brier_card": 0.04655594405594408,
+        "brier_const_1": 0.1888111888111888,
+        "brier_do": 0.2786650761600959,
+        "brier_kg": 0.37919172004494733,
+        "ece_do": 0.433242116550935,
+        "ece_kg": 0.5315188577688964,
+        "mean_p_do": 0.3810939600073177,
+        "mean_p_kg": 0.2845332680584099,
+        "n": 143,
+        "n_r": 116,
+        "prev_r": 0.8111888111888111
+      },
+      "ece_11d_do": 0.0395168150271976,
+      "n_11d_drugs": 11,
+      "n_11d_obs": 2715,
+      "n_qc": 825
+    }
+  },
+  "schema": "causamr-r4-remediation-audit-v1",
+  "tb_417_counterfactual_lr_transitions": {
+    "n_after_below_0_5": 19,
+    "n_after_positive_ge_0_5": 398,
+    "n_crossed_down_from_positive": 0,
+    "n_initially_below_0_5": 19,
+    "n_initially_positive_ge_0_5": 398,
+    "n_total": 417,
+    "pct_resensitized_of_initially_positive": 0.0
+  }
+}
