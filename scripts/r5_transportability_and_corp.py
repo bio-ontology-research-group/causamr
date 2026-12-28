@@ -1,0 +1,474 @@
+"""Round 5 (R5.6, R5.11, R5.12): Cross-Study Transportability Matrix, CORP/PAV Exact
+Calibration-Discrimination Decomposition, Label-Source Sensitivity, and Multi-Threshold
+Clinical Evaluation with Shared-Cluster Resampling.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+import math
+import numpy as np
+from sklearn.isotonic import IsotonicRegression
+
+
+def corp_brier_decompose(y: np.ndarray, p: np.ndarray) -> dict:
+    """Exact CORP/PAV isotonic Brier decomposition (Dimitriadis, Gneiting & Jordan 2021, PNAS).
+
+    Satisfies the exact algebraic identity:
+        BS = UNC + MCB - DSC,   with MCB >= 0, DSC >= 0, |BS - (UNC + MCB - DSC)| < 1e-12.
+    """
+    y = np.asarray(y, dtype=np.float64)
+    p = np.asarray(p, dtype=np.float64)
+    n = len(y)
+    if n == 0:
+        return {"bs": float("nan"), "unc": float("nan"), "mcb": float("nan"), "dsc": float("nan"), "identity_err": 0.0}
+    ybar = float(np.mean(y))
+    unc = ybar * (1.0 - ybar)
+    bs = float(np.mean((p - y) ** 2))
+    # Constant predictions have exact single-bin PAV equal to ybar
+    if np.all(p == p[0]):
+        p_hat = np.full(n, ybar, dtype=np.float64)
+    else:
+        iso = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip")
+        p_hat = iso.fit_transform(p, y).astype(np.float64)
+    res_mse = float(np.mean((p_hat - y) ** 2))
+    # Exact CORP definition (Dimitriadis, Gneiting & Jordan 2021, PNAS Eq. 2-5):
+    #   MCB = S(p, y) - S(p_hat, y) >= 0  (excess score removed by optimal isotonic recalibration)
+    #   DSC = UNC - S(p_hat, y) >= 0      (score reduction over marginal prevalence)
+    # Satisfies BS = UNC + MCB - DSC identically to machine precision!
+    mcb = max(0.0, bs - res_mse)
+    dsc = max(0.0, unc - res_mse)
+    id_err = abs(bs - (unc + mcb - dsc))
+    if id_err > 1e-12:
+        raise AssertionError(f"CORP identity violation: |{bs} - ({unc} + {mcb} - {dsc})| = {id_err}")
+    return {"bs": bs, "unc": unc, "mcb": mcb, "dsc": dsc, "identity_err": id_err}
+
+
+def corp_panel_contrast(
+    y_by_drug: dict,
+    p1_by_drug: dict,
+    p2_by_drug: dict,
+    drugs: list[str],
+    cluster_of: dict,
+    n_boot_corp: int = 2000,
+    seed: int = 20261228,
+) -> dict:
+    """Macro-averaged exact CORP/PAV decomposition of paired Brier difference across drugs,
+    plus cluster-bootstrap 95% CIs for (Delta BS, Delta MCB, Delta DSC).
+    """
+    per_drug = {}
+    for d in drugs:
+        sids = sorted(y_by_drug[d].keys())
+        yv = np.array([y_by_drug[d][s] for s in sids], dtype=np.float64)
+        p1 = np.array([p1_by_drug[d][s] for s in sids], dtype=np.float64)
+        p2 = np.array([p2_by_drug[d][s] for s in sids], dtype=np.float64)
+        c1 = corp_brier_decompose(yv, p1)
+        c2 = corp_brier_decompose(yv, p2)
+        per_drug[d] = {
+            "n": len(sids),
+            "bs_1": c1["bs"], "bs_2": c2["bs"], "delta_bs": c1["bs"] - c2["bs"],
+            "mcb_1": c1["mcb"], "mcb_2": c2["mcb"], "delta_mcb": c1["mcb"] - c2["mcb"],
+            "dsc_1": c1["dsc"], "dsc_2": c2["dsc"], "delta_dsc": c1["dsc"] - c2["dsc"],
+            "unc": c1["unc"],
+            "max_identity_err": max(c1["identity_err"], c2["identity_err"]),
+        }
+
+    obs_dbs = float(np.mean([per_drug[d]["delta_bs"] for d in drugs]))
+    obs_dmcb = float(np.mean([per_drug[d]["delta_mcb"] for d in drugs]))
+    obs_ddsc = float(np.mean([per_drug[d]["delta_dsc"] for d in drugs]))
+    obs_mcb1 = float(np.mean([per_drug[d]["mcb_1"] for d in drugs]))
+    obs_mcb2 = float(np.mean([per_drug[d]["mcb_2"] for d in drugs]))
+    obs_dsc1 = float(np.mean([per_drug[d]["dsc_1"] for d in drugs]))
+    obs_dsc2 = float(np.mean([per_drug[d]["dsc_2"] for d in drugs]))
+
+    # Cluster-bootstrap CORP/PAV decomposition (resampling clusters with exact sample weights!)
+    all_cl = sorted({str(cluster_of[s]) for d in drugs for s in y_by_drug[d]})
+    cl_to_i = {c: i for i, c in enumerate(all_cl)}
+    n_cl = len(all_cl)
+    drug_arrays = []
+    for d in drugs:
+        sids = sorted(y_by_drug[d].keys())
+        yv = np.array([y_by_drug[d][s] for s in sids], dtype=np.float64)
+        p1 = np.array([p1_by_drug[d][s] for s in sids], dtype=np.float64)
+        p2 = np.array([p2_by_drug[d][s] for s in sids], dtype=np.float64)
+        ci = np.array([cl_to_i[str(cluster_of[s])] for s in sids], dtype=np.int64)
+        drug_arrays.append((yv, p1, p2, ci))
+
+    rng = np.random.default_rng(seed)
+    b_dbs = np.empty(n_boot_corp, dtype=np.float64)
+    b_dmcb = np.empty(n_boot_corp, dtype=np.float64)
+    b_ddsc = np.empty(n_boot_corp, dtype=np.float64)
+    iso = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip")
+    for b in range(n_boot_corp):
+        cw = rng.multinomial(n_cl, np.full(n_cl, 1.0 / n_cl)).astype(np.float64)
+        dbs_l, dmcb_l, ddsc_l = [], [], []
+        for yv, p1, p2, ci in drug_arrays:
+            sw = cw[ci]
+            tot_w = float(sw.sum())
+            if tot_w <= 0:
+                continue
+            pos_mask = sw > 0
+            ym, swm = yv[pos_mask], sw[pos_mask]
+            p1m, p2m = p1[pos_mask], p2[pos_mask]
+            ybar = float(np.sum(swm * ym) / tot_w)
+            unc = ybar * (1.0 - ybar)
+            bs1 = float(np.sum(swm * (p1m - ym) ** 2) / tot_w)
+            bs2 = float(np.sum(swm * (p2m - ym) ** 2) / tot_w)
+            ph1 = np.full(len(ym), ybar) if np.all(p1m == p1m[0]) else iso.fit_transform(p1m, ym, sample_weight=swm)
+            ph2 = np.full(len(ym), ybar) if np.all(p2m == p2m[0]) else iso.fit_transform(p2m, ym, sample_weight=swm)
+            rc1 = float(np.sum(swm * (ph1 - ym) ** 2) / tot_w)
+            rc2 = float(np.sum(swm * (ph2 - ym) ** 2) / tot_w)
+            mcb1 = max(0.0, bs1 - rc1)
+            mcb2 = max(0.0, bs2 - rc2)
+            dsc1 = max(0.0, unc - rc1)
+            dsc2 = max(0.0, unc - rc2)
+            dbs_l.append(bs1 - bs2)
+            dmcb_l.append(mcb1 - mcb2)
+            ddsc_l.append(dsc1 - dsc2)
+        b_dbs[b] = float(np.mean(dbs_l))
+        b_dmcb[b] = float(np.mean(dmcb_l))
+        b_ddsc[b] = float(np.mean(ddsc_l))
+
+    return {
+        "n_drugs": len(drugs),
+        "n_clusters": n_cl,
+        "n_boot_corp": n_boot_corp,
+        "delta_bs": obs_dbs,
+        "delta_bs_ci95": [float(np.percentile(b_dbs, 2.5)), float(np.percentile(b_dbs, 97.5))],
+        "mcb_1": obs_mcb1,
+        "mcb_2": obs_mcb2,
+        "delta_mcb": obs_dmcb,
+        "delta_mcb_ci95": [float(np.percentile(b_dmcb, 2.5)), float(np.percentile(b_dmcb, 97.5))],
+        "dsc_1": obs_dsc1,
+        "dsc_2": obs_dsc2,
+        "delta_dsc": obs_ddsc,
+        "delta_dsc_ci95": [float(np.percentile(b_ddsc, 2.5)), float(np.percentile(b_ddsc, 97.5))],
+        "identity_check_diff": abs(obs_dbs - (obs_dmcb - obs_ddsc)),
+        "per_drug": per_drug,
+    }
+
+
+def compute_external_transportability_matrix(
+    bl: dict,
+    reconciliation: dict | None = None,
+    n_boot: int = 20000,
+    n_boot_corp: int = 2000,
+    seed: int = 20261228,
+) -> dict:
+    """R5.11 Highest-Impact Extension + R5.6 Label-Source Sensitivity + R5.12 Multi-Threshold Clinical Eval.
+
+    1. Crosses endpoint sets (Native 13 clean drugs vs Identical 4 shared drugs across all 5 studies)
+       with weightings (Pooled, Equal-5-study, Equal-4-multi-cluster-study).
+    2. Uses 20,000 shared-cluster bootstrap draws over ALL 47 Mash clusters simultaneously,
+       respecting the 19/47 clusters (1,196/1,312 genomes) spanning multiple studies.
+    3. Decomposes every contrast into exact CORP/PAV calibration (Delta MCB) and discrimination (Delta DSC).
+    4. Runs R5.6 direct-binary-only & no-TMP/SMX-proxy paired sensitivities.
+    5. Runs R5.12 clinical evaluation at thresholds 0.3, 0.5, 0.7 with exact FN/FP, paired CIs,
+       missing-positive draw frequencies, and 12-drug sensitivity excluding single-positive tobramycin.
+    """
+    site_of = bl["site_of"]
+    clusters = bl["clusters"]
+    sites = sorted(bl["sites"])
+    drugs_clean = list(bl["drugs_clean"])
+    y_clean = {d: {g: float(v) for g, v in bl["labels"][d].items()} for d in drugs_clean}
+
+    # Audit shared clusters across studies
+    cl_to_sites = defaultdict(set)
+    for g, cl in clusters.items():
+        cl_to_sites[str(cl)].add(site_of[g])
+    spanning_clusters = sorted(cl for cl, ss in cl_to_sites.items() if len(ss) > 1)
+    n_genomes_in_spanning = sum(1 for g, cl in clusters.items() if str(cl) in spanning_clusters)
+
+    # Identify the 4 drugs observed in ALL 5 studies
+    site_drugs = {
+        st: sorted(d for d in drugs_clean if any(site_of[g] == st for g in y_clean[d]))
+        for st in sites
+    }
+    shared_4d = sorted(set.intersection(*(set(v) for v in site_drugs.values())))
+    site_n_clusters = {st: len({str(clusters[g]) for g, s in site_of.items() if s == st}) for st in sites}
+    multi_cluster_sites = sorted(st for st in sites if site_n_clusters[st] >= 2)
+
+    all_cl = sorted({str(cl) for cl in clusters.values()})
+    cl_to_i = {c: i for i, c in enumerate(all_cl)}
+    n_cl = len(all_cl)
+
+    contrast_pairs = [
+        ("circ_vs_graph", "v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
+        ("circ_vs_nokg", "v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"),
+        ("circ_vs_card", "v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
+        ("circ_vs_amrf", "v9_sio_do_full_cal", "amrfinder_4_2_7_raw_rules"),
+    ]
+
+    # Shared cluster bootstrap weight matrix (n_boot x n_cl) used identically across ALL cells!
+    rng = np.random.default_rng(seed)
+    W = rng.multinomial(n_cl, np.full(n_cl, 1.0 / n_cl), size=n_boot).astype(np.float64)
+
+    def _eval_weighted_cell(y_map: dict, dlist: list[str], mode: str, site_subset: list[str]) -> dict:
+        """mode in {'pooled', 'equal_study'} using exact shared-cluster bootstrap W."""
+        out_c = {}
+        for cname, m1, m2 in contrast_pairs:
+            p1, p2 = bl["probs"][m1], bl["probs"][m2]
+            if mode == "pooled":
+                n_d = len(dlist)
+                se1 = np.zeros((n_d, n_cl), dtype=np.float64)
+                se2 = np.zeros((n_d, n_cl), dtype=np.float64)
+                cnt = np.zeros((n_d, n_cl), dtype=np.float64)
+                for di, d in enumerate(dlist):
+                    for g, yv in y_map[d].items():
+                        if site_of[g] not in site_subset:
+                            continue
+                        ci = cl_to_i[str(clusters[g])]
+                        se1[di, ci] += (p1[d][g] - yv) ** 2
+                        se2[di, ci] += (p2[d][g] - yv) ** 2
+                        cnt[di, ci] += 1.0
+                d_cnt = cnt.sum(axis=1)
+                obs_b1 = float(np.mean(se1.sum(axis=1) / d_cnt))
+                obs_b2 = float(np.mean(se2.sum(axis=1) / d_cnt))
+                obs_diff = obs_b1 - obs_b2
+                # Bootstrap
+                b_cnt = W @ cnt.T  # (n_boot, n_d)
+                b_se1 = W @ se1.T
+                b_se2 = W @ se2.T
+                valid = b_cnt > 0
+                b_diff_d = np.where(valid, (b_se1 - b_se2) / np.where(valid, b_cnt, 1.0), 0.0)
+                n_vd = valid.sum(axis=1)
+                draws = b_diff_d.sum(axis=1) / np.maximum(n_vd, 1)
+                out_c[cname] = {
+                    "brier_1": obs_b1,
+                    "brier_2": obs_b2,
+                    "obs_diff": obs_diff,
+                    "ci95": [float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))],
+                    "boot_se": float(np.std(draws, ddof=1)),
+                    "draws_missing_any_unit": int(np.sum(n_vd < n_d)),
+                }
+            else:
+                # Equal-study weighting across site_subset, with SHARED-CLUSTER bootstrap W!
+                site_obs_diffs = []
+                site_b_diffs = []
+                site_b_valid = []
+                for st in site_subset:
+                    sdrugs = [d for d in dlist if any(site_of[g] == st for g in y_map[d])]
+                    n_sd = len(sdrugs)
+                    se1 = np.zeros((n_sd, n_cl), dtype=np.float64)
+                    se2 = np.zeros((n_sd, n_cl), dtype=np.float64)
+                    cnt = np.zeros((n_sd, n_cl), dtype=np.float64)
+                    for di, d in enumerate(sdrugs):
+                        for g, yv in y_map[d].items():
+                            if site_of[g] != st:
+                                continue
+                            ci = cl_to_i[str(clusters[g])]
+                            se1[di, ci] += (p1[d][g] - yv) ** 2
+                            se2[di, ci] += (p2[d][g] - yv) ** 2
+                            cnt[di, ci] += 1.0
+                    d_cnt = cnt.sum(axis=1)
+                    site_obs_diffs.append(float(np.mean((se1.sum(axis=1) - se2.sum(axis=1)) / d_cnt)))
+                    b_cnt = W @ cnt.T
+                    b_diff_num = W @ (se1 - se2).T
+                    v_d = b_cnt > 0
+                    n_vd = v_d.sum(axis=1)
+                    s_has = n_vd > 0
+                    s_diff = np.where(
+                        s_has,
+                        np.where(v_d, b_diff_num / np.where(v_d, b_cnt, 1.0), 0.0).sum(axis=1) / np.maximum(n_vd, 1),
+                        0.0,
+                    )
+                    site_b_diffs.append(s_diff)
+                    site_b_valid.append(s_has)
+                S_diff = np.stack(site_b_diffs, axis=1)  # (n_boot, n_sites)
+                S_val = np.stack(site_b_valid, axis=1)
+                n_vs = S_val.sum(axis=1)
+                draws = S_diff.sum(axis=1) / np.maximum(n_vs, 1)
+                out_c[cname] = {
+                    "obs_diff": float(np.mean(site_obs_diffs)),
+                    "per_site_obs_diffs": {st: float(v) for st, v in zip(site_subset, site_obs_diffs)},
+                    "ci95": [float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))],
+                    "boot_se": float(np.std(draws, ddof=1)),
+                    "draws_missing_any_site": int(np.sum(n_vs < len(site_subset))),
+                    "n_sites_negative": int(sum(1 for v in site_obs_diffs if v < 0)),
+                }
+        return out_c
+
+    y_shared4 = {d: y_clean[d] for d in shared_4d}
+    n_scored_shared4 = len({g for d in shared_4d for g in y_shared4[d]})
+    n_scored_native13 = len({g for d in drugs_clean for g in y_clean[d]})
+
+    matrix = {
+        "native_13d": {
+            "drugs": drugs_clean,
+            "n_scored_genomes": n_scored_native13,
+            "n_obs": int(sum(len(y_clean[d]) for d in drugs_clean)),
+            "pooled": _eval_weighted_cell(y_clean, drugs_clean, "pooled", sites),
+            "equal_5_study": _eval_weighted_cell(y_clean, drugs_clean, "equal_study", sites),
+            "equal_4_multicluster": _eval_weighted_cell(y_clean, drugs_clean, "equal_study", multi_cluster_sites),
+        },
+        "shared_4d": {
+            "drugs": shared_4d,
+            "n_scored_genomes": n_scored_shared4,
+            "n_obs": int(sum(len(y_shared4[d]) for d in shared_4d)),
+            "pooled": _eval_weighted_cell(y_shared4, shared_4d, "pooled", sites),
+            "equal_5_study": _eval_weighted_cell(y_shared4, shared_4d, "equal_study", sites),
+            "equal_4_multicluster": _eval_weighted_cell(y_shared4, shared_4d, "equal_study", multi_cluster_sites),
+        },
+    }
+
+    # Exact CORP/PAV calibration-discrimination decomposition on BOTH Native 13D and Shared 4D!
+    corp_external = {"native_13d_pooled": {}, "shared_4d_pooled": {}}
+    for cname, m1, m2 in contrast_pairs:
+        corp_external["native_13d_pooled"][cname] = corp_panel_contrast(
+            y_clean, bl["probs"][m1], bl["probs"][m2], drugs_clean, clusters, n_boot_corp=n_boot_corp, seed=seed
+        )
+        corp_external["shared_4d_pooled"][cname] = corp_panel_contrast(
+            y_shared4, bl["probs"][m1], bl["probs"][m2], shared_4d, clusters, n_boot_corp=n_boot_corp, seed=seed
+        )
+
+    # R5.6 Paired Label-Source Sensitivities (Direct-Binary Only, Excl TMP/SMX Proxy, Both!)
+    label_source_sens = {}
+    if reconciliation is not None:
+        eucast_gids_by_d = {
+            d: set(gs) for d, gs in reconciliation["eucast_mic_audit"]["per_drug_eucast_derived_gids"].items()
+        }
+        tmp_proxy_gids = set(reconciliation["trimethoprim_proxy_audit"]["tmp_smx_proxy_gids"])
+
+        y_direct = {
+            d: {g: v for g, v in y_clean[d].items() if g not in eucast_gids_by_d.get(d, set())}
+            for d in drugs_clean
+        }
+        d_direct = [d for d in drugs_clean if len(y_direct[d]) > 0]
+        y_notmp = {d: y_clean[d] for d in drugs_clean if d != "trimethoprim"}
+        d_notmp = [d for d in drugs_clean if d != "trimethoprim"]
+        y_direct_notmp = {d: y_direct[d] for d in d_direct if d != "trimethoprim"}
+        d_direct_notmp = [d for d in d_direct if d != "trimethoprim"]
+
+        for sname, ym, dl in (
+            ("direct_binary_only", y_direct, d_direct),
+            ("excl_tmp_smx_proxy", y_notmp, d_notmp),
+            ("direct_binary_excl_tmp_smx", y_direct_notmp, d_direct_notmp),
+        ):
+            label_source_sens[sname] = {
+                "n_drugs": len(dl),
+                "drugs": dl,
+                "n_scored_genomes": len({g for d in dl for g in ym[d]}),
+                "n_obs": int(sum(len(ym[d]) for d in dl)),
+                "pooled": _eval_weighted_cell(ym, dl, "pooled", sites),
+            }
+
+    # R5.12 Complete Multi-Threshold (0.3, 0.5, 0.7) & Sparse-Endpoint (excl. tobramycin, 1 pos) Clinical Eval!
+    drugs_12_notob = [d for d in drugs_clean if d != "tobramycin"]
+    y_12_notob = {d: y_clean[d] for d in drugs_12_notob}
+
+    def _multi_threshold_block(ym: dict, dl: list[str]) -> dict:
+        n_d = len(dl)
+        block = {
+            "n_drugs": n_d,
+            "n_pos": int(sum(1 for d in dl for v in ym[d].values() if v >= 0.5)),
+            "n_neg": int(sum(1 for d in dl for v in ym[d].values() if v < 0.5)),
+            "per_drug_pos_neg": {
+                d: {
+                    "n": len(ym[d]),
+                    "n_pos": int(sum(1 for v in ym[d].values() if v >= 0.5)),
+                    "n_neg": int(sum(1 for v in ym[d].values() if v < 0.5)),
+                }
+                for d in dl
+            },
+            "thresholds": {},
+        }
+        models_eval = ["v9_sio_do_full_cal", "v9_sio_kg_only_full_cal", "card_rgi_6_0_8_filtered", "amrfinder_4_2_7_raw_rules"]
+        for thr in (0.3, 0.5, 0.7):
+            tkey = f"{thr:.1f}"
+            m_out = {}
+            b_macro_sens, b_macro_spec = {}, {}
+            b_micro_sens, b_micro_spec = {}, {}
+            for mk in models_eval:
+                pm = bl["probs"][mk]
+                tp_m = np.zeros((n_d, n_cl), dtype=np.float64)
+                pos_m = np.zeros((n_d, n_cl), dtype=np.float64)
+                tn_m = np.zeros((n_d, n_cl), dtype=np.float64)
+                neg_m = np.zeros((n_d, n_cl), dtype=np.float64)
+                for di, d in enumerate(dl):
+                    for g, yv in ym[d].items():
+                        ci = cl_to_i[str(clusters[g])]
+                        pr = pm[d][g]
+                        if yv >= 0.5:
+                            pos_m[di, ci] += 1.0
+                            if pr >= thr:
+                                tp_m[di, ci] += 1.0
+                        else:
+                            neg_m[di, ci] += 1.0
+                            if pr < thr:
+                                tn_m[di, ci] += 1.0
+                d_tp, d_pos = tp_m.sum(axis=1), pos_m.sum(axis=1)
+                d_tn, d_neg = tn_m.sum(axis=1), neg_m.sum(axis=1)
+                tot_tp, tot_pos = int(d_tp.sum()), int(d_pos.sum())
+                tot_tn, tot_neg = int(d_tn.sum()), int(d_neg.sum())
+                obs_macro_sens = float(np.mean(d_tp / d_pos))
+                obs_macro_spec = float(np.mean(d_tn / d_neg))
+                obs_micro_sens = float(tot_tp / tot_pos)
+                obs_micro_spec = float(tot_tn / tot_neg)
+
+                # Bootstrap using shared W
+                btp, bpos = W @ tp_m.T, W @ pos_m.T
+                btn, bneg = W @ tn_m.T, W @ neg_m.T
+                vp, vn = bpos > 0, bneg > 0
+                nvp, nvn = vp.sum(axis=1), vn.sum(axis=1)
+                bm_sens = np.where(vp, btp / np.where(vp, bpos, 1.0), 0.0).sum(axis=1) / np.maximum(nvp, 1)
+                bm_spec = np.where(vn, btn / np.where(vn, bneg, 1.0), 0.0).sum(axis=1) / np.maximum(nvn, 1)
+                bmi_sens = btp.sum(axis=1) / np.maximum(bpos.sum(axis=1), 1.0)
+                bmi_spec = btn.sum(axis=1) / np.maximum(bneg.sum(axis=1), 1.0)
+                b_macro_sens[mk], b_macro_spec[mk] = bm_sens, bm_spec
+                b_micro_sens[mk], b_micro_spec[mk] = bmi_sens, bmi_spec
+
+                m_out[mk] = {
+                    "tp": tot_tp, "fn": tot_pos - tot_tp, "n_pos": tot_pos,
+                    "tn": tot_tn, "fp": tot_neg - tot_tn, "n_neg": tot_neg,
+                    "macro_sens": obs_macro_sens,
+                    "macro_sens_ci95": [float(np.percentile(bm_sens, 2.5)), float(np.percentile(bm_sens, 97.5))],
+                    "macro_spec": obs_macro_spec,
+                    "macro_spec_ci95": [float(np.percentile(bm_spec, 2.5)), float(np.percentile(bm_spec, 97.5))],
+                    "micro_sens": obs_micro_sens,
+                    "micro_sens_ci95": [float(np.percentile(bmi_sens, 2.5)), float(np.percentile(bmi_sens, 97.5))],
+                    "micro_spec": obs_micro_spec,
+                    "micro_spec_ci95": [float(np.percentile(bmi_spec, 2.5)), float(np.percentile(bmi_spec, 97.5))],
+                    "boot_draws_missing_any_pos_drug": int(np.sum(nvp < n_d)),
+                    "boot_draws_missing_any_neg_drug": int(np.sum(nvn < n_d)),
+                }
+
+            paired_out = {}
+            for ptag, m1, m2 in (
+                ("circ_minus_graph", "v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
+                ("circ_minus_card", "v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
+            ):
+                d_ms = b_macro_sens[m1] - b_macro_sens[m2]
+                d_mp = b_macro_spec[m1] - b_macro_spec[m2]
+                d_is = b_micro_sens[m1] - b_micro_sens[m2]
+                d_ip = b_micro_spec[m1] - b_micro_spec[m2]
+                paired_out[ptag] = {
+                    "macro_sens_diff": m_out[m1]["macro_sens"] - m_out[m2]["macro_sens"],
+                    "macro_sens_diff_ci95": [float(np.percentile(d_ms, 2.5)), float(np.percentile(d_ms, 97.5))],
+                    "macro_spec_diff": m_out[m1]["macro_spec"] - m_out[m2]["macro_spec"],
+                    "macro_spec_diff_ci95": [float(np.percentile(d_mp, 2.5)), float(np.percentile(d_mp, 97.5))],
+                    "micro_sens_diff": m_out[m1]["micro_sens"] - m_out[m2]["micro_sens"],
+                    "micro_sens_diff_ci95": [float(np.percentile(d_is, 2.5)), float(np.percentile(d_is, 97.5))],
+                    "micro_spec_diff": m_out[m1]["micro_spec"] - m_out[m2]["micro_spec"],
+                    "micro_spec_diff_ci95": [float(np.percentile(d_ip, 2.5)), float(np.percentile(d_ip, 97.5))],
+                    "fn_diff": m_out[m1]["fn"] - m_out[m2]["fn"],
+                    "fp_diff": m_out[m1]["fp"] - m_out[m2]["fp"],
+                }
+            block["thresholds"][tkey] = {"models": m_out, "paired": paired_out}
+        return block
+
+    return {
+        "shared_cluster_audit": {
+            "n_total_clusters": n_cl,
+            "n_spanning_clusters": len(spanning_clusters),
+            "n_genomes_in_spanning_clusters": n_genomes_in_spanning,
+            "n_genomes_total": len(clusters),
+            "per_site_n_clusters": site_n_clusters,
+            "multi_cluster_sites": multi_cluster_sites,
+            "per_site_drugs": site_drugs,
+            "shared_4_drugs": shared_4d,
+        },
+        "transportability_matrix": matrix,
+        "corp_decomposition_external": corp_external,
+        "label_source_sensitivity": label_source_sens,
+        "clinical_multi_threshold_13d": _multi_threshold_block(y_clean, drugs_clean),
+        "clinical_multi_threshold_12d_excl_tobramycin": _multi_threshold_block(y_12_notob, drugs_12_notob),
+    }

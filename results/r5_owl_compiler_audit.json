@@ -1,0 +1,311 @@
+{
+  "all_individual_rewrites_passed_complete_compiler": true,
+  "elapsed_s": 465.1,
+  "hermit_contradiction_probe_e": {
+    "dump_unsat_iris": [
+      "https://w3id.org/nelly/amr#ProbeUnsatClass"
+    ],
+    "hermit_rc": 1,
+    "injected_iri": "https://w3id.org/nelly/amr#ProbeUnsatClass",
+    "log_excerpt": "2026-12-28 11:17:27,401 ERROR org.obolibrary.robot.ReasonerHelper - There are 1 unsatisfiable classes in the ontology.\n2026-12-28 11:17:27,407 ERROR org.obolibrary.robot.ReasonerHelper -     unsatisfiable: https://w3id.org/nelly/amr#ProbeUnsatClass\n",
+    "specific_witness_verified": true,
+    "witness_in_log": true
+  },
+  "independent_compiler_bidirectional_diff": {
+    "pa": {
+      "chr_inact_extra_in_compiled": [],
+      "chr_inact_field_diffs": {
+        "ampC": {
+          "drugs": {
+            "extra_in_compiled": [
+              "ceftazidime_avibactam",
+              "ceftolozane_tazobactam",
+              "piperacillin_tazobactam"
+            ],
+            "missing_in_compiled": [
+              "ceftazidime/avibactam",
+              "ceftolozane/tazobactam",
+              "piperacillin/tazobactam"
+            ]
+          }
+        }
+      },
+      "chr_inact_missing_in_compiled": [],
+      "complexes_extra_in_compiled": [],
+      "complexes_field_diffs": {
+        "PA_MexAB_OprM": {
+          "drugs": {
+            "extra_in_compiled": [
+              "ceftazidime_avibactam",
+              "piperacillin_tazobactam"
+            ],
+            "missing_in_compiled": [
+              "ceftazidime/avibactam",
+              "piperacillin/tazobactam"
+            ]
+          }
+        }
+      },
+      "complexes_missing_in_compiled": [],
+      "drugs_extra_in_compiled": {
+        "ceftazidime_avibactam": "http://purl.obolibrary.org/obo/ARO_3007072",
+        "ceftolozane_tazobactam": "http://purl.obolibrary.org/obo/ARO_3004724",
+        "piperacillin_tazobactam": "http://purl.obolibrary.org/obo/ARO_3004021"
+      },
+      "drugs_iri_mismatches": {},
+      "drugs_missing_in_compiled": {
+        "ceftazidime/avibactam": "http://purl.obolibrary.org/obo/ARO_3007072",
+        "ceftolozane/tazobactam": "http://purl.obolibrary.org/obo/ARO_3004724",
+        "piperacillin/tazobactam": "http://purl.obolibrary.org/obo/ARO_3004021"
+      },
+      "nonempty_semantics_identical": false,
+      "role_drugs_extra_in_compiled": [
+        "ceftazidime_avibactam",
+        "ceftolozane_tazobactam",
+        "piperacillin_tazobactam"
+      ],
+      "role_drugs_missing_in_compiled": [
+        "ceftazidime/avibactam",
+        "ceftolozane/tazobactam",
+        "piperacillin/tazobactam"
+      ],
+      "role_empty_placeholder_keys_in_shipped_only": [],
+      "role_nonempty_diffs": {},
+      "top_level_extra_in_compiled": [],
+      "top_level_missing_in_compiled": [
+        "taxon"
+      ]
+    },
+    "sa": {
+      "chr_inact_extra_in_compiled": [],
+      "chr_inact_field_diffs": {},
+      "chr_inact_missing_in_compiled": [],
+      "complexes_extra_in_compiled": [],
+      "complexes_field_diffs": {},
+      "complexes_missing_in_compiled": [],
+      "drugs_extra_in_compiled": {},
+      "drugs_iri_mismatches": {},
+      "drugs_missing_in_compiled": {},
+      "nonempty_semantics_identical": true,
+      "role_drugs_extra_in_compiled": [],
+      "role_drugs_missing_in_compiled": [],
+      "role_empty_placeholder_keys_in_shipped_only": [
+        "oxacillin:acq_inactivator"
+      ],
+      "role_nonempty_diffs": {},
+      "top_level_extra_in_compiled": [],
+      "top_level_missing_in_compiled": [
+        "taxon"
+      ]
+    },
+    "tb": {
+      "chr_inact_extra_in_compiled": [],
+      "chr_inact_field_diffs": {},
+      "chr_inact_missing_in_compiled": [],
+      "complexes_extra_in_compiled": [],
+      "complexes_field_diffs": {},
+      "complexes_missing_in_compiled": [],
+      "drugs_extra_in_compiled": {},
+      "drugs_iri_mismatches": {},
+      "drugs_missing_in_compiled": {},
+      "nonempty_semantics_identical": true,
+      "role_drugs_extra_in_compiled": [],
+      "role_drugs_missing_in_compiled": [],
+      "role_empty_placeholder_keys_in_shipped_only": [],
+      "role_nonempty_diffs": {},
+      "top_level_extra_in_compiled": [],
+      "top_level_missing_in_compiled": [
+        "taxon"
+      ]
+    }
+  },
+  "individual_equivalent_rewrite_invariance": [
+    {
+      "complete_compiler_exact_match": true,
+      "n_rewrites": 1,
+      "per_pathogen_match": {
+        "pa": true,
+        "sa": true,
+        "tb": true
+      },
+      "test_name": "rewrite_1_tb_Rv0678_repressor"
+    },
+    {
+      "complete_compiler_exact_match": true,
+      "n_rewrites": 1,
+      "per_pathogen_match": {
+        "pa": true,
+        "sa": true,
+        "tb": true
+      },
+      "test_name": "rewrite_2_tb_Rv0676c_subunit"
+    },
+    {
+      "complete_compiler_exact_match": true,
+      "n_rewrites": 1,
+      "per_pathogen_match": {
+        "pa": true,
+        "sa": true,
+        "tb": true
+      },
+      "test_name": "rewrite_3_pa_mexR_repressor"
+    },
+    {
+      "complete_compiler_exact_match": true,
+      "n_rewrites": 1,
+      "per_pathogen_match": {
+        "pa": true,
+        "sa": true,
+        "tb": true
+      },
+      "test_name": "rewrite_4_pa_ampD_inact_rep"
+    },
+    {
+      "complete_compiler_exact_match": true,
+      "n_rewrites": 4,
+      "per_pathogen_match": {
+        "pa": true,
+        "sa": true,
+        "tb": true
+      },
+      "test_name": "combined_all_4_rewrites"
+    }
+  ],
+  "inert_synthetic_owl_test": {
+    "bridge_rewrite_exact_match": true,
+    "exact_match_vs_hidden_expected": true,
+    "n_ledger_entries": 7,
+    "unrel_excluded": true
+  },
+  "pinned_inputs": {
+    "aro_owl": {
+      "filename": "aro.owl",
+      "modified_date": null,
+      "obo_date": "12:08:2026 11:14",
+      "ontology_iri": "http://purl.obolibrary.org/obo/antibiotic_resistance.owl",
+      "sha256": "0207b9156898d011cff6397a1cf5b0e178ce7806222c73de875b57a0d0e6b6fc",
+      "size_bytes": 12743305,
+      "version_info": null,
+      "version_iri": null
+    },
+    "local_ofn": {
+      "filename": "nelly-amr-sio-mechanistic.ofn",
+      "sha256": "f0b032fda22a3cd6055632f4d9e0e5e02dae36678ca778f6fc1fcadf3d905f7c",
+      "size_bytes": 171982
+    },
+    "sio_owl": {
+      "filename": "sio-release.owl",
+      "modified_date": "2026-12-23",
+      "obo_date": null,
+      "ontology_iri": "http://semanticscience.org/ontology/sio.owl",
+      "sha256": "b06eed118ff809099c1e3772f6b83958264d031a496619f62bf0b0b0b9f6ffce",
+      "size_bytes": 1477440,
+      "version_info": "1.64",
+      "version_iri": "http://semanticscience.org/ontology/sio/v1.64/sio-release.owl"
+    }
+  },
+  "proof_ledger_verification": {
+    "all_verified": true,
+    "counts_by_pathogen_rule": {
+      "pa|direct_existential_axiom": 55,
+      "pa|property_chain_1": 53,
+      "pa|property_chain_2": 34,
+      "pa|property_chain_3": 15,
+      "pa|property_chain_4": 24,
+      "sa|direct_existential_axiom": 78,
+      "sa|property_chain_1": 4,
+      "sa|property_chain_2": 4,
+      "sa|property_chain_3": 4,
+      "tb|direct_existential_axiom": 37,
+      "tb|property_chain_1": 4,
+      "tb|property_chain_2": 4
+    },
+    "counts_by_rule": {
+      "direct_existential_axiom": 170,
+      "property_chain_1": 61,
+      "property_chain_2": 42,
+      "property_chain_3": 19,
+      "property_chain_4": 24
+    },
+    "n_entries_total": 316,
+    "n_entries_verified": 316,
+    "per_chain_drop_checks": [
+      {
+        "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 :mediates_efflux_of) :mediates_efflux_of)",
+        "chain_index": 1,
+        "lost_by_pathogen_role": {
+          "pa:efflux_pump": 53,
+          "sa:efflux_pump": 4,
+          "tb:efflux_pump": 4
+        },
+        "n_lost_role_entries": 61,
+        "n_lost_subclass_pairs": 101
+      },
+      {
+        "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "chain_index": 2,
+        "lost_by_pathogen_role": {
+          "pa:efflux_repressor": 34,
+          "sa:efflux_repressor": 4,
+          "tb:efflux_repressor": 4
+        },
+        "n_lost_role_entries": 42,
+        "n_lost_subclass_pairs": 64
+      },
+      {
+        "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "chain_index": 3,
+        "lost_by_pathogen_role": {
+          "pa:efflux_activator": 15,
+          "sa:efflux_activator": 4
+        },
+        "n_lost_role_entries": 19,
+        "n_lost_subclass_pairs": 37
+      },
+      {
+        "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "chain_index": 4,
+        "lost_by_pathogen_role": {
+          "pa:chr_inact_repressor": 24
+        },
+        "n_lost_role_entries": 24,
+        "n_lost_subclass_pairs": 24
+      },
+      {
+        "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 obo:ARO_2000000) :confers_resistance_via_complex)",
+        "chain_index": 5,
+        "lost_by_pathogen_role": {},
+        "n_lost_role_entries": 0,
+        "n_lost_subclass_pairs": 0
+      },
+      {
+        "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000063 sio:SIO_000291) sio:SIO_000294)",
+        "chain_index": 6,
+        "lost_by_pathogen_role": {},
+        "n_lost_role_entries": 0,
+        "n_lost_subclass_pairs": 0
+      }
+    ]
+  },
+  "schema": "causamr-r5-owl-compiler-and-proof-audit-v1",
+  "separated_timings_s": {
+    "elk_reason_merged": 8.85,
+    "hermit_block_total": 104.07,
+    "hermit_reason_star_local": 101.07,
+    "merge_sio_aro_local": 5.62,
+    "merge_star_local": 1.37,
+    "sio_star_extract": 1.63,
+    "sio_star_seed_terms_count": 24
+  },
+  "sparql_unsatisfiable_classes": {
+    "elk_count": 0,
+    "elk_merged": [],
+    "hermit_count": 0,
+    "hermit_star_local": []
+  },
+  "subclass_counts": {
+    "newly_inferred": 1857,
+    "post_elk": 12738,
+    "pre_elk": 10920
+  }
+}

@@ -1,0 +1,2 @@
+2026-12-28 11:17:27,401 ERROR org.obolibrary.robot.ReasonerHelper - There are 1 unsatisfiable classes in the ontology.
+2026-12-28 11:17:27,407 ERROR org.obolibrary.robot.ReasonerHelper -     unsatisfiable: https://w3id.org/nelly/amr#ProbeUnsatClass

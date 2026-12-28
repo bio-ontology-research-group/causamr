@@ -3,7 +3,7 @@
 \setlength{\tabcolsep}{1.8pt}
 \setlength{\LTcapwidth}{\textwidth}
 \begin{longtable}{@{}l>{\raggedright\arraybackslash}p{3.10cm}rrrr>{\raggedright\arraybackslash}p{2.25cm}cc@{}}
-\caption{\textbf{Complete per-endpoint outcome dictionary, upstream exclusions, and calibration across all six cohorts (107 endpoints, evaluation archive).} Each cohort banner specifies the exact Reference (Ref) and Comparator (Comp) models shown in the rightmost columns; the ofloxacin comparator exception is labelled in its row, and the \textit{S.~cerevisiae} positive class is explicitly defined as high liquid growth ($\ge$75th training-fold percentile). Every Brier, AUROC, and 10-bin ECE entry is rounded once from \texttt{eval\_archive/} (lossless float64 for bacteria and HIV-1; six-decimal upstream probabilities for yeast). Full TSV: \texttt{eval\_archive/endpoint\_dictionary.tsv}.}\label{tab:s15}\\
+\caption{\textbf{Complete per-endpoint outcome dictionary, upstream exclusions, and calibration across all seven cohorts (107 endpoints, evaluation archive).} Each cohort banner specifies the exact Reference (Ref) and Comparator (Comp) models shown in the rightmost columns; the ofloxacin comparator exception is labelled in its row, and the \textit{S.~cerevisiae} positive class is explicitly defined as high liquid growth ($\ge$75th training-fold percentile). Every Brier, AUROC, and 10-bin ECE entry is rounded once from \texttt{eval\_archive/} (lossless float64 for bacteria and HIV-1; six-decimal upstream probabilities for yeast). Full TSV: \texttt{eval\_archive/endpoint\_dictionary.tsv}.}\label{tab:s15}\\
 \toprule
 Cohort & Endpoint & $n$ & $n_R$ & $n_S$ & Prev. & Starting denom. / exclusions & \shortstack{Ref\\(Br/AUC/ECE)} & \shortstack{Comp\\(Br/AUC/ECE)} \\
 \midrule
@@ -56,22 +56,22 @@ SA Saudi LL & teicoplanin & 582 & 0 & 582 & 0.0\% & of 582 AST: cat. fallback; 0
 SA Saudi LL & tigecycline & 582 & 0 & 582 & 0.0\% & of 582 AST: cat. fallback; 0 miss./I & 0.000/--/0.005 & 0.003/--/0.050 \\
 SA Saudi LL & vancomycin & 582 & 0 & 582 & 0.0\% & of 582 AST: cat. fallback; 0 miss./I & 0.000/--/0.010 & 0.903/--/0.950 \\
 \midrule
-\multicolumn{9}{@{}p{\dimexpr\textwidth-2\tabcolsep}@{}}{\textbf{Blinded 5-site external \textit{S.~aureus}:} Ref: CausAMR+circuit (full, cal.) $|$ Comp: CARD RGI 6.0.8 filt.\ ($\{0.95, 0.05\}$)} \\
+\multicolumn{9}{@{}p{\dimexpr\textwidth-2\tabcolsep}@{}}{\textbf{External 5-study \textit{S.~aureus} (14D):} Ref: CausAMR+circuit (full, cal.) $|$ Comp: CARD RGI 6.0.8 filt.\ ($\{0.95, 0.05\}$)} \\
 \midrule
-SA Blinded & benzylpenicillin & 1,068 & 992 & 76 & 92.9\% & of 1,312 QC: 244 untested; primary clean panel & 0.038/0.915/0.031 & 0.049/0.899/0.069 \\
-SA Blinded & cefoxitin & 908 & 576 & 332 & 63.4\% & of 1,312 QC: 404 untested; incl. FOX secondary & 0.203/0.952/0.342 & 0.050/0.958/0.061 \\
-SA Blinded & ciprofloxacin & 1,117 & 306 & 811 & 27.4\% & of 1,312 QC: 195 untested; primary clean panel & 0.068/0.922/0.066 & 0.083/0.901/0.044 \\
-SA Blinded & clindamycin & 1,223 & 380 & 843 & 31.1\% & of 1,312 QC: 89 untested; primary clean panel & 0.116/0.844/0.081 & 0.157/0.837/0.122 \\
-SA Blinded & erythromycin & 1,273 & 580 & 693 & 45.6\% & of 1,312 QC: 39 untested; primary clean panel & 0.105/0.877/0.078 & 0.097/0.892/0.055 \\
-SA Blinded & fusidic\_acid & 54 & 5 & 49 & 9.3\% & of 1,312 QC: 1,258 untested; primary clean panel & 0.029/0.869/0.024 & 0.019/0.900/0.031 \\
-SA Blinded & gentamicin & 1,155 & 84 & 1,071 & 7.3\% & of 1,312 QC: 157 untested; primary clean panel & 0.064/0.889/0.053 & 0.073/0.887/0.093 \\
-SA Blinded & levofloxacin & 297 & 36 & 261 & 12.1\% & of 1,312 QC: 1,015 untested; primary clean panel & 0.027/0.986/0.027 & 0.051/0.957/0.080 \\
-SA Blinded & moxifloxacin & 324 & 2 & 322 & 0.6\% & of 1,312 QC: 988 untested; primary clean panel & 0.196/0.884/0.213 & 0.214/0.634/0.255 \\
-SA Blinded & oxacillin & 1,195 & 868 & 327 & 72.6\% & of 1,312 QC: 117 untested; primary clean panel & 0.037/0.974/0.046 & 0.038/0.973/0.058 \\
-SA Blinded & rifampicin & 569 & 4 & 565 & 0.7\% & of 1,312 QC: 743 untested; primary clean panel & 0.005/0.996/0.010 & 0.009/0.748/0.049 \\
-SA Blinded & tetracycline & 1,162 & 193 & 969 & 16.6\% & of 1,312 QC: 150 untested; primary clean panel & 0.096/0.895/0.072 & 0.140/0.728/0.103 \\
-SA Blinded & tobramycin & 54 & 1 & 53 & 1.9\% & of 1,312 QC: 1,258 untested; primary clean panel & 0.003/1.000/0.008 & 0.003/1.000/0.050 \\
-SA Blinded & trimethoprim & 1,194 & 159 & 1,035 & 13.3\% & of 1,312 QC: 118 untested; primary clean panel & 0.050/0.938/0.025 & 0.052/0.907/0.052 \\
+SA External & benzylpenicillin & 1,068 & 992 & 76 & 92.9\% & of 1,312 QC: 244 without a binary result; clean panel & 0.038/0.915/0.031 & 0.049/0.899/0.069 \\
+SA External & cefoxitin & 908 & 576 & 332 & 63.4\% & of 1,312 QC: 404 without a binary result; 54 EUCAST MIC; incl. FOX secondary & 0.203/0.952/0.342 & 0.050/0.958/0.061 \\
+SA External & ciprofloxacin & 1,117 & 306 & 811 & 27.4\% & of 1,312 QC: 195 without a binary result; 57 non-RS excl.; clean panel & 0.068/0.922/0.066 & 0.083/0.901/0.044 \\
+SA External & clindamycin & 1,223 & 380 & 843 & 31.1\% & of 1,312 QC: 89 without a binary result; 16 non-RS excl.; 54 EUCAST MIC; clean panel & 0.116/0.844/0.081 & 0.157/0.837/0.122 \\
+SA External & erythromycin & 1,273 & 580 & 693 & 45.6\% & of 1,312 QC: 39 without a binary result; 7 non-RS excl.; 54 EUCAST MIC; clean panel & 0.105/0.877/0.078 & 0.097/0.892/0.055 \\
+SA External & fusidic\_acid & 54 & 5 & 49 & 9.3\% & of 1,312 QC: 1,258 without a binary result; 54 EUCAST MIC; clean panel & 0.029/0.869/0.024 & 0.019/0.900/0.031 \\
+SA External & gentamicin & 1,155 & 84 & 1,071 & 7.3\% & of 1,312 QC: 157 without a binary result; 76 non-RS excl.; 54 EUCAST MIC; clean panel & 0.064/0.889/0.053 & 0.073/0.887/0.093 \\
+SA External & levofloxacin & 297 & 36 & 261 & 12.1\% & of 1,312 QC: 1,015 without a binary result; 61 non-RS excl.; 54 EUCAST MIC; clean panel & 0.027/0.986/0.027 & 0.051/0.957/0.080 \\
+SA External & moxifloxacin & 324 & 2 & 322 & 0.6\% & of 1,312 QC: 988 without a binary result; 54 EUCAST MIC; clean panel & 0.196/0.884/0.213 & 0.214/0.634/0.255 \\
+SA External & oxacillin & 1,195 & 868 & 327 & 72.6\% & of 1,312 QC: 117 without a binary result; clean panel & 0.037/0.974/0.046 & 0.038/0.973/0.058 \\
+SA External & rifampicin & 569 & 4 & 565 & 0.7\% & of 1,312 QC: 743 without a binary result; 54 EUCAST MIC; clean panel & 0.005/0.996/0.010 & 0.009/0.748/0.049 \\
+SA External & tetracycline & 1,162 & 193 & 969 & 16.6\% & of 1,312 QC: 150 without a binary result; 63 non-RS excl.; 54 EUCAST MIC; clean panel & 0.096/0.895/0.072 & 0.140/0.728/0.103 \\
+SA External & tobramycin & 54 & 1 & 53 & 1.9\% & of 1,312 QC: 1,258 without a binary result; 54 EUCAST MIC; clean panel & 0.003/1.000/0.008 & 0.003/1.000/0.050 \\
+SA External & trimethoprim & 1,194 & 159 & 1,035 & 13.3\% & of 1,312 QC: 118 without a binary result; TMP/SMX proxy; clean panel & 0.050/0.938/0.025 & 0.052/0.907/0.052 \\
 \midrule
 \multicolumn{9}{@{}p{\dimexpr\textwidth-2\tabcolsep}@{}}{\textbf{\textit{M.~tuberculosis} (16D):} Ref: CausAMR+circuit (full) $|$ Comp: WHO~v2.0 on 15 graded drugs (Graph-only on ungraded OFX)} \\
 \midrule
@@ -108,7 +108,7 @@ P. aerug. & meropenem & 961 & 541 & 420 & 56.3\% & of 1,387: 426 no bin.; 507 no
 P. aerug. & piperacillin/\allowbreak tazobactam & 211 & 87 & 124 & 41.2\% & of 1,387: 1,176 no bin.; 46 non-RS rows; 2 dup. rows & 0.153/0.860/0.065 & 0.412/0.500/0.412 \\
 P. aerug. & tobramycin & 609 & 218 & 391 & 35.8\% & of 1,387: 778 no bin.; 420 non-RS rows; 5 dup. rows; 1 incomp. gen. & 0.059/0.960/0.043 & 0.107/0.877/0.107 \\
 \midrule
-\multicolumn{9}{@{}p{\dimexpr\textwidth-2\tabcolsep}@{}}{\textbf{HIV-1 (24D, $\mathrm{FC}\ge 3.5$):} Ref: CausAMR KG (full) $|$ Comp: Calibrated HIVDB~v9.8 (Sierra-validated 32,313/32,313)} \\
+\multicolumn{9}{@{}p{\dimexpr\textwidth-2\tabcolsep}@{}}{\textbf{HIV-1 (24D, uniform 3.5-fold cutoff):} Ref: CausAMR KG (full) $|$ Comp: Calibrated HIVDB~v9.8 (Sierra returned-only 32,256/32,256 + 57 empty defaults)} \\
 \midrule
 HIV-1 & 3TC & 1,816 & 1,118 & 698 & 61.6\% & $\mathrm{FC}\ge 3.5$; 719 miss. of 2,535; raw AUC 0.970 & 0.047/0.981/0.011 & 0.057/0.968/0.047 \\
 HIV-1 & ABC & 1,708 & 827 & 881 & 48.4\% & $\mathrm{FC}\ge 3.5$; 827 miss. of 2,535; raw AUC 0.950 & 0.084/0.953/0.023 & 0.089/0.950/0.060 \\

@@ -1,0 +1,68 @@
+{
+  "schema": "causamr-r5-factorial-done-v1",
+  "elapsed_s": 1601.4,
+  "edge_provenance": {
+    "tb": {
+      "kg_elk_circ_direct": {
+        "mode": "keep_all",
+        "n_edges_orig": 31036,
+        "n_edges_kept": 31036,
+        "removed_elk_aro_sio": 0,
+        "removed_lexical_mech_sio": 0
+      },
+      "kg_asserted_circ_full": {
+        "mode": "strip_all_sio_alignment",
+        "n_edges_orig": 31036,
+        "n_edges_kept": 31011,
+        "removed_elk_aro_sio": 16,
+        "removed_lexical_mech_sio": 9
+      },
+      "kg_pure_elk_circ_full": {
+        "mode": "strip_lexical_only",
+        "n_edges_orig": 31036,
+        "n_edges_kept": 31027,
+        "removed_elk_aro_sio": 0,
+        "removed_lexical_mech_sio": 9
+      }
+    },
+    "pa": {
+      "kg_elk_circ_direct": {
+        "mode": "keep_all",
+        "n_edges_orig": 10002,
+        "n_edges_kept": 10002,
+        "removed_elk_aro_sio": 0,
+        "removed_lexical_mech_sio": 0
+      },
+      "kg_asserted_circ_full": {
+        "mode": "strip_all_sio_alignment",
+        "n_edges_orig": 10002,
+        "n_edges_kept": 9982,
+        "removed_elk_aro_sio": 13,
+        "removed_lexical_mech_sio": 7
+      },
+      "kg_pure_elk_circ_full": {
+        "mode": "strip_lexical_only",
+        "n_edges_orig": 10002,
+        "n_edges_kept": 9995,
+        "removed_elk_aro_sio": 0,
+        "removed_lexical_mech_sio": 7
+      }
+    },
+    "sa": {
+      "kg_elk_circ_direct": {
+        "mode": "keep_all",
+        "n_edges_orig": 80247,
+        "n_edges_kept": 80247,
+        "removed_elk_aro_sio": 0,
+        "removed_lexical_mech_sio": 0
+      },
+      "kg_asserted_circ_full": {
+        "mode": "strip_all_sio_alignment",
+        "n_edges_orig": 80247,
+        "n_edges_kept": 78094,
+        "removed_elk_aro_sio": 2153,
+        "removed_lexical_mech_sio": 0
+      }
+    }
+  }
+}

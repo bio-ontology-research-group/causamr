@@ -1,6 +1,8 @@
-"""Portable semantic, monotone-circuit, and archive-schema tests for CausAMR (R4.8, R4.11, R4.16, R4.17)."""
-import copy
+"""Portable semantic, randomized-parameter monotonicity, and archive-completeness tests (R5.1-R5.18)."""
+from __future__ import annotations
+
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -41,145 +43,207 @@ def _toy_tb_circuit_spec():
     return compile_do_circuit_spec(raw_circuit, drug_iris)
 
 
-def _default_numpy_params(n_g: int, n_d: int):
-    """Positive biophysical parameters matching MechanisticDoCircuit default initialization."""
+def _sample_random_numpy_params(rng: np.random.Generator, n_g: int, n_d: int):
+    """Sample unconstrained biophysical parameters uniformly from [-4, +4]."""
     return {
-        "do_raw_eta_pump_lof": np.array(1.5, dtype=np.float64),
-        "do_raw_eta_rep_lof": np.array(1.5, dtype=np.float64),
-        "do_raw_eta_porin_lof": np.array(1.2, dtype=np.float64),
-        "do_raw_eta_act_lof": np.array(1.6, dtype=np.float64),
-        "do_raw_eta_acq": np.array(1.5, dtype=np.float64),
-        "do_raw_eta_mis": np.full((n_g,), -1.0, dtype=np.float64),
-        "do_raw_eta_prom": np.zeros((n_g,), dtype=np.float64),
-        "do_raw_entity_w": np.full((n_g,), 0.55, dtype=np.float64),
-        "do_raw_alpha_porin": np.full((n_d,), -1.0, dtype=np.float64),
-        "do_raw_beta_act": np.full((n_d,), -1.5, dtype=np.float64),
-        "do_raw_gamma_efflux": np.full((n_d,), 1.2, dtype=np.float64),
-        "do_raw_gamma_inact": np.full((n_d,), 2.2, dtype=np.float64),
-        "do_raw_gamma_bypass": np.full((n_d,), 2.5, dtype=np.float64),
+        "do_raw_eta_pump_lof": np.array(rng.uniform(-4.0, 4.0), dtype=np.float64),
+        "do_raw_eta_rep_lof": np.array(rng.uniform(-4.0, 4.0), dtype=np.float64),
+        "do_raw_eta_porin_lof": np.array(rng.uniform(-4.0, 4.0), dtype=np.float64),
+        "do_raw_eta_act_lof": np.array(rng.uniform(-4.0, 4.0), dtype=np.float64),
+        "do_raw_eta_acq": np.array(rng.uniform(-4.0, 4.0), dtype=np.float64),
+        "do_raw_eta_mis": rng.uniform(-4.0, 4.0, size=(n_g,)).astype(np.float64),
+        "do_raw_eta_prom": rng.uniform(-4.0, 4.0, size=(n_g,)).astype(np.float64),
+        "do_raw_entity_w": rng.uniform(-4.0, 4.0, size=(n_g,)).astype(np.float64),
+        "do_raw_alpha_porin": rng.uniform(-4.0, 4.0, size=(n_d,)).astype(np.float64),
+        "do_raw_beta_act": rng.uniform(-4.0, 4.0, size=(n_d,)).astype(np.float64),
+        "do_raw_gamma_efflux": rng.uniform(-4.0, 4.0, size=(n_d,)).astype(np.float64),
+        "do_raw_gamma_inact": rng.uniform(-4.0, 4.0, size=(n_d,)).astype(np.float64),
+        "do_raw_gamma_bypass": rng.uniform(-4.0, 4.0, size=(n_d,)).astype(np.float64),
     }
 
 
-def test_circuit_monotone_epistasis_and_wildtype_baseline():
-    """R4.11: Abstract sign-guarantee verification on the bounded efficacy circuit Delta_do."""
+def test_circuit_monotone_epistasis_over_200_random_parameter_draws():
+    """R5.4: Verify directional circuit properties & domain boundaries across 200 random parameter draws."""
     spec = _toy_tb_circuit_spec()
-    params = _default_numpy_params(spec["num_entities"], spec["num_drugs"])
-
-    def eval_events(events):
-        u = extract_sample_do_state(events, spec).astype(np.float64)
-        return forward_do_circuit_numpy_fp64(u, spec, params)
-
-    z_wt = eval_events([])
-    # Wild-type baseline has exact zero log-efficacy shift Delta_do = 0 for all drugs
-    np.testing.assert_allclose(z_wt[:, 0], 0.0, atol=1e-12)
-
-    # Repressor LoF (Rv0678) strictly increases BDQ efflux shift Delta_do > 0 and leaves INH at 0
-    z_rep = eval_events([{"feature": "TBGENE:Rv0678|LOF", "subtype": "POINT_DISRUPT"}])
-    assert z_rep[0, 0] > 0.25, f"Expected positive BDQ Delta_do under Rv0678 LoF, got {z_rep[0, 0]}"
-    assert abs(z_rep[1, 0]) < 1e-12, "Rv0678 LoF must not perturb unrelated INH circuit"
-
-    # Co-occurring efflux pump subunit LoF (mmpL5 = Rv0676c) cancels derepressed efflux (AND-gate epistasis!)
-    z_double = eval_events([
+    u_wt = extract_sample_do_state([], spec).astype(np.float64)
+    u_rep = extract_sample_do_state([{"feature": "TBGENE:Rv0678|LOF", "subtype": "POINT_DISRUPT"}], spec).astype(np.float64)
+    u_dbl = extract_sample_do_state([
         {"feature": "TBGENE:Rv0678|LOF", "subtype": "POINT_DISRUPT"},
         {"feature": "TBGENE:Rv0676c|LOF", "subtype": "POINT_DISRUPT"},
-    ])
-    assert z_double[0, 0] < z_rep[0, 0], "mmpL5 subunit LoF must strictly reduce derepressed BDQ Delta_do"
-    assert z_double[0, 0] < 0.05, f"Double knockout should collapse near wild-type efficacy, got {z_double[0, 0]}"
+    ], spec).astype(np.float64)
+    u_katg = extract_sample_do_state([{"feature": "TBGENE:Rv1908c|LOF", "subtype": "POINT_DISRUPT"}], spec).astype(np.float64)
+    u_unrel = extract_sample_do_state([{"feature": "TBGENE:Rv9999|LOF", "subtype": "POINT_DISRUPT"}], spec).astype(np.float64)
 
-    # Prodrug activator LoF (katG = Rv1908c) strictly increases INH Delta_do > 0 and leaves BDQ at 0
-    z_katg = eval_events([{"feature": "TBGENE:Rv1908c|LOF", "subtype": "POINT_DISRUPT"}])
-    assert z_katg[1, 0] > 0.5, f"Expected positive INH Delta_do under katG LoF, got {z_katg[1, 0]}"
-    assert abs(z_katg[0, 0]) < 1e-12, "katG LoF must not perturb unrelated BDQ circuit"
+    rng = np.random.default_rng(20261228)
+    for _ in range(200):
+        params = _sample_random_numpy_params(rng, spec["num_entities"], spec["num_drugs"])
+        z_wt = forward_do_circuit_numpy_fp64(u_wt, spec, params)
+        z_rep = forward_do_circuit_numpy_fp64(u_rep, spec, params)
+        z_dbl = forward_do_circuit_numpy_fp64(u_dbl, spec, params)
+        z_katg = forward_do_circuit_numpy_fp64(u_katg, spec, params)
+        z_unrel = forward_do_circuit_numpy_fp64(u_unrel, spec, params)
+
+        # 1. Exact wild-type invariance and exact zero perturbation on unlinked genes/drugs
+        np.testing.assert_allclose(z_wt[:, 0], 0.0, atol=1e-12)
+        np.testing.assert_allclose(z_unrel[:, 0], 0.0, atol=1e-12)
+        assert abs(z_rep[1, 0]) < 1e-12, "Rv0678 LoF must give exact equality (0) on unrelated INH"
+        assert abs(z_katg[0, 0]) < 1e-12, "katG LoF must give exact equality (0) on unrelated BDQ"
+
+        # 2. Strict directional inequalities on linked non-saturated paths for every finite draw
+        assert z_rep[0, 0] > 0.0, f"Repressor LoF must strictly increase BDQ Delta_do, got {z_rep[0, 0]}"
+        assert z_dbl[0, 0] < z_rep[0, 0], f"Subunit LoF must strictly reduce derepressed BDQ Delta_do: {z_dbl[0, 0]} vs {z_rep[0, 0]}"
+        assert z_katg[1, 0] > 0.0, f"Prodrug activator LoF must strictly increase INH Delta_do, got {z_katg[1, 0]}"
 
 
-def test_owl_proof_audit_semantic_preservation():
-    """R4.8: Verify archived OWL semantic-preservation & broken-entailment tests pass."""
-    audit_path = REPO_ROOT / "results/r4_owl_proof_audit.json"
+def test_owl_compiler_audit_specific_witnesses_and_rewrites():
+    """R5.1 & R5.2: Verify archived R5 OWL compiler audit, 316/316 proof ledger, rewrites, and exact HermiT witness."""
+    audit_path = REPO_ROOT / "results/r5_owl_compiler_audit.json"
     if not audit_path.is_file():
-        pytest.skip("r4_owl_proof_audit.json not staged in this working tree")
+        pytest.skip("r5_owl_compiler_audit.json not staged in this working tree")
     data = json.loads(audit_path.read_text())
     assert data["sparql_unsatisfiable_classes"]["elk_count"] == 0
     assert data["sparql_unsatisfiable_classes"]["hermit_count"] == 0
-    sp = data["semantic_preservation_tests"]
-    assert sp["equivalent_owl_rewrite_invariance"]["exact_compiled_role_match"] is True
-    assert sp["n_probes_passed"] == sp["n_probes_total"] == 5
-    for probe in sp["broken_entailment_probes"]:
-        assert probe["detected"] is True, f"Broken entailment probe not detected: {probe}"
+    assert data["proof_ledger_verification"]["all_verified"] is True
+    assert data["proof_ledger_verification"]["n_entries_verified"] == data["proof_ledger_verification"]["n_entries_total"]
+    assert data["all_individual_rewrites_passed_complete_compiler"] is True
+    assert data["inert_synthetic_owl_test"]["exact_match_vs_hidden_expected"] is True
+    assert data["inert_synthetic_owl_test"]["bridge_rewrite_exact_match"] is True
+    # Probe E must identify the exact ProbeUnsatClass witness, never just rc != 0
+    assert data["hermit_contradiction_probe_e"]["specific_witness_verified"] is True
 
 
-def test_split_and_manifest_guards_reject_incomplete_inputs():
-    """R4.16: Negative regression tests verifying incomplete manifests/folds/IDs are rejected."""
+def test_split_and_completeness_guards_reject_incomplete_inputs():
+    """R5.17: Negative regression tests for simultaneous endpoint omission, undersized manifests, and bad folds."""
     import verify_evaluation_archive as vea
 
-    # Empty train or eval set must fail
+    # Empty or undersized train/eval partitions must fail
     with pytest.raises(AssertionError):
         vea.check_split_manifest_overlap({"train_id_hashes": [], "eval_id_hashes": ["a"]}, "empty_train")
     with pytest.raises(AssertionError):
         vea.check_split_manifest_overlap({"train_id_hashes": ["a"], "eval_id_hashes": []}, "empty_eval")
+    with pytest.raises(AssertionError):
+        vea.check_split_manifest_overlap(
+            {"train_id_hashes": ["a"], "eval_id_hashes": ["b"]},
+            "undersized_train",
+            min_train=10,
+        )
 
     # Single-fold CV assignment must fail when 5 folds are expected
     with pytest.raises(AssertionError):
         vea.check_cv_group_overlap({"s1": "c1", "s2": "c2"}, {"s1": 0, "s2": 0}, "single_fold", expected_folds=5)
 
-    # Dropped ID in simultaneous contrast helper must fail
-    y = {"d1": {"s1": 1.0, "s2": 0.0}}
-    p1 = {"d1": {"s1": 0.9, "s2": 0.1}}
-    p2_missing = {"d1": {"s1": 0.8}}
+    # Simultaneous omission of a labelled endpoint by BOTH models must fail (R5.17!)
+    y = {"d1": {"s1": 1.0, "s2": 0.0}, "d2": {"s1": 0.0, "s2": 1.0}}
+    p_both_drop_d2 = {"m1": {"d1": {"s1": 0.9, "s2": 0.1}}, "m2": {"d1": {"s1": 0.8, "s2": 0.2}}}
     cl = {"s1": "c1", "s2": "c2"}
     with pytest.raises(AssertionError):
-        vea.contrast_with_simultaneous_and_loo(y, p1, p2_missing, ["d1"], cl, n_boot=10)
+        vea.evaluate_strict_panel(y, p_both_drop_d2, ["d1", "d2"], cl, [("m1", "m2")], n_boot=10)
+
+    # Dropped ID in simultaneous contrast helper must fail
+    p1 = {"d1": {"s1": 0.9, "s2": 0.1}}
+    p2_missing = {"d1": {"s1": 0.8}}
+    with pytest.raises(AssertionError):
+        vea.contrast_with_simultaneous_and_loo({"d1": y["d1"]}, p1, p2_missing, ["d1"], cl, n_boot=10)
 
 
-def test_portable_archive_export_roundtrip_regeneration(tmp_path):
-    """R4.17: Verify portable exporters regenerate conforming lossless PA & SA ablation archives."""
+def test_portable_archive_export_on_independent_synthetic_inputs(tmp_path):
+    """R5.18: Test portable archive writers on independent synthetic data (not reserializing shipped archives)."""
     from causamr.archive_export import build_pa_ablation_archive, build_sa_ablation_archive, write_gz_json
     import verify_evaluation_archive as vea
 
-    arch_dir = REPO_ROOT / "eval_archive"
-    if not (arch_dir / "pa_elk_ablation_eval.json.gz").is_file():
-        pytest.skip("eval_archive not staged in this working tree")
-
-    pa_parent = vea.load_gz(arch_dir / "pa_eval.json.gz")
-    pa_ship = vea.load_gz(arch_dir / "pa_elk_ablation_eval.json.gz")
-    pa_regen = build_pa_ablation_archive(
-        cohort=pa_ship["cohort"],
-        drugs=pa_ship["drugs"],
-        clusters=pa_ship["clusters"],
-        fold_of=pa_ship["fold_of"],
-        labels=pa_ship["labels"],
-        probs=pa_ship["probs"],
-        parent_fold_of=pa_parent["fold_of"],
+    # Independent synthetic 5-fold PA archive
+    sids = [f"syn_pa_{i:02d}" for i in range(10)]
+    clusters = {s: f"cl_{i // 2}" for i, s in enumerate(sids)}
+    fold_of = {s: (i // 2) % 5 for i, s in enumerate(sids)}
+    labels = {"drugA": {s: float(i % 2) for i, s in enumerate(sids)}, "drugB": {s: float((i + 1) % 2) for i, s in enumerate(sids)}}
+    probs = {
+        "m_full": {
+            "drugA": {s: (0.8123456789012345 if i % 2 else 0.1234567890123456) for i, s in enumerate(sids)},
+            "drugB": {s: (0.2111111111111111 if i % 2 else 0.7888888888888888) for i, s in enumerate(sids)},
+        }
+    }
+    pa_obj = build_pa_ablation_archive(
+        cohort="synthetic_pa",
+        drugs=["drugA", "drugB"],
+        clusters=clusters,
+        fold_of=fold_of,
+        labels=labels,
+        probs=probs,
+        parent_fold_of=fold_of,
     )
-    out_pa = tmp_path / "pa_elk_ablation_eval.json.gz"
-    write_gz_json(pa_regen, out_pa)
+    out_pa = tmp_path / "syn_pa.json.gz"
+    write_gz_json(pa_obj, out_pa)
     pa_reload = vea.load_gz(out_pa)
-    assert pa_reload["fold_of"] == pa_parent["fold_of"]
-    assert pa_reload["labels"] == pa_ship["labels"]
-    # Verify exact float64 preservation (0.0 diff across all probabilities)
-    for m in pa_ship["probs"]:
-        for d in pa_ship["drugs"]:
-            for s, v in pa_ship["probs"][m][d].items():
-                assert pa_reload["probs"][m][d][s] == v
-    vea.check_cv_group_overlap(pa_reload["clusters"], pa_reload["fold_of"], "pa_regen", expected_folds=5)
+    assert pa_reload["fold_of"] == fold_of
+    assert pa_reload["probs"]["m_full"]["drugA"]["syn_pa_01"] == 0.8123456789012345
+    vea.check_cv_group_overlap(pa_reload["clusters"], pa_reload["fold_of"], "syn_pa", expected_folds=5)
 
-    sa_pub_parent = vea.load_gz(arch_dir / "sa_public_eval.json.gz")
-    sa_sau_parent = vea.load_gz(arch_dir / "sa_saudi_eval.json.gz")
-    sa_ship = vea.load_gz(arch_dir / "sa_elk_ablation_eval.json.gz")
-    sa_regen = build_sa_ablation_archive(
-        cohort=sa_ship["cohort"],
-        public_block=sa_ship["public"],
-        saudi_block=sa_ship["saudi"],
-        parent_public_manifest=sa_pub_parent["split_manifest"],
-        parent_saudi_manifest=sa_sau_parent["split_manifest"],
+    # Independent synthetic SA split-manifest archive
+    pub_manifest = {"train_id_hashes": [f"tr_{i}" for i in range(5)], "eval_id_hashes": ["ev_0", "ev_1"]}
+    sau_manifest = {"train_id_hashes": [f"tr_{i}" for i in range(5)], "eval_id_hashes": ["sv_0", "sv_1"]}
+    pub_blk = {
+        "drugs_11d": ["d1"], "drugs_12d": ["d1"],
+        "clusters": {"ev_0": "c0", "ev_1": "c1"},
+        "labels": {"d1": {"ev_0": 1.0, "ev_1": 0.0}},
+        "probs": {"m1": {"d1": {"ev_0": 0.9123456789012345, "ev_1": 0.0987654321098765}}},
+    }
+    sau_blk = {
+        "drugs_11d": ["d1"], "drugs_12d": ["d1"],
+        "clusters": {"sv_0": "c2", "sv_1": "c3"},
+        "labels": {"d1": {"sv_0": 0.0, "sv_1": 1.0}},
+        "probs": {"m1": {"d1": {"sv_0": 0.1111111111111111, "sv_1": 0.8888888888888888}}},
+    }
+    sa_obj = build_sa_ablation_archive(
+        cohort="synthetic_sa",
+        public_block=pub_blk,
+        saudi_block=sau_blk,
+        parent_public_manifest=pub_manifest,
+        parent_saudi_manifest=sau_manifest,
     )
-    out_sa = tmp_path / "sa_elk_ablation_eval.json.gz"
-    write_gz_json(sa_regen, out_sa)
+    out_sa = tmp_path / "syn_sa.json.gz"
+    write_gz_json(sa_obj, out_sa)
     sa_reload = vea.load_gz(out_sa)
-    assert sa_reload["public"]["split_manifest"] == sa_pub_parent["split_manifest"]
-    assert sa_reload["saudi"]["split_manifest"] == sa_sau_parent["split_manifest"]
-    for sub in ("public", "saudi"):
-        for m in sa_ship[sub]["probs"]:
-            for d in sa_ship[sub]["drugs_12d"]:
-                for s, v in sa_ship[sub]["probs"][m][d].items():
-                    assert sa_reload[sub]["probs"][m][d][s] == v
+    assert sa_reload["public"]["split_manifest"] == pub_manifest
+    assert sa_reload["saudi"]["split_manifest"] == sau_manifest
+    assert sa_reload["public"]["probs"]["m1"]["d1"]["ev_0"] == 0.9123456789012345
 
+
+def test_locked_external_predictions_match_receipt_and_archive():
+    """R5.10 & R5.18: Verify locked predictions SHA-256 matches lock receipt and archived probabilities."""
+    locked_gz = REPO_ROOT / "eval_archive/blinded_external_predictions_locked.json.gz"
+    receipt_p = REPO_ROOT / "results/blinded_predictions_lock_receipt.json"
+    arch_gz = REPO_ROOT / "eval_archive/sa_blinded_external_eval.json.gz"
+    if not (locked_gz.is_file() and receipt_p.is_file() and arch_gz.is_file()):
+        pytest.skip("External lock artifacts not staged in this working tree")
+    receipt = json.loads(receipt_p.read_text())
+    h = hashlib.sha256(locked_gz.read_bytes()).hexdigest()
+    assert h == receipt["predictions_sha256"]
+    locked = json.loads(gzip.open(locked_gz, "rt").read())
+    arch = json.loads(gzip.open(arch_gz, "rt").read())
+    for m in set(locked["models"]) & set(arch["probs"]):
+        for d in arch["drugs_all"]:
+            if d not in arch["probs"][m]:
+                continue
+            for g, v in arch["probs"][m][d].items():
+                assert locked["models"][m][d][g] == v
+
+
+def test_verifier_catches_archive_macro_mutation(tmp_path):
+    """R5.16: Mutating any verified archive-derived macro (e.g. numTBGapFullBrier) must fail verification."""
+    import verify_evaluation_archive as vea
+
+    numbers_src = REPO_ROOT / "paper/numbers.tex"
+    metrics_src = REPO_ROOT / "results/archive_verified_metrics.json"
+    if not (numbers_src.is_file() and metrics_src.is_file()):
+        pytest.skip("paper/numbers.tex or results/archive_verified_metrics.json not staged")
+    txt = numbers_src.read_text()
+    target = r"\newcommand{\numTBGapFullBrier}{"
+    assert target in txt, "Expected numTBGapFullBrier macro in paper/numbers.tex"
+    idx = txt.index(target) + len(target)
+    end = txt.index("}", idx)
+    mutated = txt[:idx] + "0.99999" + txt[end:]
+    mut_path = tmp_path / "numbers_mutated.tex"
+    mut_path.write_text(mutated)
+    res = json.loads(metrics_src.read_text())
+    _, mismatches, _ = vea.verify_numbers_tex(mut_path, res)
+    assert any("numTBGapFullBrier" in m for m in mismatches), f"Mutation was NOT caught! mismatches={mismatches}"

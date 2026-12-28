@@ -1,0 +1,233 @@
+"""Portable tests for the independent pure-OWL circuit compiler & inert-graph factorial deduction (R5.1-R5.3)."""
+from __future__ import annotations
+
+from pathlib import Path
+import sys
+
+import numpy as np
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT))
+
+from causamr.do_intervention import compile_do_circuit_spec, extract_sample_do_state, forward_do_circuit_numpy_fp64
+from causamr.owl_circuit_compiler import compile_circuits_from_owl, diff_circuits_bidirectional
+
+INERT = "https://example.org/inert#"
+
+INERT_OFN = """Prefix(:=<https://example.org/inert#>)
+Prefix(sio:=<http://semanticscience.org/resource/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(<https://example.org/inert#kb>
+SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 :mediates_efflux_of) :mediates_efflux_of)
+SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)
+SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)
+SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)
+
+EquivalentClasses(:EffluxPumpOf_xx_D1 ObjectSomeValuesFrom(:mediates_efflux_of :Drug_1))
+EquivalentClasses(:EffluxRepressorOf_xx_D1 ObjectSomeValuesFrom(:represses_efflux_of :Drug_1))
+EquivalentClasses(:EffluxActivatorOf_xx_D1 ObjectSomeValuesFrom(:activates_efflux_of :Drug_1))
+EquivalentClasses(:PorinOf_xx_D2 ObjectSomeValuesFrom(:mediates_influx_of :Drug_2))
+EquivalentClasses(:ChrInactivatorOf_xx_D2 ObjectSomeValuesFrom(:inactivates_drug :Drug_2))
+EquivalentClasses(:ChrInactRepressorOf_xx_D2 ObjectSomeValuesFrom(:represses_inactivation_of :Drug_2))
+
+AnnotationAssertion(rdfs:label :Complex_xx_C_pump "xx:C_pump"@en)
+SubClassOf(:Complex_xx_C_pump ObjectSomeValuesFrom(:mediates_efflux_of :Drug_1))
+
+AnnotationAssertion(rdfs:label :Gene_xx_G_sub1 "xx:G_sub1"@en)
+SubClassOf(:Gene_xx_G_sub1 ObjectSomeValuesFrom(sio:SIO_000068 :Complex_xx_C_pump))
+
+AnnotationAssertion(rdfs:label :Gene_xx_G_sub2 "xx:G_sub2"@en)
+SubClassOf(:Gene_xx_G_sub2 ObjectSomeValuesFrom(sio:SIO_000068 :Complex_xx_C_pump))
+
+AnnotationAssertion(rdfs:label :Gene_xx_G_rep "xx:G_rep"@en)
+SubClassOf(:Gene_xx_G_rep ObjectSomeValuesFrom(sio:SIO_001402 :Complex_xx_C_pump))
+
+AnnotationAssertion(rdfs:label :Gene_xx_G_act "xx:G_act"@en)
+SubClassOf(:Gene_xx_G_act ObjectSomeValuesFrom(sio:SIO_001401 :Complex_xx_C_pump))
+
+AnnotationAssertion(rdfs:label :Gene_xx_G_porin "xx:G_porin"@en)
+SubClassOf(:Gene_xx_G_porin ObjectSomeValuesFrom(:mediates_influx_of :Drug_2))
+
+AnnotationAssertion(rdfs:label :Gene_xx_G_enz "xx:G_enz"@en)
+SubClassOf(:Gene_xx_G_enz ObjectSomeValuesFrom(:inactivates_drug :Drug_2))
+
+AnnotationAssertion(rdfs:label :Gene_xx_G_enz_rep "xx:G_enz_rep"@en)
+SubClassOf(:Gene_xx_G_enz_rep ObjectSomeValuesFrom(sio:SIO_001402 :Gene_xx_G_enz))
+
+AnnotationAssertion(rdfs:label :Gene_xx_G_unrel "xx:G_unrel"@en)
+)
+"""
+
+
+def _inert_elk_pairs() -> set[tuple[str, str]]:
+    """Exact ELK SubClassOf consequences of INERT_OFN."""
+    return {
+        (INERT + "Gene_xx_G_sub1", INERT + "EffluxPumpOf_xx_D1"),
+        (INERT + "Gene_xx_G_sub2", INERT + "EffluxPumpOf_xx_D1"),
+        (INERT + "Complex_xx_C_pump", INERT + "EffluxPumpOf_xx_D1"),
+        (INERT + "Gene_xx_G_rep", INERT + "EffluxRepressorOf_xx_D1"),
+        (INERT + "Gene_xx_G_act", INERT + "EffluxActivatorOf_xx_D1"),
+        (INERT + "Gene_xx_G_porin", INERT + "PorinOf_xx_D2"),
+        (INERT + "Gene_xx_G_enz", INERT + "ChrInactivatorOf_xx_D2"),
+        (INERT + "Gene_xx_G_enz_rep", INERT + "ChrInactRepressorOf_xx_D2"),
+    }
+
+
+def _expected_inert_circuit() -> dict:
+    return {
+        "drugs": {"D1": INERT + "Drug_1", "D2": INERT + "Drug_2"},
+        "complexes": {
+            "C_pump": {
+                "subunits": ["G_sub1", "G_sub2"],
+                "repressors": ["G_rep"],
+                "activators": ["G_act"],
+                "drugs": ["D1"],
+            }
+        },
+        "chromosomal_inactivators": {
+            "G_enz": {"repressors": ["G_enz_rep"], "drugs": ["D2"]}
+        },
+        "per_drug_roles": {
+            "D1": {
+                "efflux_activator": ["G_act"],
+                "efflux_pump": ["G_sub1", "G_sub2"],
+                "efflux_repressor": ["G_rep"],
+            },
+            "D2": {
+                "chr_inact_repressor": ["G_enz_rep"],
+                "chr_inactivator": ["G_enz"],
+                "porin": ["G_porin"],
+            },
+        },
+    }
+
+
+def test_independent_compilation_and_proof_ledger_on_inert_fixture(tmp_path):
+    """R5.1 & R5.2: Independent compiler reconstructs full circuit strictly from OWL without species dicts."""
+    ofn_file = tmp_path / "inert.ofn"
+    ofn_file.write_text(INERT_OFN)
+
+    compiled, ledger = compile_circuits_from_owl(ofn_file, _inert_elk_pairs(), include_chain_roles=True)
+    assert list(compiled.keys()) == ["xx"]
+    expected = _expected_inert_circuit()
+    assert compiled["xx"] == expected
+
+    # Every ledger entry must carry non-empty OWL premises literally present in INERT_OFN
+    assert len(ledger) == 7
+    rules = {x["entity"]: x["derivation_rule"] for x in ledger}
+    assert rules["G_sub1"] == "property_chain_1"
+    assert rules["G_rep"] == "property_chain_2"
+    assert rules["G_act"] == "property_chain_3"
+    assert rules["G_enz_rep"] == "property_chain_4"
+    assert rules["G_porin"] == "direct_existential_axiom"
+    assert rules["G_enz"] == "direct_existential_axiom"
+    for entry in ledger:
+        assert all(p and (p in INERT_OFN) for p in entry["premises"]), f"Unchecked premise: {entry}"
+
+
+def test_complete_compiler_invariance_under_individual_bridge_rewrites(tmp_path):
+    """R5.2: Individual equivalent bridge rewrites preserve FULL compiled circuit (complexes + chr_inact + roles)."""
+    rewrites = [
+        ("G_rep_bridge", ":Gene_xx_G_rep", "ObjectSomeValuesFrom(sio:SIO_001402 :Complex_xx_C_pump)"),
+        ("G_sub1_bridge", ":Gene_xx_G_sub1", "ObjectSomeValuesFrom(sio:SIO_000068 :Complex_xx_C_pump)"),
+        ("G_enz_rep_bridge", ":Gene_xx_G_enz_rep", "ObjectSomeValuesFrom(sio:SIO_001402 :Gene_xx_G_enz)"),
+        ("C_pump_drug_bridge", ":Complex_xx_C_pump", "ObjectSomeValuesFrom(:mediates_efflux_of :Drug_1)"),
+    ]
+    expected = _expected_inert_circuit()
+    for name, subj, expr in rewrites:
+        old_ax = f"SubClassOf({subj} {expr})"
+        assert old_ax in INERT_OFN
+        bname = f":Bridge_{name}"
+        rw_ofn = INERT_OFN.replace(
+            old_ax,
+            f"EquivalentClasses({bname} {expr})\nSubClassOf({subj} {bname})",
+        )
+        p = tmp_path / f"{name}.ofn"
+        p.write_text(rw_ofn)
+        # ELK closure under the equivalent bridge adds SubClassOf(subj, Bridge) while preserving all role entailments
+        pairs = set(_inert_elk_pairs())
+        pairs.add((INERT + subj[1:], INERT + bname[1:]))
+        compiled, _ = compile_circuits_from_owl(p, pairs, include_chain_roles=True)
+        assert compiled["xx"] == expected, f"Complete compiler failed invariance on {name}"
+
+
+def test_bidirectional_diff_detects_missing_extra_and_empty_placeholders():
+    """R5.1: Bidirectional diff exposes missing fields, extra fields, and empty placeholder keys."""
+    base = _expected_inert_circuit()
+    shipped = {
+        "taxon": "NCBITaxon:0",
+        "drugs": dict(base["drugs"]),
+        "complexes": {
+            "C_pump": {
+                "subunits": ["G_sub1", "G_sub2", "G_missing_in_compiled"],
+                "repressors": ["G_rep"],
+                "activators": ["G_act"],
+                "drugs": ["D1"],
+            }
+        },
+        "chromosomal_inactivators": dict(base["chromosomal_inactivators"]),
+        "per_drug_roles": {
+            "D1": {**base["per_drug_roles"]["D1"], "porin": []},  # empty placeholder key
+            "D2": {"chr_inactivator": ["G_enz"], "porin": ["G_porin"]},  # missing G_enz_rep -> extra in compiled!
+        },
+    }
+    diff = diff_circuits_bidirectional(base, shipped)
+    assert diff["nonempty_semantics_identical"] is False
+    assert diff["top_level_missing_in_compiled"] == ["taxon"]
+    assert diff["complexes_field_diffs"]["C_pump"]["subunits"]["missing_in_compiled"] == ["G_missing_in_compiled"]
+    assert diff["role_nonempty_diffs"]["D2:chr_inact_repressor"]["extra_in_compiled"] == ["G_enz_rep"]
+    assert diff["role_empty_placeholder_keys_in_shipped_only"] == ["D1:porin"]
+
+
+def test_inert_factorial_deduction_isolates_chain_wiring(tmp_path):
+    """R5.3: Holding direct assertions fixed on an inert ontology, toggling ONLY Chains 1-4 isolates epistasis."""
+    ofn_file = tmp_path / "inert.ofn"
+    ofn_file.write_text(INERT_OFN)
+    pairs = _inert_elk_pairs()
+    circ_full, _ = compile_circuits_from_owl(ofn_file, pairs, include_chain_roles=True)
+    circ_dir, _ = compile_circuits_from_owl(ofn_file, pairs, include_chain_roles=False)
+
+    drug_iris = [INERT + "Drug_1", INERT + "Drug_2"]
+    spec_full = compile_do_circuit_spec(circ_full["xx"], drug_iris)
+    spec_dir = compile_do_circuit_spec(circ_dir["xx"], drug_iris)
+
+    rng = np.random.default_rng(20261228)
+    for _ in range(50):
+        def _rand_params(spec):
+            ng, nd = spec["num_entities"], spec["num_drugs"]
+            return {
+                "do_raw_eta_pump_lof": np.array(rng.uniform(-1.0, 3.0), dtype=np.float64),
+                "do_raw_eta_rep_lof": np.array(rng.uniform(-1.0, 3.0), dtype=np.float64),
+                "do_raw_eta_porin_lof": np.array(rng.uniform(-1.0, 3.0), dtype=np.float64),
+                "do_raw_eta_act_lof": np.array(rng.uniform(-1.0, 3.0), dtype=np.float64),
+                "do_raw_eta_acq": np.array(rng.uniform(-1.0, 3.0), dtype=np.float64),
+                "do_raw_eta_mis": rng.uniform(-2.0, 2.0, size=(ng,)).astype(np.float64),
+                "do_raw_eta_prom": rng.uniform(-2.0, 2.0, size=(ng,)).astype(np.float64),
+                "do_raw_entity_w": rng.uniform(-1.0, 2.0, size=(ng,)).astype(np.float64),
+                "do_raw_alpha_porin": rng.uniform(-2.0, 2.0, size=(nd,)).astype(np.float64),
+                "do_raw_beta_act": rng.uniform(-2.0, 2.0, size=(nd,)).astype(np.float64),
+                "do_raw_gamma_efflux": rng.uniform(-1.0, 3.0, size=(nd,)).astype(np.float64),
+                "do_raw_gamma_inact": rng.uniform(-1.0, 3.0, size=(nd,)).astype(np.float64),
+                "do_raw_gamma_bypass": rng.uniform(-1.0, 3.0, size=(nd,)).astype(np.float64),
+            }
+
+        pf = _rand_params(spec_full)
+        pd = _rand_params(spec_dir)
+        # Direct assertion (porin LoF on D2) remains active in BOTH circuits!
+        ev_porin = [{"feature": "TBGENE:G_porin|LOF", "subtype": "POINT_DISRUPT"}]
+        zf_p = forward_do_circuit_numpy_fp64(extract_sample_do_state(ev_porin, spec_full).astype(np.float64), spec_full, pf)
+        zd_p = forward_do_circuit_numpy_fp64(extract_sample_do_state(ev_porin, spec_dir).astype(np.float64), spec_dir, pd)
+        assert zf_p[1, 0] > 0.0 and zd_p[1, 0] > 0.0
+        assert abs(zf_p[0, 0]) < 1e-12 and abs(zd_p[0, 0]) < 1e-12
+
+        # Chain-deduced repressor + subunit epistasis on D1 activates ONLY in full ELK circuit; zero in direct-only!
+        ev_rep = [{"feature": "TBGENE:G_rep|LOF", "subtype": "POINT_DISRUPT"}]
+        ev_dbl = ev_rep + [{"feature": "TBGENE:G_sub1|LOF", "subtype": "POINT_DISRUPT"}]
+        zf_r = forward_do_circuit_numpy_fp64(extract_sample_do_state(ev_rep, spec_full).astype(np.float64), spec_full, pf)
+        zf_d = forward_do_circuit_numpy_fp64(extract_sample_do_state(ev_dbl, spec_full).astype(np.float64), spec_full, pf)
+        zd_r = forward_do_circuit_numpy_fp64(extract_sample_do_state(ev_rep, spec_dir).astype(np.float64), spec_dir, pd)
+        assert zf_r[0, 0] > 0.0 and zf_d[0, 0] < zf_r[0, 0]
+        assert abs(zd_r[0, 0]) < 1e-12
+        # Unrelated drug D2 stays strictly invariant (0.0)
+        assert abs(zf_r[1, 0]) < 1e-12 and abs(zf_d[1, 0]) < 1e-12

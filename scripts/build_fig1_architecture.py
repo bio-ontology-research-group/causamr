@@ -136,8 +136,8 @@ def build_fig1(out_path: Path):
         "Optional 2-layer R-GCN\nPairwise compat. $\\phi(v, d)$",
         fc="#ECFDF5", ec="#047857", title_size=8.0, body_size=6.45)
     box(ax2, 0.595, 0.68, 0.365, 0.17, "4-Head Drug-MoA Cross-Attention",
-        "Attends events by drug query & $\\phi(v, d)$\nOutputs $\\mathbf{h}_d$ and head-mean $\\bar{\\phi}_d$",
-        fc="#DCFCE7", ec="#047857", title_size=7.9, body_size=6.45)
+        "Attends events by drug query & $\\phi(v, d)$\nOutputs $\\mathbf{h}_d$, mean $\\bar{\\phi}_d$, signed max $\\tilde{\\phi}_d$",
+        fc="#DCFCE7", ec="#047857", title_size=7.9, body_size=6.35)
 
     # Row 2: Consequence Parser -> Biophysical Circuit; Auxiliary Bypasses cleanly separated on the right/corridor
     box(ax2, 0.035, 0.355, 0.235, 0.215, "Consequence Parser",
@@ -155,12 +155,21 @@ def build_fig1(out_path: Path):
 
     # Row 3
     box(ax2, 0.035, 0.055, 0.59, 0.20, "Logit Fusion and Optional Temperature Scaling",
-        "$z_d = f_{\\mathrm{dec}}(\\mathbf{h}_d, \\bar{\\phi}_d, \\mathbf{z}_{\\mathrm{do}}) + r_{\\mathrm{raw}} + s_{\\mathrm{cur}} + b_d + \\mathrm{softplus}(w_{\\mathrm{do}})\\,\\Delta_{\\mathrm{do}}$\n"
-        "Positive additive slope in $\\Delta_{\\mathrm{do}}$; unrestricted $f_{\\mathrm{dec}}$ weights on $\\mathbf{z}_{\\mathrm{do}}$",
-        fc="#E0F2FE", ec="#0369A1", title_size=8.1, body_size=6.3, title_y=0.77, body_y=0.34)
+        "$z_d = f_{\\mathrm{dec}}(\\mathbf{h}_d, \\bar{\\phi}_d, \\tilde{\\phi}_d, \\mathbf{z}_{\\mathrm{do}}) + r_{\\mathrm{raw}} + s_{\\mathrm{cur}} + b_d + \\mathrm{softplus}(w_{\\mathrm{do}})\\,\\Delta_{\\mathrm{do}}$\n"
+        "Positive direct skip slope in $\\Delta_{\\mathrm{do}}$; unrestricted $f_{\\mathrm{dec}}$ weights",
+        fc="#E0F2FE", ec="#0369A1", title_size=8.1, body_size=6.15, title_y=0.77, body_y=0.34)
+    lock_p = res_dir / "blinded_predictions_lock_receipt.json"
+    ext_parity_str = "5.23\\times 10^{-10}"
+    if lock_p.is_file():
+        lp = json.loads(lock_p.read_text()).get("numpy_fp64_parity", {})
+        ext_max = max(float(v.get("max_abs_diff", 0.0)) for v in lp.values()) if lp else 0.0
+        if ext_max > 0:
+            exp_e = int(f"{ext_max:.2e}".split("e")[1])
+            man_e = float(f"{ext_max:.2e}".split("e")[0])
+            ext_parity_str = f"{man_e:.2f}\\times 10^{{{exp_e}}}"
     box(ax2, 0.685, 0.055, 0.275, 0.20, "Pure-NumPy FP64 Export",
-        f"Max diff ${parity_str}$ ({n_bundles} bundles)\nZero PyTorch runtime dep.\nStandalone JSON + .npz weights",
-        fc="#F0FDF4", ec="#15803D", title_size=8.0, body_size=6.45, title_y=0.78, body_y=0.34)
+        f"Saudi (20 asm): ${parity_str}$\nExternal (20 asm): ${ext_parity_str}$\nStandalone JSON + .npz weights",
+        fc="#F0FDF4", ec="#15803D", title_size=7.9, body_size=6.25, title_y=0.79, body_y=0.35)
 
     # Arrows routed STRICTLY in whitespace corridors — ZERO box crossings (R4.19)!
     # Events -> KG Features & phi -> Cross-Attention
