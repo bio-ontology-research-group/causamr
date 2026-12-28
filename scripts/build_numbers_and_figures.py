@@ -134,16 +134,16 @@ def write_endpoint_dictionary(av: dict, r3b: dict, out_tsv: Path, out_tex: Path)
             "n_eval": n_eval,
             "n_r": n_r,
             "n_s": n_s,
-            "prevalence_r": round(float(prev), 5),
+            "prevalence_r": float(prev),
             "exclusions_notes": excl,
             "ref_model": ref_lbl,
-            "ref_brier": round(float(ref_m["brier"]), 5),
-            "ref_auroc": None if ref_m.get("auroc") is None else round(float(ref_m["auroc"]), 4),
-            "ref_ece": round(float(ref_m["ece"]), 5),
+            "ref_brier": float(ref_m["brier"]),
+            "ref_auroc": None if ref_m.get("auroc") is None else float(ref_m["auroc"]),
+            "ref_ece": float(ref_m["ece"]),
             "comp_model": comp_lbl,
-            "comp_brier": round(float(comp_m["brier"]), 5),
-            "comp_auroc": None if comp_m.get("auroc") is None else round(float(comp_m["auroc"]), 4),
-            "comp_ece": round(float(comp_m["ece"]), 5),
+            "comp_brier": float(comp_m["brier"]),
+            "comp_auroc": None if comp_m.get("auroc") is None else float(comp_m["auroc"]),
+            "comp_ece": float(comp_m["ece"]),
         })
 
     # 1. Public SA (12D) from lossless archive + exact BV-BRC upstream counts (denom: 2,574 QC genomes)
@@ -151,12 +151,14 @@ def write_endpoint_dictionary(av: dict, r3b: dict, out_tsv: Path, out_tex: Path)
     pub_cmp = cohs["sa_public_12d"]["models"]["card_rgi_6_0_8_filtered"]["per_drug"]
     for ep in sorted(pub_ref):
         u = up["sa_public"][ep]
-        bits = [f"of 2,574 QC: {u['n_untested_in_qc']:,} untest."]
+        bits = [f"of 2,574 QC: {u['n_untested_in_qc']:,} no bin."]
         n_nb = sum(u["n_non_binary_rows"].values())
         if n_nb:
-            bits.append(f"{n_nb} non-RS")
+            bits.append(f"{n_nb} non-RS rows")
+        if u.get("n_extra_duplicate_binary_rows"):
+            bits.append(f"{u['n_extra_duplicate_binary_rows']} dup. rows")
         if u["n_discordant_overwritten_genomes"]:
-            bits.append(f"{u['n_discordant_overwritten_genomes']} conf.")
+            bits.append(f"{u['n_discordant_overwritten_genomes']} conf. gen.")
         if ep == "cefoxitin":
             bits.append("12D only")
         elif ep == "methicillin":
@@ -174,7 +176,7 @@ def write_endpoint_dictionary(av: dict, r3b: dict, out_tsv: Path, out_tex: Path)
         if u["n_intermediate_excluded"]:
             bits.append(f"{u['n_intermediate_excluded']} I excl.")
         if u["n_duplicate_rows"]:
-            bits.append(f"{u['n_duplicate_rows']} dup. ({u['n_conflicting_duplicate_isolates']} conf.)")
+            bits.append(f"{u['n_duplicate_rows']} dup. rows ({u['n_conflicting_duplicate_isolates']} conf. gen.)")
         if ep == "cefoxitin":
             bits.append("12D only")
         elif ep == "cotrimoxazole":
@@ -207,20 +209,20 @@ def write_endpoint_dictionary(av: dict, r3b: dict, out_tsv: Path, out_tex: Path)
             note = f"of {n16:,}: WHO ungraded; pre-pack excl. unknown"
             add_row("M. tuberc.", ep, tb16_ref[ep], tb16_kg[ep], note, "CausAMR 16D", "Graph-only")
 
-    # 5. PA (13D) with REAL upstream BV-BRC exclusion counts (NO hardcoded "0 excl."!)
+    # 5. PA (13D) with REAL upstream BV-BRC exclusion counts (distinguishing rows from genomes)
     pa_ref = cohs["pa_13d"]["models"]["v9_sio_do_no_curated"]["per_drug"]
     pa_cmp = cohs["pa_13d"]["models"]["card_rgi_filtered"]["per_drug"]
     for ep in sorted(pa_ref):
         u = up["pa"][ep]
-        bits = [f"of 1,387: {u['n_untested_in_1387']:,} untest."]
+        bits = [f"of 1,387: {u['n_untested_in_1387']:,} no bin."]
         if u["n_non_binary_rows_in_1387"]:
-            bits.append(f"{u['n_non_binary_rows_in_1387']} non-RS")
+            bits.append(f"{u['n_non_binary_rows_in_1387']} non-RS rows")
         if u["n_duplicate_binary_rows_in_1387"]:
-            bits.append(f"{u['n_duplicate_binary_rows_in_1387']} dup.")
+            bits.append(f"{u['n_duplicate_binary_rows_in_1387']} dup. rows")
         if u["n_conflicting_overwritten_genomes_in_1387"]:
-            bits.append(f"{u['n_conflicting_overwritten_genomes_in_1387']} conf.")
+            bits.append(f"{u['n_conflicting_overwritten_genomes_in_1387']} conf. gen.")
         if u["excluded_incomplete_pipeline_genomes"]:
-            bits.append(f"{u['excluded_incomplete_pipeline_genomes']} incomp.")
+            bits.append(f"{u['excluded_incomplete_pipeline_genomes']} incomp. gen.")
         add_row("P. aerug.", ep, pa_ref[ep], pa_cmp[ep], "; ".join(bits), "CausAMR NC", "CARD filt.")
 
     # 6. HIV-1 (24D) from lossless archive + exact gene-file missing counts & pre-cal raw AUROC!
@@ -255,7 +257,7 @@ def write_endpoint_dictionary(av: dict, r3b: dict, out_tsv: Path, out_tex: Path)
         "\\setlength{\\tabcolsep}{1.8pt}",
         "\\setlength{\\LTcapwidth}{\\textwidth}",
         "\\begin{longtable}{@{}l>{\\raggedright\\arraybackslash}p{3.18cm}rrrr>{\\raggedright\\arraybackslash}p{2.17cm}cc@{}}",
-        "\\caption{\\textbf{Complete per-endpoint outcome dictionary, upstream exclusions, and calibration across all five cohorts (" + str(len(rows)) + " endpoints, lossless evaluation archive).} Every Brier, AUROC, and 10-bin ECE entry is computed directly from lossless float64 probabilities in \\texttt{eval\\_archive/}. Exclusions report starting cohort denominators, untested/missing counts, non-binary/intermediate (I) exclusions, duplicate/conflicting rows, and pre-pack status (unknown upstream for CRyPTIC TB where raw per-drug parquets are not archived locally). For HIV-1, raw pre-calibration local HIVDB v9.8 AUROC appears in the notes column (notably CAB raw AUROC 0.994 vs calibrated OOF 0.096 due to all 12 susceptible isolates falling in outer fold 4). Full TSV: \\texttt{eval\\_archive/endpoint\\_dictionary.tsv}.}\\label{tab:s9}\\\\",
+        "\\caption{\\textbf{Complete per-endpoint outcome dictionary, upstream exclusions, and calibration across all five cohorts (" + str(len(rows)) + " endpoints, evaluation archive).} Every Brier, AUROC, and 10-bin ECE entry is rounded once at publication precision directly from \\texttt{eval\\_archive/} (lossless float64 for bacteria and HIV-1; six-decimal upstream probabilities for yeast). Notes report starting cohort denominators, genomes without a binary result (no bin.), non-binary/intermediate (I) rows, duplicate binary rows (dup. rows), conflicting overwritten genomes (conf. gen.), incomplete genomes (incomp. gen.), and pre-pack status (unknown upstream for CRyPTIC TB). For HIV-1, raw pre-calibration local HIVDB v9.8 AUROC appears in the notes column (CAB raw AUROC 0.994 vs calibrated OOF 0.096 due to all 12 susceptible isolates falling in outer fold 4). Full TSV: \\texttt{eval\\_archive/endpoint\\_dictionary.tsv}.}\\label{tab:s9}\\\\",
         "\\toprule",
         "Cohort & Endpoint & $n$ & $n_R$ & $n_S$ & Prev. & Starting denom. / exclusions & \\shortstack{Ref\\\\(Br/AUC/ECE)} & \\shortstack{Comp\\\\(Br/AUC/ECE)} \\\\",
         "\\midrule",
@@ -789,6 +791,7 @@ def main():
         "numSAPubTwMatchedFullDiff": fmt_signed(sa12_c["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]["obs_diff"]),
         "numSAPubTwMatchedFullCI": fmt_signed_ci(sa12_c["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]["ci95_low"], sa12_c["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]["ci95_high"]),
         "numSAPubTwVNineDoFullBrier": fmt(avc["sa_public_12d"]["models"]["v9_sio_do_full_cal"]["macro_brier"]),
+        "numSAPubTwVNineKgFullBrier": fmt(avc["sa_public_12d"]["models"]["v9_sio_kg_only_full_cal"]["macro_brier"]),
         "numSAPubBradMatchedDiff": fmt_signed(sa_brad_c["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]["obs_diff"]),
         "numSAPubBradMatchedCI": fmt_signed_ci(sa_brad_c["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]["ci95_low"], sa_brad_c["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]["ci95_high"]),
         "numSAPubKumMatchedDiff": fmt_signed(sa_kum_c["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]["obs_diff"]),
@@ -935,35 +938,35 @@ def main():
         "numSaudiSpecHybFN": str(spec_hyb_fn),
         "numSaudiSpecCardVancFP": str(ll_det["vancomycin"]["card_fp"]),
         "numSaudiSpecCardVancN": str(ll_det["vancomycin"]["n_s"]),
-        # Saudi Supplement comparator arms
-        "numSaudiBElDoNoRGCNBrier": fmt(saudi_v9["panel_b11_clean_excl_i"]["v9_sio_do_no_rgcn_cal"]["macro_brier"]),
-        "numSaudiBElDoNoRGCNAUROC": fmt(saudi_v9["panel_b11_clean_excl_i"]["v9_sio_do_no_rgcn_cal"]["macro_auroc"], 4),
-        "numSaudiBElDoNoRGCNFOne": fmt(saudi_v9["panel_b11_clean_excl_i"]["v9_sio_do_no_rgcn_cal"]["macro_f1"], 4),
-        "numSaudiBTwDoNoRGCNBrier": fmt(saudi_v9["panel_b12_excl_i"]["v9_sio_do_no_rgcn_cal"]["macro_brier"]),
-        "numSaudiBElKgNoRGCNBrier": fmt(saudi_v9["panel_b11_clean_excl_i"]["v9_sio_kg_only_no_rgcn_cal"]["macro_brier"]),
-        "numSaudiBElKgNoRGCNAUROC": fmt(saudi_v9["panel_b11_clean_excl_i"]["v9_sio_kg_only_no_rgcn_cal"]["macro_auroc"], 4),
-        "numSaudiBElKgNoRGCNFOne": fmt(saudi_v9["panel_b11_clean_excl_i"]["v9_sio_kg_only_no_rgcn_cal"]["macro_f1"], 4),
-        "numSaudiBTwKgNoRGCNBrier": fmt(saudi_v9["panel_b12_excl_i"]["v9_sio_kg_only_no_rgcn_cal"]["macro_brier"]),
-        "numSaudiBElDoNCBrier": fmt(saudi_v9["panel_b11_clean_excl_i"]["v9_sio_do_no_curated_cal"]["macro_brier"]),
-        "numSaudiBElDoNCAUROC": fmt(saudi_v9["panel_b11_clean_excl_i"]["v9_sio_do_no_curated_cal"]["macro_auroc"], 4),
-        "numSaudiBElDoNCFOne": fmt(saudi_v9["panel_b11_clean_excl_i"]["v9_sio_do_no_curated_cal"]["macro_f1"], 4),
-        "numSaudiBTwDoNCBrier": fmt(saudi_v9["panel_b12_excl_i"]["v9_sio_do_no_curated_cal"]["macro_brier"]),
-        "numSaudiBElShufBrier": fmt(saudi_v9["panel_b11_clean_excl_i"]["v9_sio_do_shuffled_cal"]["macro_brier"]),
-        "numSaudiBElShufAUROC": fmt(saudi_v9["panel_b11_clean_excl_i"]["v9_sio_do_shuffled_cal"]["macro_auroc"], 4),
-        "numSaudiBElShufFOne": fmt(saudi_v9["panel_b11_clean_excl_i"]["v9_sio_do_shuffled_cal"]["macro_f1"], 4),
-        "numSaudiBTwShufBrier": fmt(saudi_v9["panel_b12_excl_i"]["v9_sio_do_shuffled_cal"]["macro_brier"]),
-        "numSaudiBElVEightFullBrier": fmt(saudi_v9["panel_b11_clean_excl_i"]["v8_mechanistic_full_cal"]["macro_brier"]),
-        "numSaudiBElVEightFullAUROC": fmt(saudi_v9["panel_b11_clean_excl_i"]["v8_mechanistic_full_cal"]["macro_auroc"], 4),
-        "numSaudiBElVEightFullFOne": fmt(saudi_v9["panel_b11_clean_excl_i"]["v8_mechanistic_full_cal"]["macro_f1"], 4),
-        "numSaudiBTwVEightFullBrier": fmt(saudi_v9["panel_b12_excl_i"]["v8_mechanistic_full_cal"]["macro_brier"]),
+        # Saudi Supplement comparator arms (strictly from verified archive!)
+        "numSaudiBElDoNoRGCNBrier": fmt(sau11_m["v9_sio_do_no_rgcn_cal"]["macro_brier"]),
+        "numSaudiBElDoNoRGCNAUROC": fmt(sau11_m["v9_sio_do_no_rgcn_cal"]["macro_auroc"], 4),
+        "numSaudiBElDoNoRGCNFOne": fmt(sau11_m["v9_sio_do_no_rgcn_cal"]["macro_f1"], 4),
+        "numSaudiBTwDoNoRGCNBrier": fmt(sau12_m["v9_sio_do_no_rgcn_cal"]["macro_brier"]),
+        "numSaudiBElKgNoRGCNBrier": fmt(sau11_m["v9_sio_kg_only_no_rgcn_cal"]["macro_brier"]),
+        "numSaudiBElKgNoRGCNAUROC": fmt(sau11_m["v9_sio_kg_only_no_rgcn_cal"]["macro_auroc"], 4),
+        "numSaudiBElKgNoRGCNFOne": fmt(sau11_m["v9_sio_kg_only_no_rgcn_cal"]["macro_f1"], 4),
+        "numSaudiBTwKgNoRGCNBrier": fmt(sau12_m["v9_sio_kg_only_no_rgcn_cal"]["macro_brier"]),
+        "numSaudiBElDoNCBrier": fmt(sau11_m["v9_sio_do_no_curated_cal"]["macro_brier"]),
+        "numSaudiBElDoNCAUROC": fmt(sau11_m["v9_sio_do_no_curated_cal"]["macro_auroc"], 4),
+        "numSaudiBElDoNCFOne": fmt(sau11_m["v9_sio_do_no_curated_cal"]["macro_f1"], 4),
+        "numSaudiBTwDoNCBrier": fmt(sau12_m["v9_sio_do_no_curated_cal"]["macro_brier"]),
+        "numSaudiBElShufBrier": fmt(sau11_m["v9_sio_do_shuffled_cal"]["macro_brier"]),
+        "numSaudiBElShufAUROC": fmt(sau11_m["v9_sio_do_shuffled_cal"]["macro_auroc"], 4),
+        "numSaudiBElShufFOne": fmt(sau11_m["v9_sio_do_shuffled_cal"]["macro_f1"], 4),
+        "numSaudiBTwShufBrier": fmt(sau12_m["v9_sio_do_shuffled_cal"]["macro_brier"]),
+        "numSaudiBElVEightFullBrier": fmt(sau11_m["v8_mechanistic_full_cal"]["macro_brier"]),
+        "numSaudiBElVEightFullAUROC": fmt(sau11_m["v8_mechanistic_full_cal"]["macro_auroc"], 4),
+        "numSaudiBElVEightFullFOne": fmt(sau11_m["v8_mechanistic_full_cal"]["macro_f1"], 4),
+        "numSaudiBTwVEightFullBrier": fmt(sau12_m["v8_mechanistic_full_cal"]["macro_brier"]),
         "numSaudiBElCatCLSIBrier": fmt(sau11_m["catalogue_18drug_clsi_meca"]["macro_brier"]),
         "numSaudiBElCatCLSIAUROC": fmt(sau11_m["catalogue_18drug_clsi_meca"]["macro_auroc"], 4),
         "numSaudiBElCatCLSIFOne": fmt(sau11_m["catalogue_18drug_clsi_meca"]["macro_f1"], 4),
         "numSaudiBTwCatCLSIBrier": fmt(sau12_m["catalogue_18drug_clsi_meca"]["macro_brier"]),
-        "numSaudiBElNoKGBrier": fmt(saudi_v9["panel_b11_clean_excl_i"]["v6_ext14_mechanistic_no_kg_cal"]["macro_brier"]),
-        "numSaudiBElNoKGAUROC": fmt(saudi_v9["panel_b11_clean_excl_i"]["v6_ext14_mechanistic_no_kg_cal"]["macro_auroc"], 4),
-        "numSaudiBElNoKGFOne": fmt(saudi_v9["panel_b11_clean_excl_i"]["v6_ext14_mechanistic_no_kg_cal"]["macro_f1"], 4),
-        "numSaudiBTwNoKGBrier": fmt(saudi_v9["panel_b12_excl_i"]["v6_ext14_mechanistic_no_kg_cal"]["macro_brier"]),
+        "numSaudiBElNoKGBrier": fmt(sau11_m["v6_no_kg_cal"]["macro_brier"]),
+        "numSaudiBElNoKGAUROC": fmt(sau11_m["v6_no_kg_cal"]["macro_auroc"], 4),
+        "numSaudiBElNoKGFOne": fmt(sau11_m["v6_no_kg_cal"]["macro_f1"], 4),
+        "numSaudiBTwNoKGBrier": fmt(sau12_m["v6_no_kg_cal"]["macro_brier"]),
         "numSaudiBElPrevBrier": fmt(saudi_v9["panel_b11_clean_excl_i"]["baseline_training_prevalence"]["macro_brier"]),
         "numSaudiBTwPrevBrier": fmt(saudi_v9["panel_b12_excl_i"]["baseline_training_prevalence"]["macro_brier"]),
         # TB strict common-15 vs WHO v2 + full 16D neural + 6 gap vs 9 non-gap
@@ -1052,16 +1055,16 @@ def main():
         "numTBEpiThirtNoRGCNVsWhoCI": fmt_signed_ci(ep30["paired_contrasts"]["v9_sio_do_no_curated_norgcn_minus_WHO_v2_official"]["ci95_low"], ep30["paired_contrasts"]["v9_sio_do_no_curated_norgcn_minus_WHO_v2_official"]["ci95_high"]),
         "numTBEpiAllFullDiff": fmt_signed(ep32["paired_contrasts"]["v9_sio_do_no_curated_minus_v8_no_curated_nodo"]["obs_diff"]),
         "numTBEpiAllFullCI": fmt_signed_ci(ep32["paired_contrasts"]["v9_sio_do_no_curated_minus_v8_no_curated_nodo"]["ci95_low"], ep32["paired_contrasts"]["v9_sio_do_no_curated_minus_v8_no_curated_nodo"]["ci95_high"]),
-        "numTBEpiNoDoFRR": fmt_pct(ep["v8_no_curated_nodo_BDQ"]["false_resistant_rate_at_0_5"], 1),
-        "numTBEpiNoDoBrier": fmt(ep["v8_no_curated_nodo_BDQ"]["brier"]),
-        "numTBEpiNoDoNoRGCNFRR": fmt_pct(ep["v8_no_curated_norgcn_nodo_BDQ"]["false_resistant_rate_at_0_5"], 1),
-        "numTBEpiDoFRR": fmt_pct(ep["v9_sio_do_no_curated_BDQ"]["false_resistant_rate_at_0_5"], 1),
-        "numTBEpiDoBrier": fmt(ep["v9_sio_do_no_curated_BDQ"]["brier"]),
-        "numTBEpiDoCI": fmt_ci(*ep_det["v9_sio_do_no_curated"]["all_32"]["brier_ci95"]),
-        "numTBEpiDoNoRGCNFRR": fmt_pct(ep["v9_sio_do_no_curated_norgcn_BDQ"]["false_resistant_rate_at_0_5"], 1),
-        "numTBEpiDoNoRGCNBrier": fmt(ep["v9_sio_do_no_curated_norgcn_BDQ"]["brier"]),
-        "numTBEpiDoNoRGCNCI": fmt_ci(*ep_det["v9_sio_do_no_curated_norgcn"]["all_32"]["brier_ci95"]),
-        "numTBEpiNoDoCI": fmt_ci(*ep_det["v8_no_curated_nodo"]["all_32"]["brier_ci95"]),
+        "numTBEpiNoDoFRR": fmt_pct(ep32["models"]["v8_no_curated_nodo"]["macro_err_rate"], 1),
+        "numTBEpiNoDoBrier": fmt(ep32["models"]["v8_no_curated_nodo"]["macro_brier"]),
+        "numTBEpiNoDoNoRGCNFRR": fmt_pct(ep32["models"]["v8_no_curated_norgcn_nodo"]["macro_err_rate"], 1),
+        "numTBEpiDoFRR": fmt_pct(ep32["models"]["v9_sio_do_no_curated"]["macro_err_rate"], 1),
+        "numTBEpiDoBrier": fmt(ep32["models"]["v9_sio_do_no_curated"]["macro_brier"]),
+        "numTBEpiDoCI": fmt_ci(*ep32["models"]["v9_sio_do_no_curated"]["brier_ci95"]),
+        "numTBEpiDoNoRGCNFRR": fmt_pct(ep32["models"]["v9_sio_do_no_curated_norgcn"]["macro_err_rate"], 1),
+        "numTBEpiDoNoRGCNBrier": fmt(ep32["models"]["v9_sio_do_no_curated_norgcn"]["macro_brier"]),
+        "numTBEpiDoNoRGCNCI": fmt_ci(*ep32["models"]["v9_sio_do_no_curated_norgcn"]["brier_ci95"]),
+        "numTBEpiNoDoCI": fmt_ci(*ep32["models"]["v8_no_curated_nodo"]["brier_ci95"]),
         "numTBEpiDoFRRThree": fmt_pct(ep_det["v9_sio_do_no_curated"]["all_32"]["frr_0.3"], 1),
         "numTBEpiDoNoRGCNFRRThree": fmt_pct(ep_det["v9_sio_do_no_curated_norgcn"]["all_32"]["frr_0.3"], 1),
         "numTBEpiDisjointN": str(ep_det["v9_sio_do_no_curated"]["disjoint_25_no_train_comp_mate"]["n"]),

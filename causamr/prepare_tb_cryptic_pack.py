@@ -307,7 +307,7 @@ def main():
             if e["feature"].startswith("TBGENE:") or e["feature"] in kept_vars
         ]
 
-    # Collect WHO v3 graded weights for every kept TBVAR token
+    # Collect WHO v3 position-pooled graded weights for every kept TBVAR token (`pos_grade[(locus, pos)]`)
     var_who_grades = {}
     for vtok in sorted(kept_vars):
         rest = vtok.split(":", 1)[1]

@@ -14,8 +14,8 @@ frozen 5-fold relatedness-component outer splits (`tb_cryptic_pack.json.gz`):
         `ethA`, `ddn`/`fbiA`/`fbiB`/`fbiC`/`fbiD`/`fgd1`) + bedaquiline/clofazimine
         efflux operon epistasis (`Rv0678` regulates `mmpL5`/`mmpS5`; `mmpL5`/`mmpS5`
         LoF carries explicit negative suppressor weight `-1.0` on BDQ/CFZ!).
-      * Curated WHO v3 exact graded variant associations (`curated_confers_resistance_to`)
-        from `who_v3/mutations.json` alongside gene-level LoF/missense mechanistic tokens.
+      * Curated WHO v3 position-pooled variant grade associations (`curated_confers_resistance_to`)
+        from `who_v3/mutations.json` (pooled by `(locus, position)`) alongside gene-level LoF/missense mechanistic tokens.
   - Compares ALL 8 `MechanisticPairedModel v8` ablation arms head-to-head against:
       * Official WHO v2.0 Catalogue (`PREDICTIONS.parquet`, `WHO-UCN-GTB-PCI-2023.5`)
       * Official WHO v3 Catalogue (`who_v3/mutations.json` Grade 1+2 rules)
@@ -188,7 +188,7 @@ def build_tb_kg_v8(pack: dict, out_path: Path):
                 add_edge(det_iri, "confers_resistance_to", drug_iris[dc], "WHOv3_locus_scope")
                 add_edge(fid, "confers_resistance_to", drug_iris[dc], "WHOv3_locus_scope", taxon=TB_TAXON)
 
-        # Exact WHO v3 curated variant grades (`curated_confers_resistance_to`!)
+        # WHO v3 position-pooled curated variant grades (`curated_confers_resistance_to`, keyed by `(locus, pos)`)
         if not is_gene_ev and feat in var_grades:
             for dc, sc in var_grades[feat].items():
                 if dc in drug_iris:

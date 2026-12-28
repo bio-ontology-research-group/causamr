@@ -54,6 +54,7 @@ SUMMARY_ONLY_ITEMS = [
     "OWL/ROBOT classification logs and profile reports (ontology/robot_reports/)",
     "PyTorch fixed-weight within-model circuit swaps (PA n=50, Saudi n=40-398, TB n=417 training backgrounds, synthetic probes)",
     "Pure-NumPy float64 vs PyTorch parity check (20 Saudi assemblies)",
+    "Summary-only TB 16-drug L2 logistic baseline (Brier 0.04300, AUROC 0.9055), TB zero-label circuit AUROC (0.7133), and Saudi training-prevalence baseline (0.26270/0.30121)",
     "Upstream raw pre-archive cohort counts and HIVDB_latest.xml structural audit (results/r3b_remediation_audit.json)",
 ]
 
@@ -143,16 +144,16 @@ def evaluate_strict_panel(
             "n_scored_ids": len(scored_ids),
             "n_obs": int(sum(v["n"] for v in per_d.values())),
             "n_drugs": n_d,
-            "macro_brier": round(float(np.mean([v["brier"] for v in per_d.values()])), 5),
-            "brier_ci95": [round(float(np.percentile(b_macro, 2.5)), 5), round(float(np.percentile(b_macro, 97.5)), 5)],
-            "macro_auroc": round(float(np.mean(aucs)), 4) if aucs else None,
-            "macro_f1": round(float(np.mean(f1s)), 4) if f1s else None,
-            "macro_ece": round(float(np.mean([v["ece"] for v in per_d.values()])), 5),
-            "macro_err_rate": round(float(np.mean(err_rates)), 5) if err_rates else None,
+            "macro_brier": float(np.mean([v["brier"] for v in per_d.values()])),
+            "brier_ci95": [float(np.percentile(b_macro, 2.5)), float(np.percentile(b_macro, 97.5))],
+            "macro_auroc": float(np.mean(aucs)) if aucs else None,
+            "macro_f1": float(np.mean(f1s)) if f1s else None,
+            "macro_ece": float(np.mean([v["ece"] for v in per_d.values()])),
+            "macro_err_rate": float(np.mean(err_rates)) if err_rates else None,
             "total_errors": int(sum(v["n_errors"] for v in per_d.values())),
             "boot_draws_missing_any_drug": int(np.sum(n_valid_d < n_d)),
             "per_drug": {
-                d: {k: (round(v, 5) if isinstance(v, float) and math.isfinite(v) else (None if isinstance(v, float) else v)) for k, v in dm.items()}
+                d: {k: (float(v) if isinstance(v, float) and math.isfinite(v) else (None if isinstance(v, float) else v)) for k, v in dm.items()}
                 for d, dm in per_d.items()
             },
         }
@@ -162,7 +163,7 @@ def evaluate_strict_panel(
         if m1 not in probs_by_model or m2 not in probs_by_model:
             raise KeyError(f"Missing model for contrast ({m1}, {m2})")
         p1, p2 = probs_by_model[m1], probs_by_model[m2]
-        active = [d for d in drugs if any(s in p1.get(d, {}) and s in p2.get(d, {}) for s in y_by_drug.get(d, {}))]
+        active = [d for d in drugs if any(s in p1.get(d, {}) or s in p2.get(d, {}) for s in y_by_drug.get(d, {}))]
         n_d = len(active)
         c_se1 = np.zeros((n_c, n_d), dtype=np.float64)
         c_se2 = np.zeros((n_c, n_d), dtype=np.float64)
@@ -170,7 +171,11 @@ def evaluate_strict_panel(
         obs1, obs2 = [], []
         e1 = e2 = 0
         for di, d in enumerate(active):
-            s_ok = [s for s in y_by_drug[d] if s in p1.get(d, {}) and s in p2.get(d, {})]
+            s1 = {s for s in y_by_drug[d] if s in p1.get(d, {})}
+            s2 = {s for s in y_by_drug[d] if s in p2.get(d, {})}
+            if s1 != s2:
+                raise AssertionError(f"Unequal scored ID sets on {d} for ({m1}, {m2}): {len(s1)} vs {len(s2)}")
+            s_ok = sorted(s1)
             yt = np.array([y_by_drug[d][s] for s in s_ok], dtype=np.float64)
             yp1 = np.array([p1[d][s] for s in s_ok], dtype=np.float64)
             yp2 = np.array([p2[d][s] for s in s_ok], dtype=np.float64)
@@ -190,9 +195,9 @@ def evaluate_strict_panel(
         n_valid_d = valid.sum(axis=1)
         b_diff = np.sum(b_diff_d, axis=1) / np.maximum(n_valid_d, 1)
         contrast_res[f"{m1}_minus_{m2}"] = {
-            "obs_diff": round(float(np.mean(obs1) - np.mean(obs2)), 5),
-            "ci95_low": round(float(np.percentile(b_diff, 2.5)), 5),
-            "ci95_high": round(float(np.percentile(b_diff, 97.5)), 5),
+            "obs_diff": float(np.mean(obs1) - np.mean(obs2)),
+            "ci95_low": float(np.percentile(b_diff, 2.5)),
+            "ci95_high": float(np.percentile(b_diff, 97.5)),
             "errors_1": int(e1),
             "errors_2": int(e2),
             "error_diff_1_minus_2": int(e1 - e2),
@@ -300,18 +305,18 @@ def contrast_with_simultaneous_and_loo(
         "n_obs": n_obs,
         "n_clusters": n_c,
         "n_drugs": n_d,
-        "obs_diff": round(obs, 5),
-        "ci95_low": round(float(np.percentile(b_diff, 2.5)), 5),
-        "ci95_high": round(float(np.percentile(b_diff, 97.5)), 5),
+        "obs_diff": float(obs),
+        "ci95_low": float(np.percentile(b_diff, 2.5)),
+        "ci95_high": float(np.percentile(b_diff, 97.5)),
         "error_diff": int(e1 - e2),
     }
     for k in bonf_ks:
         q = 100.0 * (0.025 / k)
-        res[f"bonf_{k}_low"] = round(float(np.percentile(b_diff, q)), 5)
-        res[f"bonf_{k}_high"] = round(float(np.percentile(b_diff, 100.0 - q)), 5)
+        res[f"bonf_{k}_low"] = float(np.percentile(b_diff, q))
+        res[f"bonf_{k}_high"] = float(np.percentile(b_diff, 100.0 - q))
     if "cefoxitin" in per_d:
         tot = sum(per_d.values())
-        res["cefoxitin_share_pct"] = round(100.0 * per_d["cefoxitin"] / tot, 1) if abs(tot) > 1e-12 else 0.0
+        res["cefoxitin_share_pct"] = float(100.0 * per_d["cefoxitin"] / tot) if abs(tot) > 1e-12 else 0.0
     # LOO cluster stability
     tot_se1 = c_se1.sum(axis=0)
     tot_se2 = c_se2.sum(axis=0)
@@ -329,10 +334,12 @@ def contrast_with_simultaneous_and_loo(
 
 
 def check_cv_group_overlap(clusters: dict, fold_of: dict, name: str) -> dict:
+    missing = [sid for sid in clusters if sid not in fold_of]
+    if missing:
+        raise AssertionError(f"Missing fold_of assignments in {name}: {len(missing)} items")
     cl_folds = defaultdict(set)
     for sid, cl in clusters.items():
-        if sid in fold_of:
-            cl_folds[str(cl)].add(int(fold_of[sid]))
+        cl_folds[str(cl)].add(int(fold_of[sid]))
     leaked = [c for c, fs in cl_folds.items() if len(fs) > 1]
     if leaked:
         raise AssertionError(f"Split leakage in {name}: {len(leaked)} clusters span >1 fold")
@@ -340,6 +347,8 @@ def check_cv_group_overlap(clusters: dict, fold_of: dict, name: str) -> dict:
 
 
 def check_split_manifest_overlap(manifest: dict, name: str) -> dict:
+    if not manifest or "train_id_hashes" not in manifest or "eval_id_hashes" not in manifest:
+        raise AssertionError(f"Missing split_manifest in {name}")
     tr = set(manifest["train_id_hashes"])
     ev = set(manifest["eval_id_hashes"])
     ov = tr & ev
@@ -632,6 +641,16 @@ def main():
         n_boot=args.n_boot,
     )
     se = load_gz(ad / "sa_elk_ablation_eval.json.gz")
+    for sub, parent_obj in (("public", sa_pub), ("saudi", sa_sau)):
+        blk = se[sub]
+        if blk["clusters"] != parent_obj["clusters"]:
+            raise AssertionError(f"sa_elk_ablation[{sub}] clusters disagree with parent archive")
+        for d in blk["drugs_12d"]:
+            if blk["labels"][d] != parent_obj["labels"][d]:
+                raise AssertionError(f"sa_elk_ablation[{sub}] labels on {d} disagree with parent archive")
+        out["split_audits"][f"sa_elk_ablation_{sub}"] = check_split_manifest_overlap(blk.get("split_manifest"), f"sa_elk_ablation_{sub}")
+        if blk["split_manifest"] != parent_obj["split_manifest"]:
+            raise AssertionError(f"sa_elk_ablation[{sub}] split_manifest disagrees with parent archive")
     for sub, dkey in (("public", "drugs_11d"), ("public", "drugs_12d"), ("saudi", "drugs_11d"), ("saudi", "drugs_12d")):
         blk = se[sub]
         out["cohorts"][f"sa_elk_ablation_{sub}_{dkey}"] = evaluate_strict_panel(
@@ -699,30 +718,34 @@ def main():
                 "error_diff": ev["paired_contrasts"]["ref_minus_cat"]["error_diff_1_minus_2"],
             }
 
-    # 10. Strict numerical cross-check against paper/numbers.tex
+    # 10. Strict numerical cross-check against paper/numbers.tex (fails on ANY missing or mismatching macro)
     mismatches = []
     n_checked = 0
-    if not args.skip_macro_check and args.check_macros and args.check_macros.is_file():
+    if not args.skip_macro_check:
+        if not args.check_macros or not args.check_macros.is_file():
+            sys.exit(f"FAIL: required macro file missing: {args.check_macros}")
         M = parse_numbers_tex(args.check_macros)
 
         def chk(macro_name: str, got_val, fmt_str: str = "{:.5f}"):
             nonlocal n_checked
-            if macro_name not in M:
-                return
             n_checked += 1
-            exp = M[macro_name]
             got = fmt_str.format(got_val)
+            if macro_name not in M:
+                mismatches.append((macro_name, "<MISSING>", got))
+                return
+            exp = M[macro_name]
             if got != exp:
                 mismatches.append((macro_name, exp, got))
 
         def chk_ci(macro_name: str, lo: float, hi: float, signed: bool = False, nd: int = 5):
             nonlocal n_checked
-            if macro_name not in M:
-                return
             n_checked += 1
-            exp = M[macro_name]
             f = f"{{:+.{nd}f}}" if signed else f"{{:.{nd}f}}"
             got = f"[{f.format(lo)}, {f.format(hi)}]"
+            if macro_name not in M:
+                mismatches.append((macro_name, "<MISSING>", got))
+                return
+            exp = M[macro_name]
             if got != exp:
                 mismatches.append((macro_name, exp, got))
 
@@ -798,7 +821,44 @@ def main():
         chk("numPAZeroShotAUROC", zs["auroc_1"], "{:.4f}")
         chk("numPAZeroShotVsCardAUROCDiff", zs["obs_diff"], "{:+.4f}")
         chk_ci("numPAZeroShotVsCardAUROCCI", zs["ci95_low"], zs["ci95_high"], signed=True, nd=4)
-        chk("numSaudiBElCatCLSIFOne", c["sa_saudi_11d"]["models"]["catalogue_18drug_clsi_meca"]["macro_f1"], "{:.4f}")
+        # Additional archive-derived checks: HIVDB CAB AUROC, Table S6 models, TB 32/25 epistasis CIs, Bonferroni K=18, cefoxitin shares
+        chk("numSAPubTwVNineDoFullBrier", c["sa_public_12d"]["models"]["v9_sio_do_full_cal"]["macro_brier"])
+        chk("numSAPubTwVNineKgFullBrier", c["sa_public_12d"]["models"]["v9_sio_kg_only_full_cal"]["macro_brier"])
+        chk("numHIVDBCABCalAUROC", c["hiv1_24d"]["models"]["hivdb_9_8_calibrated"]["per_drug"]["CAB"]["auroc"], "{:.4f}")
+        s6_checks = [
+            ("v9_sio_do_no_rgcn_cal", "numSaudiBElDoNoRGCN", "numSaudiBTwDoNoRGCN"),
+            ("v9_sio_kg_only_no_rgcn_cal", "numSaudiBElKgNoRGCN", "numSaudiBTwKgNoRGCN"),
+            ("v9_sio_do_no_curated_cal", "numSaudiBElDoNC", "numSaudiBTwDoNC"),
+            ("v9_sio_do_shuffled_cal", "numSaudiBElShuf", "numSaudiBTwShuf"),
+            ("v8_mechanistic_full_cal", "numSaudiBElVEightFull", "numSaudiBTwVEightFull"),
+            ("v6_no_kg_cal", "numSaudiBElNoKG", "numSaudiBTwNoKG"),
+            ("catalogue_18drug_clsi_meca", "numSaudiBElCatCLSI", "numSaudiBTwCatCLSI"),
+        ]
+        for mkey, p11, p12 in s6_checks:
+            m11 = c["sa_saudi_11d"]["models"][mkey]
+            m12 = c["sa_saudi_12d"]["models"][mkey]
+            chk(f"{p11}Brier", m11["macro_brier"])
+            chk(f"{p11}AUROC", m11["macro_auroc"], "{:.4f}")
+            chk(f"{p11}FOne", m11["macro_f1"], "{:.4f}")
+            chk(f"{p12}Brier", m12["macro_brier"])
+        for mkey, pref in (
+            ("v9_sio_do_no_curated", "numTBEpiDo"),
+            ("v9_sio_do_no_curated_norgcn", "numTBEpiDoNoRGCN"),
+            ("v8_no_curated_nodo", "numTBEpiNoDo"),
+        ):
+            mv = c["tb_epistasis_32_all"]["models"][mkey]
+            chk(f"{pref}Brier", mv["macro_brier"])
+            chk_ci(f"{pref}CI", mv["brier_ci95"][0], mv["brier_ci95"][1], signed=False)
+        d25 = c["tb_epistasis_25_disjoint"]["paired_contrasts"]["v9_sio_do_no_curated_minus_v8_no_curated_nodo"]
+        chk("numTBEpiDisjointFullDiff", d25["obs_diff"], "{:+.5f}")
+        chk_ci("numTBEpiDisjointFullCI", d25["ci95_low"], d25["ci95_high"], signed=True)
+        fc18 = out["full_contrast_family_18"]
+        chk_ci("numBonfPubTwCI", fc18["sa_pub_12d_full"]["bonf_18_low"], fc18["sa_pub_12d_full"]["bonf_18_high"], signed=True)
+        chk_ci("numBonfSauElCI", fc18["sa_sau_11d_full"]["bonf_18_low"], fc18["sa_sau_11d_full"]["bonf_18_high"], signed=True)
+        chk_ci("numBonfSauTwCI", fc18["sa_sau_12d_full"]["bonf_18_low"], fc18["sa_sau_12d_full"]["bonf_18_high"], signed=True)
+        chk_ci("numBonfSauDualTwCI", fc18["sa_sau_12d_hybrid"]["bonf_18_low"], fc18["sa_sau_12d_hybrid"]["bonf_18_high"], signed=True)
+        chk("numCefoxSharePubTw", fc18["sa_pub_12d_full"]["cefoxitin_share_pct"], "{:.1f}\\%")
+        chk("numCefoxShareSauTw", fc18["sa_sau_12d_full"]["cefoxitin_share_pct"], "{:.1f}\\%")
 
     out["macro_cross_check"] = {"n_checked": n_checked, "n_mismatches": len(mismatches), "mismatches": mismatches}
     out["elapsed_s"] = round(time.monotonic() - t0, 1)
