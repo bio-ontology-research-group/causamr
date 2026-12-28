@@ -13,6 +13,26 @@
   },
   "independent_compiler_bidirectional_diff": {
     "pa": {
+      "aro_iri_aliases": {
+        "http://purl.obolibrary.org/obo/ARO_3004021": {
+          "compiled_name": "piperacillin_tazobactam",
+          "shipped_name": "piperacillin/tazobactam"
+        },
+        "http://purl.obolibrary.org/obo/ARO_3004724": {
+          "compiled_name": "ceftolozane_tazobactam",
+          "shipped_name": "ceftolozane/tazobactam"
+        },
+        "http://purl.obolibrary.org/obo/ARO_3007072": {
+          "compiled_name": "ceftazidime_avibactam",
+          "shipped_name": "ceftazidime/avibactam"
+        }
+      },
+      "aro_iri_chr_inact_diffs": {},
+      "aro_iri_complex_diffs": {},
+      "aro_iri_drugs_extra": [],
+      "aro_iri_drugs_missing": [],
+      "aro_iri_role_diffs": {},
+      "aro_iri_semantics_identical": true,
       "chr_inact_extra_in_compiled": [],
       "chr_inact_field_diffs": {
         "ampC": {
@@ -58,7 +78,10 @@
         "ceftolozane/tazobactam": "http://purl.obolibrary.org/obo/ARO_3004724",
         "piperacillin/tazobactam": "http://purl.obolibrary.org/obo/ARO_3004021"
       },
+      "n_aliased_roles_verified_by_aro_iri": 38,
+      "n_roles_verified_by_aro_iri": 181,
       "nonempty_semantics_identical": false,
+      "raw_spelling_identical": false,
       "role_drugs_extra_in_compiled": [
         "ceftazidime_avibactam",
         "ceftolozane_tazobactam",
@@ -77,6 +100,13 @@
       ]
     },
     "sa": {
+      "aro_iri_aliases": {},
+      "aro_iri_chr_inact_diffs": {},
+      "aro_iri_complex_diffs": {},
+      "aro_iri_drugs_extra": [],
+      "aro_iri_drugs_missing": [],
+      "aro_iri_role_diffs": {},
+      "aro_iri_semantics_identical": true,
       "chr_inact_extra_in_compiled": [],
       "chr_inact_field_diffs": {},
       "chr_inact_missing_in_compiled": [],
@@ -86,7 +116,10 @@
       "drugs_extra_in_compiled": {},
       "drugs_iri_mismatches": {},
       "drugs_missing_in_compiled": {},
+      "n_aliased_roles_verified_by_aro_iri": 0,
+      "n_roles_verified_by_aro_iri": 90,
       "nonempty_semantics_identical": true,
+      "raw_spelling_identical": true,
       "role_drugs_extra_in_compiled": [],
       "role_drugs_missing_in_compiled": [],
       "role_empty_placeholder_keys_in_shipped_only": [
@@ -99,6 +132,13 @@
       ]
     },
     "tb": {
+      "aro_iri_aliases": {},
+      "aro_iri_chr_inact_diffs": {},
+      "aro_iri_complex_diffs": {},
+      "aro_iri_drugs_extra": [],
+      "aro_iri_drugs_missing": [],
+      "aro_iri_role_diffs": {},
+      "aro_iri_semantics_identical": true,
       "chr_inact_extra_in_compiled": [],
       "chr_inact_field_diffs": {},
       "chr_inact_missing_in_compiled": [],
@@ -108,7 +148,10 @@
       "drugs_extra_in_compiled": {},
       "drugs_iri_mismatches": {},
       "drugs_missing_in_compiled": {},
+      "n_aliased_roles_verified_by_aro_iri": 0,
+      "n_roles_verified_by_aro_iri": 45,
       "nonempty_semantics_identical": true,
+      "raw_spelling_identical": true,
       "role_drugs_extra_in_compiled": [],
       "role_drugs_missing_in_compiled": [],
       "role_empty_placeholder_keys_in_shipped_only": [],

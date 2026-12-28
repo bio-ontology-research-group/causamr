@@ -531,5 +531,85 @@ def diff_circuits_bidirectional(compiled: dict, shipped: dict) -> dict:
         report["role_drugs_extra_in_compiled"],
         report["role_nonempty_diffs"],
     ])
+    report["raw_spelling_identical"] = not has_semantic_diff
     report["nonempty_semantics_identical"] = not has_semantic_diff
+
+    # R5c.6: Canonical ARO-IRI-keyed semantic comparison (normalizes spelling aliases such as '/' vs '_'
+    # AFTER recording all raw spelling differences above, and checks ALL roles including aliased drugs!)
+    c_iri_to_name = {iri: dn for dn, iri in compiled.get("drugs", {}).items()}
+    s_iri_to_name = {iri: dn for dn, iri in shipped.get("drugs", {}).items()}
+    c_name_to_iri = dict(compiled.get("drugs", {}))
+    s_name_to_iri = dict(shipped.get("drugs", {}))
+
+    aro_aliases = {}
+    for iri in sorted(set(c_iri_to_name) & set(s_iri_to_name)):
+        if c_iri_to_name[iri] != s_iri_to_name[iri]:
+            aro_aliases[iri] = {"compiled_name": c_iri_to_name[iri], "shipped_name": s_iri_to_name[iri]}
+
+    def _map_drug_list(dlist, name_to_iri):
+        return sorted(name_to_iri.get(d, d) for d in dlist)
+
+    aro_complex_diffs = {}
+    for cname in sorted(set(cc) & set(sc)):
+        fdiffs = {}
+        for fld in sorted(set(cc[cname]) | set(sc[cname])):
+            cv = _map_drug_list(cc[cname].get(fld, []), c_name_to_iri) if fld == "drugs" else sorted(cc[cname].get(fld, []))
+            sv = _map_drug_list(sc[cname].get(fld, []), s_name_to_iri) if fld == "drugs" else sorted(sc[cname].get(fld, []))
+            if cv != sv:
+                fdiffs[fld] = {"missing_in_compiled": sorted(set(sv) - set(cv)), "extra_in_compiled": sorted(set(cv) - set(sv))}
+        if fdiffs:
+            aro_complex_diffs[cname] = fdiffs
+
+    aro_chr_diffs = {}
+    for ename in sorted(set(ci) & set(si)):
+        fdiffs = {}
+        for fld in sorted(set(ci[ename]) | set(si[ename])):
+            cv = _map_drug_list(ci[ename].get(fld, []), c_name_to_iri) if fld == "drugs" else sorted(ci[ename].get(fld, []))
+            sv = _map_drug_list(si[ename].get(fld, []), s_name_to_iri) if fld == "drugs" else sorted(si[ename].get(fld, []))
+            if cv != sv:
+                fdiffs[fld] = {"missing_in_compiled": sorted(set(sv) - set(cv)), "extra_in_compiled": sorted(set(cv) - set(sv))}
+        if fdiffs:
+            aro_chr_diffs[ename] = fdiffs
+
+    c_roles_by_iri = {c_name_to_iri.get(dn, dn): rmap for dn, rmap in cr.items()}
+    s_roles_by_iri = {s_name_to_iri.get(dn, dn): rmap for dn, rmap in sr.items()}
+    aro_role_diffs = {}
+    n_roles_verified_by_iri = 0
+    n_aliased_roles_verified = 0
+    for iri in sorted(set(c_roles_by_iri) | set(s_roles_by_iri)):
+        cmap, smap = c_roles_by_iri.get(iri, {}), s_roles_by_iri.get(iri, {})
+        for rt in sorted(set(cmap) | set(smap)):
+            cv = sorted(cmap.get(rt, []))
+            sv = sorted(smap.get(rt, []))
+            if not cv and not sv:
+                continue
+            if cv != sv:
+                aro_role_diffs[f"{iri}:{rt}"] = {
+                    "missing_in_compiled": sorted(set(sv) - set(cv)),
+                    "extra_in_compiled": sorted(set(cv) - set(sv)),
+                }
+            else:
+                n_roles_verified_by_iri += len(cv)
+                if iri in aro_aliases:
+                    n_aliased_roles_verified += len(cv)
+
+    report["aro_iri_aliases"] = aro_aliases
+    report["aro_iri_drugs_missing"] = sorted(set(s_iri_to_name) - set(c_iri_to_name))
+    report["aro_iri_drugs_extra"] = sorted(set(c_iri_to_name) - set(s_iri_to_name))
+    report["aro_iri_complex_diffs"] = aro_complex_diffs
+    report["aro_iri_chr_inact_diffs"] = aro_chr_diffs
+    report["aro_iri_role_diffs"] = aro_role_diffs
+    report["n_roles_verified_by_aro_iri"] = n_roles_verified_by_iri
+    report["n_aliased_roles_verified_by_aro_iri"] = n_aliased_roles_verified
+    report["aro_iri_semantics_identical"] = not any([
+        report["aro_iri_drugs_missing"],
+        report["aro_iri_drugs_extra"],
+        report["complexes_missing_in_compiled"],
+        report["complexes_extra_in_compiled"],
+        aro_complex_diffs,
+        report["chr_inact_missing_in_compiled"],
+        report["chr_inact_extra_in_compiled"],
+        aro_chr_diffs,
+        aro_role_diffs,
+    ])
     return report

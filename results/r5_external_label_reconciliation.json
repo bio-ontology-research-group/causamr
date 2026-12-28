@@ -4,6 +4,7 @@
     "methods_observed": {
       "Broth dilution": 648
     },
+    "n_eucast_mic_rows_in_clean_13d": 486,
     "per_drug_eucast_derived_gids": {
       "cefoxitin": [
         "1280.51610",
@@ -572,7 +573,10 @@
     }
   },
   "locked_predictions_crosswalk": {
-    "added_post_lock_factorial_or_ap": [],
+    "added_post_lock_factorial_or_ap": [
+      "sa_kg_asserted_circ_full_full_cal",
+      "sa_kg_elk_circ_direct_full_cal"
+    ],
     "locked_and_archived": [
       "amrfinder_4_2_7_raw_rules",
       "card_rgi_6_0_8_filtered",
@@ -605,12 +609,15 @@
     "locked_predictions_sha256": "0f7fb41b6b8bf78c93370f546a11a720b693d4115c6418fde648114b2f797493",
     "matches_lock_receipt": true,
     "max_abs_diff_locked_vs_archived": 0.0,
-    "n_archived_arms_v1_2": 16,
+    "n_archived_arms_v1_2": 18,
+    "n_archived_arms_v1_3": 18,
     "n_locked_arms": 24,
     "n_locked_vs_archived_probs_checked": 185488
   },
   "n_genomes_eligible": 1312,
   "n_raw_rows_fetched": 23756,
+  "n_raw_rows_mapped_to_14_model_drugs": 12470,
+  "n_raw_rows_non_model_drugs": 11286,
   "per_drug_reconciliation": {
     "benzylpenicillin": {
       "excluded_non_binary_breakdown": {},

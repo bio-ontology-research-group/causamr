@@ -130,7 +130,7 @@ def write_owl_proof_table(r4_owl: dict, r5_owl: dict | None, out_tex: Path):
         + ", ARO (2026-08-12), and \\texttt{nelly-amr-sio-mechanistic.ofn} via ROBOT "
         + tex_esc(r4_owl["tool_versions"]["robot"].replace("ROBOT version ", "v"))
         + " (merge SIO+ARO+local "
-        + f"{tm['merge_sio_aro_local']:.2f}\\,s; ELK reason {tm['elk_reason_merged']:.2f}\\,s; SIO STAR extract ({tm['sio_star_seed_terms_count']} seed terms) {tm['sio_star_extract']:.2f}\\,s; merge STAR+local {tm['merge_star_local']:.2f}\\,s; HermiT reason {tm['hermit_reason_star_local']:.2f}\\,s; block total {tm['hermit_block_total']:.2f}\\,s; SPARQL \\texttt{{owl:Nothing}} unsatisfiable classes: 0 ELK, 0 HermiT). Every compiled role entry in \\texttt{{results/r5\\_owl\\_proof\\_ledger.json}} (316/316 verified) records its literal OWL premise axioms and chain-drop sensitivity; bidirectional diff against shipped v9 JSONs confirms zero non-empty semantic or ARO IRI differences while exposing syntactic metadata only (\\texttt{{taxon}} wrapper key, 1 empty SA placeholder \\texttt{{oxacillin:acq\\_inactivator}}, and 3 PA slash-to-underscore drug names).}}",
+        + f"{tm['merge_sio_aro_local']:.2f}\\,s; ELK reason {tm['elk_reason_merged']:.2f}\\,s; SIO STAR extract ({tm['sio_star_seed_terms_count']} seed terms) {tm['sio_star_extract']:.2f}\\,s; merge STAR+local {tm['merge_star_local']:.2f}\\,s; HermiT reason {tm['hermit_reason_star_local']:.2f}\\,s; block total {tm['hermit_block_total']:.2f}\\,s; SPARQL \\texttt{{owl:Nothing}} unsatisfiable classes: 0 ELK, 0 HermiT). Every compiled role entry in \\texttt{{results/r5\\_owl\\_proof\\_ledger.json}} (316/316 verified) records its literal OWL premise axioms and chain-drop sensitivity. Canonical ARO-IRI comparison against shipped v9 JSONs confirms all 316/316 roles agree by ARO IRI (including 38 roles under 3 PA slash-vs-underscore aliases), while raw-name diff exposes syntactic metadata only (\\texttt{{taxon}} wrapper key, 1 empty SA placeholder \\texttt{{oxacillin:acq\\_inactivator}}, and the 3 PA aliases).}}",
         "\\label{tab:s1}",
         "\\scriptsize",
         "\\resizebox{\\textwidth}{!}{%",
@@ -160,9 +160,9 @@ def write_owl_proof_table(r4_owl: dict, r5_owl: dict | None, out_tex: Path):
         "\\midrule",
         "Pathogen & Direct 1-step existential assertions & ELK chain entailments & Bidirectional diff vs shipped v9 & Complete-compiler invariance \\& probes \\\\",
         "\\midrule",
-        f"\\textit{{M.~tuberculosis}} & {led['tb']['n_direct_existential']} (36 lookup + 1 direct enz.) & {led['tb']['n_elk_property_chain_entailed']} (Chains 1--2) & 0 semantic diffs (\\texttt{{taxon}} wrapper only) & 4/4 individual + combined rewrites exact \\\\",
-        f"\\textit{{P.~aeruginosa}} & {led['pa']['n_direct_existential']} (49 lookup + 6 direct enz.) & {led['pa']['n_elk_property_chain_entailed']} (Chains 1--4) & 0 ARO/role diffs (3 \\texttt{{/}} vs \\texttt{{\\_}} keys) & Inert synthetic OWL + bridge rewrite exact \\\\",
-        f"\\textit{{S.~aureus}} & {led['sa']['n_direct_existential']} (61 model-output + 17 other) & {led['sa']['n_elk_property_chain_entailed']} (Chains 1--3) & 0 semantic diffs (1 empty key + \\texttt{{taxon}}) & HermiT Probe~E witness: \\texttt{{ProbeUnsatClass}} \\\\",
+        f"\\textit{{M.~tuberculosis}} & {led['tb']['n_direct_existential']} (36 lookup + 1 direct enz.) & {led['tb']['n_elk_property_chain_entailed']} (Chains 1--2) & 45/45 ARO-IRI roles exact (\\texttt{{taxon}} wrapper only) & 4/4 individual + combined rewrites exact \\\\",
+        f"\\textit{{P.~aeruginosa}} & {led['pa']['n_direct_existential']} (49 lookup + 6 direct enz.) & {led['pa']['n_elk_property_chain_entailed']} (Chains 1--4) & 181/181 ARO-IRI roles exact (38 via 3 \\texttt{{/}} vs \\texttt{{\\_}} aliases) & Inert synthetic OWL + bridge rewrite exact \\\\",
+        f"\\textit{{S.~aureus}} & {led['sa']['n_direct_existential']} (61 model-output + 17 other) & {led['sa']['n_elk_property_chain_entailed']} (Chains 1--3) & 90/90 ARO-IRI roles exact (1 empty key + \\texttt{{taxon}}) & HermiT Probe~E witness: \\texttt{{ProbeUnsatClass}} \\\\",
         "\\bottomrule",
         "\\end{tabular}}",
         "\\end{table}",
@@ -445,7 +445,7 @@ def write_blinded_external_table(av: dict, out_tex: Path):
         "\\begin{table}[ht]",
         "\\centering",
         "\\caption{\\textbf{External five-study, four-continent \\textit{S.~aureus} validation, cross-study transportability matrix, exact CORP/PAV calibration--discrimination decomposition, and label-source sensitivity ($n="
-        + f"{bl['n_genomes']:,}$ eligible QC genomes, {bc_all['n_eval_samples']:,} scored on 13 clean drugs overall [6--11 per study; 4 shared across all five studies], {bl['n_clusters']} Mash clusters, zero overlap with training or retrospective cohorts).}} Frozen predictors trained strictly on public BV-BRC ($n=1{{,}}750$) were run and SHA-256-locked locally before the recorded label retrieval (\\texttt{{eval\\_archive/blinded\\_external\\_predictions\\_locked.json.gz}}, 185,488/185,488 probabilities verified bit-exact against receipt; no third-party public timestamp predated retrieval). Because {sca['n_spanning_clusters']}/{sca['n_total_clusters']} Mash clusters span multiple studies ({sca['n_genomes_in_spanning_clusters']:,}/{sca['n_genomes_total']:,} genomes), independent-study random-effects pooling is invalid; Part~b and Part~d use one unified 20,000-draw shared-cluster bootstrap matrix (seed 20261228; per-panel intervals in Main Table~2 and Table~S9 use seed 20261227) across all {sca['n_total_clusters']} clusters. Part~c decomposes paired Brier differences exactly via CORP/PAV isotonic regression ($\\Delta\\mathrm{{BS}} = \\Delta\\mathrm{{MCB}} - \\Delta\\mathrm{{DSC}}$; 1,000 shared-cluster draws, seed 20261228; negative $\\Delta\\mathrm{{MCB}}$ favours better calibration, positive $\\Delta\\mathrm{{DSC}}$ favours stronger discrimination). Part~d tests sensitivity to excluding Denmark EUCAST MIC-derived rows (540 tests) and the \\texttt{{trimethoprim/sulfamethoxazole}} proxy (1,194 tests).}}",
+        + f"{bl['n_genomes']:,}$ eligible QC genomes, {bc_all['n_eval_samples']:,} scored on 13 clean drugs overall [6--11 per study; 4 shared across all five studies], {bl['n_clusters']} Mash clusters, zero overlap with training or retrospective cohorts).}} Frozen predictors trained strictly on public BV-BRC ($n=1{{,}}750$) were run and SHA-256-locked locally before the recorded label retrieval (\\texttt{{eval\\_archive/blinded\\_external\\_predictions\\_locked.json.gz}}, 185,488/185,488 probabilities verified bit-exact across 16 locked archived arms; 2 factorial arms added post-lock; no third-party public timestamp predated retrieval). Because {sca['n_spanning_clusters']}/{sca['n_total_clusters']} Mash clusters span multiple studies ({sca['n_genomes_in_spanning_clusters']:,}/{sca['n_genomes_total']:,} genomes), independent-study random-effects pooling is invalid; Part~b transportability rows and Part~d use one unified 20,000-draw shared-cluster bootstrap matrix (seed 20261228; equal-study draws average available studies, omitting a study in 7,121/20,000 equal-5 and 4/20,000 equal-4 draws), while Secondary incl.\\ FOX and Distant rows use seed 20261227 (matching Main Table~2 and Table~S9). Part~c decomposes pooled paired Brier differences only via CORP/PAV isotonic regression ($\\Delta\\mathrm{{BS}} = \\Delta\\mathrm{{MCB}} - \\Delta\\mathrm{{DSC}}$; 1,000 shared-cluster draws, seed 20261228; negative $\\Delta\\mathrm{{MCB}}$ favours better calibration, positive $\\Delta\\mathrm{{DSC}}$ favours stronger discrimination). Part~d excludes Denmark EUCAST v14.0 Broth-dilution MIC-converted rows (540 in 14-drug incl.\\ 54 cefoxitin; 486 in the clean 13-drug panel, leaving 1,242 genomes across 43/47 clusters) and the \\texttt{{trimethoprim/sulfamethoxazole}} proxy (1,194 tests; 12,470 of 23,756 retrieved BV-BRC rows mapped to the 14 model drugs).}}",
         "\\label{tab:s10}",
         "\\scriptsize",
         "\\resizebox{\\textwidth}{!}{%",
@@ -498,8 +498,10 @@ def write_blinded_external_table(av: dict, out_tex: Path):
             bc_v = fmt(cc["brier_2"]) if "brier_2" in cc else "--"
             bold_o = "\\textbf{" if (ep_k == "native_13d" and wt_k == "pooled") else ""
             bold_c = "}" if bold_o else ""
+            n_g_row = 1124 if wt_k == "equal_4_multicluster" else eblk["n_scored_genomes"]
+            n_cl_row = 46 if wt_k == "equal_4_multicluster" else sca["n_total_clusters"]
             tex.append(
-                f"{bold_o}{ep_lbl}: {wt_lbl}{bold_c} & {eblk['n_scored_genomes']:,} ({len(eblk['drugs'])}) & {sca['n_total_clusters']} & "
+                f"{bold_o}{ep_lbl}: {wt_lbl}{bold_c} & {n_g_row:,} ({len(eblk['drugs'])}) & {n_cl_row} & "
                 f"{b1} & {b2} & {fmt_signed(cg['obs_diff'])} {fmt_signed_ci(*cg['ci95'])} & "
                 f"{fmt_signed(cn['obs_diff'])} {fmt_signed_ci(*cn['ci95'])} & {bc_v} & "
                 f"{fmt_signed(cc['obs_diff'])} {fmt_signed_ci(*cc['ci95'])} \\\\"
@@ -569,10 +571,10 @@ def write_blinded_external_table(av: dict, out_tex: Path):
             "\\multicolumn{9}{@{}l}{\\textbf{d. Label-source sensitivity (excluding Denmark EUCAST MIC conversions and/or TMP/SMX combination proxy)}} \\\\",
             "\\midrule",
         ]
-        for sname, slbl in (
-            ("direct_binary_only", "Direct binary R/S only (excl.\\ 540 MIC)"),
-            ("excl_tmp_smx_proxy", "Excl.\\ TMP/SMX proxy (12 drugs)"),
-            ("direct_binary_excl_tmp_smx", "Direct binary single-agent only (10 dr.)"),
+        for sname, slbl, ncl_s in (
+            ("direct_binary_only", "Direct binary R/S only (excl.\\ 486 clean MIC)", 43),
+            ("excl_tmp_smx_proxy", "Excl.\\ TMP/SMX proxy (12 drugs)", 47),
+            ("direct_binary_excl_tmp_smx", "Direct binary single-agent only (10 dr.)", 43),
         ):
             if sname not in lss:
                 continue
@@ -580,7 +582,7 @@ def write_blinded_external_table(av: dict, out_tex: Path):
             r = sv["pooled"]
             cg, cn, cc = r["circ_vs_graph"], r["circ_vs_nokg"], r["circ_vs_card"]
             tex.append(
-                f"{slbl} & {sv['n_scored_genomes']:,} ({sv['n_drugs']}) & 47 & "
+                f"{slbl} & {sv['n_scored_genomes']:,} ({sv['n_drugs']}) & {ncl_s} & "
                 f"{fmt(cg['brier_1'])} & {fmt(cg['brier_2'])} & "
                 f"{fmt_signed(cg['obs_diff'])} {fmt_signed_ci(*cg['ci95'])} & "
                 f"{fmt_signed(cn['obs_diff'])} {fmt_signed_ci(*cn['ci95'])} & "
@@ -600,7 +602,7 @@ def write_ap_deduction_table(av: dict, r4_ap: dict | None, out_tex: Path):
         "% Auto-generated by scripts/build_numbers_and_figures.py -- DO NOT HAND-EDIT",
         "\\begin{table}[ht]",
         "\\centering",
-        "\\caption{\\textbf{Factorial separation of KG alignment edges, lexical keyword alignments, and multi-hop ELK circuit wiring across \\textit{M.~tuberculosis}, \\textit{P.~aeruginosa}, and \\textit{S.~aureus} (20,000-replicate paired cluster bootstrap from lossless archive).} Every control retains 100\\% of direct one-step gene-to-drug existential assertions (37 TB, 55 PA, 78 SA). To remove confounding between graph edges and circuit structure, off-diagonal factorial arms separate: (i) removing \\emph{only} ELK Property Chains 1--4 circuit wiring while keeping 100\\% of v9 KG edges intact (\\texttt{Full KG + direct circ.}); (ii) removing \\emph{only} tagged SIO alignment KG edges while keeping the full circuit intact (\\texttt{Ass.\\ KG + full circ.}); (iii) removing \\emph{only} the 9 TB / 7 PA lexical keyword edges while keeping ELK ARO--SIO edges and the full circuit (\\texttt{Pure-ELK KG + full circ.}); and (iv) removing both together (\\texttt{Joint asserted-only}). Negative $\\Delta$ Brier favours the full ELK-compiled arm.}",
+        "\\caption{\\textbf{Factorial separation of KG alignment edges, lexical keyword alignments, and full vs direct-assertion reduced circuit structure across \\textit{M.~tuberculosis}, \\textit{P.~aeruginosa}, and \\textit{S.~aureus} (20,000-replicate paired cluster bootstrap from lossless archive).} Every control retains 100\\% of direct one-step gene-to-drug existential assertions (37 TB, 55 PA, 78 SA). Off-diagonal factorial arms separate: (i) holding 100\\% of v9 KG edges fixed while replacing the full circuit with the direct-assertion reduced circuit that removes ELK Chains 1--4 together with compiled complexes and regulator lists (\\texttt{Full KG + direct circ.}); (ii) stripping tagged SIO alignment KG edges while keeping the full circuit intact (\\texttt{Ass.\\ KG + full circ.}); (iii) removing only the 9 TB / 7 PA lexical keyword edges while keeping ELK ARO--SIO edges and the full circuit (\\texttt{Pure-ELK KG + full circ.}); and (iv) combining (i) and (ii) (\\texttt{Joint asserted-only}). Negative $\\Delta$ Brier favours the full ELK-compiled arm.}",
         "\\label{tab:s14}",
         "\\scriptsize",
         "\\resizebox{\\textwidth}{!}{%",
@@ -612,9 +614,9 @@ def write_ap_deduction_table(av: dict, r4_ap: dict | None, out_tex: Path):
     if zs_tb and "BDQ" in zs_tb:
         zbdq = zs_tb["BDQ"]
         tex.append(
-            f"TB zero-label BDQ (0 labels, $n=12{{,}}015$) & Chains 1--2 circuit wiring & "
+            f"TB zero-label BDQ (0 labels, $n=12{{,}}015$) & Reduced direct circ. & "
             f"AUROC {zbdq['auroc_1']:.4f} & {zbdq['auroc_2']:.4f} & "
-            f"{zbdq['obs_diff']:+.4f} [{zbdq['ci95_low']:+.4f}, {zbdq['ci95_high']:+.4f}] & -- & Pure circuit-chain lift from chance \\\\"
+            f"{zbdq['obs_diff']:+.4f} [{zbdq['ci95_low']:+.4f}, {zbdq['ci95_high']:+.4f}] & -- & Full vs reduced direct-assertion circuit \\\\"
         )
     ep32_c = avc["tb_epistasis_32_all"]["paired_contrasts"]
     ep32_m = avc["tb_epistasis_32_all"]["models"]
@@ -623,10 +625,10 @@ def write_ap_deduction_table(av: dict, r4_ap: dict | None, out_tex: Path):
     ep33_c = avc["tb_epistasis_33_cfz"]["paired_contrasts"]
     ep33_m = avc["tb_epistasis_33_cfz"]["models"]
     for lbl, ctrl_lbl, ev_m, ev_c, m1, m2, note in (
-        ("TB held-out BDQ ($n=32$, +R-GCN)", "Full KG + direct circ.", ep32_m, ep32_c, "v9_sio_do_no_curated", "tb_kg_elk_circ_direct_nc", "Pure circuit-chain wiring (0 KG edge change)"),
-        ("TB held-out BDQ ($n=32$, no R-GCN)", "Full KG + direct circ.", ep32_m, ep32_c, "v9_sio_do_no_curated_norgcn", "tb_kg_elk_circ_direct_nc_norgcn", "Pure circuit-chain wiring (no R-GCN)"),
-        ("TB held-out BDQ ($n=32$, +R-GCN)", "Ass.\\ KG + full circ.", ep32_m, ep32_c, "v9_sio_do_no_curated", "tb_kg_asserted_circ_full_nc", "Pure KG-alignment edge effect (full circuit kept)"),
-        ("TB held-out BDQ ($n=32$, no R-GCN)", "Ass.\\ KG + full circ.", ep32_m, ep32_c, "v9_sio_do_no_curated_norgcn", "tb_kg_asserted_circ_full_nc_norgcn", "Pure KG-alignment edge effect (no R-GCN)"),
+        ("TB held-out BDQ ($n=32$, +R-GCN)", "Full KG + direct circ.", ep32_m, ep32_c, "v9_sio_do_no_curated", "tb_kg_elk_circ_direct_nc", "Fixed KG: full vs reduced circuit"),
+        ("TB held-out BDQ ($n=32$, no R-GCN)", "Full KG + direct circ.", ep32_m, ep32_c, "v9_sio_do_no_curated_norgcn", "tb_kg_elk_circ_direct_nc_norgcn", "Fixed KG: full vs reduced circuit (no R-GCN)"),
+        ("TB held-out BDQ ($n=32$, +R-GCN)", "Ass.\\ KG + full circ.", ep32_m, ep32_c, "v9_sio_do_no_curated", "tb_kg_asserted_circ_full_nc", "Fixed full circuit: KG alignments stripped"),
+        ("TB held-out BDQ ($n=32$, no R-GCN)", "Ass.\\ KG + full circ.", ep32_m, ep32_c, "v9_sio_do_no_curated_norgcn", "tb_kg_asserted_circ_full_nc_norgcn", "Fixed full circuit: KG alignments stripped (no R-GCN)"),
         ("TB held-out BDQ ($n=32$, +R-GCN)", "Joint asserted-only", ep32_m, ep32_c, "v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated", None),
         ("TB held-out BDQ ($n=32$, no R-GCN)", "Joint asserted-only", ep32_m, ep32_c, "v9_sio_do_no_curated_norgcn", "tb_owl_asserted_only_no_curated_norgcn", None),
         ("TB disjoint BDQ ($n=25$, +R-GCN)", "Joint asserted-only", ep25_m, ep25_c, "v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated", "Training-disjoint components"),
@@ -2025,9 +2027,12 @@ def main():
         macros["numFactTBCircOnlyErr"] = str(avc["tb_epistasis_32_all"]["models"]["tb_kg_elk_circ_direct_nc"]["total_errors"])
         macros["numFactTBKgOnlyErr"] = str(avc["tb_epistasis_32_all"]["models"]["tb_kg_asserted_circ_full_nc"]["total_errors"])
 
-    # Verifier check count macro (R5.16: exact honest count!)
+    # Verifier check count macros (R5c.12: exact single-inventory counts!)
     mc = av.get("macro_cross_check", {})
+    inv = av.get("used_macro_inventory", {})
     macros["numVerifierChecked"] = str(mc.get("n_checked", 0))
+    macros["numVerifierUsedChecked"] = str(inv.get("n_used_and_checked", 0))
+    macros["numVerifierUsedTotal"] = str(inv.get("n_used_in_tex", 0))
 
     lines = ["% Auto-generated by scripts/build_numbers_and_figures.py -- DO NOT HAND-EDIT"]
     for k, v in sorted(macros.items()):

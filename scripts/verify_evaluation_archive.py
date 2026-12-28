@@ -117,8 +117,13 @@ def evaluate_strict_panel(
     n_boot: int = 20000,
     seed: int = 20261227,
     denom_by_drug: dict | None = None,
+    require_all_drugs: bool = True,
 ) -> dict:
     """Cluster-bootstrapped panel evaluation with Brier, Sensitivity, Specificity CIs & LODO."""
+    if require_all_drugs:
+        missing_y = [d for d in drugs if len(y_by_drug.get(d, {})) == 0]
+        if missing_y:
+            raise AssertionError(f"Missing ground-truth labels for expected endpoint(s): {missing_y}")
     eval_sids = sorted({s for d in drugs for s in y_by_drug.get(d, {})})
     if not eval_sids:
         raise AssertionError("Empty evaluation population passed to evaluate_strict_panel")
@@ -765,7 +770,7 @@ def main():
     for bkey, pred in dist_bins:
         gset = {g for g, dv in sa_pub["min_mash_to_train"].items() if pred(dv)}
         ysub = {d: {g: v for g, v in pub_y11[d].items() if g in gset} for d in sa_pub["drugs_11d"]}
-        ev = evaluate_strict_panel(ysub, pub_sub_m, sa_pub["drugs_11d"], sa_pub["clusters"], [("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal")], n_boot=args.n_boot)
+        ev = evaluate_strict_panel(ysub, pub_sub_m, sa_pub["drugs_11d"], sa_pub["clusters"], [("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal")], n_boot=args.n_boot, require_all_drugs=False)
         out["distance_strata"]["sa_public"][bkey] = {"n_genomes": len(gset), **ev}
 
     # =========================================================================
@@ -810,7 +815,7 @@ def main():
     for bkey, pred in dist_bins:
         sset = {s for s, dv in sa_sau["min_mash_to_train"].items() if pred(dv)}
         ysub = {d: {s: v for s, v in sau_y11[d].items() if s in sset} for d in sa_sau["drugs_11d"]}
-        ev = evaluate_strict_panel(ysub, sau_sub_m, sa_sau["drugs_11d"], sa_sau["clusters"], [("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal")], n_boot=args.n_boot)
+        ev = evaluate_strict_panel(ysub, sau_sub_m, sa_sau["drugs_11d"], sa_sau["clusters"], [("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal")], n_boot=args.n_boot, require_all_drugs=False)
         out["distance_strata"]["sa_saudi"][bkey] = {"n_genomes": len(sset), **ev}
 
     # Cefoxitin calibration diagnostics (R4.6): constant-probability-1 Brier & largest cluster share!
@@ -1014,6 +1019,15 @@ def main():
         raise AssertionError("Derived 25 training-disjoint BDQ set mismatches epistasis_32")
     if set(derived_cfz_33) != set(ep["sids_cfz"]):
         raise AssertionError("Derived 33 CFZ set mismatches epistasis_32")
+    # R5c.13: Assert exact label/cluster identity between parent-verified e52 and ep, and score e52 directly!
+    if e52["y_bdq"] != ep["y_bdq"] or e52["y_cfz"] != ep["y_cfz"]:
+        raise AssertionError("Label mismatch between parent-verified epistasis_all_52 and epistasis_32")
+    for s in derived_bdq_32:
+        if str(e52["clusters"][s]) != str(ep["clusters"][s]):
+            raise AssertionError(f"BDQ cluster mismatch between e52 and ep for {s}")
+    for s in derived_cfz_33:
+        if str(e52["clusters"][s]) != str(ep["clusters"][s]):
+            raise AssertionError(f"CFZ cluster mismatch between e52 and ep for {s}")
     out["split_audits"]["tb_epistasis_all_52_derived"] = {
         "n_all_double_mutants": 52,
         "n_bdq_32": len(derived_bdq_32),
@@ -1056,19 +1070,19 @@ def main():
         ("v9_sio_do_no_curated_norgcn", "WHO_v2_official"),
     ]
     out["cohorts"]["tb_epistasis_32_all"] = evaluate_strict_panel(
-        {"BDQ": ep["y_bdq"]}, ep_bdq_probs, ["BDQ"], ep["clusters"], ep_contrasts_all, n_boot=args.n_boot,
+        {"BDQ": e52["y_bdq"]}, ep_bdq_probs, ["BDQ"], e52["clusters"], ep_contrasts_all, n_boot=args.n_boot,
     )
     out["cohorts"]["tb_epistasis_30_called"] = evaluate_strict_panel(
-        {"BDQ": {s: ep["y_bdq"][s] for s in derived_bdq_30}}, ep_bdq_probs, ["BDQ"], ep["clusters"], ep_contrasts_called, n_boot=args.n_boot,
+        {"BDQ": {s: e52["y_bdq"][s] for s in derived_bdq_30}}, ep_bdq_probs, ["BDQ"], e52["clusters"], ep_contrasts_called, n_boot=args.n_boot,
     )
     out["cohorts"]["tb_epistasis_25_disjoint"] = evaluate_strict_panel(
-        {"BDQ": {s: ep["y_bdq"][s] for s in derived_bdq_25}}, ep_bdq_probs, ["BDQ"], ep["clusters"], ep_contrasts_all, n_boot=args.n_boot,
+        {"BDQ": {s: e52["y_bdq"][s] for s in derived_bdq_25}}, ep_bdq_probs, ["BDQ"], e52["clusters"], ep_contrasts_all, n_boot=args.n_boot,
     )
     out["cohorts"]["tb_epistasis_33_cfz"] = evaluate_strict_panel(
-        {"CFZ": ep["y_cfz"]}, ep_cfz_probs, ["CFZ"], ep["clusters"], ep_contrasts_all, n_boot=args.n_boot,
+        {"CFZ": e52["y_cfz"]}, ep_cfz_probs, ["CFZ"], e52["clusters"], ep_contrasts_all, n_boot=args.n_boot,
     )
     out["cohorts"]["tb_epistasis_31_cfz_called"] = evaluate_strict_panel(
-        {"CFZ": {s: ep["y_cfz"][s] for s in derived_cfz_31}}, ep_cfz_probs, ["CFZ"], ep["clusters"], ep_contrasts_called, n_boot=args.n_boot,
+        {"CFZ": {s: e52["y_cfz"][s] for s in derived_cfz_31}}, ep_cfz_probs, ["CFZ"], e52["clusters"], ep_contrasts_called, n_boot=args.n_boot,
     )
 
     # R5.18: Lossless archive verification of zero-label TB BDQ & CFZ AUROC + 20,000 cluster-bootstrap 95% CIs!
@@ -1994,17 +2008,39 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         chk("numExtTwelveDSensGraph", mt12["models"]["v9_sio_kg_only_full_cal"]["macro_sens"] * 100.0, "{:.1f}\\%")
         lo_s, hi_s = mt12["paired"]["circ_minus_graph"]["macro_sens_diff_ci95"]
         chk("numExtTwelveDSensDiffCI", f"[{lo_s * 100:+.1f}\\%, {hi_s * 100:+.1f}\\%]", "{}")
+        # R5c.12: Also verify direct-binary & single-agent external sensitivity macros!
+        lss = rt.get("label_source_sensitivity", {})
+        if "direct_binary_only" in lss:
+            db_c = lss["direct_binary_only"]["pooled"]["circ_vs_card"]
+            chk_req("numExtDirBinVsCardDiff", db_c["obs_diff"], "{:+.5f}")
+            chk_ci("numExtDirBinVsCardCI", db_c["ci95"][0], db_c["ci95"][1], signed=True, req=True)
+        if "direct_binary_excl_tmp_smx" in lss:
+            ds_c = lss["direct_binary_excl_tmp_smx"]["pooled"]["circ_vs_card"]
+            chk_req("numExtDirSingleVsCardDiff", ds_c["obs_diff"], "{:+.5f}")
+            chk_ci("numExtDirSingleVsCardCI", ds_c["ci95"][0], ds_c["ci95"][1], signed=True, req=True)
     if "v9_sio_do_no_curated_minus_tb_kg_elk_circ_direct_nc" in c["tb_epistasis_32_all"]["paired_contrasts"]:
         fc_d = c["tb_epistasis_32_all"]["paired_contrasts"]["v9_sio_do_no_curated_minus_tb_kg_elk_circ_direct_nc"]
         fc_k = c["tb_epistasis_32_all"]["paired_contrasts"]["v9_sio_do_no_curated_minus_tb_kg_asserted_circ_full_nc"]
-        chk("numFactTBCircOnlyDiff", fc_d["obs_diff"], "{:+.5f}")
-        chk_ci("numFactTBCircOnlyCI", fc_d["ci95_low"], fc_d["ci95_high"], signed=True, req=False)
-        chk("numFactTBKgOnlyDiff", fc_k["obs_diff"], "{:+.5f}")
-        chk_ci("numFactTBKgOnlyCI", fc_k["ci95_low"], fc_k["ci95_high"], signed=True, req=False)
+        chk_req("numFactTBCircOnlyDiff", fc_d["obs_diff"], "{:+.5f}")
+        chk_ci("numFactTBCircOnlyCI", fc_d["ci95_low"], fc_d["ci95_high"], signed=True, req=True)
+        chk_req("numFactTBKgOnlyDiff", fc_k["obs_diff"], "{:+.5f}")
+        chk_ci("numFactTBKgOnlyCI", fc_k["ci95_low"], fc_k["ci95_high"], signed=True, req=True)
+        chk_req("numFactTBCircOnlyErr", c["tb_epistasis_32_all"]["models"]["tb_kg_elk_circ_direct_nc"]["total_errors"], "{:d}")
+        chk_req("numFactTBKgOnlyErr", c["tb_epistasis_32_all"]["models"]["tb_kg_asserted_circ_full_nc"]["total_errors"], "{:d}")
+    # R5c.12: Also verify TB holdout FRR & CFZ drop % + sparse public distance fixed-drug sensitivity!
+    chk_req("numTBEpiDoFRR", c["tb_epistasis_32_all"]["models"]["v9_sio_do_no_curated"]["macro_err_rate"] * 100.0, "{:.1f}\\%")
+    chk_req("numTBEpiDoNoRGCNFRR", c["tb_epistasis_32_all"]["models"]["v9_sio_do_no_curated_norgcn"]["macro_err_rate"] * 100.0, "{:.1f}\\%")
+    ep33m = c["tb_epistasis_33_cfz"]["models"]
+    chk_req("numTBEpiCFZDropLo", (1.0 - ep33m["v9_sio_do_no_curated"]["macro_brier"] / ep33m["v8_no_curated_nodo"]["macro_brier"]) * 100.0, "{:.0f}")
+    chk_req("numTBEpiCFZDropHi", (1.0 - ep33m["v9_sio_do_no_curated_norgcn"]["macro_brier"] / ep33m["v8_no_curated_norgcn_nodo"]["macro_brier"]) * 100.0, "{:.0f}")
+    if "sa_public_0.002_to_0.005_fixed" in out.get("distance_strata", {}):
+        dsf = out["distance_strata"]["sa_public_0.002_to_0.005_fixed"]["models"]["v9_sio_do_full_cal"]
+        chk_req("numDistPubCFixedDo", dsf["macro_brier"])
+        chk_ci("numDistPubCFixedCI", dsf["brier_ci95"][0], dsf["brier_ci95"][1], signed=False, req=True)
     if "v9_sio_do_no_curated_minus_tb_owl_asserted_only_no_curated" in c["tb_epistasis_33_cfz"]["paired_contrasts"]:
         fc_cfz = c["tb_epistasis_33_cfz"]["paired_contrasts"]["v9_sio_do_no_curated_minus_tb_owl_asserted_only_no_curated"]
-        chk("numAPTBCfzRgcnDiff", fc_cfz["obs_diff"], "{:+.5f}")
-        chk_ci("numAPTBCfzRgcnCI", fc_cfz["ci95_low"], fc_cfz["ci95_high"], signed=True, req=False)
+        chk_req("numAPTBCfzRgcnDiff", fc_cfz["obs_diff"], "{:+.5f}")
+        chk_ci("numAPTBCfzRgcnCI", fc_cfz["ci95_low"], fc_cfz["ci95_high"], signed=True, req=True)
 
     # Audit used-macro coverage against paper/main.tex, paper/supplement.tex, AND generated paper/table_s*.tex (R5.16!)
     scan_files = list(tex_files or [])

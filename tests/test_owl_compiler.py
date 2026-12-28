@@ -174,10 +174,31 @@ def test_bidirectional_diff_detects_missing_extra_and_empty_placeholders():
     }
     diff = diff_circuits_bidirectional(base, shipped)
     assert diff["nonempty_semantics_identical"] is False
+    assert diff["aro_iri_semantics_identical"] is False
     assert diff["top_level_missing_in_compiled"] == ["taxon"]
     assert diff["complexes_field_diffs"]["C_pump"]["subunits"]["missing_in_compiled"] == ["G_missing_in_compiled"]
     assert diff["role_nonempty_diffs"]["D2:chr_inact_repressor"]["extra_in_compiled"] == ["G_enz_rep"]
     assert diff["role_empty_placeholder_keys_in_shipped_only"] == ["D1:porin"]
+
+    # R5c.6: Drug-name spelling alias ('D1_alias' vs 'D1') with identical ARO IRI must expose raw diff
+    # while certifying exact ARO-IRI semantic identity across ALL roles (including aliased drug)!
+    aliased = {
+        "drugs": {"D1_alias": base["drugs"]["D1"], "D2": base["drugs"]["D2"]},
+        "complexes": {
+            "C_pump": {
+                **base["complexes"]["C_pump"],
+                "drugs": ["D1_alias"],
+            }
+        },
+        "chromosomal_inactivators": dict(base["chromosomal_inactivators"]),
+        "per_drug_roles": {"D1_alias": base["per_drug_roles"]["D1"], "D2": base["per_drug_roles"]["D2"]},
+    }
+    diff_alias = diff_circuits_bidirectional(base, aliased)
+    assert diff_alias["raw_spelling_identical"] is False
+    assert diff_alias["aro_iri_semantics_identical"] is True
+    assert base["drugs"]["D1"] in diff_alias["aro_iri_aliases"]
+    assert diff_alias["n_aliased_roles_verified_by_aro_iri"] == 4
+    assert diff_alias["n_roles_verified_by_aro_iri"] == 7
 
 
 def test_inert_factorial_deduction_isolates_chain_wiring(tmp_path):

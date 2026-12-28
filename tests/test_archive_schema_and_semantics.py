@@ -229,7 +229,7 @@ def test_locked_external_predictions_match_receipt_and_archive():
 
 
 def test_verifier_catches_archive_macro_mutation(tmp_path):
-    """R5.16: Mutating any verified archive-derived macro (e.g. numTBGapFullBrier) must fail verification."""
+    """R5.16 & R5c.12: Mutating verified archive-derived macros must fail verification."""
     import verify_evaluation_archive as vea
 
     numbers_src = REPO_ROOT / "paper/numbers.tex"
@@ -237,13 +237,31 @@ def test_verifier_catches_archive_macro_mutation(tmp_path):
     if not (numbers_src.is_file() and metrics_src.is_file()):
         pytest.skip("paper/numbers.tex or results/archive_verified_metrics.json not staged")
     txt = numbers_src.read_text()
-    target = r"\newcommand{\numTBGapFullBrier}{"
-    assert target in txt, "Expected numTBGapFullBrier macro in paper/numbers.tex"
-    idx = txt.index(target) + len(target)
-    end = txt.index("}", idx)
-    mutated = txt[:idx] + "0.99999" + txt[end:]
-    mut_path = tmp_path / "numbers_mutated.tex"
-    mut_path.write_text(mutated)
     res = json.loads(metrics_src.read_text())
-    _, mismatches, _ = vea.verify_numbers_tex(mut_path, res)
-    assert any("numTBGapFullBrier" in m for m in mismatches), f"Mutation was NOT caught! mismatches={mismatches}"
+    for mname, bad_val in (
+        ("numTBGapFullBrier", "0.99999"),
+        ("numExtDirBinVsCardDiff", "+0.99999"),
+        ("numFactTBCircOnlyErr", "999"),
+    ):
+        target = f"\\newcommand{{\\{mname}}}{{"
+        assert target in txt, f"Expected {mname} macro in paper/numbers.tex"
+        idx = txt.index(target) + len(target)
+        end = txt.index("}", idx)
+        mut_path = tmp_path / f"numbers_mutated_{mname}.tex"
+        mut_path.write_text(txt[:idx] + bad_val + txt[end:])
+        _, mismatches, _ = vea.verify_numbers_tex(mut_path, res)
+        assert any(mname in m for m in mismatches), f"Mutation of {mname} was NOT caught! mismatches={mismatches}"
+
+
+def test_verifier_rejects_deleted_endpoint_labels_and_predictions():
+    """R5c.13: Deleting both labels and predictions for an expected endpoint must raise AssertionError."""
+    import verify_evaluation_archive as vea
+
+    y = {"d1": {"s1": 1.0, "s2": 0.0}}
+    probs = {
+        "m1": {"d1": {"s1": 0.9, "s2": 0.1}},
+        "m2": {"d1": {"s1": 0.8, "s2": 0.2}},
+    }
+    clusters = {"s1": "c1", "s2": "c2"}
+    with pytest.raises(AssertionError, match="Missing ground-truth labels"):
+        vea.evaluate_strict_panel(y, probs, ["d1", "d2"], clusters, [("m1", "m2")], n_boot=50)
