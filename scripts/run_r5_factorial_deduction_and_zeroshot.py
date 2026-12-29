@@ -4,7 +4,8 @@ Alignments vs ELK Circuit Wiring across TB, PA, and SA (Public, Saudi, and Exter
 plus lossless per-isolate zero-label TB BDQ/CFZ score export.
 
 NOTE (upstream-only retraining script): Requires PyTorch + raw genomic feature packs configured
-via `--ck-dir` and `--v6-dir` (not required for offline score verification or figure/table replay).
+via environment variables `CAUSAMR_CK_DIR` and `CAUSAMR_V6_DIR` (defaults to repository root;
+not required for offline score verification or figure/table replay).
 
 Separates the 3 confounded factors in Round 4's `owl_asserted_only`:
   1. `kg_elk_circ_direct`: keeps 100% of v9 KG edges (0 KG edge changes!) and removes ONLY

@@ -173,6 +173,22 @@ def parse_ofn_axioms(ofn_text: str) -> dict:
             gene_iris.add(c_iri)
             entity_iri_info[c_iri] = ("Gene", pk, suf)
 
+    # R7.4 & R7c.1: Build collision-free IRI -> symbol map per (kind, pk).
+    # Distinct declared IRIs can never be merged by duplicate, unprefixed, or missing rdfs:label edits.
+    resolved_entity_symbols: dict[str, str] = {}
+    by_scope: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
+    for c_iri, (kind, pk, iri_suf) in entity_iri_info.items():
+        lbl = labels.get(c_iri, "")
+        cand = lbl.split(":", 1)[1] if lbl.startswith(f"{pk}:") else iri_suf
+        by_scope[(kind, pk)].append((c_iri, cand))
+    for (_, _), entries in by_scope.items():
+        cand_counts: dict[str, int] = defaultdict(int)
+        for _, cand in entries:
+            cand_counts[cand] += 1
+        for c_iri, cand in entries:
+            _, _, iri_suf = entity_iri_info[c_iri]
+            resolved_entity_symbols[c_iri] = iri_suf if cand_counts[cand] > 1 else cand
+
     return {
         "prefixes": prefixes,
         "default_ns": default_ns,
@@ -185,22 +201,21 @@ def parse_ofn_axioms(ofn_text: str) -> dict:
         "complex_iris": complex_iris,
         "gene_iris": gene_iris,
         "entity_iri_info": entity_iri_info,
+        "resolved_entity_symbols": resolved_entity_symbols,
     }
 
 
 def _resolve_entity_symbol(c_iri: str, expected_pk: str, parsed: dict) -> str | None:
-    """Resolve stable pathogen-scoped entity symbol from IRI contract, using `<pk>:<sym>` rdfs:label only as
-    canonical display spelling when present and falling back to stable IRI suffix under label-only edits (R7.4)."""
+    """Resolve collision-free pathogen-scoped entity symbol from declared IRI contract (R7.4, R7c.1).
+    Uses unique `<pk>:<sym>` rdfs:label when present, falling back to stable IRI suffix whenever a
+    label is missing, unprefixed, or collides with another declared IRI in the same pathogen scope."""
     info = parsed["entity_iri_info"].get(c_iri)
     if info is None:
         return None
     _, iri_pk, iri_suf = info
     if iri_pk != expected_pk:
         return None
-    lbl = parsed["labels"].get(c_iri, "")
-    if lbl.startswith(f"{expected_pk}:"):
-        return lbl.split(":", 1)[1]
-    return iri_suf
+    return parsed.get("resolved_entity_symbols", {}).get(c_iri, iri_suf)
 
 
 def _build_closure_maps(pairs: set[tuple[str, str]]) -> tuple[dict[str, set[str]], dict[str, set[str]]]:

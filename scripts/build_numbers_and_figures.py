@@ -677,7 +677,7 @@ def write_blinded_external_table(av: dict, out_tex: Path):
         "\\begin{table}[ht]",
         "\\centering",
         "\\caption{\\textbf{Unified six-study, four-continent external \\textit{S.~aureus} validation (KAUST Saudi \\texttt{PRJEB59751} $n=582$ plus five BV-BRC studies $n=1{,}312$; total $n=1{,}894$ QC genomes, 49 joint Mash clusters), cross-study transportability matrix, exact CORP/PAV decomposition, and label-source sensitivity.}"
-        + " Zero external genomes or labels entered training, tuning, or temperature scaling (frozen public-1,750 predictors; all uncertainty intervals condition on these cohorts and fixed fitted models). Dates in Part~a report sourced database date fields and missing counts (for \\texttt{PRJEB59751}, Zenodo metadata field \\texttt{C25164} yields 2017--2021 with 325/582 blank; for \\texttt{PRJNA1050907}, 360/370 BV-BRC entries record 2022--2023 and 10 carry pre-2022 dates [2009--2020], while Alhejaili et~al.\\ 2025 report 2022--2024). Our KAUST nationwide clinical MRSA cohort (\\texttt{PRJEB59751}, $n=582$, 29 clusters; original 2026-12-22 v6 run SHA-256-locked before reading \\texttt{saudi\\_ast.tsv} preceded locking the v8/v9 CLSI cefoxitin hybrid rule, so clean 11-drug panel excludes cefoxitin) is united with the five post-v9 BV-BRC studies ($n=1{,}312$, 47 clusters; locally locked pre-label without a third-party timestamp) via exact single-linkage Mash clustering ($\\tau=0.005$, yielding 49 joint clusters of which 31 span multiple studies covering 1,858/1,894 genomes). Part~b crosses distinct native clean endpoints (14 drugs keeping Saudi \\texttt{cotrimoxazole} and BV-BRC \\texttt{trimethoprim} separate) and identical 4 shared drugs (CLI, ERY, GEN, TET; zero proxy labels) with pooled, equal-6-study (averaging over available studies per resample; omitting single-cluster Argentina in 7,255/20,000 draws), fixed-study-set equal-6-study (conditioning on the 12,745/20,000 draws retaining all 6 studies), and equal-5-multi-cluster ($1{,}706$ genomes, 1/20,000 omitted-site draws) weights via one unified 20,000-draw shared-cluster bootstrap matrix (seed 20261228; 6-study distant stratum uses seed 20261228, whereas the 5-study BV-BRC distant stratum uses per-panel seed 20261227). Part~c decomposes pooled 6-study Brier differences via CORP/PAV ($\\Delta\\mathrm{BS} = \\Delta\\mathrm{MCB} - \\Delta\\mathrm{DSC}$; 1,000 shared-cluster draws). Part~d excludes Denmark EUCAST v14.0 Broth-dilution MIC-converted rows (486 clean rows of 540 in 14D) and/or the BV-BRC TMP/SMX proxy (1,194 rows).}",
+        + " Zero external genomes or labels entered training, tuning, or temperature scaling (frozen public-1,750 predictors; all uncertainty intervals condition on these cohorts and fixed fitted models). Dates in Part~a report sourced database date fields and missing counts (for \\texttt{PRJEB59751}, Zenodo metadata field \\texttt{C25164} yields 2017--2021 with 325/582 blank; for \\texttt{PRJNA1050907}, 360/370 BV-BRC entries record 2022--2023 and 10 carry pre-2022 dates [2009--2020], while Alhejaili et~al.\\ 2025 report 2022--2024). Our KAUST nationwide clinical MRSA cohort (\\texttt{PRJEB59751}, $n=582$, 29 clusters; original 2026-12-22 v6 run SHA-256-locked before reading \\texttt{saudi\\_ast.tsv} preceded locking the v8/v9 CLSI cefoxitin hybrid rule, so clean 11-drug panel excludes cefoxitin) is united with the five post-v9 BV-BRC studies ($n=1{,}312$, 47 clusters; locally locked pre-label without a third-party timestamp) via exact single-linkage Mash clustering ($\\tau=0.005$, yielding 49 joint clusters of which 31 span multiple studies covering 1,858/1,894 genomes). Part~b crosses 14 source-defined native clean endpoints (keeping Saudi \\texttt{cotrimoxazole} and BV-BRC \\texttt{trimethoprim} separate) and 4 identical shared drugs (CLI, ERY, GEN, TET; zero proxy labels) across six weighting cells (pooled, equal-6-study averaging over available studies per resample [omitting single-cluster Argentina in 7,255/20,000 draws], and equal-5-multi-cluster [$1{,}706$ genomes, 1/20,000 omitted-site draws]) plus two conditional fixed-study-set equal-6 sensitivities (conditioning on the 12,745/20,000 draws retaining all 6 studies), followed by separate graph-only (incl.\\ cur.) vs No-KG and CARD headings, via one unified 20,000-draw shared-cluster bootstrap matrix (seed 20261228; 6-study distant stratum uses seed 20261228, whereas the 5-study BV-BRC distant stratum uses per-panel seed 20261227). Part~c decomposes pooled 6-study Brier differences via CORP/PAV ($\\Delta\\mathrm{BS} = \\Delta\\mathrm{MCB} - \\Delta\\mathrm{DSC}$; 1,000 shared-cluster draws). Part~d excludes Denmark EUCAST v14.0 Broth-dilution MIC-converted rows (486 clean rows of 540 in 14D), the BV-BRC TMP/SMX proxy (1,194 rows), or both combination labels (12 single-agent endpoints, 15,249 tests).}",
         "\\label{tab:s10}",
         "\\scriptsize",
         "\\resizebox{\\textwidth}{!}{%",
@@ -760,17 +760,6 @@ def write_blinded_external_table(av: dict, out_tex: Path):
                         f"{fmt_signed(cc['obs_diff'])} {fmt_signed_ci(*cc['ci95_all_studies_present'])} \\\\"
                     )
         if ds6 is not None:
-            # R7.3: Explicit graph-only (incl. curated features, no circuit) vs Null KG and vs CARD pooled rows!
-            if "graph_vs_nokg" in tm6["native_14d"]["pooled"]:
-                p14 = tm6["native_14d"]["pooled"]
-                gn, gc = p14["graph_vs_nokg"], p14["graph_vs_card"]
-                tex.append(
-                    f"6-study 14 source-defined endpoints: Graph-only (incl.\\ cur.) vs No-KG / CARD & "
-                    f"{tm6['native_14d']['n_scored_genomes']:,} (14) & {sca['n_total_clusters']} & "
-                    f"-- & {fmt(gn['brier_1'])} & -- & "
-                    f"{fmt_signed(gn['obs_diff'])} {fmt_signed_ci(*gn['ci95'])} & {fmt(gc['brier_2'])} & "
-                    f"{fmt_signed(gc['obs_diff'])} {fmt_signed_ci(*gc['ci95'])} \\\\"
-                )
             dp = ds6["pooled"]
             tex.append(
                 f"6-study distant ($\\text{{Mash}} \\ge 0.005$; {ds6['n_distant_saudi_prjeb59751']} Sau + {ds6['n_distant_bvbrc_5study']} BV-BRC; seed 20261228) & "
@@ -780,6 +769,23 @@ def write_blinded_external_table(av: dict, out_tex: Path):
                 f"{fmt_signed(dp['circ_vs_nokg']['obs_diff'])} {fmt_signed_ci(*dp['circ_vs_nokg']['ci95'])} & "
                 f"{fmt(dp['circ_vs_card']['brier_2'])} & {fmt_signed(dp['circ_vs_card']['obs_diff'])} {fmt_signed_ci(*dp['circ_vs_card']['ci95'])} \\\\"
             )
+            # R7.3 & R7c.5: Explicit graph-only (incl. curated features, no circuit) vs Null KG and CARD under its own column headings!
+            if "graph_vs_nokg" in tm6["native_14d"]["pooled"]:
+                p14 = tm6["native_14d"]["pooled"]
+                gn, gc = p14["graph_vs_nokg"], p14["graph_vs_card"]
+                tex.append("\\midrule")
+                tex.append(
+                    "Graph-only comparator panel (incl.\\ cur., no circuit) & Scored (ep.) & Cl. & "
+                    "No-KG & Graph-only & -- & $\\Delta$ (Graph $-$ No-KG) [95\\% CI] & CARD filt. & $\\Delta$ (Graph $-$ CARD) [95\\% CI] \\\\"
+                )
+                tex.append("\\midrule")
+                tex.append(
+                    f"6-study 14 source-defined endpoints: Pooled graph-only & "
+                    f"{tm6['native_14d']['n_scored_genomes']:,} (14) & {sca['n_total_clusters']} & "
+                    f"{fmt(gn['brier_2'])} & {fmt(gn['brier_1'])} & -- & "
+                    f"{fmt_signed(gn['obs_diff'])} {fmt_signed_ci(*gn['ci95'])} & {fmt(gc['brier_2'])} & "
+                    f"{fmt_signed(gc['obs_diff'])} {fmt_signed_ci(*gc['ci95'])} \\\\"
+                )
     # Separate post-v9 5-study BV-BRC sensitivity stratum (preserving full transparency; dynamic counts per R6.5!)
     tex.append("\\midrule")
     for ep_k, ep_lbl, wt_k, wt_lbl, n_g_5, n_cl_5 in (
@@ -889,7 +895,7 @@ def write_ap_deduction_table(av: dict, r4_ap: dict | None, out_tex: Path):
         "% Auto-generated by scripts/build_numbers_and_figures.py -- DO NOT HAND-EDIT",
         "\\begin{table}[ht]",
         "\\centering",
-        "\\caption{\\textbf{Factorial separation of KG alignment edges, lexical keyword alignments, and full vs direct-assertion reduced circuit structure across \\textit{M.~tuberculosis}, \\textit{P.~aeruginosa}, and \\textit{S.~aureus} (20,000-replicate paired cluster bootstrap from lossless archive).} Every control retains 100\\% of direct one-step gene-to-drug existential assertions (37 TB, 55 PA, 78 SA). Off-diagonal factorial arms separate: (i) holding 100\\% of v9 KG edges fixed while replacing the full circuit with the direct-assertion reduced circuit that removes ELK Chains 1--4 together with compiled complexes and regulator lists (\\texttt{Full KG + direct circ.}); (ii) stripping tagged SIO alignment KG edges while keeping the full circuit intact (\\texttt{Ass.\\ KG + full circ.}); (iii) removing only the 9 TB / 7 PA lexical keyword edges while keeping ELK ARO--SIO edges and the full circuit (\\texttt{Pure-ELK KG + full circ.}); and (iv) combining (i) and (ii) (\\texttt{Joint asserted-only}). Negative $\\Delta$ Brier favours the full ELK-compiled arm.}",
+        "\\caption{\\textbf{Factorial separation of KG alignment edges, lexical keyword alignments, and full vs direct-assertion reduced circuit structure across \\textit{M.~tuberculosis}, \\textit{P.~aeruginosa}, and \\textit{S.~aureus} (20,000-replicate paired cluster bootstrap from lossless archive).} Every factorial control retains 100\\% of direct one-step gene-to-drug existential assertions (37 TB, 55 PA, 78 SA); the legacy table-removal controls below also remove direct lookup entries. Off-diagonal factorial arms separate: (i) holding 100\\% of v9 KG edges fixed while replacing the full circuit with the direct-assertion reduced circuit that removes ELK Chains 1--4 together with compiled complexes and regulator lists (\\texttt{Full KG + direct circ.}); (ii) stripping tagged SIO alignment KG edges while keeping the full circuit intact (\\texttt{Ass.\\ KG + full circ.}); (iii) removing only the 9 TB / 7 PA lexical keyword edges while keeping ELK ARO--SIO edges and the full circuit (\\texttt{Pure-ELK KG + full circ.}); and (iv) combining (i) and (ii) (\\texttt{Joint asserted-only}). Negative $\\Delta$ Brier favours the full ELK-compiled arm.}",
         "\\label{tab:s14}",
         "\\scriptsize",
         "\\resizebox{\\textwidth}{!}{%",
@@ -2443,6 +2449,11 @@ def main():
                 cv = ce6[ep_k][ck_k]
                 macros[f"numSixCorp{ep_p}{ck_p}MCB"] = fmt_signed(cv["delta_mcb"])
                 macros[f"numSixCorp{ep_p}{ck_p}DSC"] = fmt_signed(cv["delta_dsc"])
+            for ck_k, ck_p in (("graph_vs_nokg", "GraphNoKG"), ("graph_vs_card", "GraphCard")):
+                if ck_k in ce6[ep_k]:
+                    cv = ce6[ep_k][ck_k]
+                    macros[f"numSixCorp{ep_p}{ck_p}MCB"] = fmt_signed(cv["delta_mcb"])
+                    macros[f"numSixCorp{ep_p}{ck_p}NegDSC"] = fmt_signed(-cv["delta_dsc"])
         lss6 = e6.get("label_source_sensitivity", {})
         if "direct_binary_only" in lss6:
             macros["numSixDirBinScoredN"] = fmt_int(lss6["direct_binary_only"]["n_scored_genomes"])
@@ -2451,6 +2462,10 @@ def main():
             macros["numSixDirBinVsNoKGCI"] = fmt_signed_ci(*lss6["direct_binary_only"]["pooled"]["circ_vs_nokg"]["ci95"])
             macros["numSixDirBinVsCardDiff"] = fmt_signed(lss6["direct_binary_only"]["pooled"]["circ_vs_card"]["obs_diff"])
             macros["numSixDirBinVsCardCI"] = fmt_signed_ci(*lss6["direct_binary_only"]["pooled"]["circ_vs_card"]["ci95"])
+        if "excl_bvbrc_tmp_smx_proxy" in lss6:
+            macros["numSixExclProxyScoredN"] = fmt_int(lss6["excl_bvbrc_tmp_smx_proxy"]["n_scored_genomes"])
+            macros["numSixExclProxyVsCardDiff"] = fmt_signed(lss6["excl_bvbrc_tmp_smx_proxy"]["pooled"]["circ_vs_card"]["obs_diff"])
+            macros["numSixExclProxyVsCardCI"] = fmt_signed_ci(*lss6["excl_bvbrc_tmp_smx_proxy"]["pooled"]["circ_vs_card"]["ci95"])
         if "direct_binary_excl_bvbrc_tmp_smx" in lss6:
             macros["numSixDirSingleVsCardDiff"] = fmt_signed(lss6["direct_binary_excl_bvbrc_tmp_smx"]["pooled"]["circ_vs_card"]["obs_diff"])
             macros["numSixDirSingleVsCardCI"] = fmt_signed_ci(*lss6["direct_binary_excl_bvbrc_tmp_smx"]["pooled"]["circ_vs_card"]["ci95"])

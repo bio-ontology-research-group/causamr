@@ -281,6 +281,27 @@ def test_label_only_edit_invariance_on_inert_fixture(tmp_path):
     assert c2["xx"] == expected
     assert len(l2) == 7
 
+    # Case 3 (R7c.1): Duplicate prefixed label across two distinct declared IRIs must never merge entities
+    ofn_dup_lbl = INERT_OFN.replace('"xx:G_sub2"@en', '"xx:G_sub1"@en')
+    p3 = tmp_path / "inert_dup_label.ofn"
+    p3.write_text(ofn_dup_lbl)
+    c3, l3 = compile_circuits_from_owl(p3, _inert_elk_pairs(), include_chain_roles=True)
+    assert c3["xx"] == expected
+    assert c3["xx"]["complexes"]["C_pump"]["subunits"] == ["G_sub1", "G_sub2"]
+    assert c3["xx"]["per_drug_roles"]["D1"]["efflux_pump"] == ["G_sub1", "G_sub2"]
+    assert len(l3) == 7
+
+    # Case 4 (R7c.1): Cross-collision where G_sub1 loses its label and G_sub2 takes "xx:G_sub1"
+    ofn_cross_dup = INERT_OFN.replace(
+        'AnnotationAssertion(rdfs:label :Gene_xx_G_sub1 "xx:G_sub1"@en)',
+        "Declaration(Class(:Gene_xx_G_sub1))",
+    ).replace('"xx:G_sub2"@en', '"xx:G_sub1"@en')
+    p4 = tmp_path / "inert_cross_dup.ofn"
+    p4.write_text(ofn_cross_dup)
+    c4, l4 = compile_circuits_from_owl(p4, _inert_elk_pairs(), include_chain_roles=True)
+    assert c4["xx"] == expected
+    assert len(l4) == 7
+
 
 def test_inferred_vs_materialized_chain_parity_and_offline_closure_audit(tmp_path):
     """R7.5 & R7.14: Bundled offline ELK closure reproduces 316/316 ARO-IRI roles, ledger, and exact materialized parity."""

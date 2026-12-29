@@ -2149,6 +2149,10 @@ def main():
 
     print(f"Verified {len(out['cohorts'])} panels + {len(out['full_contrast_family_24'])} matched contrasts (K=24) + {len(out['split_audits'])} zero-overlap split audits in {out['elapsed_s']}s:")
     for cname, cv in out["cohorts"].items():
+        if "paired_contrasts" not in cv:
+            t_keys = sorted(cv.get("thresholds", {}).keys())
+            print(f"  {cname:32s} (multi-threshold summary: {', '.join(t_keys)})")
+            continue
         first_c = next(iter(cv["paired_contrasts"].items()), None)
         c_str = f" | {first_c[0]}={first_c[1]['obs_diff']:+.5f} [{first_c[1]['ci95_low']:+.5f}, {first_c[1]['ci95_high']:+.5f}]" if first_c else ""
         print(f"  {cname:32s} n={cv['n_eval_samples']:5d} cl={cv['n_clusters']:5d}{c_str}")
@@ -2637,12 +2641,22 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
                 cv = ce6[ep_k][ck_k]
                 chk(f"numSixCorp{ep_p}{ck_p}MCB", cv["delta_mcb"], "{:+.5f}")
                 chk(f"numSixCorp{ep_p}{ck_p}DSC", cv["delta_dsc"], "{:+.5f}")
+            for ck_k, ck_p in (("graph_vs_nokg", "GraphNoKG"), ("graph_vs_card", "GraphCard")):
+                if ck_k in ce6[ep_k]:
+                    cv = ce6[ep_k][ck_k]
+                    chk(f"numSixCorp{ep_p}{ck_p}MCB", cv["delta_mcb"], "{:+.5f}")
+                    chk(f"numSixCorp{ep_p}{ck_p}NegDSC", -cv["delta_dsc"], "{:+.5f}")
         lss6 = e6.get("label_source_sensitivity", {})
         if "direct_binary_only" in lss6:
+            chk("numSixDirBinScoredN", lss6["direct_binary_only"]["n_scored_genomes"], "{:,}")
             chk("numSixDirBinVsNoKGDiff", lss6["direct_binary_only"]["pooled"]["circ_vs_nokg"]["obs_diff"], "{:+.5f}")
             chk_ci("numSixDirBinVsNoKGCI", *lss6["direct_binary_only"]["pooled"]["circ_vs_nokg"]["ci95"], signed=True, req=False)
             chk("numSixDirBinVsCardDiff", lss6["direct_binary_only"]["pooled"]["circ_vs_card"]["obs_diff"], "{:+.5f}")
             chk_ci("numSixDirBinVsCardCI", *lss6["direct_binary_only"]["pooled"]["circ_vs_card"]["ci95"], signed=True, req=False)
+        if "excl_bvbrc_tmp_smx_proxy" in lss6:
+            chk("numSixExclProxyScoredN", lss6["excl_bvbrc_tmp_smx_proxy"]["n_scored_genomes"], "{:,}")
+            chk("numSixExclProxyVsCardDiff", lss6["excl_bvbrc_tmp_smx_proxy"]["pooled"]["circ_vs_card"]["obs_diff"], "{:+.5f}")
+            chk_ci("numSixExclProxyVsCardCI", *lss6["excl_bvbrc_tmp_smx_proxy"]["pooled"]["circ_vs_card"]["ci95"], signed=True, req=False)
         if "direct_binary_excl_bvbrc_tmp_smx" in lss6:
             chk("numSixDirSingleVsCardDiff", lss6["direct_binary_excl_bvbrc_tmp_smx"]["pooled"]["circ_vs_card"]["obs_diff"], "{:+.5f}")
             chk_ci("numSixDirSingleVsCardCI", *lss6["direct_binary_excl_bvbrc_tmp_smx"]["pooled"]["circ_vs_card"]["ci95"], signed=True, req=False)
