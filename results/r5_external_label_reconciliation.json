@@ -613,6 +613,7 @@
     "max_abs_diff_locked_vs_archived": 0.0,
     "n_archived_arms_v1_2": 18,
     "n_archived_arms_v1_3": 18,
+    "n_archived_arms_v1_5": 20,
     "n_locked_arms": 24,
     "n_locked_vs_archived_probs_checked": 185488
   },

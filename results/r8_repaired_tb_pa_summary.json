@@ -1142,6 +1142,124 @@
     },
     "elapsed_s": 0.0,
     "schema": "causamr-r8-tb-repaired-v1",
+    "synthetic_interventions": {
+      "v9_sio_do_no_curated": {
+        "WT": {
+          "BDQ": 0.06113,
+          "CAP": 0.0631,
+          "CFZ": 0.05192,
+          "DLM": 0.03933,
+          "INH": 0.42112,
+          "PZA": 0.19148
+        },
+        "do(Rv0678=LOF)": {
+          "BDQ": 0.83839,
+          "CAP": 0.09096,
+          "CFZ": 0.08432,
+          "DLM": 0.16558,
+          "INH": 0.42256,
+          "PZA": 0.04739
+        },
+        "do(Rv0678=LOF, mmpL5=LOF)": {
+          "BDQ": 0.04005,
+          "CAP": 0.04591,
+          "CFZ": 0.03879,
+          "DLM": 0.03613,
+          "INH": 0.01257,
+          "PZA": 0.02179
+        },
+        "do(ddn=unseen_fsTer)": {
+          "BDQ": 0.07315,
+          "CAP": 0.13626,
+          "CFZ": 0.16788,
+          "DLM": 0.72297,
+          "INH": 0.17057,
+          "PZA": 0.15985
+        },
+        "do(katG=unseen_fsTer)": {
+          "BDQ": 0.07315,
+          "CAP": 0.13626,
+          "CFZ": 0.16788,
+          "DLM": 0.13379,
+          "INH": 0.68059,
+          "PZA": 0.15985
+        },
+        "do(pncA=unseen_fsTer)": {
+          "BDQ": 0.07315,
+          "CAP": 0.13626,
+          "CFZ": 0.16788,
+          "DLM": 0.13379,
+          "INH": 0.17057,
+          "PZA": 0.68341
+        },
+        "do(tlyA=unseen_fsTer)": {
+          "BDQ": 0.07315,
+          "CAP": 0.62208,
+          "CFZ": 0.16788,
+          "DLM": 0.13379,
+          "INH": 0.17057,
+          "PZA": 0.15985
+        }
+      },
+      "v9_sio_do_no_curated_norgcn": {
+        "WT": {
+          "BDQ": 0.06498,
+          "CAP": 0.0657,
+          "CFZ": 0.09694,
+          "DLM": 0.03973,
+          "INH": 0.41183,
+          "PZA": 0.11281
+        },
+        "do(Rv0678=LOF)": {
+          "BDQ": 0.95985,
+          "CAP": 0.15013,
+          "CFZ": 0.64419,
+          "DLM": 0.34197,
+          "INH": 0.71186,
+          "PZA": 0.41553
+        },
+        "do(Rv0678=LOF, mmpL5=LOF)": {
+          "BDQ": 0.27879,
+          "CAP": 0.06238,
+          "CFZ": 0.26019,
+          "DLM": 0.10985,
+          "INH": 0.02154,
+          "PZA": 0.04805
+        },
+        "do(ddn=unseen_fsTer)": {
+          "BDQ": 0.09945,
+          "CAP": 0.14833,
+          "CFZ": 0.19287,
+          "DLM": 0.81436,
+          "INH": 0.15242,
+          "PZA": 0.15185
+        },
+        "do(katG=unseen_fsTer)": {
+          "BDQ": 0.09945,
+          "CAP": 0.14833,
+          "CFZ": 0.19287,
+          "DLM": 0.19865,
+          "INH": 0.6745,
+          "PZA": 0.15185
+        },
+        "do(pncA=unseen_fsTer)": {
+          "BDQ": 0.09945,
+          "CAP": 0.14833,
+          "CFZ": 0.19287,
+          "DLM": 0.19865,
+          "INH": 0.15242,
+          "PZA": 0.72723
+        },
+        "do(tlyA=unseen_fsTer)": {
+          "BDQ": 0.09945,
+          "CAP": 0.71438,
+          "CFZ": 0.19287,
+          "DLM": 0.19865,
+          "INH": 0.15242,
+          "PZA": 0.15185
+        }
+      }
+    },
     "zeroshot_16d_macro_auroc": {
       "direct_circ_only": 0.687383,
       "elk_circ_full": 0.706087

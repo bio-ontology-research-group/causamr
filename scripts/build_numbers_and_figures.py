@@ -2927,6 +2927,24 @@ def main():
                 macros["numTBEpiInitRNoRGCN"] = str(int(c2["n_init_R"]))
                 macros["numTBEpiResensNNoRGCN"] = str(int(c2["n_resensitized"]))
                 macros["numTBEpiDoResensNoRGCN"] = fmt_pct(c2["n_resensitized"] / max(1, c2["n_init_R"]), 1)
+        if "tb" in r8_tp and "synthetic_interventions" in r8_tp["tb"]:
+            sy_r8 = r8_tp["tb"]["synthetic_interventions"].get("v9_sio_do_no_curated", {})
+            if "do(Rv0678=LOF)" in sy_r8 and "do(Rv0678=LOF, mmpL5=LOF)" in sy_r8:
+                macros["numTBEpiSynthRv"] = fmt(sy_r8["do(Rv0678=LOF)"]["BDQ"], 3)
+                macros["numTBEpiSynthDM"] = fmt(sy_r8["do(Rv0678=LOF, mmpL5=LOF)"]["BDQ"], 3)
+            unseen_vals = [
+                sy_r8[k][dr]
+                for k, dr in (
+                    ("do(ddn=unseen_fsTer)", "DLM"),
+                    ("do(katG=unseen_fsTer)", "INH"),
+                    ("do(pncA=unseen_fsTer)", "PZA"),
+                    ("do(tlyA=unseen_fsTer)", "CAP"),
+                )
+                if k in sy_r8 and dr in sy_r8[k]
+            ]
+            if len(unseen_vals) == 4:
+                macros["numTBEpiUnseenLoDo"] = fmt(min(unseen_vals), 2)
+                macros["numTBEpiUnseenHiDo"] = fmt(max(unseen_vals), 2)
         if "pa" in r8_tp and "pa_50_interchange" in r8_tp["pa"]:
             psw = r8_tp["pa"]["pa_50_interchange"]["v9_sio_do_full"]
             macros["numPAICBgMem"] = fmt(psw["bg"]["meropenem"]["mean"], 4)
