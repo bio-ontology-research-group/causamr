@@ -1,0 +1,25 @@
+{
+  "elapsed_s": 1112.4,
+  "locked_utc": "2026-12-29T10:04:08Z",
+  "models_locked": [
+    "amrfinder_4_2_7_raw",
+    "ardap_rules",
+    "baseline_l2_logistic",
+    "baseline_rf",
+    "card_rgi_filtered",
+    "card_rgi_raw",
+    "resfinder_90",
+    "v8_mechanistic_no_kg",
+    "v9_sio_do_full",
+    "v9_sio_do_no_curated",
+    "v9_sio_do_shuffled",
+    "v9_sio_kg_only_full",
+    "v9_sio_kg_only_no_curated"
+  ],
+  "n_clusters": 143,
+  "n_ext_qc": 405,
+  "predictions_file": "pa_external_predictions_locked.json.gz",
+  "predictions_sha256": "779a7ad461bdfbb31abbefe5e102ea9e23365d41a79eeb73042a50ee41902e76",
+  "schema": "causamr-pa-external-lock-receipt-v1",
+  "train_n": 1387
+}
