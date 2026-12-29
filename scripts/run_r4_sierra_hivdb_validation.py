@@ -22,7 +22,13 @@ from sklearn.metrics import roc_auc_score
 
 def _load_local_hivdb_parser():
     """Load HIV_DRUGS, parse_hivdb_xml, score_hivdb_isolate verbatim from causamr/benchmark_hiv1.py without torch."""
-    src_path = Path("/home/leechuck/Public/software/causamr/causamr/benchmark_hiv1.py")
+    import importlib.util
+    repo_root = Path(__file__).resolve().parent.parent
+    candidates = [repo_root / "causamr" / "benchmark_hiv1.py"]
+    spec = importlib.util.find_spec("causamr")
+    if spec and spec.submodule_search_locations:
+        candidates.append(Path(list(spec.submodule_search_locations)[0]) / "benchmark_hiv1.py")
+    src_path = next((p for p in candidates if p.exists()), candidates[0])
     src = src_path.read_text()
     tree = ast.parse(src)
     ns = {"re": re, "ET": ET, "Path": Path, "defaultdict": defaultdict}
@@ -97,7 +103,8 @@ def query_sierra_batch(pats: list[list[str]], names: list[str], retries: int = 3
 
 def main():
     t0 = time.monotonic()
-    scratch = Path("/home/leechuck/Public/software/project-nelly/ismb2027/scratch_r4")
+    root = Path(__file__).resolve().parent.parent
+    scratch = root / "scratch_r4"
     pack = json.loads((scratch / "hiv1_pack.json").read_text())
     drug_rules, _ = parse_hivdb_xml(scratch / "HIVDB_latest.xml")
     drugs_24 = sorted(pack["drug_names"])
@@ -257,7 +264,7 @@ def main():
         "per_drug": per_drug,
         "elapsed_s": round(time.monotonic() - t0, 1),
     }
-    out_path = Path("/home/leechuck/Public/software/project-nelly/ismb2027/results/r4_sierra_hivdb98_validation.json")
+    out_path = root / "results" / "r4_sierra_hivdb98_validation.json"
     out_path.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     print(f"\nDONE in {out['elapsed_s']}s -> {out_path}")
     print(f"  Overall exact match: {n_total_exact}/{n_total_pairs} ({out['overall_exact_score_match_rate']*100:.2f}%)")

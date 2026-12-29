@@ -61,7 +61,11 @@ def bvbrc_query(endpoint: str, query_str: str) -> list:
 
 
 def main():
-    root = Path("/home/leechuck/Public/software/project-nelly/ismb2027")
+    import argparse
+    ap = argparse.ArgumentParser(description="Reconcile 5-study external S. aureus BV-BRC AST labels and locked predictions.")
+    ap.add_argument("--base-dir", type=Path, default=Path(__file__).resolve().parent.parent, help="Repository/ismb2027 root directory")
+    args = ap.parse_args()
+    root = args.base_dir.resolve()
     proto = json.loads((root / "results/blinded_external_protocol.json").read_text())
     receipt = json.loads((root / "results/blinded_predictions_lock_receipt.json").read_text())
     lbls_once = json.loads((root / "results/blinded_external_labels_once.json").read_text())

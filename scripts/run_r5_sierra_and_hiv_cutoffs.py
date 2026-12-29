@@ -22,7 +22,13 @@ from sklearn.metrics import roc_auc_score
 
 
 def _load_local_hivdb_parser():
-    src_path = Path("/home/leechuck/Public/software/causamr/causamr/benchmark_hiv1.py")
+    import importlib.util
+    repo_root = Path(__file__).resolve().parent.parent
+    candidates = [repo_root / "causamr" / "benchmark_hiv1.py"]
+    spec = importlib.util.find_spec("causamr")
+    if spec and spec.submodule_search_locations:
+        candidates.append(Path(list(spec.submodule_search_locations)[0]) / "benchmark_hiv1.py")
+    src_path = next((p for p in candidates if p.exists()), candidates[0])
     src = src_path.read_text()
     tree = ast.parse(src)
     import xml.etree.ElementTree as ET
@@ -129,7 +135,7 @@ def cluster_boot_diff(vals_a_by_drug, vals_b_by_drug, y_by_drug, cl_of, drugs, n
 
 
 def main():
-    root = Path("/home/leechuck/Public/software/project-nelly/ismb2027")
+    root = Path(__file__).resolve().parent.parent
     scratch = root / "scratch_r4"
     pack = json.loads((scratch / "hiv1_pack.json").read_text())
     sierra_raw = json.loads((scratch / "sierra_hivdb98_raw_scores.json").read_text())

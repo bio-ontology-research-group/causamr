@@ -868,8 +868,8 @@ def write_ap_deduction_table(av: dict, r4_ap: dict | None, out_tex: Path):
         ("TB held-out BDQ ($n=32$, +R-GCN)", "Joint asserted-only", ep32_m, ep32_c, "v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated", None),
         ("TB held-out BDQ ($n=32$, no R-GCN)", "Joint asserted-only", ep32_m, ep32_c, "v9_sio_do_no_curated_norgcn", "tb_owl_asserted_only_no_curated_norgcn", None),
         ("TB disjoint BDQ ($n=25$, +R-GCN)", "Joint asserted-only", ep25_m, ep25_c, "v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated", "Training-disjoint components"),
-        ("TB held-out CFZ ($n=33$, +R-GCN)", "Full KG + direct circ.", ep33_m, ep33_c, "v9_sio_do_no_curated", "tb_kg_elk_circ_direct_nc", "Lower Brier vs reduced circuit at unchanged specificity (0/33 FP)"),
-        ("TB held-out CFZ ($n=33$, +R-GCN)", "Joint asserted-only", ep33_m, ep33_c, "v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated", "Lower Brier vs joint control at unchanged specificity (0/33 FP)"),
+        ("TB held-out CFZ ($n=33$, +R-GCN)", "Full KG + direct circ.", ep33_m, ep33_c, "v9_sio_do_no_curated", "tb_kg_elk_circ_direct_nc", "Lower Brier vs reduced circuit at unchanged 33/33 specificity (0/33 FP)"),
+        ("TB held-out CFZ ($n=33$, +R-GCN)", "Joint asserted-only", ep33_m, ep33_c, "v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated", "Lower Brier vs joint control at unchanged 33/33 specificity (0/33 FP)"),
     ):
         ck = f"{m1}_minus_{m2}"
         if ck in ev_c:
@@ -2024,10 +2024,17 @@ def main():
         "numPAICAmpDCazMed": fmt_signed(pa_icd["do(ampD=LOF)"]["focus_stats"]["ceftazidime"]["median_delta"], 4),
         "numPAICAmpDAmpCCaz": fmt(pa_icd["do(ampD=LOF, ampC=LOF)"]["focus_stats"]["ceftazidime"]["mean_after"], 4),
         "numPAICAmpDAmpCCazMed": fmt_signed(pa_icd["do(ampD=LOF, ampC=LOF)"]["focus_stats"]["ceftazidime"]["median_delta"], 4),
-        # Saudi zeroing & reconstruction
+        # Saudi zeroing & reconstruction (R6c.2 & R6c.3: exact active vs 582 denominators + 5-drug CARD FP!)
+        "numSaudiFBFiveCardFP": fmt_int(sum(int(avc["sa_saudi_lastline_6d"]["models"]["card_rgi_6_0_8_filtered"]["per_drug"][d]["fp"]) for d in ("vancomycin", "teicoplanin", "linezolid", "tigecycline", "nitrofurantoin"))),
         "numSaudiZeroFusDrop": fmt(ic_full["per_drug"]["fusidic_acid"]["mean_prob_drop_when_active"], 3),
         "numSaudiZeroGenFlip": fmt_pct(ic_full["per_drug"]["gentamicin"]["call_flip_rate_when_active"], 1),
+        "numSaudiZeroGenActN": str(int(ic_full["per_drug"]["gentamicin"]["n_circuit_active"])),
+        "numSaudiZeroGenFlipN": str(round(ic_full["per_drug"]["gentamicin"]["call_flip_rate_when_active"] * ic_full["per_drug"]["gentamicin"]["n_circuit_active"])),
+        "numSaudiZeroGenAllPct": fmt_pct(round(ic_full["per_drug"]["gentamicin"]["call_flip_rate_when_active"] * ic_full["per_drug"]["gentamicin"]["n_circuit_active"]) / ic_full["per_drug"]["gentamicin"]["n_obs"], 1),
         "numSaudiZeroCotFlip": fmt_pct(ic_full["per_drug"]["cotrimoxazole"]["call_flip_rate_when_active"], 1),
+        "numSaudiZeroCotActN": str(int(ic_full["per_drug"]["cotrimoxazole"]["n_circuit_active"])),
+        "numSaudiZeroCotFlipN": str(round(ic_full["per_drug"]["cotrimoxazole"]["call_flip_rate_when_active"] * ic_full["per_drug"]["cotrimoxazole"]["n_circuit_active"])),
+        "numSaudiZeroCotAllPct": fmt_pct(round(ic_full["per_drug"]["cotrimoxazole"]["call_flip_rate_when_active"] * ic_full["per_drug"]["cotrimoxazole"]["n_circuit_active"]) / ic_full["per_drug"]["cotrimoxazole"]["n_obs"], 1),
         "numSaudiReconGroupsLo": str(min(shared_profile_counts)),
         "numSaudiReconGroupsHi": str(max(shared_profile_counts)),
         "numSaudiReconSharedLo": str(min(v["n_isolates_in_shared_profiles"] for v in zdo_recon.values())),
@@ -2301,6 +2308,7 @@ def main():
         macros["numFactTBKgOnlyDiff"] = fmt_signed(fc_k["obs_diff"])
         macros["numFactTBKgOnlyCI"] = fmt_signed_ci(fc_k["ci95_low"], fc_k["ci95_high"])
         macros["numFactTBCircOnlyErr"] = str(avc["tb_epistasis_32_all"]["models"]["tb_kg_elk_circ_direct_nc"]["total_errors"])
+        macros["numFactTBCircOnlyBrier"] = fmt(avc["tb_epistasis_32_all"]["models"]["tb_kg_elk_circ_direct_nc"]["macro_brier"])
         macros["numFactTBKgOnlyErr"] = str(avc["tb_epistasis_32_all"]["models"]["tb_kg_asserted_circ_full_nc"]["total_errors"])
 
     # Verifier check count macros (R5c.12: exact single-inventory counts!)

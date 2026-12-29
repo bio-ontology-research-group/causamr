@@ -329,3 +329,90 @@ def test_external_pa_entry_point_rejects_deleted_endpoint_and_model(tmp_path):
     pa_ext_bad2["probs"].pop("baseline_rf", None)
     with pytest.raises(AssertionError):
         vea.verify_external_pa_archive(pa_ext_bad2, proto, cv_ids, locked_obj, locked_sha, rec, n_boot=50, n_boot_corp=50)
+
+    # Case 3 (R6c.6): Swap two cluster assignments while preserving n_clusters == 143
+    pa_ext_bad3 = vea.load_gz(pa_ext_p)
+    cl_keys = sorted(pa_ext_bad3["clusters"].keys())
+    g_a = cl_keys[0]
+    g_b = next(g for g in cl_keys[1:] if pa_ext_bad3["clusters"][g] != pa_ext_bad3["clusters"][g_a])
+    pa_ext_bad3["clusters"][g_a], pa_ext_bad3["clusters"][g_b] = pa_ext_bad3["clusters"][g_b], pa_ext_bad3["clusters"][g_a]
+    with pytest.raises(AssertionError, match="cluster assignments disagree"):
+        vea.verify_external_pa_archive(pa_ext_bad3, proto, cv_ids, locked_obj, locked_sha, rec, n_boot=50, n_boot_corp=50)
+
+    # Case 4 (R6c.6): Swap one positive and one negative outcome on the same drug (identical n, n_pos, n_neg)
+    pa_ext_bad4 = vea.load_gz(pa_ext_p)
+    mer_lbl = pa_ext_bad4["labels"]["meropenem"]
+    pos_g = next(g for g, v in sorted(mer_lbl.items()) if float(v) >= 0.5)
+    neg_g = next(g for g, v in sorted(mer_lbl.items()) if float(v) < 0.5)
+    mer_lbl[pos_g], mer_lbl[neg_g] = mer_lbl[neg_g], mer_lbl[pos_g]
+    with pytest.raises(AssertionError, match="SHA-256 mismatch"):
+        vea.verify_external_pa_archive(pa_ext_bad4, proto, cv_ids, locked_obj, locked_sha, rec, n_boot=50, n_boot_corp=50)
+
+
+def test_blinded_sa_crosswalk_rejects_dropped_model_and_swapped_clusters():
+    """R6c.6: Five-study SA lock audit must reject dropped locked models or swapped cluster assignments."""
+    import verify_evaluation_archive as vea
+
+    bl_p = REPO_ROOT / "eval_archive/sa_blinded_external_eval.json.gz"
+    lock_p = REPO_ROOT / "eval_archive/blinded_external_predictions_locked.json.gz"
+    rec5_p = REPO_ROOT / "results/r5_external_label_reconciliation.json"
+    if not all(p.is_file() for p in (bl_p, lock_p, rec5_p)):
+        pytest.skip("5-study external SA archives/manifests not staged in this working tree")
+
+    bl = vea.load_gz(bl_p)
+    locked = vea.load_gz(lock_p)
+    h_lock = hashlib.sha256(lock_p.read_bytes()).hexdigest()
+    rec5 = json.loads(rec5_p.read_text())
+
+    # Baseline passes with exact 185,488 bit-verified probabilities and exact cluster verification
+    ok = vea.verify_blinded_sa_locked_crosswalk(bl, locked, h_lock, rec5)
+    assert ok["n_probabilities_bit_verified"] == 185488
+    assert ok["clusters_verified_against_lock"] is True
+    assert ok["exact_crosswalk_verified"] is True
+
+    # Dropping a locked-and-archived model (e.g. card_rgi_6_0_8_raw) must fail
+    bl_bad_model = vea.load_gz(bl_p)
+    bl_bad_model["probs"].pop("card_rgi_6_0_8_raw")
+    with pytest.raises(AssertionError, match="archived model set disagrees"):
+        vea.verify_blinded_sa_locked_crosswalk(bl_bad_model, locked, h_lock, rec5)
+
+    # Swapping two cluster assignments must fail
+    bl_bad_cl = vea.load_gz(bl_p)
+    ks = sorted(bl_bad_cl["clusters"].keys())
+    g0 = ks[0]
+    g1 = next(g for g in ks[1:] if bl_bad_cl["clusters"][g] != bl_bad_cl["clusters"][g0])
+    bl_bad_cl["clusters"][g0], bl_bad_cl["clusters"][g1] = bl_bad_cl["clusters"][g1], bl_bad_cl["clusters"][g0]
+    with pytest.raises(AssertionError, match="cluster assignments disagree"):
+        vea.verify_blinded_sa_locked_crosswalk(bl_bad_cl, locked, h_lock, rec5)
+
+
+def test_live_source_field_verifier_passes_and_rejects_missing_field(tmp_path):
+    """R6c.7: Every non-archive used macro must resolve to an existing file AND JSON key path on disk."""
+    import verify_evaluation_archive as vea
+
+    numbers_src = REPO_ROOT / "paper/numbers.tex"
+    metrics_src = REPO_ROOT / "results/archive_verified_metrics.json"
+    main_tex = REPO_ROOT / "paper/main.tex"
+    supp_tex = REPO_ROOT / "paper/supplement.tex"
+    if not all(p.is_file() for p in (numbers_src, metrics_src, main_tex, supp_tex)):
+        pytest.skip("paper or metrics files not staged in this working tree")
+
+    res = json.loads(metrics_src.read_text())
+    _, mismatches, inv = vea.verify_numbers_tex(numbers_src, res, tex_files=[main_tex, supp_tex])
+    assert mismatches == []
+    assert inv["source_field_errors"] == []
+    assert inv["unmapped_used_macros"] == []
+
+    # Build a minimal tmp repo layout where a mapped JSON file lacks the cited field -> MUST fail!
+    fake_paper = tmp_path / "paper"
+    fake_results = tmp_path / "results"
+    fake_paper.mkdir()
+    fake_results.mkdir()
+    (fake_paper / "numbers.tex").write_text(numbers_src.read_text())
+    (fake_paper / "probe.tex").write_text("Used macro: \\numOWLGenePrefixed{}.\n")
+    (fake_results / "r4_owl_proof_audit.json").write_text(json.dumps({"entity_class_breakdown": {}}))
+    _, bad_mismatches, bad_inv = vea.verify_numbers_tex(
+        fake_paper / "numbers.tex", res, tex_files=[fake_paper / "probe.tex"]
+    )
+    assert any(e[0] == "numOWLGenePrefixed" for e in bad_inv["source_field_errors"])
+    assert any(m[0] == "numOWLGenePrefixed" for m in bad_mismatches)

@@ -80,6 +80,21 @@
       "n_pos": 45
     }
   },
+  "per_drug_label_sha256": {
+    "amikacin": "b3bc867b72edcd69dfbfde0a9def09f2595d1aa5a4ccd9719bbd3260704c5694",
+    "aztreonam": "3ad6c9883ffc6703dddef25b7f20b4798d932cae7325e1686d2e944d234fe44b",
+    "cefepime": "d9915cfd16e2980054e8ed4dfff56b71c429cc79e48b72e4a69129621df6bfbf",
+    "ceftazidime": "9a61572c0a6593b5194ec791b3feecfba6710086076277f46c0c5089a43e7bb7",
+    "ceftazidime/avibactam": "8bf98b8cf49d5e1da47d1636fdfdab30ead942c98e8ed99c2ae6b9a120d7e705",
+    "ceftolozane/tazobactam": "21da6ad0ac3a3bb300894ca22cabe15865fc2ef044ce5de89df02484ff986546",
+    "ciprofloxacin": "bd745233d849be337c03b4e2bedef380de42543ebd66260e390ea333f7d6be91",
+    "gentamicin": "54008fccbc3974022996bf4f0b61eac9b81b7a88029c9d5f5fddb02a42661830",
+    "imipenem": "0f1b02742eb95a6d80b6805b6a87389776fc884220e687e2e5be746919492c03",
+    "levofloxacin": "04338c992907a6f8f42dd5cd8c17e7bc1a65245b18d53a72a6a1b0651ff46766",
+    "meropenem": "2649eb615369ad5c6a4e7861b1de1874a36db99a2a44e7c118d75e148b17f7f3",
+    "piperacillin/tazobactam": "dceb7fce9352b8a06fa5be14e48cddbb3dafcbd135b9cfaa90a7b29b69380a52",
+    "tobramycin": "a0884eee0e667006a95cc45eda0ac138cfe592160cc69b8de9cdb7232c511551"
+  },
   "preregistration_proof": {
     "github_commit_sha": "3ef1673549f7d12d3d3b590b3505e34e4e93de38",
     "github_commit_url": "https://github.com/bio-ontology-research-group/causamr/commit/3ef1673549f7d12d3d3b590b3505e34e4e93de38",

@@ -10,12 +10,13 @@ Encoding matches official WHO v2 (`obs[d]["who"]`):
 """
 from __future__ import annotations
 
+import argparse
 import gzip
 import hashlib
 import json
 from pathlib import Path
 
-BASE = Path("/home/leechuck/Public/software/project-nelly/ismb2027")
+BASE = Path(__file__).resolve().parent.parent
 TB_EVAL_PATH = BASE / "eval_archive/tb_cryptic_eval.json.gz"
 SIDS_PATH = BASE / "results/tb_cryptic_sids_38422.json.gz"
 CALLS_PATH = BASE / "results/tb_whov3_exact_calls.json.gz"

@@ -66,7 +66,7 @@ def fetch_json(url: str) -> list[dict]:
 
 
 def main():
-    base = Path("/home/leechuck/Public/software/project-nelly/ismb2027")
+    base = Path(__file__).resolve().parent.parent
     train_ids = set(json.loads((base / "scratch_r4/sa_train_1750_ids.json").read_text()))
     sa_pub = json.loads(gzip.open(base / "eval_archive/sa_public_eval.json.gz").read())
     pub_ids = set(sa_pub["clusters"].keys())

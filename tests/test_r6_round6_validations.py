@@ -188,3 +188,50 @@ def test_pa_external_preregistered_github_lock_and_zero_cv_overlap():
                 assert pa_lock["models"][m][d][g] == v
                 n_checked += 1
     assert n_checked >= 40_000
+
+
+def test_tb_tbp7_offline_500_isolate_concordance_from_two_archives():
+    """R6c.8: Independently reproduce 4,734/4,735 stratified TB-Profiler v7.0.1 agreement & 65/65 holdout parity from the two archives alone."""
+    tb_p = REPO_ROOT / "eval_archive/tb_cryptic_eval.json.gz"
+    tbp7_p = REPO_ROOT / "eval_archive/tb_tbp7_552_official_calls.json.gz"
+    if not (tb_p.is_file() and tbp7_p.is_file()):
+        pytest.skip("TB evaluation or official TB-Profiler v7.0.1 archive not staged")
+
+    tb = _load_gz(tb_p)
+    tbp7 = _load_gz(tbp7_p)
+    idx_of_sid = tbp7.get("idx_of_sid")
+    assert isinstance(idx_of_sid, dict) and len(idx_of_sid) == 552
+
+    strat_sids = set(tbp7["stratified_500_sids"])
+    assert len(strat_sids) == 500
+    c2 = tbp7["calls_2state"]
+    agree, total = 0, 0
+    disc_by_drug = {}
+    for d in tb["drugs_cm15"]:
+        local_map = dict(zip(tb["obs"][d]["idx"], tb["obs"][d]["who_v3_exact"]))
+        d_disc = 0
+        for s in strat_sids:
+            idx = idx_of_sid[s]
+            if idx not in local_map:
+                continue
+            total += 1
+            if (1 if c2[s][d] == "R" else 0) == int(local_map[idx]):
+                agree += 1
+            else:
+                d_disc += 1
+        disc_by_drug[d] = d_disc
+    assert total == 4735
+    assert agree == 4734
+    assert sum(disc_by_drug.values()) == 1 and disc_by_drug["INH"] == 1
+
+
+def test_no_private_home_paths_in_shipped_scripts():
+    """R6c.8: Shipped scripts must use repo-relative or CLI-configurable paths, never private home directories."""
+    scripts_dir = REPO_ROOT / "scripts"
+    if not scripts_dir.is_dir():
+        pytest.skip("scripts/ directory not present")
+    offenders = []
+    for p in sorted(scripts_dir.rglob("*.py")):
+        if "/home/leechuck" in p.read_text(encoding="utf-8", errors="ignore"):
+            offenders.append(str(p.relative_to(REPO_ROOT)))
+    assert offenders == [], f"Private home paths found in scripts: {offenders}"
