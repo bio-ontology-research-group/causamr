@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Master reproducibility script for CausAMR ISMB/ECCB 2027 manuscript and Supplement (v1.4.0).
+"""Master reproducibility script for CausAMR ISMB/ECCB 2027 manuscript and Supplement (v1.5.1).
 
 Portable across both the development workspace (`ismb2027/`) and the standalone
 `causamr` repository (`Path(__file__).resolve().parent.parent`). Reads ONLY

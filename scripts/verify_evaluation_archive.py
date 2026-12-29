@@ -63,7 +63,7 @@ REQUIRED_ARCHIVES = (
 )
 
 SUMMARY_ONLY_ITEMS = [
-    "OWL/ROBOT classification, separated timings, SPARQL unsatisfiability, 316-entry proof ledger, individual rewrites, inert OWL test, and exact HermiT witness (results/r5_owl_compiler_audit.json, results/r5_owl_proof_ledger.json, owl_robot_reports/)",
+    "OWL/ROBOT classification, separated timings, SPARQL unsatisfiability, 312-entry proof ledger, individual rewrites, inert OWL test, and exact HermiT witness (results/r5_owl_compiler_audit.json, results/r5_owl_proof_ledger.json, owl_robot_reports/)",
     "PyTorch fixed-weight within-model circuit swaps (PA n=50, Saudi n=40-398, synthetic probes) and TB 417-isolate full-input recomputation (results/faithfulness_interchange_results.json, results/saudi_582_clean_interchange.json, results/r4_remediation_audit.json)",
     "Pure-NumPy float64 vs PyTorch parity check (20 Saudi + 20 external assemblies; results/saudi-prjeb59751-v8-v9-locked-results.json, results/blinded_predictions_lock_receipt.json)",
     "Summary-only TB 16-drug L2 logistic baseline (Brier 0.04300, AUROC 0.9055) and Saudi training-prevalence baseline (0.26270/0.30121)",
