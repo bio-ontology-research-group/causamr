@@ -20,14 +20,15 @@ Kenya/Somalia (PRJNA819273; dromedary, 2000--2014 [3/33 blank]) & 33/33 (6) & 8 
 \midrule
 \multicolumn{9}{@{}l}{\textbf{b. Unified 6-study transportability matrix (20,000 shared-cluster draws across all 49 joint Mash clusters) \& 5-study post-v9 sensitivity}} \\
 \midrule
-\textbf{6-study native 14 clean drugs: Pooled} & 1,878 (14) & 49 & 0.06600 & 0.06671 & -0.00071 [-0.00274, +0.00078] & -0.07282 [-0.08982, -0.05236] & 0.07464 & -0.00864 [-0.01645, -0.00259] \\
-6-study native 14 clean drugs: Equal 6-study & 1,878 (14) & 49 & -- & -- & -0.00063 [-0.00147, +0.00055] & -0.03530 [-0.04368, -0.02684] & -- & -0.00851 [-0.01426, -0.00468] \\
-6-study native 14 clean drugs: Eq.\ 6-study (all 6 retained, 12,745 draws) & 1,878 (14) & 49 & -- & -- & -0.00063 [-0.00147, +0.00025] & -0.03530 [-0.04248, -0.02739] & -- & -0.00851 [-0.01309, -0.00476] \\
-6-study native 14 clean drugs: Equal 5 multi-cl. & 1,706 (14) & 49 & -- & -- & -0.00005 [-0.00125, +0.00093] & -0.03730 [-0.04582, -0.02701] & -- & -0.00897 [-0.01487, -0.00448] \\
+\textbf{6-study 14 source-defined endpoints: Pooled} & 1,878 (14) & 49 & 0.06600 & 0.06671 & -0.00071 [-0.00274, +0.00078] & -0.07282 [-0.08982, -0.05236] & 0.07464 & -0.00864 [-0.01645, -0.00259] \\
+6-study 14 source-defined endpoints: Equal 6-study & 1,878 (14) & 49 & -- & -- & -0.00063 [-0.00147, +0.00055] & -0.03530 [-0.04368, -0.02684] & -- & -0.00851 [-0.01426, -0.00468] \\
+6-study 14 source-defined endpoints: Eq.\ 6-study (all 6 retained, 12,745 draws) & 1,878 (14) & 49 & -- & -- & -0.00063 [-0.00147, +0.00025] & -0.03530 [-0.04248, -0.02739] & -- & -0.00851 [-0.01309, -0.00476] \\
+6-study 14 source-defined endpoints: Equal 5 multi-cl. & 1,706 (14) & 49 & -- & -- & -0.00005 [-0.00125, +0.00093] & -0.03730 [-0.04582, -0.02701] & -- & -0.00897 [-0.01487, -0.00448] \\
 6-study shared 4 drugs (CLI/ERY/GEN/TET): Pooled & 1,869 (4) & 49 & 0.08741 & 0.08786 & -0.00045 [-0.00261, +0.00171] & -0.04319 [-0.06075, -0.02568] & 0.10449 & -0.01708 [-0.03260, -0.00597] \\
 6-study shared 4 drugs (CLI/ERY/GEN/TET): Equal 6-study & 1,869 (4) & 49 & -- & -- & -0.00108 [-0.00190, +0.00091] & -0.03342 [-0.04418, -0.02040] & -- & -0.01042 [-0.01948, -0.00491] \\
 6-study shared 4 drugs (CLI/ERY/GEN/TET): Eq.\ 6-study (all 6 retained, 12,745 draws) & 1,869 (4) & 49 & -- & -- & -0.00108 [-0.00201, +0.00015] & -0.03342 [-0.04474, -0.02446] & -- & -0.01042 [-0.01915, -0.00549] \\
 6-study shared 4 drugs (CLI/ERY/GEN/TET): Equal 5 multi-cl. & 1,706 (4) & 49 & -- & -- & +0.00029 [-0.00108, +0.00164] & -0.03320 [-0.04586, -0.01998] & -- & -0.01161 [-0.02149, -0.00494] \\
+6-study 14 source-defined endpoints: Graph-only (incl.\ cur.) vs No-KG / CARD & 1,878 (14) & 49 & -- & 0.06671 & -- & -0.07211 [-0.08962, -0.05049] & 0.07464 & -0.00793 [-0.01551, -0.00147] \\
 6-study distant ($\text{Mash} \ge 0.005$; 125 Sau + 74 BV-BRC; seed 20261228) & 199 (14) & 21 & 0.05342 & 0.05352 & -0.00010 [-0.01604, +0.00374] & -0.08233 [-0.12607, -0.05156] & 0.05509 & -0.00168 [-0.02257, +0.00754] \\
 \midrule
 5-study post-v9 BV-BRC only (native 13D): Pooled & 1,296 (13) & 47 & 0.06416 & 0.06485 & -0.00069 [-0.00293, +0.00121] & -0.02755 [-0.04078, -0.01599] & 0.07573 & -0.01157 [-0.01932, -0.00487] \\
@@ -44,11 +45,13 @@ Panel & Component & Cl. & \multicolumn{2}{c}{Circ $-$ Graph [95\% CI]} & \multic
 6-study shared 4D pooled & $\Delta\mathrm{MCB}$ (cal.) & 49 & \multicolumn{2}{c}{-0.00125 [-0.00394, +0.00164]} & \multicolumn{2}{c}{-0.00679 [-0.02641, +0.00117]} & \multicolumn{2}{c}{-0.00470 [-0.01135, +0.00081]} \\
 6-study shared 4D pooled & $\Delta\mathrm{DSC}$ (disc.) & 49 & \multicolumn{2}{c}{-0.00080 [-0.00287, +0.00100]} & \multicolumn{2}{c}{+0.03641 [+0.01993, +0.04466]} & \multicolumn{2}{c}{+0.01238 [+0.00362, +0.02870]} \\
 \midrule
-\multicolumn{9}{@{}l}{\textbf{d. Six-study label-source sensitivity (excluding Denmark EUCAST MIC conversions and/or BV-BRC TMP/SMX proxy)}} \\
+\multicolumn{9}{@{}l}{\textbf{d. Six-study label-source sensitivity (excluding Denmark EUCAST MIC conversions, BV-BRC TMP/SMX proxy, or both combination labels)}} \\
 \midrule
 6-study direct binary R/S only (excl.\ 486 clean MIC) & 1,824 (14) & 46 & 0.06806 & 0.06879 & -0.00073 [-0.00288, +0.00081] & -0.07702 [-0.09478, -0.05533] & 0.07678 & -0.00872 [-0.01686, -0.00262] \\
-6-study excl.\ BV-BRC TMP/SMX proxy (13 drugs) & 1,878 (13) & 49 & 0.06720 & 0.06805 & -0.00084 [-0.00288, +0.00059] & -0.07462 [-0.09207, -0.05345] & 0.07636 & -0.00916 [-0.01725, -0.00295] \\
-6-study direct binary excl.\ BV-BRC TMP/SMX (13 dr.) & 1,824 (13) & 46 & 0.06943 & 0.07028 & -0.00086 [-0.00304, +0.00061] & -0.07914 [-0.09749, -0.05679] & 0.07867 & -0.00924 [-0.01769, -0.00298] \\
+6-study excl.\ BV-BRC combination proxy (13 endpoints) & 1,878 (13) & 49 & 0.06720 & 0.06805 & -0.00084 [-0.00288, +0.00059] & -0.07462 [-0.09207, -0.05345] & 0.07636 & -0.00916 [-0.01725, -0.00295] \\
+6-study direct binary excl.\ BV-BRC combination proxy (13 ep.) & 1,824 (13) & 46 & 0.06943 & 0.07028 & -0.00086 [-0.00304, +0.00061] & -0.07914 [-0.09749, -0.05679] & 0.07867 & -0.00924 [-0.01769, -0.00298] \\
+6-study excl.\ both SXT \& TMP (12 single-agent endpoints; 15,249 tests) & 1,878 (12) & 49 & 0.06516 & 0.06608 & -0.00092 [-0.00286, +0.00036] & -0.07669 [-0.09500, -0.05501] & 0.07788 & -0.01272 [-0.02054, -0.00698] \\
+6-study direct binary excl.\ both SXT \& TMP (12 single-agent ep.) & 1,824 (12) & 46 & 0.06757 & 0.06851 & -0.00094 [-0.00307, +0.00042] & -0.08158 [-0.10085, -0.05866] & 0.08038 & -0.01281 [-0.02099, -0.00699] \\
 \bottomrule
 \end{tabular}}
 \end{table}

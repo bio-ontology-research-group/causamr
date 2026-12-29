@@ -10,7 +10,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from causamr.do_intervention import compile_do_circuit_spec, extract_sample_do_state, forward_do_circuit_numpy_fp64
-from causamr.owl_circuit_compiler import compile_circuits_from_owl, diff_circuits_bidirectional
+from causamr.owl_circuit_compiler import (
+    build_direct_assertion_subclass_pairs,
+    compile_circuits_from_owl,
+    diff_circuits_bidirectional,
+    materialize_chain_roles_ofn,
+)
 
 INERT = "https://example.org/inert#"
 
@@ -252,3 +257,98 @@ def test_inert_factorial_deduction_isolates_chain_wiring(tmp_path):
         assert abs(zd_r[0, 0]) < 1e-12
         # Unrelated drug D2 stays strictly invariant (0.0)
         assert abs(zf_r[1, 0]) < 1e-12 and abs(zf_d[1, 0]) < 1e-12
+
+
+def test_label_only_edit_invariance_on_inert_fixture(tmp_path):
+    """R7.4: Editing or deleting rdfs:label annotations must never drop entailed OWL roles."""
+    expected = _expected_inert_circuit()
+    # Case 1: Strip pathogen prefix from display label ('xx:G_porin' -> 'G_porin')
+    ofn_no_prefix = INERT_OFN.replace('"xx:G_porin"@en', '"G_porin"@en')
+    p1 = tmp_path / "inert_no_prefix.ofn"
+    p1.write_text(ofn_no_prefix)
+    c1, l1 = compile_circuits_from_owl(p1, _inert_elk_pairs(), include_chain_roles=True)
+    assert c1["xx"] == expected
+    assert len(l1) == 7
+
+    # Case 2: Delete rdfs:label annotation completely while keeping Declaration(Class(...))
+    ofn_decl_no_label = INERT_OFN.replace(
+        'AnnotationAssertion(rdfs:label :Gene_xx_G_porin "xx:G_porin"@en)',
+        "Declaration(Class(:Gene_xx_G_porin))",
+    )
+    p2 = tmp_path / "inert_no_label.ofn"
+    p2.write_text(ofn_decl_no_label)
+    c2, l2 = compile_circuits_from_owl(p2, _inert_elk_pairs(), include_chain_roles=True)
+    assert c2["xx"] == expected
+    assert len(l2) == 7
+
+
+def test_inferred_vs_materialized_chain_parity_and_offline_closure_audit(tmp_path):
+    """R7.5 & R7.14: Bundled offline ELK closure reproduces 316/316 ARO-IRI roles, ledger, and exact materialized parity."""
+    import gzip
+    import json
+
+    ofn_p = REPO_ROOT / "ontology/nelly-amr-sio-mechanistic.ofn"
+    closure_p = REPO_ROOT / "ontology/robot_reports/elk_subclass_pairs.tsv.gz"
+    shipped_p = REPO_ROOT / "ontology/causal-circuit-spec-sio.json"
+    ledger_p = REPO_ROOT / "results/r5_owl_proof_ledger.json"
+    if not all(p.is_file() for p in (ofn_p, closure_p, shipped_p, ledger_p)):
+        pytest.skip("Bundled ontology closure or spec files not present")
+
+    pairs: set[tuple[str, str]] = set()
+    with gzip.open(closure_p, "rt", encoding="utf-8") as f:
+        for line in f:
+            parts = [tok.strip().strip("<>") for tok in line.rstrip("\n").split("\t")]
+            if len(parts) >= 2 and parts[0].startswith("http") and parts[1].startswith("http"):
+                pairs.add((parts[0], parts[1]))
+    assert len(pairs) >= 12000
+    compiled_elk, ledger_elk = compile_circuits_from_owl(ofn_p, pairs, include_chain_roles=True)
+    shipped = json.loads(shipped_p.read_text(encoding="utf-8"))
+    ref_ledger = json.loads(ledger_p.read_text(encoding="utf-8"))
+
+    # 1. Exact 316/316 ARO-IRI equivalence against shipped spec and proof ledger
+    total_roles = 0
+    for pk in ("tb", "pa", "sa"):
+        d = diff_circuits_bidirectional(compiled_elk[pk], shipped["circuits"][pk])
+        assert d["aro_iri_semantics_identical"] is True, f"ARO-IRI mismatch in {pk}: {d}"
+        total_roles += d["n_roles_verified_by_aro_iri"]
+    assert total_roles == 316
+    assert len(ledger_elk) == len(ref_ledger["entries"]) == 316
+
+    # 2. Exact inferred-vs-materialized parity (explicit chain-free assertions produce identical circuits + fp64 outputs)
+    mat_ofn_text = materialize_chain_roles_ofn(ofn_p.read_text(encoding="utf-8"), ledger_elk)
+    mat_ofn = tmp_path / "materialized.ofn"
+    mat_ofn.write_text(mat_ofn_text, encoding="utf-8")
+    mat_pairs = build_direct_assertion_subclass_pairs(mat_ofn_text)
+    compiled_mat, _ = compile_circuits_from_owl(mat_ofn, mat_pairs, include_chain_roles=True)
+    assert compiled_mat == compiled_elk
+
+    rng = np.random.default_rng(20261229)
+    probe_events = {
+        "tb": [[{"feature": "TBGENE:Rv0678|LOF", "subtype": "POINT_DISRUPT"}], [{"feature": "TBGENE:Rv0678|LOF", "subtype": "POINT_DISRUPT"}, {"feature": "TBGENE:mmpS5|LOF", "subtype": "POINT_DISRUPT"}]],
+        "pa": [[{"feature": "PAO1_LOF:oprD", "subtype": "POINT_DISRUPT"}, {"feature": "PAO1_LOF:mexR", "subtype": "POINT_DISRUPT"}], [{"feature": "PAO1_LOF:ampD", "subtype": "POINT_DISRUPT"}]],
+        "sa": [[{"feature": "GENE:mecA", "subtype": "ACQUIRED"}], [{"feature": "GENE:blaZ", "subtype": "ACQUIRED"}]],
+    }
+    for pk in ("tb", "pa", "sa"):
+        drug_iris = list(compiled_elk[pk]["drugs"].values())
+        s_elk = compile_do_circuit_spec(compiled_elk[pk], drug_iris)
+        s_mat = compile_do_circuit_spec(compiled_mat[pk], drug_iris)
+        ng, nd = s_elk["num_entities"], s_elk["num_drugs"]
+        params = {
+            "do_raw_eta_pump_lof": np.array(1.2, dtype=np.float64),
+            "do_raw_eta_rep_lof": np.array(1.1, dtype=np.float64),
+            "do_raw_eta_porin_lof": np.array(0.9, dtype=np.float64),
+            "do_raw_eta_act_lof": np.array(0.8, dtype=np.float64),
+            "do_raw_eta_acq": np.array(1.0, dtype=np.float64),
+            "do_raw_eta_mis": rng.uniform(-1.0, 1.0, size=(ng,)).astype(np.float64),
+            "do_raw_eta_prom": rng.uniform(-1.0, 1.0, size=(ng,)).astype(np.float64),
+            "do_raw_entity_w": rng.uniform(-0.5, 1.5, size=(ng,)).astype(np.float64),
+            "do_raw_alpha_porin": rng.uniform(-1.0, 1.0, size=(nd,)).astype(np.float64),
+            "do_raw_beta_act": rng.uniform(-1.0, 1.0, size=(nd,)).astype(np.float64),
+            "do_raw_gamma_efflux": rng.uniform(-0.5, 2.0, size=(nd,)).astype(np.float64),
+            "do_raw_gamma_inact": rng.uniform(-0.5, 2.0, size=(nd,)).astype(np.float64),
+            "do_raw_gamma_bypass": rng.uniform(-0.5, 2.0, size=(nd,)).astype(np.float64),
+        }
+        for evs in probe_events[pk]:
+            z_e = forward_do_circuit_numpy_fp64(extract_sample_do_state(evs, s_elk).astype(np.float64), s_elk, params)
+            z_m = forward_do_circuit_numpy_fp64(extract_sample_do_state(evs, s_mat).astype(np.float64), s_mat, params)
+            assert float(np.max(np.abs(z_e - z_m))) == 0.0

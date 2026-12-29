@@ -148,26 +148,59 @@ def parse_ofn_axioms(ofn_text: str) -> dict:
         rhs = expand_term(m.group(2), prefixes)
         chains.append((lhs, rhs, m.group(0)))
 
-    # Identify declared Complex_* and Gene_* classes from labels or IRIs
+    # Identify declared Complex_* and Gene_* classes strictly from OWL Declarations (stable IRI contract)
+    # plus any labelled Complex_/Gene_ IRIs so label-only edits or omitted labels never drop entities (R7.4).
+    declared_classes: set[str] = set()
+    for m in re.finditer(r"Declaration\(Class\(([^\s()]+)\)\)", ofn_text):
+        declared_classes.add(expand_term(m.group(1), prefixes))
+
     complex_iris: set[str] = set()
     gene_iris: set[str] = set()
-    for c_iri in labels:
+    entity_iri_info: dict[str, tuple[str, str, str]] = {}  # iri -> (kind, pathogen_key, iri_suffix)
+    for c_iri in sorted(declared_classes | set(labels.keys())):
         if c_iri.startswith(default_ns + "Complex_"):
+            rest = c_iri[len(default_ns + "Complex_"):]
+            if "_" not in rest:
+                raise ValueError(f"Complex IRI violates Complex_<pk>_<name> naming contract: {c_iri}")
+            pk, suf = rest.split("_", 1)
             complex_iris.add(c_iri)
+            entity_iri_info[c_iri] = ("Complex", pk, suf)
         elif c_iri.startswith(default_ns + "Gene_"):
+            rest = c_iri[len(default_ns + "Gene_"):]
+            if "_" not in rest:
+                raise ValueError(f"Gene IRI violates Gene_<pk>_<name> naming contract: {c_iri}")
+            pk, suf = rest.split("_", 1)
             gene_iris.add(c_iri)
+            entity_iri_info[c_iri] = ("Gene", pk, suf)
 
     return {
         "prefixes": prefixes,
         "default_ns": default_ns,
         "labels": labels,
+        "declared_classes": declared_classes,
         "subclass_existentials": subclass_existentials,
         "equiv_existentials": equiv_existentials,
         "role_defs": role_defs,
         "chains": chains,
         "complex_iris": complex_iris,
         "gene_iris": gene_iris,
+        "entity_iri_info": entity_iri_info,
     }
+
+
+def _resolve_entity_symbol(c_iri: str, expected_pk: str, parsed: dict) -> str | None:
+    """Resolve stable pathogen-scoped entity symbol from IRI contract, using `<pk>:<sym>` rdfs:label only as
+    canonical display spelling when present and falling back to stable IRI suffix under label-only edits (R7.4)."""
+    info = parsed["entity_iri_info"].get(c_iri)
+    if info is None:
+        return None
+    _, iri_pk, iri_suf = info
+    if iri_pk != expected_pk:
+        return None
+    lbl = parsed["labels"].get(c_iri, "")
+    if lbl.startswith(f"{expected_pk}:"):
+        return lbl.split(":", 1)[1]
+    return iri_suf
 
 
 def _build_closure_maps(pairs: set[tuple[str, str]]) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
@@ -305,14 +338,13 @@ def compile_circuits_from_owl(
         for s_iri in sorted(descendants_of.get(rc_iri, set())):
             if s_iri == rc_iri:
                 continue
-            lbl = labels.get(s_iri, "")
-            if not lbl.startswith(f"{pk}:"):
-                continue
             if s_iri in parsed["complex_iris"] and rtype == "efflux_pump":
                 continue
             if s_iri not in parsed["gene_iris"]:
                 continue
-            ent = lbl.split(":", 1)[1]
+            ent = _resolve_entity_symbol(s_iri, pk, parsed)
+            if ent is None:
+                continue
             if ent not in ents:
                 ents.append(ent)
 
@@ -370,16 +402,15 @@ def compile_circuits_from_owl(
         comp_out: dict[str, dict] = {}
         if include_chain_roles:
             for c_iri in sorted(parsed["complex_iris"]):
-                lbl = labels.get(c_iri, "")
-                if not lbl.startswith(f"{pk}:"):
+                cname = _resolve_entity_symbol(c_iri, pk, parsed)
+                if cname is None:
                     continue
-                cname = lbl.split(":", 1)[1]
                 c_drugs = sorted(
                     dn for di in complex_drugs.get(c_iri, set()) for dn in iri_to_d.get(di, set())
                 )
-                subs = sorted(labels[g].split(":", 1)[1] for g in complex_subunits.get(c_iri, set()) if labels.get(g, "").startswith(f"{pk}:"))
-                reps = sorted(labels[g].split(":", 1)[1] for g in complex_repressors.get(c_iri, set()) if labels.get(g, "").startswith(f"{pk}:"))
-                acts = sorted(labels[g].split(":", 1)[1] for g in complex_activators.get(c_iri, set()) if labels.get(g, "").startswith(f"{pk}:"))
+                subs = sorted(s for g in complex_subunits.get(c_iri, set()) if (s := _resolve_entity_symbol(g, pk, parsed)) is not None)
+                reps = sorted(s for g in complex_repressors.get(c_iri, set()) if (s := _resolve_entity_symbol(g, pk, parsed)) is not None)
+                acts = sorted(s for g in complex_activators.get(c_iri, set()) if (s := _resolve_entity_symbol(g, pk, parsed)) is not None)
                 # Verify every compiled complex component is entailed by ELK for every complex drug
                 for dn in c_drugs:
                     for g in subs:
@@ -400,15 +431,14 @@ def compile_circuits_from_owl(
 
         chr_inact_out: dict[str, dict] = {}
         for e_iri in sorted(enz_drugs):
-            lbl = labels.get(e_iri, "")
-            if not lbl.startswith(f"{pk}:"):
+            ename = _resolve_entity_symbol(e_iri, pk, parsed)
+            if ename is None:
                 continue
-            ename = lbl.split(":", 1)[1]
             e_drugs = sorted(
                 dn for di in enz_drugs.get(e_iri, set()) for dn in iri_to_d.get(di, set())
             )
             reps = (
-                sorted(labels[g].split(":", 1)[1] for g in enz_repressors.get(e_iri, set()) if labels.get(g, "").startswith(f"{pk}:"))
+                sorted(s for g in enz_repressors.get(e_iri, set()) if (s := _resolve_entity_symbol(g, pk, parsed)) is not None)
                 if include_chain_roles
                 else []
             )
@@ -613,3 +643,43 @@ def diff_circuits_bidirectional(compiled: dict, shipped: dict) -> dict:
         aro_role_diffs,
     ])
     return report
+
+
+def materialize_chain_roles_ofn(ofn_text: str, proof_ledger: list[dict]) -> str:
+    """R7.5: Produce an explicitly materialized OWL encoding with all property chains removed and every
+    chain-derived role asserted directly as a `SubClassOf(entity ObjectSomeValuesFrom(prop drug))` axiom."""
+    parsed = parse_ofn_axioms(ofn_text)
+    role_to_prop = {v: k for k, v in PROP_TO_ROLE_TYPE.items()}
+    out = ofn_text
+    for _, _, raw_ax in parsed["chains"]:
+        out = out.replace(raw_ax, f"# MATERIALIZED_OUT: {raw_ax}")
+    extra_axioms: list[str] = []
+    seen: set[tuple[str, str, str]] = set()
+    for row in proof_ledger:
+        if not str(row["derivation_rule"]).startswith("property_chain_"):
+            continue
+        p_local = role_to_prop[row["role_type"]]
+        key = (row["entity_iri"], p_local, row["drug_iri"])
+        if key in seen:
+            continue
+        seen.add(key)
+        extra_axioms.append(
+            f"SubClassOf(<{row['entity_iri']}> ObjectSomeValuesFrom(:{p_local} <{row['drug_iri']}>))"
+        )
+    idx = out.rfind(")")
+    assert idx != -1, "Malformed OFN document: missing closing parenthesis"
+    return out[:idx] + "\n# Materialized chain roles\n" + "\n".join(sorted(extra_axioms)) + "\n)\n"
+
+
+def build_direct_assertion_subclass_pairs(ofn_text: str) -> set[tuple[str, str]]:
+    """Compute exact direct subclass closure `(entity, role_class)` for an explicitly materialized OFN
+    without property chains, matching `EquivalentClasses(RC ObjectSomeValuesFrom(P O))` directly."""
+    parsed = parse_ofn_axioms(ofn_text)
+    by_po: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for c_iri, p_iri, o_iri, _ in parsed["equiv_existentials"]:
+        by_po[(p_iri, o_iri)].append(c_iri)
+    pairs: set[tuple[str, str]] = set()
+    for s_iri, p_iri, o_iri, _ in parsed["subclass_existentials"]:
+        for rc_iri in by_po.get((p_iri, o_iri), ()):
+            pairs.add((s_iri, rc_iri))
+    return pairs

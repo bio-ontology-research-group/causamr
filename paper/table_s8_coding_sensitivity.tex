@@ -52,6 +52,15 @@ PA 13D CV (no cur., expl.) vs CARD & 0.0/1.0 (default) & 0.12710 & 0.26110 & -0.
 PA External (pre-reg., full) vs CARD & 0.0/1.0 (default) & 0.13270 & 0.18379 & -0.05110 [-0.09671, -0.00973] & 788 / 794 & -6 \\
  & 0.05/0.95 & 0.13270 & 0.16792 & -0.03522 [-0.07742, +0.00288] & 788 / 794 & -6 \\
  & 0.10/0.90 & 0.13270 & 0.15704 & -0.02434 [-0.06327, +0.01055] & 788 / 794 & -6 \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{b. Official \texttt{TB-Profiler v7.0.1} vs local WHO~v3.0 caller cross-tabulation on 500 stratified CRyPTIC isolates (4,735 measured pairs)}} \\
+\midrule
+Local 3-state policy & Official TBPv7 binary & Pairs & Share & Policy notes & \multicolumn{2}{l}{Agreement summary} \\
+\midrule
+Resistant (Group~1+2 / rule) & Resistant (R) & 1,487 & 31.40\% & Identical database files & \multicolumn{2}{l}{Binary 2-state: 4,734/4,735 (99.98\%)} \\
+Susceptible (WT / Group~4--5) & Susceptible (S) & 2,106 & 44.48\% & Identical database files & \multicolumn{2}{l}{Exact 3-state: 3,593/4,735 (75.88\%)} \\
+Uncertain (Group~3 U) & Susceptible (S) & 1,141 & 24.10\% & TBPv7 default binary codes U as S & \multicolumn{2}{l}{14/15 drugs 100.00\% binary; INH 1 diff.} \\
+Uncertain (Group~3 U) & Resistant (R) & 1 & 0.02\% & 1 INH pair (\texttt{site.02.subj.0958}) & \multicolumn{2}{l}{Holdouts: 65/65 exact (0/32 BDQ, 1/33 CFZ FP)} \\
 \bottomrule
 \end{tabular}}
 \end{table}

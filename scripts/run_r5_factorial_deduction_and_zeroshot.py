@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""Round 5 (R5.3 & R5.18): Factorial Separation of KG Alignments vs ELK Circuit Wiring
-across TB, PA, and SA (Public, Saudi, and External 5-study), plus lossless per-isolate
-zero-label TB BDQ/CFZ score export for archive-verified AUROC + cluster-bootstrap CIs.
+"""Round 5 (R5.3 & R5.18): Upstream GPU retraining script for Factorial Separation of KG
+Alignments vs ELK Circuit Wiring across TB, PA, and SA (Public, Saudi, and External 5-study),
+plus lossless per-isolate zero-label TB BDQ/CFZ score export.
+
+NOTE (upstream-only retraining script): Requires PyTorch + raw genomic feature packs configured
+via `--ck-dir` and `--v6-dir` (not required for offline score verification or figure/table replay).
 
 Separates the 3 confounded factors in Round 4's `owl_asserted_only`:
   1. `kg_elk_circ_direct`: keeps 100% of v9 KG edges (0 KG edge changes!) and removes ONLY
      ELK property-chain-compiled complex/regulator circuit wiring (preserving 100% of direct
-     gene->drug roles). Isolates PURE circuit multi-hop wiring!
+     gene->drug roles). Isolates bundled regulatory circuit structure!
   2. `kg_asserted_circ_full`: removes ALL `ELK_inferred_SIO_alignment` KG edges while keeping
-     100% of the full ELK-compiled circuit intact. Isolates PURE KG alignment edges!
+     100% of the full ELK-compiled circuit intact. Isolates KG alignment edges!
   3. `kg_pure_elk_circ_full` (TB & PA only; SA has 0 lexical edges): removes ONLY the lexical
      `mech_to_sio` edges (9 TB, 7 PA) while keeping 100% of ELK ARO->SIO edges and 100% of the
      full circuit. Isolates lexical keyword alignment edges!
 """
 from __future__ import annotations
 
+import argparse
 import copy
 import csv
 import gzip
@@ -22,6 +26,7 @@ import hashlib
 import json
 import math
 import multiprocessing as mp
+import os
 from pathlib import Path
 import sys
 import time
@@ -29,15 +34,19 @@ import time
 import numpy as np
 import torch
 
-CK = Path("/mnt/data/u/hohndor/project-nelly/cross-kingdom")
-V6 = Path("/mnt/data/u/hohndor/project-nelly/mrsa-mechanistic-v6")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+CK = Path(os.environ.get("CAUSAMR_CK_DIR", str(REPO_ROOT)))
+V6 = Path(os.environ.get("CAUSAMR_V6_DIR", str(REPO_ROOT)))
 OUT = CK / "ismb2027/audit/r5_factorial_deduction"
 AP_DIR = CK / "ismb2027/audit/r4_assertion_preserving"
 ARCHIVE_DIR = CK / "ismb2027/audit/eval_archive"
-sys.path.insert(0, str(CK / "code"))
-sys.path.insert(0, str(CK / "ismb2027/scripts"))
 
-from common.knowledge.neural.mechanistic.benchmark_v9_sio_do import (
+from causamr.benchmark_v9_sio_do import (
     PA_TAXON,
     SA_TAXON,
     TB_TAXON,
@@ -47,18 +56,18 @@ from common.knowledge.neural.mechanistic.benchmark_v9_sio_do import (
     _worker_tb_v9,
     predict_fp64,
 )
-from common.knowledge.neural.mechanistic.do_intervention import (
+from causamr.do_intervention import (
     MechanisticDoCircuit,
     extract_batch_do_state,
 )
-from common.knowledge.neural.mechanistic.evaluate_sa_v8_public import AB_NORM
-from common.knowledge.neural.mechanistic.evaluate_saudi_v8_v9_locked import (
+from causamr.evaluate_sa_v8_public import AB_NORM
+from causamr.evaluate_saudi_v8_v9_locked import (
     DRUGS_PANEL_B11_CLEAN,
     DRUGS_PANEL_B12,
     extract_saudi_events,
 )
-from common.knowledge.neural.mechanistic.kg_prior import compile_kg_prior, load_mechanistic_kg
-from owl_circuit_compiler import compile_circuits_from_owl
+from causamr.kg_prior import compile_kg_prior, load_mechanistic_kg
+from causamr.owl_circuit_compiler import compile_circuits_from_owl
 from run_r1_remediation_audit import mash_clusters_fixed
 from run_r2_remediation_audit import evaluate_strict_panel
 

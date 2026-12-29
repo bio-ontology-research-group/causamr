@@ -910,6 +910,7 @@ def verify_external_pa_archive(
     pa_ext_y_all = {d: labels[d] for d in exp_all}
     pa_ext_contrasts = [
         ("v9_sio_do_full", "v8_mechanistic_no_kg"),
+        ("v9_sio_kg_only_full", "v8_mechanistic_no_kg"),
         ("v9_sio_do_full", "v9_sio_kg_only_full"),
         ("v9_sio_do_full", "v9_sio_do_shuffled"),
         ("v9_sio_do_full", "baseline_l2_logistic"),
@@ -1109,6 +1110,8 @@ def main():
             ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
             ("v9_dual_sio_do_full", "v9_dual_kg_only_full"),
             ("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"),
+            ("v9_sio_kg_only_full_cal", "v8_mechanistic_no_kg_cal"),
+            ("v9_sio_kg_only_full_cal", "card_rgi_6_0_8_filtered"),
             ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
             ("v9_sio_do_full_cal", "fistarol_copynum_gbt"),
             ("v9_sio_do_full_cal", "amr_gnn_inductive"),
@@ -1153,6 +1156,7 @@ def main():
         ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
         ("v9_dual_sio_do_full", "v9_dual_kg_only_full"),
         ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
+        ("v9_sio_kg_only_full_cal", "card_rgi_6_0_8_filtered"),
         ("v9_sio_do_full_cal", "amrfinder_4_2_7_raw_rules"),
         ("v9_sio_do_full_cal", "fistarol_ext14_presence_gbt"),
         ("v9_sio_do_full_cal", "amr_gnn_inductive"),
@@ -1165,6 +1169,7 @@ def main():
     ]
     if "v8_mechanistic_no_kg_cal" in sa_sau["probs"]:
         sa_sau_11_contrasts.append(("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"))
+        sa_sau_11_contrasts.append(("v9_sio_kg_only_full_cal", "v8_mechanistic_no_kg_cal"))
         sa_sau_12_contrasts.append(("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"))
     out["cohorts"]["sa_saudi_11d"] = evaluate_strict_panel(
         sau_y11, sa_sau["probs"], sa_sau["drugs_11d"], sa_sau["clusters"],
@@ -1291,6 +1296,7 @@ def main():
     tb16_contrasts = [
         ("v9_sio_do_full", "v9_sio_kg_only_full"),
         ("v9_sio_do_full", "v8_mechanistic_no_kg"),
+        ("v9_sio_kg_only_full", "v8_mechanistic_no_kg"),
         ("v9_sio_do_full", "v9_sio_do_shuffled"),
     ]
     if "tb_owl_asserted_only_full" in p16:
@@ -1348,6 +1354,15 @@ def main():
             y_w3e, p_w3e, d_w3e, cl_w3e,
             [("v9_sio_do_full", "who_v3_exact_vcf"), ("v9_sio_do_no_curated", "who_v3_exact_vcf")],
             n_boot=args.n_boot, denom_by_drug=denom_w3e,
+        )
+        # R7.7: Paired cluster-bootstrap net classification errors per 1,000 tests across thresholds (0.3, 0.5, 0.7)
+        out["cohorts"]["tb_whov3_exact_15d_multi_threshold"] = compute_panel_multi_threshold(
+            y_w3e, p_w3e, d_w3e, cl_w3e,
+            ["v9_sio_do_full", "who_v3_exact_vcf"],
+            [("caus_minus_whov3", "v9_sio_do_full", "who_v3_exact_vcf")],
+            thresholds=(0.3, 0.5, 0.7),
+            n_boot=args.n_boot,
+            seed=20261227,
         )
         out["cohorts"]["tb_whov3_exact_6gap"] = evaluate_strict_panel(
             {d: y_w3e[d] for d in gap6}, p_w3e, gap6, cl_w3e,
@@ -1556,6 +1571,7 @@ def main():
         [
             ("v9_sio_do_full", "v9_sio_kg_only_full"),
             ("v9_sio_do_full", "v8_mechanistic_no_kg"),
+            ("v9_sio_kg_only_full", "v8_mechanistic_no_kg"),
             ("v9_sio_do_full", "v9_sio_do_shuffled"),
             ("v9_sio_do_full", "baseline_l2_logistic"),
             ("v9_sio_do_full", "baseline_rf"),
@@ -1753,7 +1769,9 @@ def main():
             ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
             ("v9_dual_sio_do_full", "v9_dual_kg_only_full"),
             ("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"),
+            ("v9_sio_kg_only_full_cal", "v8_mechanistic_no_kg_cal"),
             ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
+            ("v9_sio_kg_only_full_cal", "card_rgi_6_0_8_filtered"),
             ("v9_sio_do_full_cal", "amrfinder_4_2_7_raw_rules"),
             ("v9_sio_do_full_cal", "catalogue_18drug_clsi_meca"),
             ("v9_dual_sio_do_full", "card_rgi_6_0_8_filtered"),
@@ -2399,6 +2417,10 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         dv_tbf = c["tb_16d"]["paired_contrasts"]["v9_sio_do_full_minus_tb_owl_asserted_only_full"]
         chk("numAPTBFullCVDiff", dv_tbf["obs_diff"], "{:+.5f}")
         chk_ci("numAPTBFullCVCI", dv_tbf["ci95_low"], dv_tbf["ci95_high"], signed=True, req=False)
+    if "v9_sio_do_full_minus_tb_kg_elk_circ_direct_full" in c["tb_16d"]["paired_contrasts"]:
+        dv_tbc = c["tb_16d"]["paired_contrasts"]["v9_sio_do_full_minus_tb_kg_elk_circ_direct_full"]
+        chk("numFactTBFullCVCircDiff", dv_tbc["obs_diff"], "{:+.5f}")
+        chk_ci("numFactTBFullCVCircCI", dv_tbc["ci95_low"], dv_tbc["ci95_high"], signed=True, req=False)
 
     if out["assertion_preserving_deduction"] is not None:
         ap_r = out["assertion_preserving_deduction"]
@@ -2480,6 +2502,7 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
     chk_ci("numBonfPubTwCI", fc24["sa_pub_12d_full"]["bonf_18_low"], fc24["sa_pub_12d_full"]["bonf_18_high"], signed=True, req=False)
     chk_ci("numBonfPubTwTwentyFourCI", fc24["sa_pub_12d_full"]["bonf_24_low"], fc24["sa_pub_12d_full"]["bonf_24_high"], signed=True, req=False)
     chk_ci("numBonfSauElCI", fc24["sa_sau_11d_full"]["bonf_18_low"], fc24["sa_sau_11d_full"]["bonf_18_high"], signed=True, req=False)
+    chk_ci("numBonfSauElTwentyFourCI", fc24["sa_sau_11d_full"]["bonf_24_low"], fc24["sa_sau_11d_full"]["bonf_24_high"], signed=True, req=False)
     chk_ci("numBonfSauTwCI", fc24["sa_sau_12d_full"]["bonf_18_low"], fc24["sa_sau_12d_full"]["bonf_18_high"], signed=True, req=False)
     chk_ci("numBonfSauTwTwentyFourCI", fc24["sa_sau_12d_full"]["bonf_24_low"], fc24["sa_sau_12d_full"]["bonf_24_high"], signed=True, req=False)
     chk_ci("numBonfSauDualTwCI", fc24["sa_sau_12d_hybrid"]["bonf_18_low"], fc24["sa_sau_12d_hybrid"]["bonf_18_high"], signed=True, req=False)
@@ -2623,6 +2646,20 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         if "direct_binary_excl_bvbrc_tmp_smx" in lss6:
             chk("numSixDirSingleVsCardDiff", lss6["direct_binary_excl_bvbrc_tmp_smx"]["pooled"]["circ_vs_card"]["obs_diff"], "{:+.5f}")
             chk_ci("numSixDirSingleVsCardCI", *lss6["direct_binary_excl_bvbrc_tmp_smx"]["pooled"]["circ_vs_card"]["ci95"], signed=True, req=False)
+        if "graph_vs_nokg" in p6n:
+            chk("numSixNatPoolGraphNoKGDiff", p6n["graph_vs_nokg"]["obs_diff"], "{:+.5f}")
+            chk_ci("numSixNatPoolGraphNoKGCI", *p6n["graph_vs_nokg"]["ci95"], signed=True, req=False)
+            chk("numSixNatPoolGraphCardDiff", p6n["graph_vs_card"]["obs_diff"], "{:+.5f}")
+            chk_ci("numSixNatPoolGraphCardCI", *p6n["graph_vs_card"]["ci95"], signed=True, req=False)
+        if "excl_both_sxt_and_tmp" in lss6:
+            nb = lss6["excl_both_sxt_and_tmp"]
+            chk("numSixNoBothObs", nb["n_obs"], "{:,}")
+            chk("numSixNoBothCardDiff", nb["pooled"]["circ_vs_card"]["obs_diff"], "{:+.5f}")
+            chk_ci("numSixNoBothCardCI", *nb["pooled"]["circ_vs_card"]["ci95"], signed=True, req=False)
+            chk("numSixNoBothGraphDiff", nb["pooled"]["circ_vs_graph"]["obs_diff"], "{:+.5f}")
+            chk_ci("numSixNoBothGraphCI", *nb["pooled"]["circ_vs_graph"]["ci95"], signed=True, req=False)
+            chk("numSixNoBothNoKGDiff", nb["pooled"]["circ_vs_nokg"]["obs_diff"], "{:+.5f}")
+            chk_ci("numSixNoBothNoKGCI", *nb["pooled"]["circ_vs_nokg"]["ci95"], signed=True, req=False)
         ds6 = e6.get("distant_stratum")
         if ds6:
             chk("numSixDistN", ds6["n_distant_qc_genomes"], "{:,}")
@@ -2667,6 +2704,27 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         chk("numSaudiBTwVEightNoKGBrier", c["sa_saudi_12d"]["models"]["v8_mechanistic_no_kg_cal"]["macro_brier"])
         chk("numSaudiBElVsNoKGDiff", snkc["obs_diff"], "{:+.5f}")
         chk_ci("numSaudiBElVsNoKGCI", snkc["ci95_low"], snkc["ci95_high"], signed=True, req=False)
+        if "v9_sio_kg_only_full_cal_minus_v8_mechanistic_no_kg_cal" in c["sa_saudi_11d"]["paired_contrasts"]:
+            sgnk = c["sa_saudi_11d"]["paired_contrasts"]["v9_sio_kg_only_full_cal_minus_v8_mechanistic_no_kg_cal"]
+            chk("numSaudiBElGraphVsNoKGDiff", sgnk["obs_diff"], "{:+.5f}")
+            chk_ci("numSaudiBElGraphVsNoKGCI", sgnk["ci95_low"], sgnk["ci95_high"], signed=True, req=False)
+        if "v9_sio_kg_only_full_cal_minus_card_rgi_6_0_8_filtered" in c["sa_saudi_11d"]["paired_contrasts"]:
+            sgcd = c["sa_saudi_11d"]["paired_contrasts"]["v9_sio_kg_only_full_cal_minus_card_rgi_6_0_8_filtered"]
+            chk("numSaudiBElGraphVsCardDiff", sgcd["obs_diff"], "{:+.5f}")
+            chk_ci("numSaudiBElGraphVsCardCI", sgcd["ci95_low"], sgcd["ci95_high"], signed=True, req=False)
+        if "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered" in c["sa_saudi_12d"]["paired_contrasts"]:
+            s12cd = c["sa_saudi_12d"]["paired_contrasts"]["v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered"]
+            chk("numSaudiBTwVsCardDiff", s12cd["obs_diff"], "{:+.5f}")
+            chk_ci("numSaudiBTwVsCardCI", s12cd["ci95_low"], s12cd["ci95_high"], signed=True, req=False)
+            chk("numSaudiBTwDoErr", c["sa_saudi_12d"]["models"]["v9_sio_do_full_cal"]["total_errors"], "{:,}")
+            chk("numSaudiBTwCardErr", c["sa_saudi_12d"]["models"]["card_rgi_6_0_8_filtered"]["total_errors"], "{:,}")
+    if "sa_blinded_clean" in c and "v9_sio_kg_only_full_cal_minus_v8_mechanistic_no_kg_cal" in c["sa_blinded_clean"]["paired_contrasts"]:
+        bgnk = c["sa_blinded_clean"]["paired_contrasts"]["v9_sio_kg_only_full_cal_minus_v8_mechanistic_no_kg_cal"]
+        bgcd = c["sa_blinded_clean"]["paired_contrasts"]["v9_sio_kg_only_full_cal_minus_card_rgi_6_0_8_filtered"]
+        chk("numBlindGraphVsNoKGDiff", bgnk["obs_diff"], "{:+.5f}")
+        chk_ci("numBlindGraphVsNoKGCI", bgnk["ci95_low"], bgnk["ci95_high"], signed=True, req=False)
+        chk("numBlindGraphVsCardDiff", bgcd["obs_diff"], "{:+.5f}")
+        chk_ci("numBlindGraphVsCardCI", bgcd["ci95_low"], bgcd["ci95_high"], signed=True, req=False)
     pa_c = c["pa_13d"]["paired_contrasts"]
     for ck_p, cp_p in (
         ("v9_sio_do_full_minus_v8_mechanistic_no_kg", "numPAFullVsNoKG"),
@@ -2683,6 +2741,16 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         w3m = c["tb_whov3_exact_15d"]["models"]
         w3c = c["tb_whov3_exact_15d"]["paired_contrasts"]["v9_sio_do_full_minus_who_v3_exact_vcf"]
         chk("numTBWhoThreeExactAllObs", w3m["v9_sio_do_full"]["n_obs"], "{:,}")
+        chk("numTBWhoThreeN", c["tb_whov3_exact_15d"]["n_eval_samples"], "{:,}")
+        chk("numTBWhoThreeCl", c["tb_whov3_exact_15d"]["n_clusters"], "{:,}")
+        if "tb_whov3_exact_15d_multi_threshold" in c:
+            for tk, suf in (("0.3", "Three"), ("0.5", "Five"), ("0.7", "Seven")):
+                pr = c["tb_whov3_exact_15d_multi_threshold"]["thresholds"][tk]["paired"]["caus_minus_whov3"]
+                chk(f"numTBWhoThreeNetErr{suf}", pr["net_err_diff"], "{:+,d}")
+                chk(f"numTBWhoThreeNetPerK{suf}", pr["net_err_per_1000"], "{:+.2f}")
+                chk_ci(f"numTBWhoThreeNetPerKCI{suf}", pr["net_err_per_1000_ci95"][0], pr["net_err_per_1000_ci95"][1], nd=2, signed=True, req=False)
+                chk(f"numTBWhoThreeFNDiff{suf}", pr["fn_diff"], "{:+,d}")
+                chk(f"numTBWhoThreeFPDiff{suf}", pr["fp_diff"], "{:+,d}")
         chk("numTBWhoThreeExactCausBrier", w3m["v9_sio_do_full"]["macro_brier"])
         chk_ci("numTBWhoThreeExactCausCI", *w3m["v9_sio_do_full"]["brier_ci95"], signed=False, req=False)
         chk("numTBWhoThreeExactCausAUROC", w3m["v9_sio_do_full"]["macro_auroc"], "{:.4f}")
@@ -2769,6 +2837,7 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
                 chk(f"{mp}ECE", pxm[mk]["macro_ece"])
         for ck, cp in (
             ("v9_sio_do_full_minus_v8_mechanistic_no_kg", "numPAExtFullVsNoKG"),
+            ("v9_sio_kg_only_full_minus_v8_mechanistic_no_kg", "numPAExtGraphVsNoKG"),
             ("v9_sio_do_full_minus_v9_sio_kg_only_full", "numPAExtFullVsGraph"),
             ("v9_sio_do_full_minus_baseline_rf", "numPAExtFullVsRF"),
             ("v9_sio_do_full_minus_baseline_l2_logistic", "numPAExtFullVsLR"),
@@ -2784,6 +2853,12 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
                 chk_ci(f"{cp}CI", pxc[ck]["ci95_low"], pxc[ck]["ci95_high"], signed=True, req=False)
         pae_info = out.get("pa_external") or {}
         if pae_info:
+            chk("numPAExtDoErr", pxm["v9_sio_do_full"]["total_errors"], "{:,}")
+            chk("numPAExtCardErr", pxm["card_rgi_filtered"]["total_errors"], "{:,}")
+            chk("numPAExtNoKGErr", pxm["v8_mechanistic_no_kg"]["total_errors"], "{:,}")
+            for hc in pae_info.get("secondary_holm_family", {}).get("contrasts", []):
+                if hc["name"] == "fixed_full_vs_graph_only":
+                    chk_ci("numPAExtSimGraphCI", hc["bonf_k_ci95_low"], hc["bonf_k_ci95_high"], signed=True, req=False)
             chk("numPAExtN", pae_info["n_qc_genomes"], "{:,}")
             chk("numPAExtEvalN", c["pa_external_primary"]["n_eval_samples"], "{:,}")
             chk("numPAExtCl", pae_info["n_clusters"], "{:d}")

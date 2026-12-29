@@ -10,36 +10,36 @@
 Experiment / cohort & Control arm removed & Full ELK & Control & $\Delta$ (Full $-$ Control) [95\% CI] & Err (Full / Ctrl) & Interpretation \\
 \midrule
 TB zero-label BDQ (0 labels, $n=12{,}015$) & Reduced direct circ. & AUROC 0.8127 & 0.5048 & +0.3079 [+0.2095, +0.3613] & -- & Full vs reduced direct-assertion circuit \\
-TB held-out BDQ ($n=32$, +R-GCN) & Full KG + direct circ. & 0.17897 & 0.51161 & -0.33264 [-0.36644, -0.27103] & 4 / 30 & Fixed KG: full vs reduced circuit \\
-TB held-out BDQ ($n=32$, no R-GCN) & Full KG + direct circ. & 0.13427 & 0.44968 & -0.31541 [-0.35120, -0.26009] & 2 / 30 & Fixed KG: full vs reduced circuit (no R-GCN) \\
-TB held-out BDQ ($n=32$, +R-GCN) & Ass.\ KG + full circ. & 0.17897 & 0.16198 & +0.01698 [+0.00983, +0.02789] & 4 / 3 & Fixed full circuit: KG alignments stripped \\
-TB held-out BDQ ($n=32$, no R-GCN) & Ass.\ KG + full circ. & 0.13427 & 0.13473 & -0.00046 [-0.00807, +0.00607] & 2 / 2 & Fixed full circuit: KG alignments stripped (no R-GCN) \\
-TB held-out BDQ ($n=32$, +R-GCN) & Joint asserted-only & 0.17897 & 0.53083 & -0.35186 [-0.38857, -0.28613] & 4 / 30 & Joint FPR 93.8\% $\to$ 12.5\% \\
-TB held-out BDQ ($n=32$, no R-GCN) & Joint asserted-only & 0.13427 & 0.44605 & -0.31178 [-0.35045, -0.25806] & 2 / 30 & Joint FPR 93.8\% $\to$ 6.2\% \\
-TB disjoint BDQ ($n=25$, +R-GCN) & Joint asserted-only & 0.16505 & 0.50490 & -0.33985 [-0.38657, -0.26541] & 3 / 23 & Training-disjoint components \\
-TB held-out CFZ ($n=33$, +R-GCN) & Full KG + direct circ. & 0.00974 & 0.03609 & -0.02635 [-0.03443, -0.01590] & 0 / 0 & Lower Brier vs reduced circuit at unchanged 33/33 specificity (0/33 FP) \\
-TB held-out CFZ ($n=33$, +R-GCN) & Joint asserted-only & 0.00974 & 0.03352 & -0.02378 [-0.03268, -0.01380] & 0 / 0 & Lower Brier vs joint control at unchanged 33/33 specificity (0/33 FP) \\
-TB 16D CV (full) & Full KG + direct circ. & 0.04170 & 0.04165 & +0.00006 [-0.00017, +0.00030] & 14,766 / 14,737 & Pure circuit wiring (16D CV) \\
-TB 16D CV (full) & Ass.\ KG + full circ. & 0.04170 & 0.04160 & +0.00010 [+0.00001, +0.00019] & 14,766 / 14,719 & Pure KG alignment (16D CV) \\
+TB holdout BDQ (no cur., $n=32$, +R-GCN) & Full KG + direct circ. & 0.17897 & 0.51161 & -0.33264 [-0.36644, -0.27103] & 4 / 30 & Fixed KG: bundled regulatory circuit vs direct \\
+TB holdout BDQ (no cur., $n=32$, no R-GCN) & Full KG + direct circ. & 0.13427 & 0.44968 & -0.31541 [-0.35120, -0.26009] & 2 / 30 & Fixed KG: bundled regulatory circuit (no R-GCN) \\
+TB holdout BDQ (no cur., $n=32$, +R-GCN) & Ass.\ KG + full circ. & 0.17897 & 0.16198 & +0.01698 [+0.00983, +0.02789] & 4 / 3 & Fixed full circuit: KG alignments stripped \\
+TB holdout BDQ (no cur., $n=32$, no R-GCN) & Ass.\ KG + full circ. & 0.13427 & 0.13473 & -0.00046 [-0.00807, +0.00607] & 2 / 2 & Fixed full circuit: KG alignments stripped (no R-GCN) \\
+TB holdout BDQ (no cur., $n=32$, +R-GCN) & Joint asserted-only & 0.17897 & 0.53083 & -0.35186 [-0.38857, -0.28613] & 4 / 30 & Joint FPR 93.8\% $\to$ 12.5\% \\
+TB holdout BDQ (no cur., $n=32$, no R-GCN) & Joint asserted-only & 0.13427 & 0.44605 & -0.31178 [-0.35045, -0.25806] & 2 / 30 & Joint FPR 93.8\% $\to$ 6.2\% \\
+TB disjoint BDQ (no cur., $n=25$, +R-GCN) & Joint asserted-only & 0.16505 & 0.50490 & -0.33985 [-0.38657, -0.26541] & 3 / 23 & Training-disjoint components (no cur.) \\
+TB holdout CFZ (no cur., $n=33$, +R-GCN) & Full KG + direct circ. & 0.00974 & 0.03609 & -0.02635 [-0.03443, -0.01590] & 0 / 0 & Lower Brier vs reduced circuit at unchanged 33/33 specificity (0/33 FP) \\
+TB holdout CFZ (no cur., $n=33$, +R-GCN) & Joint asserted-only & 0.00974 & 0.03352 & -0.02378 [-0.03268, -0.01380] & 0 / 0 & Lower Brier vs joint control at unchanged 33/33 specificity (0/33 FP) \\
+TB 16D CV (full) & Full KG + direct circ. & 0.04170 & 0.04165 & +0.00006 [-0.00017, +0.00030] & 14,766 / 14,737 & Bundled regulatory circuit (16D CV) \\
+TB 16D CV (full) & Ass.\ KG + full circ. & 0.04170 & 0.04160 & +0.00010 [+0.00001, +0.00019] & 14,766 / 14,719 & KG alignment edges (16D CV) \\
 TB 16D CV (full) & Pure-ELK KG (no 9 lex.) & 0.04170 & 0.04167 & +0.00003 [-0.00002, +0.00009] & 14,766 / 14,740 & Lexical keyword-edge sensitivity \\
 TB 16D CV (full) & Joint asserted-only & 0.04170 & 0.04166 & +0.00005 [-0.00007, +0.00016] & 14,766 / 14,685 & Joint removal (16D CV) \\
-PA 13D CV (full) & Full KG + direct circ. & 0.12906 & 0.12986 & -0.00080 [-0.00718, +0.00478] & 997 / 1,003 & Pure circuit wiring \\
-PA 13D CV (full) & Ass.\ KG + full circ. & 0.12906 & 0.12996 & -0.00090 [-0.00756, +0.00533] & 997 / 1,010 & Pure KG alignment \\
+PA 13D CV (full) & Full KG + direct circ. & 0.12906 & 0.12986 & -0.00080 [-0.00718, +0.00478] & 997 / 1,003 & Bundled regulatory circuit \\
+PA 13D CV (full) & Ass.\ KG + full circ. & 0.12906 & 0.12996 & -0.00090 [-0.00756, +0.00533] & 997 / 1,010 & KG alignment edges \\
 PA 13D CV (full) & Pure-ELK KG (no 7 lex.) & 0.12906 & 0.13077 & -0.00171 [-0.00878, +0.00407] & 997 / 1,001 & Lexical keyword-edge sensitivity \\
 PA 13D CV (full) & Joint asserted-only & 0.12906 & 0.12973 & -0.00067 [-0.00615, +0.00392] & 997 / 966 & Joint removal \\
-PA 13D CV (no cur.) & Full KG + direct circ. & 0.12710 & 0.12486 & +0.00224 [-0.00517, +0.00885] & 987 / 962 & Pure circuit wiring (no cur.) \\
-PA 13D CV (no cur.) & Ass.\ KG + full circ. & 0.12710 & 0.12610 & +0.00100 [-0.00198, +0.00358] & 987 / 997 & Pure KG alignment (no cur.) \\
+PA 13D CV (no cur.) & Full KG + direct circ. & 0.12710 & 0.12486 & +0.00224 [-0.00517, +0.00885] & 987 / 962 & Bundled regulatory circuit (no cur.) \\
+PA 13D CV (no cur.) & Ass.\ KG + full circ. & 0.12710 & 0.12610 & +0.00100 [-0.00198, +0.00358] & 987 / 997 & KG alignment edges (no cur.) \\
 PA 13D CV (no cur.) & Joint asserted-only & 0.12710 & 0.12246 & +0.00464 [-0.00149, +0.00943] & 987 / 981 & Joint removal (no cur.) \\
-SA Public 11D & Full KG + direct circ. & 0.02562 & 0.02530 & +0.00032 [+0.00002, +0.00065] & 214 / 229 & Pure circuit wiring \\
-SA Public 11D & Ass.\ KG + full circ. & 0.02562 & 0.02541 & +0.00021 [-0.00023, +0.00067] & 214 / 234 & Pure KG alignment (2,153 ARO--SIO) \\
+SA Public 11D & Full KG + direct circ. & 0.02562 & 0.02530 & +0.00032 [+0.00002, +0.00065] & 214 / 229 & Bundled regulatory circuit \\
+SA Public 11D & Ass.\ KG + full circ. & 0.02562 & 0.02541 & +0.00021 [-0.00023, +0.00067] & 214 / 234 & KG alignment edges (2,153 ARO--SIO) \\
 SA Public 11D & Joint asserted-only & 0.02562 & 0.02502 & +0.00060 [+0.00024, +0.00090] & 214 / 217 & Joint removal \\
-SA Saudi 11D & Full KG + direct circ. & 0.06303 & 0.06220 & +0.00083 [-0.00004, +0.00165] & 449 / 443 & Pure circuit wiring \\
-SA Saudi 11D & Ass.\ KG + full circ. & 0.06303 & 0.06297 & +0.00006 [-0.00120, +0.00094] & 449 / 444 & Pure KG alignment (2,153 ARO--SIO) \\
+SA Saudi 11D & Full KG + direct circ. & 0.06303 & 0.06220 & +0.00083 [-0.00004, +0.00165] & 449 / 443 & Bundled regulatory circuit \\
+SA Saudi 11D & Ass.\ KG + full circ. & 0.06303 & 0.06297 & +0.00006 [-0.00120, +0.00094] & 449 / 444 & KG alignment edges (2,153 ARO--SIO) \\
 SA Saudi 11D & Joint asserted-only & 0.06303 & 0.06259 & +0.00044 [-0.00037, +0.00116] & 449 / 447 & Joint removal \\
-SA External 5-study (clean) & Full KG + direct circ. & 0.06416 & 0.06436 & -0.00020 [-0.00132, +0.00084] & 881 / 882 & Pure circuit wiring (post-hoc) \\
+SA External 5-study (clean) & Full KG + direct circ. & 0.06416 & 0.06436 & -0.00020 [-0.00132, +0.00084] & 881 / 882 & Bundled regulatory circuit (post-hoc) \\
 SA External 5-study (clean) & Ass.\ KG + full circ. & 0.06416 & 0.06451 & -0.00035 [-0.00195, +0.00105] & 881 / 887 & Pure KG alignment (post-hoc) \\
 SA External 5-study (clean) & Joint asserted-only & 0.06416 & 0.06466 & -0.00050 [-0.00127, +0.00036] & 881 / 893 & Joint removal (pre-locked) \\
-SA External 5-study (incl.\ FOX) & Full KG + direct circ. & 0.07410 & 0.08137 & -0.00728 [-0.01467, -0.00070] & 1,158 / 1,348 & Pure circuit wiring (post-hoc) \\
+SA External 5-study (incl.\ FOX) & Full KG + direct circ. & 0.07410 & 0.08137 & -0.00728 [-0.01467, -0.00070] & 1,158 / 1,348 & Bundled regulatory circuit (post-hoc) \\
 SA External 5-study (incl.\ FOX) & Ass.\ KG + full circ. & 0.07410 & 0.08195 & -0.00785 [-0.01605, -0.00027] & 1,158 / 1,231 & Pure KG alignment (post-hoc) \\
 SA External 5-study (incl.\ FOX) & Joint asserted-only & 0.07410 & 0.08089 & -0.00679 [-0.01113, -0.00125] & 1,158 / 1,391 & Joint removal (pre-locked) \\
 \midrule

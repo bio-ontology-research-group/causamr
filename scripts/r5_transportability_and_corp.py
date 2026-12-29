@@ -196,6 +196,8 @@ def compute_external_transportability_matrix(
         ("circ_vs_nokg", "v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"),
         ("circ_vs_card", "v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
         ("circ_vs_amrf", "v9_sio_do_full_cal", "amrfinder_4_2_7_raw_rules"),
+        ("graph_vs_nokg", "v9_sio_kg_only_full_cal", "v8_mechanistic_no_kg_cal"),
+        ("graph_vs_card", "v9_sio_kg_only_full_cal", "card_rgi_6_0_8_filtered"),
     ]
 
     # Shared cluster bootstrap weight matrix (n_boot x n_cl) used identically across ALL cells!
@@ -570,6 +572,8 @@ def compute_6study_external_transportability_matrix(
         ("circ_vs_nokg", "v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"),
         ("circ_vs_card", "v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
         ("circ_vs_amrf", "v9_sio_do_full_cal", "amrfinder_4_2_7_raw_rules"),
+        ("graph_vs_nokg", "v9_sio_kg_only_full_cal", "v8_mechanistic_no_kg_cal"),
+        ("graph_vs_card", "v9_sio_kg_only_full_cal", "card_rgi_6_0_8_filtered"),
     ]
 
     rng = np.random.default_rng(seed)
@@ -742,11 +746,18 @@ def compute_6study_external_transportability_matrix(
         d_notmp = [d for d in drugs_14 if d != "trimethoprim"]
         y_direct_notmp = {d: y_direct[d] for d in d_direct if d != "trimethoprim"}
         d_direct_notmp = [d for d in d_direct if d != "trimethoprim"]
+        # R7.13: Joint exclusion of BOTH source combination-therapy labels (Saudi cotrimoxazole AND BV-BRC trimethoprim -> 12 single-agent endpoints)
+        y_noboth = {d: y_clean[d] for d in drugs_14 if d not in ("trimethoprim", "cotrimoxazole")}
+        d_noboth = [d for d in drugs_14 if d not in ("trimethoprim", "cotrimoxazole")]
+        y_direct_noboth = {d: y_direct[d] for d in d_direct if d not in ("trimethoprim", "cotrimoxazole")}
+        d_direct_noboth = [d for d in d_direct if d not in ("trimethoprim", "cotrimoxazole")]
 
         for sname, ym, dl in (
             ("direct_binary_only", y_direct, d_direct),
             ("excl_bvbrc_tmp_smx_proxy", y_notmp, d_notmp),
             ("direct_binary_excl_bvbrc_tmp_smx", y_direct_notmp, d_direct_notmp),
+            ("excl_both_sxt_and_tmp", y_noboth, d_noboth),
+            ("direct_binary_excl_both_sxt_and_tmp", y_direct_noboth, d_direct_noboth),
         ):
             label_source_sens[sname] = {
                 "n_drugs": len(dl),
@@ -919,6 +930,7 @@ def compute_panel_multi_threshold(
         m_out = {}
         b_macro_sens, b_macro_spec = {}, {}
         b_micro_sens, b_micro_spec = {}, {}
+        b_fn_tot, b_fp_tot, b_n_tot = {}, {}, {}
         for mk in models_eval:
             pm = probs_map[mk]
             tp_m = np.zeros((n_d, n_cl), dtype=np.float64)
@@ -956,6 +968,9 @@ def compute_panel_multi_threshold(
             bmi_spec = btn.sum(axis=1) / np.maximum(bneg.sum(axis=1), 1.0)
             b_macro_sens[mk], b_macro_spec[mk] = bm_sens, bm_spec
             b_micro_sens[mk], b_micro_spec[mk] = bmi_sens, bmi_spec
+            b_fn_tot[mk] = (bpos - btp).sum(axis=1)
+            b_fp_tot[mk] = (bneg - btn).sum(axis=1)
+            b_n_tot[mk] = np.maximum(bpos.sum(axis=1) + bneg.sum(axis=1), 1.0)
 
             m_out[mk] = {
                 "tp": tot_tp, "fn": tot_pos - tot_tp, "n_pos": tot_pos,
@@ -978,6 +993,13 @@ def compute_panel_multi_threshold(
             d_mp = b_macro_spec[m1] - b_macro_spec[m2]
             d_is = b_micro_sens[m1] - b_micro_sens[m2]
             d_ip = b_micro_spec[m1] - b_micro_spec[m2]
+            n_obs_tot = float(m_out[m1]["n_pos"] + m_out[m1]["n_neg"])
+            fn_d = m_out[m1]["fn"] - m_out[m2]["fn"]
+            fp_d = m_out[m1]["fp"] - m_out[m2]["fp"]
+            net_d = fn_d + fp_d
+            b_fn_k = 1000.0 * (b_fn_tot[m1] - b_fn_tot[m2]) / b_n_tot[m1]
+            b_fp_k = 1000.0 * (b_fp_tot[m1] - b_fp_tot[m2]) / b_n_tot[m1]
+            b_net_k = b_fn_k + b_fp_k
             paired_out[ptag] = {
                 "macro_sens_diff": m_out[m1]["macro_sens"] - m_out[m2]["macro_sens"],
                 "macro_sens_diff_ci95": [float(np.percentile(d_ms, 2.5)), float(np.percentile(d_ms, 97.5))],
@@ -987,8 +1009,15 @@ def compute_panel_multi_threshold(
                 "micro_sens_diff_ci95": [float(np.percentile(d_is, 2.5)), float(np.percentile(d_is, 97.5))],
                 "micro_spec_diff": m_out[m1]["micro_spec"] - m_out[m2]["micro_spec"],
                 "micro_spec_diff_ci95": [float(np.percentile(d_ip, 2.5)), float(np.percentile(d_ip, 97.5))],
-                "fn_diff": m_out[m1]["fn"] - m_out[m2]["fn"],
-                "fp_diff": m_out[m1]["fp"] - m_out[m2]["fp"],
+                "fn_diff": fn_d,
+                "fp_diff": fp_d,
+                "net_err_diff": net_d,
+                "net_err_per_1000": 1000.0 * net_d / n_obs_tot,
+                "net_err_per_1000_ci95": [float(np.percentile(b_net_k, 2.5)), float(np.percentile(b_net_k, 97.5))],
+                "fn_diff_per_1000": 1000.0 * fn_d / n_obs_tot,
+                "fn_diff_per_1000_ci95": [float(np.percentile(b_fn_k, 2.5)), float(np.percentile(b_fn_k, 97.5))],
+                "fp_diff_per_1000": 1000.0 * fp_d / n_obs_tot,
+                "fp_diff_per_1000_ci95": [float(np.percentile(b_fp_k, 2.5)), float(np.percentile(b_fp_k, 97.5))],
             }
         block["thresholds"][tkey] = {"models": m_out, "paired": paired_out}
     return block

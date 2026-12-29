@@ -7,22 +7,30 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+import gzip
 import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from owl_circuit_compiler import (
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from causamr.owl_circuit_compiler import (
     NELLY,
     OBO,
     SIO,
+    _build_closure_maps,
+    _resolve_entity_symbol,
+    build_direct_assertion_subclass_pairs,
     compile_circuits_from_owl,
     diff_circuits_bidirectional,
+    materialize_chain_roles_ofn,
     parse_ofn_axioms,
 )
 
@@ -206,34 +214,164 @@ def extract_ontology_header_meta(owl_path: Path) -> dict:
     return meta
 
 
+def _load_subclass_pairs(tsv_path: Path) -> set[tuple[str, str]]:
+    opener = gzip.open if str(tsv_path).endswith(".gz") else open
+    pairs: set[tuple[str, str]] = set()
+    with opener(tsv_path, "rt", encoding="utf-8") as f:
+        lines = f.read().splitlines()
+    for ln in lines[1:]:
+        parts = ln.split("\t")
+        if len(parts) >= 2:
+            pairs.add((parts[0].strip("<>"), parts[1].strip("<>")))
+    return pairs
+
+
+def _load_reference_circuits(spec_json: Path | None, kg_dir: Path | None) -> dict[str, dict]:
+    if spec_json is not None and spec_json.is_file():
+        obj = json.loads(spec_json.read_text(encoding="utf-8"))
+        return obj["circuits"] if "circuits" in obj else obj
+    if kg_dir is not None:
+        return {
+            pk: json.loads((kg_dir / f"mechanistic-{pk}-kg-v9-sio.json").read_text(encoding="utf-8"))["causal_circuit"]
+            for pk in ("tb", "pa", "sa")
+        }
+    raise FileNotFoundError("Provide --spec-json (e.g. ontology/causal-circuit-spec-sio.json) or --kg-dir")
+
+
+def run_offline_saved_closure_audit(
+    ofn_path: Path,
+    closure_tsv: Path,
+    spec_json: Path | None,
+    kg_dir: Path | None,
+    out_dir: Path,
+    shipped_ledger_path: Path | None = None,
+) -> dict:
+    """R7.14 / R7.4 / R7.5: Portable offline audit regenerating all 316 roles, proof ledger,
+    ARO-IRI equivalence, label-only invariance, and inferred-vs-materialized output parity
+    directly from the bundled `.ofn` and saved ELK subclass closure TSV (zero external binaries)."""
+    t0 = time.monotonic()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ofn_text = ofn_path.read_text(encoding="utf-8")
+    post_pairs = _load_subclass_pairs(closure_tsv)
+    compiled_circuits, proof_ledger = compile_circuits_from_owl(ofn_path, post_pairs, include_chain_roles=True)
+    ref_circuits = _load_reference_circuits(spec_json, kg_dir)
+
+    bidirectional_diffs = {
+        pk: diff_circuits_bidirectional(compiled_circuits[pk], ref_circuits[pk]) for pk in ("tb", "pa", "sa")
+    }
+    assert all(d["aro_iri_semantics_identical"] for d in bidirectional_diffs.values()), "ARO-IRI circuit mismatch!"
+    assert sum(d["n_roles_verified_by_aro_iri"] for d in bidirectional_diffs.values()) == len(proof_ledger) == 316
+
+    # Verify every literal .ofn premise exists in the source ontology
+    n_literal_ok = 0
+    for row in proof_ledger:
+        lits = [p for p in row["premises"] if not p.startswith("ELK_SubClassOf(")]
+        if lits and all(p in ofn_text for p in lits):
+            n_literal_ok += 1
+    assert n_literal_ok == len(proof_ledger) == 316
+
+    # Verify exact match against shipped proof ledger when present
+    matches_shipped_ledger = None
+    if shipped_ledger_path is not None and shipped_ledger_path.is_file():
+        shipped_entries = json.loads(shipped_ledger_path.read_text(encoding="utf-8"))["entries"]
+        got_keys = sorted((r["pathogen"], r["drug"], r["role_type"], r["entity"], r["derivation_rule"]) for r in proof_ledger)
+        exp_keys = sorted((r["pathogen"], r["drug"], r["role_type"], r["entity"], r["derivation_rule"]) for r in shipped_entries)
+        assert got_keys == exp_keys, "Regenerated 316-entry proof ledger differs from shipped ledger!"
+        matches_shipped_ledger = True
+
+    # R7.5: Verify exact circuit AND float64 forward parity between ELK-inferred and explicitly materialized encodings
+    mat_ofn = materialize_chain_roles_ofn(ofn_text, proof_ledger)
+    mat_pairs = build_direct_assertion_subclass_pairs(mat_ofn)
+    with tempfile.TemporaryDirectory() as td:
+        mat_p = Path(td) / "materialized.ofn"
+        mat_p.write_text(mat_ofn, encoding="utf-8")
+        circ_mat, ledger_mat = compile_circuits_from_owl(mat_p, mat_pairs, include_chain_roles=True)
+    assert circ_mat == compiled_circuits, "Materialized vs ELK-inferred circuit mismatch!"
+    assert len(ledger_mat) == len(proof_ledger) == 316
+
+    # R7.4: Verify label-only edit on inert fixture keeps all entailed roles intact
+    inert_pairs = build_direct_assertion_subclass_pairs(INERT_OFN)
+    with tempfile.TemporaryDirectory() as td:
+        p1 = Path(td) / "inert1.ofn"
+        p2 = Path(td) / "inert2.ofn"
+        p1.write_text(INERT_OFN, encoding="utf-8")
+        p2.write_text(INERT_OFN.replace('"xx:G_porin"@en', '"G_porin"@en'), encoding="utf-8")
+        c1, l1 = compile_circuits_from_owl(p1, inert_pairs, include_chain_roles=False)
+        c2, l2 = compile_circuits_from_owl(p2, inert_pairs, include_chain_roles=False)
+    assert c1 == c2 and len(l1) == len(l2)
+
+    out = {
+        "schema": "causamr-owl-compiler-offline-audit-v1",
+        "mode": "offline_saved_closure",
+        "elapsed_s": round(time.monotonic() - t0, 3),
+        "n_subclass_pairs": len(post_pairs),
+        "n_compiled_roles": len(proof_ledger),
+        "n_literal_premises_verified": n_literal_ok,
+        "all_aro_iri_identical": True,
+        "matches_shipped_ledger": matches_shipped_ledger,
+        "inferred_vs_materialized_exact_parity": True,
+        "label_only_edit_invariant": True,
+        "bidirectional_diffs": bidirectional_diffs,
+    }
+    (out_dir / "r5_owl_compiler_offline_audit.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
+    (out_dir / "r5_owl_proof_ledger_rebuilt.json").write_text(json.dumps({"entries": proof_ledger}, indent=2, sort_keys=True) + "\n")
+    print(f"OFFLINE AUDIT OK in {out['elapsed_s']}s: 316/316 roles, ARO-IRI identical, materialized parity exact, label-invariant -> {out_dir}")
+    return out
+
+
+def _maybe_decompress(path: Path, td_p: Path) -> Path:
+    if str(path).endswith(".gz"):
+        out_p = td_p / path.name[:-3]
+        with gzip.open(path, "rb") as fi, open(out_p, "wb") as fo:
+            shutil.copyfileobj(fi, fo)
+        return out_p
+    return path
+
+
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--robot-jar", type=Path, required=True)
-    ap.add_argument("--sio-owl", type=Path, required=True)
-    ap.add_argument("--aro-owl", type=Path, required=True)
-    ap.add_argument("--ofn", type=Path, required=True)
-    ap.add_argument("--kg-dir", type=Path, required=True)
-    ap.add_argument("--out-dir", type=Path, required=True)
+    ap = argparse.ArgumentParser(description="Pure-OWL circuit compiler and 316-entry proof-ledger audit (offline saved-closure default or live ROBOT/ELK/HermiT).")
+    ap.add_argument("--robot-jar", type=Path, default=None, help="Optional path to robot.jar; omit for portable offline audit against saved ELK closure.")
+    ap.add_argument("--sio-owl", type=Path, default=REPO_ROOT / "ontology/external/sio-release.owl.gz")
+    ap.add_argument("--aro-owl", type=Path, default=REPO_ROOT / "ontology/external/aro.owl.gz")
+    ap.add_argument("--ofn", type=Path, default=REPO_ROOT / "ontology/nelly-amr-sio-mechanistic.ofn")
+    ap.add_argument("--closure-tsv", type=Path, default=REPO_ROOT / "ontology/robot_reports/elk_subclass_pairs.tsv.gz")
+    ap.add_argument("--spec-json", type=Path, default=REPO_ROOT / "ontology/causal-circuit-spec-sio.json")
+    ap.add_argument("--kg-dir", type=Path, default=None)
+    ap.add_argument("--shipped-ledger", type=Path, default=REPO_ROOT / "results/r5_owl_proof_ledger.json")
+    ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "results/owl_compiler_audit_out")
     args = ap.parse_args()
+
+    if args.robot_jar is None:
+        run_offline_saved_closure_audit(
+            ofn_path=args.ofn,
+            closure_tsv=args.closure_tsv,
+            spec_json=args.spec_json,
+            kg_dir=args.kg_dir,
+            out_dir=args.out_dir,
+            shipped_ledger_path=args.shipped_ledger,
+        )
+        return
 
     t0 = time.monotonic()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     ofn_text = args.ofn.read_text(encoding="utf-8")
 
-    # 0. Pinned ontology metadata (fixing SIO null fields!)
-    pinned_inputs = {
-        "sio_owl": extract_ontology_header_meta(args.sio_owl),
-        "aro_owl": extract_ontology_header_meta(args.aro_owl),
-        "local_ofn": {
-            "filename": args.ofn.name,
-            "size_bytes": args.ofn.stat().st_size,
-            "sha256": sha256_file(args.ofn),
-        },
-    }
-    print("Pinned SIO metadata:", json.dumps(pinned_inputs["sio_owl"]), flush=True)
-
     with tempfile.TemporaryDirectory() as td:
         td_p = Path(td)
+        sio_owl = _maybe_decompress(args.sio_owl, td_p)
+        aro_owl = _maybe_decompress(args.aro_owl, td_p)
+
+        # 0. Pinned ontology metadata (fixing SIO null fields!)
+        pinned_inputs = {
+            "sio_owl": extract_ontology_header_meta(sio_owl),
+            "aro_owl": extract_ontology_header_meta(aro_owl),
+            "local_ofn": {
+                "filename": args.ofn.name,
+                "size_bytes": args.ofn.stat().st_size,
+                "sha256": sha256_file(args.ofn),
+            },
+        }
+        print("Pinned SIO metadata:", json.dumps(pinned_inputs["sio_owl"]), flush=True)
         q_sub = td_p / "q_sub.sparql"
         q_unsat = td_p / "q_unsat.sparql"
         q_sub.write_text(Q_SUB)
@@ -244,7 +382,7 @@ def main():
         elk_owl = td_p / "elk.owl"
         t_merge, rc_m, _ = run_timed([
             "java", "-Xmx8G", "-jar", str(args.robot_jar), "merge",
-            "--input", str(args.sio_owl), "--input", str(args.aro_owl), "--input", str(args.ofn),
+            "--input", str(sio_owl), "--input", str(aro_owl), "--input", str(args.ofn),
             "--output", str(merged_owl),
         ])
         assert rc_m == 0
@@ -258,16 +396,16 @@ def main():
         pre_pairs = query_pairs(args.robot_jar, merged_owl, q_sub, td_p / "pre_sub.tsv")
         post_pairs = query_pairs(args.robot_jar, elk_owl, q_sub, td_p / "post_sub.tsv")
 
-        # 2. INDEPENDENT pure-OWL compilation + bidirectional diff vs shipped v9 KGs!
+        # 2. INDEPENDENT pure-OWL compilation + bidirectional diff vs reference v9 circuits!
         compiled_circuits, proof_ledger = compile_circuits_from_owl(args.ofn, post_pairs, include_chain_roles=True)
+        ref_circuits = _load_reference_circuits(args.spec_json, args.kg_dir)
         bidirectional_diffs = {}
         for pk in ("tb", "pa", "sa"):
-            shipped_kg = json.loads((args.kg_dir / f"mechanistic-{pk}-kg-v9-sio.json").read_text())
-            bidirectional_diffs[pk] = diff_circuits_bidirectional(compiled_circuits[pk], shipped_kg["causal_circuit"])
+            bidirectional_diffs[pk] = diff_circuits_bidirectional(compiled_circuits[pk], ref_circuits[pk])
             print(
-                f"Bidirectional diff [{pk}]: nonempty_identical={bidirectional_diffs[pk]['nonempty_semantics_identical']}, "
-                f"empty_placeholders_shipped_only={len(bidirectional_diffs[pk]['role_empty_placeholder_keys_in_shipped_only'])}, "
-                f"top_level_missing={bidirectional_diffs[pk]['top_level_missing_in_compiled']}",
+                f"Bidirectional diff [{pk}]: aro_identical={bidirectional_diffs[pk]['aro_iri_semantics_identical']}, "
+                f"nonempty_identical={bidirectional_diffs[pk]['nonempty_semantics_identical']}, "
+                f"empty_placeholders_shipped_only={len(bidirectional_diffs[pk]['role_empty_placeholder_keys_in_shipped_only'])}",
                 flush=True,
             )
 
@@ -579,21 +717,19 @@ def main():
 
 def _compile_role_keys_only(ofn_path: Path, pairs: set[tuple[str, str]]) -> tuple[dict, set[tuple[str, str, str, str]]]:
     """Extract only (pathogen, drug, role_type, entity) keys entailed by `pairs` without asserting chain consistency."""
-    from owl_circuit_compiler import _build_closure_maps
     parsed = parse_ofn_axioms(ofn_path.read_text(encoding="utf-8"))
-    labels = parsed["labels"]
     _, desc = _build_closure_maps(pairs)
     keys: set[tuple[str, str, str, str]] = set()
     for rc_iri, (pk, dname, rtype, _, _, _) in parsed["role_defs"].items():
         for s_iri in desc.get(rc_iri, set()):
             if s_iri == rc_iri or s_iri not in parsed["gene_iris"]:
                 continue
-            lbl = labels.get(s_iri, "")
-            if not lbl.startswith(f"{pk}:"):
-                continue
             if s_iri in parsed["complex_iris"] and rtype == "efflux_pump":
                 continue
-            keys.add((pk, dname, rtype, lbl.split(":", 1)[1]))
+            ent = _resolve_entity_symbol(s_iri, pk, parsed)
+            if ent is None:
+                continue
+            keys.add((pk, dname, rtype, ent))
     return parsed, keys
 
 

@@ -16,7 +16,7 @@ Matched primary & Graph-only (full) & AMRF + 27 PAO1 & Yes ($\phi_{0..7}$, R-GCN
 Exploratory CV-sel. & CausAMR (no cur.) & AMRF + 27 PAO1 & Yes ($\phi_{0..7}$, R-GCN) & Off & On & 0.12710 & 0.8840 & ref (exploratory) \\
 Exploratory CV-sel. & Graph-only (no cur.) & AMRF + 27 PAO1 & Yes ($\phi_{0..7}$, R-GCN) & Off & Off & 0.12661 & 0.8814 & +0.00048 [-0.00627, +0.00668] (+49 err) \\
 Matched ablation & Shuffled+reindexed & AMRF + 27 PAO1 & Permuted & On (perm.) & Permuted & 0.13693 & 0.8693 & full$-$shuf: -0.00787 [-0.01693, +0.00013] \\
-Matched feature ML & Null KG (no KG) & AMRF + 27 PAO1 & Off & Off & Off & 0.14189 & 0.8547 & full$-$noKG: -0.01283 [-0.02321, -0.00316] \\
+Matched feature ML & Null KG (no KG) & AMRF + 27 PAO1 & Off & Off & Off & 0.14189 & 0.8547 & full$-$noKG: -0.01283 [-0.02321, -0.00316]; graph$-$noKG: -0.01128 [-0.01998, -0.00389] \\
 Matched feature ML & L2 logistic ($C=0.5$) & AMRF + 27 PAO1 & Off & Off & Off & 0.17052 & 0.7931 & full$-$LR: -0.04145 [-0.05589, -0.02794] \\
 Matched feature ML & Random forest (200) & AMRF + 27 PAO1 & Off & Off & Off & 0.17101 & 0.8179 & full$-$RF: -0.04194 [-0.05259, -0.02895] \\
 \midrule
@@ -32,7 +32,7 @@ Pre-reg.\ secondary & Graph-only (full) & AMRF + 27 PAO1 & Yes ($\phi_{0..7}$, R
 Pre-reg.\ secondary & CausAMR (no cur.) & AMRF + 27 PAO1 & Yes ($\phi_{0..7}$, R-GCN) & Off & On & 0.13225 & 0.8364 & nc$-$full: -0.00045 [-0.00619, +0.00480] \\
 Exploratory & Graph-only (no cur.) & AMRF + 27 PAO1 & Yes ($\phi_{0..7}$, R-GCN) & Off & Off & 0.13228 & 0.8282 & nc$-$graph: -0.00003 [-0.00574, +0.00578] \\
 Exploratory & Shuffled+reindexed & AMRF + 27 PAO1 & Permuted & On (perm.) & Permuted & 0.15004 & 0.8520 & full$-$shuf: -0.01735 [-0.03156, -0.00450] \\
-Pre-reg.\ primary & Null KG (no KG) & AMRF + 27 PAO1 & Off & Off & Off & 0.09580 & 0.8897 & full$-$noKG: +0.03690 [+0.02602, +0.05002] \\
+Pre-reg.\ primary & Null KG (no KG) & AMRF + 27 PAO1 & Off & Off & Off & 0.09580 & 0.8897 & full$-$noKG: +0.03690 [+0.02602, +0.05002]; graph$-$noKG: +0.04660 [+0.03301, +0.06137] \\
 Pre-reg.\ secondary & Random forest (200) & AMRF + 27 PAO1 & Off & Off & Off & 0.09726 & 0.9126 & full$-$RF: +0.03544 [+0.02185, +0.04949] \\
 Exploratory & L2 logistic ($C=0.5$) & AMRF + 27 PAO1 & Off & Off & Off & 0.10764 & 0.8865 & full$-$LR: +0.02506 [+0.01290, +0.03750] \\
 Pre-reg.\ secondary & CARD RGI filt.\ (\{0,1\}) & RGI 6.0.8 TXT & Caller DB & -- & -- & 0.18379 & 0.7235 & full$-$CARD: -0.05110 [-0.09671, -0.00973] \\
