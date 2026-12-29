@@ -1,0 +1,126 @@
+{
+  "arms": {
+    "v8_no_kg_symnorm_cal": {
+      "arm_name": "v8_no_kg_symnorm_cal",
+      "raw_dropout": 0.35,
+      "selected_epochs": 36,
+      "selected_lr": 0.005,
+      "symbol_normalized": true,
+      "temperatures": {
+        "benzylpenicillin": 1.071773,
+        "cefoxitin": 1.414214,
+        "ciprofloxacin": 1.319508,
+        "clindamycin": 1.569168,
+        "erythromycin": 1.231144,
+        "fusidic_acid": 1.36604,
+        "gentamicin": 0.870551,
+        "levofloxacin": 1.071773,
+        "moxifloxacin": 1.515717,
+        "oxacillin": 1.274561,
+        "rifampicin": 1.231144,
+        "tetracycline": 0.840896,
+        "tobramycin": 0.25,
+        "trimethoprim": 2.143547
+      }
+    },
+    "v8_no_kg_symnorm_nodrop_cal": {
+      "arm_name": "v8_no_kg_symnorm_nodrop_cal",
+      "raw_dropout": 0.0,
+      "selected_epochs": 24,
+      "selected_lr": 0.005,
+      "symbol_normalized": true,
+      "temperatures": {
+        "benzylpenicillin": 1.231144,
+        "cefoxitin": 1.319508,
+        "ciprofloxacin": 1.274561,
+        "clindamycin": 1.319508,
+        "erythromycin": 1.319508,
+        "fusidic_acid": 1.515717,
+        "gentamicin": 1.071773,
+        "levofloxacin": 0.25,
+        "moxifloxacin": 1.231144,
+        "oxacillin": 1.274561,
+        "rifampicin": 1.071773,
+        "tetracycline": 0.757858,
+        "tobramycin": 0.25,
+        "trimethoprim": 2.928171
+      }
+    }
+  },
+  "oov_accession_audit": {
+    "external_5study": {
+      "n_genomes": 1312,
+      "n_raw_events": 35674,
+      "n_raw_oov_events": 58,
+      "n_sym_events": 35663,
+      "n_sym_oov_events": 38,
+      "raw_oov_pct": 0.16,
+      "sym_oov_pct": 0.11,
+      "top_rescued_symbols": {
+        "arsC": 1,
+        "blaZ": 16,
+        "tet(M)": 2,
+        "vga(A)": 1
+      },
+      "top_still_oov_symbols": {
+        "cfr": 2,
+        "fexA_A37V": 6,
+        "fexA_G33A": 6,
+        "fosB4": 1,
+        "fusA_M651I": 1,
+        "rpoB_D471E": 2,
+        "sel30": 11,
+        "uhpT_E302TerfsTer0": 2,
+        "uhpT_M39GfsTer9": 1,
+        "uhpT_W228Ter": 2
+      }
+    },
+    "n_train_raw_vocab": 235,
+    "n_train_sym_vocab": 190,
+    "public_heldout": {
+      "n_genomes": 2574,
+      "n_raw_events": 69383,
+      "n_raw_oov_events": 187,
+      "n_sym_events": 69366,
+      "n_sym_oov_events": 166,
+      "raw_oov_pct": 0.27,
+      "sym_oov_pct": 0.24,
+      "top_rescued_symbols": {
+        "blaZ": 7,
+        "mecI": 5,
+        "msr(A)": 2,
+        "tet(38)": 3,
+        "tet(M)": 4
+      },
+      "top_still_oov_symbols": {
+        "dfrB_H150R": 9,
+        "dfrB_L41F": 13,
+        "fexA_A37V": 9,
+        "fexA_G33A": 9,
+        "fusA_H457Q": 8,
+        "fusA_L461F": 9,
+        "fusA_V90I": 22,
+        "mecC": 5,
+        "pbp4_R200L": 36,
+        "sel30": 6
+      }
+    },
+    "saudi_prjeb59751": {
+      "n_genomes": 582,
+      "n_raw_events": 15342,
+      "n_raw_oov_events": 34,
+      "n_sym_events": 15336,
+      "n_sym_oov_events": 34,
+      "raw_oov_pct": 0.22,
+      "sym_oov_pct": 0.22,
+      "top_rescued_symbols": {},
+      "top_still_oov_symbols": {
+        "fexA_A37V": 14,
+        "fexA_G33A": 14,
+        "pbp4_R200L": 1,
+        "sel30": 5
+      }
+    }
+  },
+  "schema": "causamr-r8-sa-nokg-symnorm-v1"
+}

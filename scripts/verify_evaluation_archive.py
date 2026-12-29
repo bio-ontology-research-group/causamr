@@ -911,7 +911,10 @@ def verify_external_pa_archive(
     pa_ext_contrasts = [
         ("v9_sio_do_full", "v8_mechanistic_no_kg"),
         ("v9_sio_kg_only_full", "v8_mechanistic_no_kg"),
+        ("v9_sio_kg_only_no_curated", "v8_mechanistic_no_kg"),
         ("v9_sio_do_full", "v9_sio_kg_only_full"),
+        ("v9_sio_do_full", "v9_sio_kg_only_no_curated"),
+        ("v9_sio_kg_only_full", "v9_sio_kg_only_no_curated"),
         ("v9_sio_do_full", "v9_sio_do_shuffled"),
         ("v9_sio_do_full", "baseline_l2_logistic"),
         ("v9_sio_do_full", "baseline_rf"),
@@ -1103,19 +1106,33 @@ def main():
     )
     pub_y11 = {d: sa_pub["labels"][d] for d in sa_pub["drugs_11d"]}
     pub_y12 = {d: sa_pub["labels"][d] for d in sa_pub["drugs_12d"]}
+    sa_pub_11_contrasts = [
+        ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
+        ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
+        ("v9_dual_sio_do_full", "v9_dual_kg_only_full"),
+        ("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"),
+        ("v9_sio_kg_only_full_cal", "v8_mechanistic_no_kg_cal"),
+        ("v9_sio_kg_only_full_cal", "card_rgi_6_0_8_filtered"),
+        ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
+        ("v9_sio_do_full_cal", "fistarol_copynum_gbt"),
+        ("v9_sio_do_full_cal", "amr_gnn_inductive"),
+    ]
+    if "v9_sio_do_shuffled_cal" in sa_pub["probs"]:
+        sa_pub_11_contrasts.extend([
+            ("v9_sio_do_full_cal", "v9_sio_do_shuffled_cal"),
+            ("v9_sio_kg_only_full_cal", "v9_sio_do_shuffled_cal"),
+            ("v9_sio_do_shuffled_cal", "v8_mechanistic_no_kg_cal"),
+        ])
+    for opt_nk in ("v8_no_kg_symnorm_cal", "v8_no_kg_symnorm_nodrop_cal"):
+        if opt_nk in sa_pub["probs"]:
+            sa_pub_11_contrasts.extend([
+                ("v9_sio_do_full_cal", opt_nk),
+                ("v9_sio_kg_only_full_cal", opt_nk),
+                (opt_nk, "v8_mechanistic_no_kg_cal"),
+            ])
     out["cohorts"]["sa_public_11d"] = evaluate_strict_panel(
         pub_y11, sa_pub["probs"], sa_pub["drugs_11d"], sa_pub["clusters"],
-        [
-            ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
-            ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
-            ("v9_dual_sio_do_full", "v9_dual_kg_only_full"),
-            ("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"),
-            ("v9_sio_kg_only_full_cal", "v8_mechanistic_no_kg_cal"),
-            ("v9_sio_kg_only_full_cal", "card_rgi_6_0_8_filtered"),
-            ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
-            ("v9_sio_do_full_cal", "fistarol_copynum_gbt"),
-            ("v9_sio_do_full_cal", "amr_gnn_inductive"),
-        ],
+        sa_pub_11_contrasts,
         n_boot=args.n_boot,
     )
     out["cohorts"]["sa_public_12d"] = evaluate_strict_panel(
@@ -1171,6 +1188,20 @@ def main():
         sa_sau_11_contrasts.append(("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"))
         sa_sau_11_contrasts.append(("v9_sio_kg_only_full_cal", "v8_mechanistic_no_kg_cal"))
         sa_sau_12_contrasts.append(("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"))
+    if "v9_sio_do_shuffled_cal" in sa_sau["probs"]:
+        sa_sau_11_contrasts.extend([
+            ("v9_sio_do_full_cal", "v9_sio_do_shuffled_cal"),
+            ("v9_sio_kg_only_full_cal", "v9_sio_do_shuffled_cal"),
+            ("v9_sio_do_shuffled_cal", "v8_mechanistic_no_kg_cal"),
+        ])
+    for opt_nk in ("v8_no_kg_symnorm_cal", "v8_no_kg_symnorm_nodrop_cal"):
+        if opt_nk in sa_sau["probs"]:
+            sa_sau_11_contrasts.extend([
+                ("v9_sio_do_full_cal", opt_nk),
+                ("v9_sio_kg_only_full_cal", opt_nk),
+                ("v9_sio_do_shuffled_cal", opt_nk),
+                (opt_nk, "v8_mechanistic_no_kg_cal"),
+            ])
     out["cohorts"]["sa_saudi_11d"] = evaluate_strict_panel(
         sau_y11, sa_sau["probs"], sa_sau["drugs_11d"], sa_sau["clusters"],
         sa_sau_11_contrasts,
@@ -1779,6 +1810,21 @@ def main():
         for f_arm in ("sa_owl_asserted_only_full_cal", "sa_kg_elk_circ_direct_full_cal", "sa_kg_asserted_circ_full_full_cal"):
             if f_arm in bl["probs"]:
                 bl_contrasts.append(("v9_sio_do_full_cal", f_arm))
+        if "v9_sio_do_shuffled_cal" in bl["probs"]:
+            bl_contrasts.extend([
+                ("v9_sio_do_full_cal", "v9_sio_do_shuffled_cal"),
+                ("v9_sio_kg_only_full_cal", "v9_sio_do_shuffled_cal"),
+                ("v9_sio_do_shuffled_cal", "v8_mechanistic_no_kg_cal"),
+                ("v9_sio_do_shuffled_cal", "card_rgi_6_0_8_filtered"),
+            ])
+        for opt_nk in ("v8_no_kg_symnorm_cal", "v8_no_kg_symnorm_nodrop_cal"):
+            if opt_nk in bl["probs"]:
+                bl_contrasts.extend([
+                    ("v9_sio_do_full_cal", opt_nk),
+                    ("v9_sio_kg_only_full_cal", opt_nk),
+                    ("v9_sio_do_shuffled_cal", opt_nk),
+                    (opt_nk, "v8_mechanistic_no_kg_cal"),
+                ])
         bl_ev_all = evaluate_strict_panel(bl_y_all, bl["probs"], bl_drugs_all, bl["clusters"], bl_contrasts, n_boot=args.n_boot)
         bl_ev_clean = evaluate_strict_panel(bl_y_clean, bl["probs"], bl_drugs_clean, bl["clusters"], bl_contrasts, n_boot=args.n_boot)
         out["cohorts"]["sa_blinded_all"] = bl_ev_all
@@ -1923,6 +1969,28 @@ def main():
         out["pa_external"] = pa_ext_res["summary"]
         pa_ext_prim_drugs = pa_ext_res["summary"]["primary_drugs"]
         pa_ext_y_prim = {d: pa_ext["labels"][d] for d in pa_ext_prim_drugs}
+        pa_ext_pr_path = ad / "pa_external_post_repair_sensitivity.json.gz"
+        if pa_ext_pr_path.is_file():
+            pa_pr = load_gz(pa_ext_pr_path)
+            pr_probs = {
+                "v9_sio_do_full_locked": pa_ext["probs"]["v9_sio_do_full"],
+                "v9_sio_kg_only_full_locked": pa_ext["probs"]["v9_sio_kg_only_full"],
+                "v9_sio_kg_only_no_curated_locked": pa_ext["probs"]["v9_sio_kg_only_no_curated"],
+                "v8_mechanistic_no_kg_locked": pa_ext["probs"]["v8_mechanistic_no_kg"],
+                **pa_pr["probs"],
+            }
+            pr_contrasts = [
+                ("v9_sio_do_full_r8_repaired", "v9_sio_kg_only_full_locked"),
+                ("v9_sio_do_full_r8_repaired", "v9_sio_kg_only_no_curated_locked"),
+                ("v9_sio_do_full_r8_repaired", "v8_mechanistic_no_kg_locked"),
+                ("v9_sio_do_full_r8_repaired", "v9_sio_do_full_locked"),
+                ("v9_sio_do_no_curated_r8_repaired", "v9_sio_kg_only_no_curated_locked"),
+                ("v9_sio_do_no_curated_r8_repaired", "v8_mechanistic_no_kg_locked"),
+            ]
+            out["cohorts"]["pa_external_post_repair_sensitivity"] = evaluate_strict_panel(
+                pa_ext_y_prim, pr_probs, pa_ext_prim_drugs, pa_ext["clusters"],
+                pr_contrasts, n_boot=args.n_boot, require_all_drugs=True,
+            )
 
     # R5.11: Exact CORP/PAV Calibration-Discrimination Decomposition across Retrospective Cohorts!
     corp_retro_specs = [
@@ -2128,6 +2196,7 @@ def main():
         _clin_row("hiv1_23d_no_cab", "hivdb_9_8_calibrated", "HIV-1 23D (excl. CAB): HIVDB v9.8 cal."),
         _clin_row("yeast_10c", "baseline_rf_fold_internal", "Yeast 10C: RF (fold-int.)", phenotype_type="High growth (>=75th pct)"),
         _clin_row("yeast_10c", "v8_mechanistic_full_fold_internal", "Yeast 10C: CausAMR KG", phenotype_type="High growth (>=75th pct)"),
+        _clin_row("yeast_10c", "fungamr_positive_only_lookup", "Yeast 10C: FungAMR pos.-only lookup", phenotype_type="High growth (>=75th pct)"),
     ])
     out["unified_clinical_eval"] = clin_rows
 
@@ -2172,13 +2241,21 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
     n_checked = 0
     checked_names = set()
 
+    def _fmt_val(got_val, fmt_str: str) -> str:
+        s = fmt_str.format(got_val)
+        if fmt_str.startswith("{:+") and isinstance(got_val, (int, float)):
+            # Match build_numbers_and_figures.fmt_signed: omit sign when rounded value is all zeros
+            if s.lstrip("+-").replace("0", "").replace(".", "") == "":
+                s = s.lstrip("+-")
+        return s
+
     def chk(macro_name: str, got_val, fmt_str: str = "{:.5f}"):
         nonlocal n_checked
         if macro_name not in M:
             return
         n_checked += 1
         checked_names.add(macro_name)
-        got = fmt_str.format(got_val)
+        got = _fmt_val(got_val, fmt_str)
         exp = M[macro_name]
         if got != exp:
             mismatches.append((macro_name, exp, got))
@@ -2187,7 +2264,7 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         nonlocal n_checked
         n_checked += 1
         checked_names.add(macro_name)
-        got = fmt_str.format(got_val)
+        got = _fmt_val(got_val, fmt_str)
         if macro_name not in M:
             mismatches.append((macro_name, "<MISSING>", got))
             return
@@ -2861,6 +2938,9 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
             ("v9_sio_do_no_curated_minus_v9_sio_do_full", "numPAExtNCVsFull"),
             ("v9_sio_do_no_curated_minus_v8_mechanistic_no_kg", "numPAExtNCVsNoKG"),
             ("v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated", "numPAExtNCVsGraph"),
+            ("v9_sio_kg_only_full_minus_v9_sio_kg_only_no_curated", "numPAExtKgFullVsKgNC"),
+            ("v9_sio_do_full_minus_v9_sio_kg_only_no_curated", "numPAExtFullVsKgNC"),
+            ("v9_sio_kg_only_no_curated_minus_v8_mechanistic_no_kg", "numPAExtKgNCVsNoKG"),
         ):
             if ck in pxc:
                 chk(f"{cp}Diff", pxc[ck]["obs_diff"], "{:+.5f}")
@@ -2902,6 +2982,107 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
                 if "fixed_full_vs_graph_only" in h_by_name:
                     chk("numPAExtGraphNLower", h_by_name["fixed_full_vs_graph_only"]["n_drugs_lower"], "{:d}")
                     chk("numPAExtGraphNBelowMargin", h_by_name["fixed_full_vs_graph_only"]["n_drugs_below_margin"], "{:d}")
+    if "pa_external_post_repair_sensitivity" in c:
+        prm = c["pa_external_post_repair_sensitivity"]["models"]
+        prc = c["pa_external_post_repair_sensitivity"]["paired_contrasts"]
+        chk("numPAExtRepFullBrier", prm["v9_sio_do_full_r8_repaired"]["macro_brier"])
+        chk("numPAExtRepNCBrier", prm["v9_sio_do_no_curated_r8_repaired"]["macro_brier"])
+        c1 = prc["v9_sio_do_full_r8_repaired_minus_v9_sio_kg_only_full_locked"]
+        c2 = prc["v9_sio_do_no_curated_r8_repaired_minus_v9_sio_kg_only_no_curated_locked"]
+        chk("numPAExtRepFullVsKgFullDiff", c1["obs_diff"], "{:+.5f}")
+        chk_ci("numPAExtRepFullVsKgFullCI", c1["ci95_low"], c1["ci95_high"], signed=True, req=False)
+        chk("numPAExtRepNCVsKgNCDiff", c2["obs_diff"], "{:+.5f}")
+        chk_ci("numPAExtRepNCVsKgNCCI", c2["ci95_low"], c2["ci95_high"], signed=True, req=False)
+
+    # Round 8 archive-verified macros (SA Shuffled / sym-norm Null KG, TB epistasis & CFZ L2-LR, yeast FungAMR!)
+    sau11m = c["sa_saudi_11d"]["models"]
+    sau11c = c["sa_saudi_11d"]["paired_contrasts"]
+    for mk_s, pref_s in (
+        ("v8_no_kg_symnorm_cal", "numSaudiBElNoKGSym"),
+        ("v8_no_kg_symnorm_nodrop_cal", "numSaudiBElNoKGSymND"),
+    ):
+        if mk_s in sau11m:
+            chk(f"{pref_s}Brier", sau11m[mk_s]["macro_brier"])
+            chk_ci(f"{pref_s}CI", *sau11m[mk_s]["brier_ci95"], signed=False, req=False)
+            chk(f"{pref_s}AUROC", sau11m[mk_s]["macro_auroc"], "{:.4f}")
+            chk(f"{pref_s}FOne", sau11m[mk_s]["macro_f1"], "{:.4f}")
+            chk(f"{pref_s}ECE", sau11m[mk_s]["macro_ece"])
+    for ck_s, pref_s in (
+        ("v9_sio_kg_only_full_cal_minus_v9_sio_do_shuffled_cal", "numSaudiBElGraphVsShuf"),
+        ("v9_sio_do_shuffled_cal_minus_v8_mechanistic_no_kg_cal", "numSaudiBElShufVsNoKG"),
+        ("v9_sio_kg_only_full_cal_minus_v8_no_kg_symnorm_cal", "numSaudiBElGraphVsNoKGSym"),
+        ("v9_sio_kg_only_full_cal_minus_v8_no_kg_symnorm_nodrop_cal", "numSaudiBElGraphVsNoKGSymND"),
+        ("v9_sio_do_full_cal_minus_v8_no_kg_symnorm_cal", "numSaudiBElDoVsNoKGSym"),
+    ):
+        if ck_s in sau11c:
+            chk(f"{pref_s}Diff", sau11c[ck_s]["obs_diff"], "{:+.5f}")
+            chk_ci(f"{pref_s}CI", sau11c[ck_s]["ci95_low"], sau11c[ck_s]["ci95_high"], signed=True, req=False)
+    if "sa_blinded_clean" in c:
+        bms, bcs = c["sa_blinded_clean"]["models"], c["sa_blinded_clean"]["paired_contrasts"]
+        for mk_s, pref_s in (
+            ("v9_sio_do_shuffled_cal", "numBlindShuf"),
+            ("v8_no_kg_symnorm_cal", "numBlindNoKGSym"),
+            ("v8_no_kg_symnorm_nodrop_cal", "numBlindNoKGSymND"),
+        ):
+            if mk_s in bms:
+                chk(f"{pref_s}Brier", bms[mk_s]["macro_brier"])
+                chk_ci(f"{pref_s}CI", *bms[mk_s]["brier_ci95"], signed=False, req=False)
+                chk(f"{pref_s}AUROC", bms[mk_s]["macro_auroc"], "{:.4f}")
+                chk(f"{pref_s}FOne", bms[mk_s]["macro_f1"], "{:.4f}")
+                chk(f"{pref_s}ECE", bms[mk_s]["macro_ece"])
+        for ck_s, pref_s in (
+            ("v9_sio_kg_only_full_cal_minus_v9_sio_do_shuffled_cal", "numBlindGraphVsShuf"),
+            ("v9_sio_kg_only_full_cal_minus_v8_no_kg_symnorm_cal", "numBlindGraphVsNoKGSym"),
+            ("v9_sio_kg_only_full_cal_minus_v8_no_kg_symnorm_nodrop_cal", "numBlindGraphVsNoKGSymND"),
+            ("v9_sio_do_full_cal_minus_v8_no_kg_symnorm_cal", "numBlindCircVsNoKGSym"),
+            ("v9_sio_do_shuffled_cal_minus_v8_mechanistic_no_kg_cal", "numBlindShufVsNoKG"),
+        ):
+            if ck_s in bcs:
+                chk(f"{pref_s}Diff", bcs[ck_s]["obs_diff"], "{:+.5f}")
+                chk_ci(f"{pref_s}CI", bcs[ck_s]["ci95_low"], bcs[ck_s]["ci95_high"], signed=True, req=False)
+    e6_chk = out.get("external_6study")
+    if e6_chk:
+        for dblk, pfx in (
+            (e6_chk["transportability_matrix"]["native_14d"]["pooled"], "numSixNatPool"),
+            (e6_chk["transportability_matrix"]["shared_4d"]["pooled"], "numSixShFourPool"),
+        ):
+            for ck_s, suf_s in (
+                ("graph_vs_shuf", "GraphShuf"),
+                ("shuf_vs_nokg", "ShufNoKG"),
+                ("graph_vs_nokg_sym", "GraphNoKGSym"),
+                ("graph_vs_nokg_sym_nd", "GraphNoKGSymND"),
+                ("circ_vs_nokg_sym", "CircNoKGSym"),
+                ("nokg_sym_vs_nokg_raw", "NoKGSymVsRaw"),
+            ):
+                if ck_s in dblk:
+                    chk(f"{pfx}{suf_s}Diff", dblk[ck_s]["obs_diff"], "{:+.5f}")
+                    chk_ci(f"{pfx}{suf_s}CI", *dblk[ck_s]["ci95"], signed=True, req=False)
+                    chk(f"{pfx}{suf_s}BrierB", dblk[ck_s]["brier_2"])
+    ep32m = c["tb_epistasis_32_all"]["models"]
+    ep25m = c["tb_epistasis_25_disjoint"]["models"]
+    chk("numTBEpiDoFP", ep32m["v9_sio_do_no_curated"]["total_errors"], "{:d}")
+    chk("numTBEpiDoNoRGCNFP", ep32m["v9_sio_do_no_curated_norgcn"]["total_errors"], "{:d}")
+    chk("numTBEpiGraphOnlyBDQBrier", ep32m["v8_no_curated_nodo"]["macro_brier"])
+    if "tb_kg_asserted_circ_full_nc" in ep32m:
+        chk("numFactTBKgOnlyBrier", ep32m["tb_kg_asserted_circ_full_nc"]["macro_brier"])
+    if "tb_owl_asserted_only_no_curated" in ep32m:
+        chk("numFactTBJointBDQFP", ep32m["tb_owl_asserted_only_no_curated"]["total_errors"], "{:d}")
+    chk("numTBEpiDisjointNoDoSpec", (1.0 - ep25m["v8_no_curated_nodo"]["macro_err_rate"]) * 100.0, "{:.1f}\\%")
+    chk("numTBEpiDisjointDoSpec", (1.0 - ep25m["v9_sio_do_no_curated"]["macro_err_rate"]) * 100.0, "{:.1f}\\%")
+    chk("numTBEpiDisjointDoNoRGCNSpec", (1.0 - ep25m["v9_sio_do_no_curated_norgcn"]["macro_err_rate"]) * 100.0, "{:.1f}\\%")
+    chk("numTBEpiDisjointNoDoNoRGCNSpec", (1.0 - ep25m["v8_no_curated_norgcn_nodo"]["macro_err_rate"]) * 100.0, "{:.1f}\\%")
+    if "tb_kg_asserted_circ_full_nc" in c["tb_epistasis_33_cfz"]["models"]:
+        chk("numFactTBKgOnlyCFZBrier", c["tb_epistasis_33_cfz"]["models"]["tb_kg_asserted_circ_full_nc"]["macro_brier"])
+    if "v9_sio_do_no_curated_minus_baseline_l2_logistic" in c["tb_epistasis_33_cfz"]["paired_contrasts"]:
+        chk("numTBEpiLRCFZBrier", c["tb_epistasis_33_cfz"]["models"]["baseline_l2_logistic"]["macro_brier"])
+        cfz_lr = c["tb_epistasis_33_cfz"]["paired_contrasts"]["v9_sio_do_no_curated_minus_baseline_l2_logistic"]
+        chk("numTBEpiCFZVsLRDiff", cfz_lr["obs_diff"], "{:+.5f}")
+        chk_ci("numTBEpiCFZVsLRCI", cfz_lr["ci95_low"], cfz_lr["ci95_high"], signed=True, req=False)
+    if "v9_sio_do_full_minus_tb_kg_asserted_circ_full_full" in c["tb_16d"]["paired_contrasts"]:
+        fk16 = c["tb_16d"]["paired_contrasts"]["v9_sio_do_full_minus_tb_kg_asserted_circ_full_full"]
+        chk("numFactTBFullCVKgDiff", fk16["obs_diff"], "{:+.5f}")
+        chk_ci("numFactTBFullCVKgCI", fk16["ci95_low"], fk16["ci95_high"], signed=True, req=False)
+    chk("numYeastFungAMRBrier", c["yeast_10c"]["models"]["fungamr_positive_only_lookup"]["macro_brier"])
 
     # R6.17: Also check ALL archive-derived cohort sample/cluster/observation/split-audit counts!
     sa = out.get("split_audits", {})
@@ -3013,8 +3194,42 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "numOWLChainTwoRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.1.n_lost_role_entries"),
         "numOWLChainThreeRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.2.n_lost_role_entries"),
         "numOWLChainFourRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.3.n_lost_role_entries"),
+        "numOWLChainFiveRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.4.n_lost_role_entries"),
+        "numOWLChainSixRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.5.n_lost_role_entries"),
         "numOWLChainTotalRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.0.n_lost_role_entries"),
         "numOWLDirectTotalRoles": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.tb.n_direct_existential"),
+        "numOWLTotalRoles": ("results/r5_owl_compiler_audit.json", "proof_ledger_verification.n_entries_total"),
+        "numOWLDirectTB": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.tb.n_direct_existential"),
+        "numOWLDirectPA": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.pa.n_direct_existential"),
+        "numOWLDirectSA": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.sa.n_direct_existential"),
+        "numOWLChainTB": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.tb.n_elk_property_chain_entailed"),
+        "numOWLChainPA": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.pa.n_elk_property_chain_entailed"),
+        "numOWLChainSA": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.sa.n_elk_property_chain_entailed"),
+        "numOWLRobotVer": ("results/r5_owl_compiler_audit.json", "tool_versions.robot"),
+        "numOWLHermitDangling": ("ontology/robot_reports/robot_hermit_reason.log", "__FILE_EXISTS__"),
+        "numSAOOVRawPctSaudi": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.saudi_prjeb59751.raw_oov_pct"),
+        "numSAOOVSymPctSaudi": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.saudi_prjeb59751.sym_oov_pct"),
+        "numSAOOVRescuedPctSaudi": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.saudi_prjeb59751.raw_oov_pct"),
+        "numSAOOVRawPctBlind": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.external_5study.raw_oov_pct"),
+        "numSAOOVSymPctBlind": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.external_5study.sym_oov_pct"),
+        "numSAOOVRescuedPctBlind": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.external_5study.raw_oov_pct"),
+        "numSAOOVRawPctPub": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.public_heldout.raw_oov_pct"),
+        "numSAOOVSymPctPub": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.public_heldout.sym_oov_pct"),
+        "numSAOOVRescuedPctPub": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.public_heldout.raw_oov_pct"),
+        "numTBEpiResensNFull": ("results/r8_repaired_tb_pa_summary.json", "tb.counterfactual_417.v9_sio_do_no_curated.n_resensitized"),
+        "numTBEpiResensNNoRGCN": ("results/r8_repaired_tb_pa_summary.json", "tb.counterfactual_417.v9_sio_do_no_curated_norgcn.n_resensitized"),
+        "numPAICOprDMemIQR": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
+        "numPAICMexRMemIQR": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
+        "numPAICOprDMexRMemIQR": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
+        "numPAICOprDMexRMexBMemIQR": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
+        "numPAICMexTWTIpm": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
+        "numPAICMexTIpm": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
+        "numPAICMexTIpmMed": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
+        "numPAICAmpRWTCaz": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
+        "numPAICAmpRCaz": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
+        "numPAICAmpRCazMed": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
+        "numPAICAmpRAmpCCaz": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
+        "numPAICAmpRAmpCCazMed": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
         "numOWLProbesPass": ("results/r4_owl_proof_audit.json", "semantic_preservation_tests.n_probes_passed"),
         "numOWLProbesTot": ("results/r4_owl_proof_audit.json", "semantic_preservation_tests.n_probes_total"),
         # independent_audit_all5.json (OWL subclass counts + TB epistasis clonality)

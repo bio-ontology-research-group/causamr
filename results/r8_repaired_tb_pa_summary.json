@@ -1,0 +1,1150 @@
+{
+  "pa": {
+    "elapsed_s": 0.2,
+    "pa_50_interchange": {
+      "v9_sio_do_full": {
+        "bg": {
+          "amikacin": {
+            "mean": 0.03284,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.08245,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ceftazidime": {
+            "mean": 0.08929,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ciprofloxacin": {
+            "mean": 0.27171,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.20337,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.08373,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          }
+        },
+        "do(ampD=LOF)": {
+          "amikacin": {
+            "mean": 0.03284,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.09069,
+            "mean_delta": 0.00824,
+            "median_delta": 0.00094,
+            "q25_delta": 0.00035,
+            "q75_delta": 0.00796
+          },
+          "ceftazidime": {
+            "mean": 0.10504,
+            "mean_delta": 0.01575,
+            "median_delta": 0.00509,
+            "q25_delta": 0.00283,
+            "q75_delta": 0.01444
+          },
+          "ciprofloxacin": {
+            "mean": 0.27171,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.20337,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.08373,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          }
+        },
+        "do(ampD=LOF,ampC=LOF)": {
+          "amikacin": {
+            "mean": 0.03284,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.07142,
+            "mean_delta": -0.01103,
+            "median_delta": -0.00105,
+            "q25_delta": -0.0164,
+            "q75_delta": -0.00047
+          },
+          "ceftazidime": {
+            "mean": 0.06842,
+            "mean_delta": -0.02087,
+            "median_delta": -0.00616,
+            "q25_delta": -0.0315,
+            "q75_delta": -0.00315
+          },
+          "ciprofloxacin": {
+            "mean": 0.27171,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.20337,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.08373,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          }
+        },
+        "do(ampR=GoF)": {
+          "amikacin": {
+            "mean": 0.03284,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.08709,
+            "mean_delta": 0.00735,
+            "median_delta": 0.00084,
+            "q25_delta": 0.00031,
+            "q75_delta": 0.00712
+          },
+          "ceftazidime": {
+            "mean": 0.09802,
+            "mean_delta": 0.01413,
+            "median_delta": 0.00469,
+            "q25_delta": 0.00223,
+            "q75_delta": 0.01353
+          },
+          "ciprofloxacin": {
+            "mean": 0.27171,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.20337,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.08373,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          }
+        },
+        "do(ampR=GoF,ampC=LOF)": {
+          "amikacin": {
+            "mean": 0.03284,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.07113,
+            "mean_delta": -0.0086,
+            "median_delta": -0.00079,
+            "q25_delta": -0.01303,
+            "q75_delta": -0.00035
+          },
+          "ceftazidime": {
+            "mean": 0.06788,
+            "mean_delta": -0.016,
+            "median_delta": -0.00416,
+            "q25_delta": -0.02581,
+            "q75_delta": -0.00247
+          },
+          "ciprofloxacin": {
+            "mean": 0.27171,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.20337,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.08373,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          }
+        },
+        "do(ampR=WT)": {
+          "amikacin": {
+            "mean": 0.03284,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.07973,
+            "mean_delta": -0.00272,
+            "median_delta": 0.0,
+            "q25_delta": -0.00053,
+            "q75_delta": 0.0
+          },
+          "ceftazidime": {
+            "mean": 0.08389,
+            "mean_delta": -0.0054,
+            "median_delta": 0.0,
+            "q25_delta": -0.00325,
+            "q75_delta": 0.0
+          },
+          "ciprofloxacin": {
+            "mean": 0.27171,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.20337,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.08373,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          }
+        },
+        "do(mexR=LOF)": {
+          "amikacin": {
+            "mean": 0.03284,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.08546,
+            "mean_delta": 0.00301,
+            "median_delta": 0.00036,
+            "q25_delta": 0.00015,
+            "q75_delta": 0.00279
+          },
+          "ceftazidime": {
+            "mean": 0.09318,
+            "mean_delta": 0.00389,
+            "median_delta": 0.00126,
+            "q25_delta": 0.00052,
+            "q75_delta": 0.00396
+          },
+          "ciprofloxacin": {
+            "mean": 0.28451,
+            "mean_delta": 0.01279,
+            "median_delta": 0.00679,
+            "q25_delta": 0.00414,
+            "q75_delta": 0.01801
+          },
+          "imipenem": {
+            "mean": 0.20337,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.10339,
+            "mean_delta": 0.01966,
+            "median_delta": 0.01021,
+            "q25_delta": 0.00763,
+            "q75_delta": 0.02895
+          }
+        },
+        "do(mexT=GoF)": {
+          "amikacin": {
+            "mean": 0.03284,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.08245,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ceftazidime": {
+            "mean": 0.08929,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ciprofloxacin": {
+            "mean": 0.27266,
+            "mean_delta": 0.01196,
+            "median_delta": 0.00677,
+            "q25_delta": 0.00344,
+            "q75_delta": 0.01874
+          },
+          "imipenem": {
+            "mean": 0.20923,
+            "mean_delta": 0.07266,
+            "median_delta": 0.04733,
+            "q25_delta": 0.03844,
+            "q75_delta": 0.12328
+          },
+          "meropenem": {
+            "mean": 0.0854,
+            "mean_delta": 0.03253,
+            "median_delta": 0.01349,
+            "q25_delta": 0.01051,
+            "q75_delta": 0.04817
+          }
+        },
+        "do(mexT=WT)": {
+          "amikacin": {
+            "mean": 0.03284,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.08245,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ceftazidime": {
+            "mean": 0.08929,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ciprofloxacin": {
+            "mean": 0.2607,
+            "mean_delta": -0.01101,
+            "median_delta": -0.0051,
+            "q25_delta": -0.01458,
+            "q75_delta": -0.00319
+          },
+          "imipenem": {
+            "mean": 0.13657,
+            "mean_delta": -0.0668,
+            "median_delta": -0.0442,
+            "q25_delta": -0.12113,
+            "q75_delta": -0.03374
+          },
+          "meropenem": {
+            "mean": 0.05286,
+            "mean_delta": -0.03087,
+            "median_delta": -0.0125,
+            "q25_delta": -0.04817,
+            "q75_delta": -0.0098
+          }
+        },
+        "do(oprD=LOF)": {
+          "amikacin": {
+            "mean": 0.03284,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.08245,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ceftazidime": {
+            "mean": 0.08929,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ciprofloxacin": {
+            "mean": 0.27171,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.30704,
+            "mean_delta": 0.10366,
+            "median_delta": 0.07835,
+            "q25_delta": 0.06628,
+            "q75_delta": 0.14805
+          },
+          "meropenem": {
+            "mean": 0.13436,
+            "mean_delta": 0.05063,
+            "median_delta": 0.02651,
+            "q25_delta": 0.01881,
+            "q75_delta": 0.08223
+          }
+        },
+        "do(oprD=LOF,mexR=LOF)": {
+          "amikacin": {
+            "mean": 0.03284,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.08546,
+            "mean_delta": 0.00301,
+            "median_delta": 0.00036,
+            "q25_delta": 0.00015,
+            "q75_delta": 0.00279
+          },
+          "ceftazidime": {
+            "mean": 0.09318,
+            "mean_delta": 0.00389,
+            "median_delta": 0.00126,
+            "q25_delta": 0.00052,
+            "q75_delta": 0.00396
+          },
+          "ciprofloxacin": {
+            "mean": 0.28451,
+            "mean_delta": 0.01279,
+            "median_delta": 0.00679,
+            "q25_delta": 0.00414,
+            "q75_delta": 0.01801
+          },
+          "imipenem": {
+            "mean": 0.30704,
+            "mean_delta": 0.10366,
+            "median_delta": 0.07835,
+            "q25_delta": 0.06628,
+            "q75_delta": 0.14805
+          },
+          "meropenem": {
+            "mean": 0.16371,
+            "mean_delta": 0.07998,
+            "median_delta": 0.04298,
+            "q25_delta": 0.03359,
+            "q75_delta": 0.13679
+          }
+        },
+        "do(oprD=LOF,mexR=LOF,mexB=LOF)": {
+          "amikacin": {
+            "mean": 0.03284,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.08075,
+            "mean_delta": -0.0017,
+            "median_delta": -0.00015,
+            "q25_delta": -0.00204,
+            "q75_delta": -5e-05
+          },
+          "ceftazidime": {
+            "mean": 0.0882,
+            "mean_delta": -0.00109,
+            "median_delta": -0.00021,
+            "q25_delta": -0.00117,
+            "q75_delta": -4e-05
+          },
+          "ciprofloxacin": {
+            "mean": 0.26239,
+            "mean_delta": -0.00932,
+            "median_delta": -0.00376,
+            "q25_delta": -0.01171,
+            "q75_delta": -0.00182
+          },
+          "imipenem": {
+            "mean": 0.30704,
+            "mean_delta": 0.10366,
+            "median_delta": 0.07835,
+            "q25_delta": 0.06628,
+            "q75_delta": 0.14805
+          },
+          "meropenem": {
+            "mean": 0.11184,
+            "mean_delta": 0.0281,
+            "median_delta": 0.01499,
+            "q25_delta": 0.00984,
+            "q75_delta": 0.0418
+          }
+        }
+      },
+      "v9_sio_do_no_curated": {
+        "bg": {
+          "amikacin": {
+            "mean": 0.04164,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.09403,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ceftazidime": {
+            "mean": 0.11613,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ciprofloxacin": {
+            "mean": 0.27322,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.23343,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.0814,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          }
+        },
+        "do(ampD=LOF)": {
+          "amikacin": {
+            "mean": 0.04164,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.10529,
+            "mean_delta": 0.01127,
+            "median_delta": 0.00256,
+            "q25_delta": 0.00063,
+            "q75_delta": 0.01913
+          },
+          "ceftazidime": {
+            "mean": 0.13923,
+            "mean_delta": 0.0231,
+            "median_delta": 0.00971,
+            "q25_delta": 0.00592,
+            "q75_delta": 0.03561
+          },
+          "ciprofloxacin": {
+            "mean": 0.27322,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.23343,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.0814,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          }
+        },
+        "do(ampD=LOF,ampC=LOF)": {
+          "amikacin": {
+            "mean": 0.04164,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.07949,
+            "mean_delta": -0.01453,
+            "median_delta": -0.00279,
+            "q25_delta": -0.01927,
+            "q75_delta": -0.00075
+          },
+          "ceftazidime": {
+            "mean": 0.08498,
+            "mean_delta": -0.03115,
+            "median_delta": -0.01368,
+            "q25_delta": -0.04836,
+            "q75_delta": -0.00585
+          },
+          "ciprofloxacin": {
+            "mean": 0.27322,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.23343,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.0814,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          }
+        },
+        "do(ampR=GoF)": {
+          "amikacin": {
+            "mean": 0.04164,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.09984,
+            "mean_delta": 0.00959,
+            "median_delta": 0.00217,
+            "q25_delta": 0.0005,
+            "q75_delta": 0.01638
+          },
+          "ceftazidime": {
+            "mean": 0.12799,
+            "mean_delta": 0.0201,
+            "median_delta": 0.00858,
+            "q25_delta": 0.00487,
+            "q75_delta": 0.02777
+          },
+          "ciprofloxacin": {
+            "mean": 0.27322,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.23343,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.0814,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          }
+        },
+        "do(ampR=GoF,ampC=LOF)": {
+          "amikacin": {
+            "mean": 0.04164,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.07901,
+            "mean_delta": -0.01123,
+            "median_delta": -0.002,
+            "q25_delta": -0.01767,
+            "q75_delta": -0.00043
+          },
+          "ceftazidime": {
+            "mean": 0.08392,
+            "mean_delta": -0.02397,
+            "median_delta": -0.00966,
+            "q25_delta": -0.03834,
+            "q75_delta": -0.00482
+          },
+          "ciprofloxacin": {
+            "mean": 0.27322,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.23343,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.0814,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          }
+        },
+        "do(ampR=WT)": {
+          "amikacin": {
+            "mean": 0.04164,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.09025,
+            "mean_delta": -0.00378,
+            "median_delta": 0.0,
+            "q25_delta": -0.0021,
+            "q75_delta": 0.0
+          },
+          "ceftazidime": {
+            "mean": 0.10789,
+            "mean_delta": -0.00824,
+            "median_delta": 0.0,
+            "q25_delta": -0.00813,
+            "q75_delta": 0.0
+          },
+          "ciprofloxacin": {
+            "mean": 0.27322,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.23343,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.0814,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          }
+        },
+        "do(mexR=LOF)": {
+          "amikacin": {
+            "mean": 0.04164,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.10013,
+            "mean_delta": 0.0061,
+            "median_delta": 0.00132,
+            "q25_delta": 0.00031,
+            "q75_delta": 0.01004
+          },
+          "ceftazidime": {
+            "mean": 0.12858,
+            "mean_delta": 0.01244,
+            "median_delta": 0.00574,
+            "q25_delta": 0.00277,
+            "q75_delta": 0.0144
+          },
+          "ciprofloxacin": {
+            "mean": 0.29595,
+            "mean_delta": 0.02273,
+            "median_delta": 0.01334,
+            "q25_delta": 0.00914,
+            "q75_delta": 0.03376
+          },
+          "imipenem": {
+            "mean": 0.23343,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "meropenem": {
+            "mean": 0.10786,
+            "mean_delta": 0.02646,
+            "median_delta": 0.01556,
+            "q25_delta": 0.00824,
+            "q75_delta": 0.04585
+          }
+        },
+        "do(mexT=GoF)": {
+          "amikacin": {
+            "mean": 0.04164,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.09403,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ceftazidime": {
+            "mean": 0.11613,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ciprofloxacin": {
+            "mean": 0.27472,
+            "mean_delta": 0.02229,
+            "median_delta": 0.01157,
+            "q25_delta": 0.00685,
+            "q75_delta": 0.03927
+          },
+          "imipenem": {
+            "mean": 0.24321,
+            "mean_delta": 0.11768,
+            "median_delta": 0.09986,
+            "q25_delta": 0.05147,
+            "q75_delta": 0.19117
+          },
+          "meropenem": {
+            "mean": 0.08369,
+            "mean_delta": 0.04363,
+            "median_delta": 0.01802,
+            "q25_delta": 0.01223,
+            "q75_delta": 0.0755
+          }
+        },
+        "do(mexT=WT)": {
+          "amikacin": {
+            "mean": 0.04164,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.09403,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ceftazidime": {
+            "mean": 0.11613,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ciprofloxacin": {
+            "mean": 0.25242,
+            "mean_delta": -0.02079,
+            "median_delta": -0.00921,
+            "q25_delta": -0.03314,
+            "q75_delta": -0.00652
+          },
+          "imipenem": {
+            "mean": 0.12553,
+            "mean_delta": -0.1079,
+            "median_delta": -0.09208,
+            "q25_delta": -0.19117,
+            "q75_delta": -0.04337
+          },
+          "meropenem": {
+            "mean": 0.04006,
+            "mean_delta": -0.04134,
+            "median_delta": -0.0156,
+            "q25_delta": -0.0755,
+            "q75_delta": -0.01018
+          }
+        },
+        "do(oprD=LOF)": {
+          "amikacin": {
+            "mean": 0.04164,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.09403,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ceftazidime": {
+            "mean": 0.11613,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "ciprofloxacin": {
+            "mean": 0.27322,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "imipenem": {
+            "mean": 0.37959,
+            "mean_delta": 0.14615,
+            "median_delta": 0.14363,
+            "q25_delta": 0.08645,
+            "q75_delta": 0.18637
+          },
+          "meropenem": {
+            "mean": 0.14603,
+            "mean_delta": 0.06463,
+            "median_delta": 0.03202,
+            "q25_delta": 0.02178,
+            "q75_delta": 0.11411
+          }
+        },
+        "do(oprD=LOF,mexR=LOF)": {
+          "amikacin": {
+            "mean": 0.04164,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.10013,
+            "mean_delta": 0.0061,
+            "median_delta": 0.00132,
+            "q25_delta": 0.00031,
+            "q75_delta": 0.01004
+          },
+          "ceftazidime": {
+            "mean": 0.12858,
+            "mean_delta": 0.01244,
+            "median_delta": 0.00574,
+            "q25_delta": 0.00277,
+            "q75_delta": 0.0144
+          },
+          "ciprofloxacin": {
+            "mean": 0.29595,
+            "mean_delta": 0.02273,
+            "median_delta": 0.01334,
+            "q25_delta": 0.00914,
+            "q75_delta": 0.03376
+          },
+          "imipenem": {
+            "mean": 0.37959,
+            "mean_delta": 0.14615,
+            "median_delta": 0.14363,
+            "q25_delta": 0.08645,
+            "q75_delta": 0.18637
+          },
+          "meropenem": {
+            "mean": 0.18784,
+            "mean_delta": 0.10644,
+            "median_delta": 0.06604,
+            "q25_delta": 0.0382,
+            "q75_delta": 0.18304
+          }
+        },
+        "do(oprD=LOF,mexR=LOF,mexB=LOF)": {
+          "amikacin": {
+            "mean": 0.04164,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "q25_delta": 0.0,
+            "q75_delta": 0.0
+          },
+          "cefepime": {
+            "mean": 0.09011,
+            "mean_delta": -0.00392,
+            "median_delta": -0.00044,
+            "q25_delta": -0.00458,
+            "q75_delta": -0.00015
+          },
+          "ceftazidime": {
+            "mean": 0.10959,
+            "mean_delta": -0.00655,
+            "median_delta": -0.00227,
+            "q25_delta": -0.00775,
+            "q75_delta": -0.00096
+          },
+          "ciprofloxacin": {
+            "mean": 0.25623,
+            "mean_delta": -0.01699,
+            "median_delta": -0.00766,
+            "q25_delta": -0.02002,
+            "q75_delta": -0.00347
+          },
+          "imipenem": {
+            "mean": 0.37959,
+            "mean_delta": 0.14615,
+            "median_delta": 0.14363,
+            "q25_delta": 0.08645,
+            "q75_delta": 0.18637
+          },
+          "meropenem": {
+            "mean": 0.11341,
+            "mean_delta": 0.032,
+            "median_delta": 0.02017,
+            "q25_delta": 0.00913,
+            "q75_delta": 0.05095
+          }
+        }
+      }
+    },
+    "schema": "causamr-r8-pa-repaired-v1"
+  },
+  "tb": {
+    "counterfactual_417": {
+      "tb_kg_asserted_circ_full_nc": {
+        "mean_after": 0.67868,
+        "mean_delta": -0.20037,
+        "mean_orig": 0.87906,
+        "n_init_R": 403,
+        "n_resensitized": 82,
+        "n_total": 417,
+        "pct_resensitized": 0.203474
+      },
+      "tb_kg_asserted_circ_full_nc_norgcn": {
+        "mean_after": 0.6402,
+        "mean_delta": -0.23291,
+        "mean_orig": 0.87311,
+        "n_init_R": 405,
+        "n_resensitized": 96,
+        "n_total": 417,
+        "pct_resensitized": 0.237037
+      },
+      "tb_kg_elk_circ_direct_nc": {
+        "mean_after": 0.88158,
+        "mean_delta": -0.00672,
+        "mean_orig": 0.8883,
+        "n_init_R": 408,
+        "n_resensitized": 2,
+        "n_total": 417,
+        "pct_resensitized": 0.004902
+      },
+      "tb_kg_elk_circ_direct_nc_norgcn": {
+        "mean_after": 0.88758,
+        "mean_delta": -0.00131,
+        "mean_orig": 0.8889,
+        "n_init_R": 410,
+        "n_resensitized": 0,
+        "n_total": 417,
+        "pct_resensitized": 0.0
+      },
+      "tb_owl_asserted_only_no_curated": {
+        "mean_after": 0.88238,
+        "mean_delta": -0.00698,
+        "mean_orig": 0.88936,
+        "n_init_R": 407,
+        "n_resensitized": 3,
+        "n_total": 417,
+        "pct_resensitized": 0.007371
+      },
+      "tb_owl_asserted_only_no_curated_norgcn": {
+        "mean_after": 0.88847,
+        "mean_delta": -0.00133,
+        "mean_orig": 0.8898,
+        "n_init_R": 410,
+        "n_resensitized": 0,
+        "n_total": 417,
+        "pct_resensitized": 0.0
+      },
+      "v9_sio_do_no_curated": {
+        "mean_after": 0.68225,
+        "mean_delta": -0.19404,
+        "mean_orig": 0.87629,
+        "n_init_R": 405,
+        "n_resensitized": 82,
+        "n_total": 417,
+        "pct_resensitized": 0.202469
+      },
+      "v9_sio_do_no_curated_norgcn": {
+        "mean_after": 0.64348,
+        "mean_delta": -0.23012,
+        "mean_orig": 0.8736,
+        "n_init_R": 407,
+        "n_resensitized": 94,
+        "n_total": 417,
+        "pct_resensitized": 0.230958
+      }
+    },
+    "elapsed_s": 0.0,
+    "schema": "causamr-r8-tb-repaired-v1",
+    "zeroshot_16d_macro_auroc": {
+      "direct_circ_only": 0.687383,
+      "elk_circ_full": 0.706087
+    }
+  }
+}

@@ -91,8 +91,9 @@ def _expected_inert_circuit() -> dict:
             }
         },
         "chromosomal_inactivators": {
-            "G_enz": {"repressors": ["G_enz_rep"], "drugs": ["D2"]}
+            "G_enz": {"repressors": ["G_enz_rep"], "activators": [], "drugs": ["D2"]}
         },
+        "porin_repressors": {},
         "per_drug_roles": {
             "D1": {
                 "efflux_activator": ["G_act"],
@@ -304,7 +305,7 @@ def test_label_only_edit_invariance_on_inert_fixture(tmp_path):
 
 
 def test_inferred_vs_materialized_chain_parity_and_offline_closure_audit(tmp_path):
-    """R7.5 & R7.14: Bundled offline ELK closure reproduces 316/316 ARO-IRI roles, ledger, and exact materialized parity."""
+    """R7.5 & R7.14: Bundled offline ELK closure reproduces 312/312 ARO-IRI roles, ledger, and exact materialized parity."""
     import gzip
     import json
 
@@ -326,14 +327,14 @@ def test_inferred_vs_materialized_chain_parity_and_offline_closure_audit(tmp_pat
     shipped = json.loads(shipped_p.read_text(encoding="utf-8"))
     ref_ledger = json.loads(ledger_p.read_text(encoding="utf-8"))
 
-    # 1. Exact 316/316 ARO-IRI equivalence against shipped spec and proof ledger
+    # 1. Exact 312/312 ARO-IRI equivalence against shipped spec and proof ledger
     total_roles = 0
     for pk in ("tb", "pa", "sa"):
         d = diff_circuits_bidirectional(compiled_elk[pk], shipped["circuits"][pk])
         assert d["aro_iri_semantics_identical"] is True, f"ARO-IRI mismatch in {pk}: {d}"
         total_roles += d["n_roles_verified_by_aro_iri"]
-    assert total_roles == 316
-    assert len(ledger_elk) == len(ref_ledger["entries"]) == 316
+    assert total_roles == 312
+    assert len(ledger_elk) == len(ref_ledger["entries"]) == 312
 
     # 2. Exact inferred-vs-materialized parity (explicit chain-free assertions produce identical circuits + fp64 outputs)
     mat_ofn_text = materialize_chain_roles_ofn(ofn_p.read_text(encoding="utf-8"), ledger_elk)

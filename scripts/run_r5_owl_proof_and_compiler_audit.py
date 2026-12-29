@@ -246,7 +246,7 @@ def run_offline_saved_closure_audit(
     out_dir: Path,
     shipped_ledger_path: Path | None = None,
 ) -> dict:
-    """R7.14 / R7.4 / R7.5: Portable offline audit regenerating all 316 roles, proof ledger,
+    """R7.14 / R7.4 / R7.5: Portable offline audit regenerating all 312 roles, proof ledger,
     ARO-IRI equivalence, label-only invariance, and inferred-vs-materialized output parity
     directly from the bundled `.ofn` and saved ELK subclass closure TSV (zero external binaries)."""
     t0 = time.monotonic()
@@ -260,7 +260,7 @@ def run_offline_saved_closure_audit(
         pk: diff_circuits_bidirectional(compiled_circuits[pk], ref_circuits[pk]) for pk in ("tb", "pa", "sa")
     }
     assert all(d["aro_iri_semantics_identical"] for d in bidirectional_diffs.values()), "ARO-IRI circuit mismatch!"
-    assert sum(d["n_roles_verified_by_aro_iri"] for d in bidirectional_diffs.values()) == len(proof_ledger) == 316
+    assert sum(d["n_roles_verified_by_aro_iri"] for d in bidirectional_diffs.values()) == len(proof_ledger) == 312
 
     # Verify every literal .ofn premise exists in the source ontology
     n_literal_ok = 0
@@ -268,7 +268,7 @@ def run_offline_saved_closure_audit(
         lits = [p for p in row["premises"] if not p.startswith("ELK_SubClassOf(")]
         if lits and all(p in ofn_text for p in lits):
             n_literal_ok += 1
-    assert n_literal_ok == len(proof_ledger) == 316
+    assert n_literal_ok == len(proof_ledger) == 312
 
     # Verify exact match against shipped proof ledger when present
     matches_shipped_ledger = None
@@ -276,7 +276,7 @@ def run_offline_saved_closure_audit(
         shipped_entries = json.loads(shipped_ledger_path.read_text(encoding="utf-8"))["entries"]
         got_keys = sorted((r["pathogen"], r["drug"], r["role_type"], r["entity"], r["derivation_rule"]) for r in proof_ledger)
         exp_keys = sorted((r["pathogen"], r["drug"], r["role_type"], r["entity"], r["derivation_rule"]) for r in shipped_entries)
-        assert got_keys == exp_keys, "Regenerated 316-entry proof ledger differs from shipped ledger!"
+        assert got_keys == exp_keys, "Regenerated 312-entry proof ledger differs from shipped ledger!"
         matches_shipped_ledger = True
 
     # R7.5: Verify exact circuit AND float64 forward parity between ELK-inferred and explicitly materialized encodings
@@ -287,7 +287,7 @@ def run_offline_saved_closure_audit(
         mat_p.write_text(mat_ofn, encoding="utf-8")
         circ_mat, ledger_mat = compile_circuits_from_owl(mat_p, mat_pairs, include_chain_roles=True)
     assert circ_mat == compiled_circuits, "Materialized vs ELK-inferred circuit mismatch!"
-    assert len(ledger_mat) == len(proof_ledger) == 316
+    assert len(ledger_mat) == len(proof_ledger) == 312
 
     # R7.4: Verify label-only edit on inert fixture keeps all entailed roles intact
     inert_pairs = build_direct_assertion_subclass_pairs(INERT_OFN)
@@ -315,7 +315,7 @@ def run_offline_saved_closure_audit(
     }
     (out_dir / "r5_owl_compiler_offline_audit.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     (out_dir / "r5_owl_proof_ledger_rebuilt.json").write_text(json.dumps({"entries": proof_ledger}, indent=2, sort_keys=True) + "\n")
-    print(f"OFFLINE AUDIT OK in {out['elapsed_s']}s: 316/316 roles, ARO-IRI identical, materialized parity exact, label-invariant -> {out_dir}")
+    print(f"OFFLINE AUDIT OK in {out['elapsed_s']}s: {len(proof_ledger)}/{len(proof_ledger)} roles, ARO-IRI identical, materialized parity exact, label-invariant -> {out_dir}")
     return out
 
 
@@ -329,7 +329,7 @@ def _maybe_decompress(path: Path, td_p: Path) -> Path:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Pure-OWL circuit compiler and 316-entry proof-ledger audit (offline saved-closure default or live ROBOT/ELK/HermiT).")
+    ap = argparse.ArgumentParser(description="Pure-OWL circuit compiler and 312-entry proof-ledger audit (offline saved-closure default or live ROBOT/ELK/HermiT).")
     ap.add_argument("--robot-jar", type=Path, default=None, help="Optional path to robot.jar; omit for portable offline audit against saved ELK closure.")
     ap.add_argument("--sio-owl", type=Path, default=REPO_ROOT / "ontology/external/sio-release.owl.gz")
     ap.add_argument("--aro-owl", type=Path, default=REPO_ROOT / "ontology/external/aro.owl.gz")
@@ -390,11 +390,30 @@ def main():
             "java", "-Xmx8G", "-jar", str(args.robot_jar), "reason",
             "--input", str(merged_owl), "--reasoner", "ELK",
             "--axiom-generators", "SubClass", "--equivalent-classes-allowed", "all",
+            "--annotate-inferred-axioms", "true", "-v",
             "--output", str(elk_owl),
         ], log_path=args.out_dir / "robot_elk_reason.log")
         assert rc_e == 0
+        _, rc_pel_loc, _ = run_timed([
+            "java", "-Xmx8G", "-jar", str(args.robot_jar), "validate-profile",
+            "--profile", "EL", "--input", str(args.ofn),
+            "--output", str(args.out_dir / "profile_el_local_ofn.txt"),
+        ])
+        _, rc_pel_mrg, _ = run_timed([
+            "java", "-Xmx8G", "-jar", str(args.robot_jar), "validate-profile",
+            "--profile", "EL", "--input", str(merged_owl),
+            "--output", str(args.out_dir / "profile_el_merged_owl.txt"),
+        ])
+        _, rc_rep, _ = run_timed([
+            "java", "-Xmx8G", "-jar", str(args.robot_jar), "report",
+            "--input", str(args.ofn),
+            "--output", str(args.out_dir / "robot_report_mechanistic.tsv"),
+        ])
         pre_pairs = query_pairs(args.robot_jar, merged_owl, q_sub, td_p / "pre_sub.tsv")
-        post_pairs = query_pairs(args.robot_jar, elk_owl, q_sub, td_p / "post_sub.tsv")
+        post_tsv = td_p / "post_sub.tsv"
+        post_pairs = query_pairs(args.robot_jar, elk_owl, q_sub, post_tsv)
+        with gzip.GzipFile(args.out_dir / "elk_subclass_pairs.tsv.gz", "wb", mtime=0) as gz:
+            gz.write(post_tsv.read_bytes())
 
         # 2. INDEPENDENT pure-OWL compilation + bidirectional diff vs reference v9 circuits!
         compiled_circuits, proof_ledger = compile_circuits_from_owl(args.ofn, post_pairs, include_chain_roles=True)
@@ -422,7 +441,7 @@ def main():
             d_ofn.write_text(dropped_text)
             _, r1, _ = run_timed([
                 "java", "-Xmx8G", "-jar", str(args.robot_jar), "merge",
-                "--input", str(args.sio_owl), "--input", str(args.aro_owl), "--input", str(d_ofn),
+                "--input", str(sio_owl), "--input", str(aro_owl), "--input", str(d_ofn),
                 "--output", str(d_m),
             ])
             assert r1 == 0
@@ -503,7 +522,7 @@ def main():
             rw_ofn.write_text(rw_txt)
             _, r1, _ = run_timed([
                 "java", "-Xmx8G", "-jar", str(args.robot_jar), "merge",
-                "--input", str(args.sio_owl), "--input", str(args.aro_owl), "--input", str(rw_ofn),
+                "--input", str(sio_owl), "--input", str(aro_owl), "--input", str(rw_ofn),
                 "--output", str(rw_m),
             ])
             assert r1 == 0
@@ -546,8 +565,9 @@ def main():
                     "C_pump": {"subunits": ["G_sub1", "G_sub2"], "repressors": ["G_rep"], "activators": ["G_act"], "drugs": ["D1"]},
                 },
                 "chromosomal_inactivators": {
-                    "G_enz": {"repressors": ["G_enz_rep"], "drugs": ["D2"]},
+                    "G_enz": {"repressors": ["G_enz_rep"], "activators": [], "drugs": ["D2"]},
                 },
+                "porin_repressors": {},
                 "per_drug_roles": {
                     "D1": {"efflux_activator": ["G_act"], "efflux_pump": ["G_sub1", "G_sub2"], "efflux_repressor": ["G_rep"]},
                     "D2": {"chr_inact_repressor": ["G_enz_rep"], "chr_inactivator": ["G_enz"], "porin": ["G_porin"]},
@@ -584,12 +604,12 @@ def main():
         #    (a) baseline STAR+local has 0 unsatisfiable classes (rc == 0, SPARQL empty)
         #    (b) Probe E explicitly names `https://w3id.org/nelly/amr#ProbeUnsatClass` as unsatisfiable!
         sio_terms = sorted(set(re.findall(r"sio:(SIO_\d+)", ofn_text)))
-        seed_txt = td_p / "sio_star_seed_terms.txt"
+        seed_txt = args.out_dir / "sio_star_seed_terms.txt"
         seed_txt.write_text("\n".join(f"{SIO}{t}" for t in sio_terms) + "\n")
         star_owl = td_p / "sio_star.owl"
         t_star_ext, r_se, _ = run_timed([
             "java", "-Xmx6G", "-jar", str(args.robot_jar), "extract",
-            "--method", "STAR", "--input", str(args.sio_owl),
+            "--method", "STAR", "--input", str(sio_owl),
             "--term-file", str(seed_txt), "--output", str(star_owl),
         ])
         assert r_se == 0
@@ -603,7 +623,7 @@ def main():
         t_hermit, rc_h, h_log = run_timed([
             "java", "-Xmx8G", "-jar", str(args.robot_jar), "reason",
             "--input", str(star_m), "--reasoner", "HermiT",
-            "--equivalent-classes-allowed", "all", "--output", str(star_h),
+            "--equivalent-classes-allowed", "all", "-v", "--output", str(star_h),
         ], log_path=args.out_dir / "robot_hermit_reason.log")
         assert rc_h == 0, f"HermiT baseline failed: {h_log[:500]}"
         _, rc_uq, _ = run_timed([
@@ -655,7 +675,40 @@ def main():
             flush=True,
         )
 
-    # Save complete 316-entry checkable proof ledger + R5 audit summary
+    # Capture tool versions and return codes from this exact run
+    _, _, robot_ver_out = run_timed(["java", "-jar", str(args.robot_jar), "--version"])
+    _, _, java_ver_out = run_timed(["java", "-version"])
+    robot_ver = next((ln.strip() for ln in robot_ver_out.splitlines() if ln.strip()), "ROBOT")
+    java_ver = next((ln.strip() for ln in java_ver_out.splitlines() if ln.strip()), "java")
+    returncodes = {
+        "elk_reason": rc_e,
+        "hermit_reason": rc_h,
+        "profile_el_local_ofn": rc_pel_loc,
+        "profile_el_merged_owl": rc_pel_mrg,
+        "robot_report_mechanistic": rc_rep,
+        "sparql_unsat_elk": rc_ue,
+        "sparql_unsat_hermit": rc_uq,
+    }
+    (args.out_dir / "robot_returncodes.json").write_text(json.dumps(returncodes, indent=2, sort_keys=True) + "\n")
+
+    # Entity class direct-parent breakdown from current local OFN
+    gene_classes = sorted(set(re.findall(r"Declaration\(Class\(:(Gene_[A-Za-z0-9_]+)\)\)", ofn_text)))
+    g_parents: dict[str, list[str]] = {}
+    for m in re.finditer(r"SubClassOf\(:(Gene_[A-Za-z0-9_]+)\s+([^\s\)]+)\)", ofn_text):
+        g_parents.setdefault(m.group(1), []).append(m.group(2))
+    dp_counts = {"aro_class": 0, "local_or_other": 0, "sio_enzyme_SIO_010343": 0, "sio_protein_SIO_010043": 0}
+    for gc in gene_classes:
+        for p in g_parents.get(gc, []):
+            if p == "sio:SIO_010043":
+                dp_counts["sio_protein_SIO_010043"] += 1
+            elif p == "sio:SIO_010343":
+                dp_counts["sio_enzyme_SIO_010343"] += 1
+            elif p.startswith("obo:ARO_"):
+                dp_counts["aro_class"] += 1
+            else:
+                dp_counts["local_or_other"] += 1
+
+    # Save complete 312-entry checkable proof ledger + R5 audit summary
     ledger_out = {
         "schema": "causamr-r5-owl-proof-ledger-v1",
         "n_entries_total": len(proof_ledger),
@@ -669,6 +722,12 @@ def main():
     audit_out = {
         "schema": "causamr-r5-owl-compiler-and-proof-audit-v1",
         "elapsed_s": round(time.monotonic() - t0, 1),
+        "tool_versions": {"java": java_ver, "robot": robot_ver},
+        "robot_returncodes": returncodes,
+        "entity_class_breakdown": {
+            "n_gene_prefixed_classes": len(gene_classes),
+            "direct_parent_counts": dp_counts,
+        },
         "pinned_inputs": pinned_inputs,
         "separated_timings_s": {
             "merge_sio_aro_local": round(t_merge, 2),

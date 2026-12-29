@@ -273,8 +273,36 @@ def test_r7_graph_vs_nokg_tb_net_errors_and_joint_sxt_tmp_metrics():
     assert "excl_both_sxt_and_tmp" in ls
     assert ls["excl_both_sxt_and_tmp"]["n_obs"] == 15249
     assert ls["excl_both_sxt_and_tmp"]["n_drugs"] == 12
-    # R7.7: TB 15D multi-threshold net classification errors vs binary WHO v3.0
+    # R7.7 / R8.3: TB 15D multi-threshold net classification errors vs binary WHO v3.0 (repaired OWL)
     tb_mt = av["cohorts"]["tb_whov3_exact_15d_multi_threshold"]["thresholds"]
-    assert tb_mt["0.5"]["paired"]["caus_minus_whov3"]["net_err_diff"] == 410
-    assert tb_mt["0.3"]["paired"]["caus_minus_whov3"]["net_err_diff"] == 1408
-    assert tb_mt["0.7"]["paired"]["caus_minus_whov3"]["net_err_diff"] == 1677
+    assert tb_mt["0.5"]["paired"]["caus_minus_whov3"]["net_err_diff"] == 474
+    assert tb_mt["0.3"]["paired"]["caus_minus_whov3"]["net_err_diff"] == 1344
+    assert tb_mt["0.7"]["paired"]["caus_minus_whov3"]["net_err_diff"] == 1665
+
+
+def test_r8_sa_symnorm_pa_2x2_and_repaired_owl_tb_epistasis():
+    """R8.1, R8.2, R8.3: Verify SA symbol-normalized/Shuffled controls, PA external 2x2 + post-repair sensitivity, and repaired TB holdout specificity."""
+    av_p = REPO_ROOT / "results/archive_verified_metrics.json"
+    if not av_p.is_file():
+        pytest.skip("archive_verified_metrics.json not present")
+    av = json.loads(av_p.read_text(encoding="utf-8"))
+    c = av["cohorts"]
+    # R8.1: Symbol-normalized Null KG & Shuffled controls on Saudi 11D, 5-study clean, and pooled 6-study
+    sau11_m = c["sa_saudi_11d"]["models"]
+    assert "v8_no_kg_symnorm_cal" in sau11_m and "v8_no_kg_symnorm_nodrop_cal" in sau11_m
+    assert c["sa_saudi_11d"]["paired_contrasts"]["v9_sio_kg_only_full_cal_minus_v9_sio_do_shuffled_cal"]["obs_diff"] < -0.02
+    pool14 = av["external_6study"]["transportability_matrix"]["native_14d"]["pooled"]
+    assert pool14["graph_vs_shuf"]["obs_diff"] < -0.015
+    assert pool14["graph_vs_nokg_sym"]["obs_diff"] < -0.04
+    # R8.2: Full 2x2 PA external matrix & separate post-repair sensitivity (without modifying pa-ext-lock-v1)
+    pa_c = c["pa_external_primary"]["paired_contrasts"]
+    assert "v9_sio_kg_only_full_minus_v9_sio_kg_only_no_curated" in pa_c
+    assert pa_c["v9_sio_kg_only_full_minus_v9_sio_kg_only_no_curated"]["obs_diff"] > 0.005
+    assert abs(pa_c["v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated"]["obs_diff"]) < 0.002
+    assert "pa_external_post_repair_sensitivity" in c
+    # R8.3: Repaired TB holdouts achieve 0/32 BDQ FP and 0/33 CFZ FP; repaired OWL has 312/312 verified proof entries
+    assert c["tb_epistasis_32_all"]["models"]["v9_sio_do_no_curated"]["total_errors"] == 0
+    assert c["tb_epistasis_33_cfz"]["models"]["v9_sio_do_no_curated"]["total_errors"] == 0
+    r5 = json.loads((REPO_ROOT / "results/r5_owl_compiler_audit.json").read_text(encoding="utf-8"))
+    assert r5["proof_ledger_verification"]["n_entries_total"] == 312
+    assert r5["proof_ledger_verification"]["n_entries_verified"] == 312

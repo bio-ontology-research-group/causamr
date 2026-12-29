@@ -421,7 +421,7 @@ def parse_amrfinder_tsv(path: Path):
                 continue
             evs.append({"feature": f"AMRF:{sym}", "subtype": st, "identity": ident, "coverage": cov, "method": method, "subclass": sub})
             # Intrinsic PA genes that do NOT confer clinical R on their own unless mutated/overexpressed
-            if sym.lower().startswith(("blapdc", "blaoxa-50", "blaoxa-395", "blaoxa-396", "blaoxa-485", "blaoxa-486", "blaoxa-488", "blaoxa-494", "blaoxa-846", "blaoxa-847", "blaoxa-905", "aph(3')-iib", "fosA", "catb7", "crpp")) and st != "POINT":
+            if sym.lower().startswith(("blapdc", "blaoxa-50", "blaoxa-395", "blaoxa-396", "blaoxa-485", "blaoxa-486", "blaoxa-488", "blaoxa-494", "blaoxa-846", "blaoxa-847", "blaoxa-905", "aph(3')-iib", "fosa", "catb7", "crpp")) and st != "POINT":
                 continue
             for tok in sub.split("/"):
                 tok = tok.strip()

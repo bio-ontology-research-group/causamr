@@ -20,7 +20,7 @@ plt.rcParams.update({
 
 
 def box(ax, x, y, w, h, title, body="", fc="#F7F9FC", ec="#2B4C7E", lw=1.1,
-        title_size=8.4, body_size=6.9, title_y=0.75, body_y=0.33):
+        title_size=8.4, body_size=6.9, title_y=0.75, body_y=0.33, linespacing=1.32):
     patch = FancyBboxPatch(
         (x, y), w, h,
         boxstyle="round,pad=0.008,rounding_size=0.016",
@@ -31,7 +31,7 @@ def box(ax, x, y, w, h, title, body="", fc="#F7F9FC", ec="#2B4C7E", lw=1.1,
         ax.text(x + w / 2, y + h * title_y, title, ha="center", va="center",
                 fontsize=title_size, fontweight="bold", color="#0F172A", zorder=3)
         ax.text(x + w / 2, y + h * body_y, body, ha="center", va="center",
-                fontsize=body_size, color="#334155", linespacing=1.32, zorder=3)
+                fontsize=body_size, color="#334155", linespacing=linespacing, zorder=3)
     else:
         ax.text(x + w / 2, y + h / 2, title, ha="center", va="center",
                 fontsize=title_size, fontweight="bold", color="#0F172A", zorder=3)
@@ -61,15 +61,25 @@ def build_fig1(out_path: Path):
 
     owl = audit["owl"]
     kgs = r1["kg_exact_sizes"]
-    n_chains = int(r2["r2_15_owl_profile"]["ofn_property_chains_count"])
+    r5_owl_p = res_dir / "r5_owl_compiler_audit.json"
+    r5_owl = json.loads(r5_owl_p.read_text()) if r5_owl_p.is_file() else None
+    n_chains = (
+        len(r5_owl["proof_ledger_verification"]["per_chain_drop_checks"])
+        if r5_owl and "proof_ledger_verification" in r5_owl
+        else int(r2["r2_15_owl_profile"]["ofn_property_chains_count"])
+    )
     drugs_all = [iri for p in cc_spec["circuits"].values() for iri in p["drugs"].values()]
     n_aro_maps = len(drugs_all)
     n_aro_distinct = len(set(drugs_all))
-    n_inf = int(owl["newly_inferred_pairs"])
+    n_inf = (
+        int(r5_owl["subclass_counts"]["newly_inferred"])
+        if r5_owl and "subclass_counts" in r5_owl
+        else int(owl["newly_inferred_pairs"])
+    )
     n_drop = int(owl["asserted_not_direct_in_reasoned"])
     n_ent = int(owl["dropped_still_entailed_transitively"])
     n_lost = int(owl["dropped_truly_lost"])
-    n_unsat = int(owl["elk_unsatisfiable_classes"])
+    n_unsat = int(r5_owl["sparql_unsatisfiable_classes"]["elk_count"]) if r5_owl else int(owl["elk_unsatisfiable_classes"])
     sa_k = kgs["sa_v9"]["total_nodes"] / 1000.0
     tb_k = kgs["tb_v9"]["total_nodes"] / 1000.0
     pa_k = kgs["pa_v9"]["total_nodes"] / 1000.0
@@ -136,7 +146,7 @@ def build_fig1(out_path: Path):
         "Optional 2-layer R-GCN\nPairwise compat. $\\phi(v, d)$",
         fc="#ECFDF5", ec="#047857", title_size=8.0, body_size=6.45)
     box(ax2, 0.595, 0.68, 0.365, 0.17, "4-Head Drug-MoA Cross-Attention",
-        "Attends events by drug query & $\\phi(v, d)$\nOutputs $\\mathbf{h}_d$, mean $\\bar{\\phi}_d$, signed max $\\tilde{\\phi}_d$",
+        "Attends events by drug query & $\\phi(v, d)$\nOutputs $\\mathbf{h}_d$, mean $\\bar{\\phi}_d$, signed max $\\phi^{\\max}_d$",
         fc="#DCFCE7", ec="#047857", title_size=7.9, body_size=6.35)
 
     # Row 2: Consequence Parser -> Biophysical Circuit; Auxiliary Bypasses cleanly separated on the right/corridor
@@ -144,18 +154,18 @@ def build_fig1(out_path: Path):
         "$\\mathbf{u}_g = [u_{\\mathrm{lof}}, u_{\\mathrm{mis}}, u_{\\mathrm{acq}}, u_{\\mathrm{prom}}]$\n"
         "Atomic molecular states\n(wild type: $\\mathrm{do}(\\emptyset) \\rightarrow \\mathbf{0}$)",
         fc="#F3E8FF", ec="#7E22CE", title_size=8.0, body_size=6.25, title_y=0.80, body_y=0.35)
-    box(ax2, 0.325, 0.355, 0.435, 0.215, "Biophysical Circuit (Bounded Efficacy)",
+    box(ax2, 0.325, 0.345, 0.435, 0.235, "Biophysical Circuit (Bounded Efficacy)",
         "Efflux AND: $F_{\\mathrm{comp}} = E_{\\mathrm{expr}}\\,\\prod_{c}(1 - \\eta\\,u_{\\mathrm{lof},c})$\n"
         "$\\mathcal{E}_d = [F_{\\mathrm{in}} F_{\\mathrm{act}} / (1 + \\gamma_E F_{\\mathrm{eff}} + \\gamma_C C_{\\mathrm{inact}})]\\,V_{\\mathrm{targ}}$\n"
         "$\\mathbf{z}_{\\mathrm{do}} \\in \\mathbb{R}^6$: total $\\Delta_{\\mathrm{do}}$ + 5 SIO channels",
-        fc="#EDE9FE", ec="#6D28D9", title_size=7.8, body_size=6.2, title_y=0.81, body_y=0.35)
+        fc="#EDE9FE", ec="#6D28D9", title_size=7.8, body_size=5.95, title_y=0.84, body_y=0.36, linespacing=1.62)
     box(ax2, 0.795, 0.355, 0.165, 0.215, "Direct Bypasses",
         "$r_{\\mathrm{raw}}(V)$ from\npooled events\n$s_{\\mathrm{cur}}(\\phi)$ from $\\phi$",
         fc="#FFF7ED", ec="#C2410C", title_size=7.6, body_size=6.25, title_y=0.81, body_y=0.37)
 
     # Row 3
     box(ax2, 0.035, 0.055, 0.59, 0.20, "Logit Fusion and Optional Temperature Scaling",
-        "$z_d = f_{\\mathrm{dec}}(\\mathbf{h}_d, \\bar{\\phi}_d, \\tilde{\\phi}_d, \\mathbf{z}_{\\mathrm{do}}) + r_{\\mathrm{raw}} + s_{\\mathrm{cur}} + b_d + \\mathrm{softplus}(w_{\\mathrm{do}})\\,\\Delta_{\\mathrm{do}}$\n"
+        "$z_d = f_{\\mathrm{dec}}(\\mathbf{h}_d, \\bar{\\phi}_d, \\phi^{\\max}_d, \\mathbf{z}_{\\mathrm{do}}) + r_{\\mathrm{raw}} + s_{\\mathrm{cur}} + b_d + \\mathrm{softplus}(w_{\\mathrm{do}})\\,\\Delta_{\\mathrm{do}}$\n"
         "Positive direct skip slope in $\\Delta_{\\mathrm{do}}$; unrestricted $f_{\\mathrm{dec}}$ weights",
         fc="#E0F2FE", ec="#0369A1", title_size=8.1, body_size=6.15, title_y=0.77, body_y=0.34)
     lock_p = res_dir / "blinded_predictions_lock_receipt.json"

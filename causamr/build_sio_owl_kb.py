@@ -122,14 +122,16 @@ PATHOGEN_MECHANISTIC_AXIOMS = {
         "efflux_complexes": {
             "TB_MmpSL5": {
                 "subunits": ["Rv0676c", "Rv0677c"],  # mmpL5, mmpS5
-                "repressors": ["Rv0678", "Rv1979c"], # mmpR5 repressor (LoF -> derepresses MmpSL5!)
+                "repressors": ["Rv0678"],            # mmpR5 repressor (LoF -> derepresses MmpSL5!)
                 "activators": [],
                 "drugs": ["BDQ", "CFZ"],
             },
         },
         "chromosomal_inactivators": {
-            "Rv2416c": {  # eis acetyltransferase (promoter upregulation -> KAN inactivation)
+            "Rv2416c": {  # eis aminoglycoside N-acetyltransferase (promoter upregulation -> KAN inactivation)
+                "enzyme_class": ":ChromosomalAminoglycosideAcetyltransferase",
                 "repressors": [],
+                "activators": [],
                 "drugs": ["KAN"],
             },
         },
@@ -142,6 +144,7 @@ PATHOGEN_MECHANISTIC_AXIOMS = {
             "Rv2983": ["DLM"], "Rv0407": ["DLM"],                     # fbiD, fgd1
         },
         "porins": {},
+        "porin_repressors": {},
         # Target-sensitivity methyltransferases (LoF removes ribosomal methylation required for drug binding!)
         "sensitivity_activators": {
             "Rv1694": ["CAP"],   # tlyA 2'-O-methyltransferase
@@ -205,18 +208,24 @@ PATHOGEN_MECHANISTIC_AXIOMS = {
                 "subunits": ["mexE", "mexF", "oprN"],
                 "repressors": ["mexS"],
                 "activators": ["mexT"],
-                "drugs": ["ciprofloxacin", "levofloxacin", "imipenem"],
+                "drugs": ["ciprofloxacin", "levofloxacin"],
             },
         },
         "chromosomal_inactivators": {
             "ampC": {
+                "enzyme_class": ":ChromosomalBetaLactamase",
                 "repressors": ["ampD", "ampDh2", "ampDh3", "dacB"],
+                "activators": ["ampR"],
                 "drugs": ["ceftazidime", "cefepime", "piperacillin/tazobactam", "aztreonam", "ceftolozane/tazobactam", "ceftazidime/avibactam"],
             },
         },
         "prodrug_activators": {},
         "porins": {
             "oprD": ["imipenem", "meropenem"],
+        },
+        # Lister et al. (2009): activated MexT transcriptionally represses oprD porin expression
+        "porin_repressors": {
+            "oprD": ["mexT"],
         },
         "sensitivity_activators": {},
         "targets": {
@@ -226,8 +235,6 @@ PATHOGEN_MECHANISTIC_AXIOMS = {
             "parC": ["ciprofloxacin", "levofloxacin"],
             "parE": ["ciprofloxacin", "levofloxacin"],
             "fusA1": ["amikacin", "tobramycin", "gentamicin"],
-            "ampC": ["ceftolozane/tazobactam", "ceftazidime/avibactam"],
-            "ampR": ["ceftazidime", "cefepime", "piperacillin/tazobactam"],
         },
         "acquired_inactivators": {
             # Prefix/family patterns matched cleanly against AMRF:* acquired determinants
@@ -286,6 +293,7 @@ PATHOGEN_MECHANISTIC_AXIOMS = {
             "uhpT": ["fosfomycin"],
             "glpT": ["fosfomycin"],
         },
+        "porin_repressors": {},
         "sensitivity_activators": {},
         "targets": {
             "gyrA": ["ciprofloxacin", "levofloxacin", "moxifloxacin"],
@@ -457,9 +465,15 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
         "SubClassOf(:TargetBypassProcess sio:SIO_010036)",
         "Declaration(Class(:LossOfFunctionDysfunction))",
         "SubClassOf(:LossOfFunctionDysfunction sio:SIO_000354)",
+        "Declaration(Class(:ChromosomalDrugInactivator))",
+        "SubClassOf(:ChromosomalDrugInactivator sio:SIO_010343)",
+        "SubClassOf(:ChromosomalDrugInactivator obo:ARO_3000557)",
         "Declaration(Class(:ChromosomalBetaLactamase))",
-        "SubClassOf(:ChromosomalBetaLactamase sio:SIO_010343)",
-        "SubClassOf(:ChromosomalBetaLactamase obo:ARO_3000557)",
+        "SubClassOf(:ChromosomalBetaLactamase :ChromosomalDrugInactivator)",
+        "SubClassOf(:ChromosomalBetaLactamase obo:ARO_3000001)",
+        "Declaration(Class(:ChromosomalAminoglycosideAcetyltransferase))",
+        "SubClassOf(:ChromosomalAminoglycosideAcetyltransferase :ChromosomalDrugInactivator)",
+        "SubClassOf(:ChromosomalAminoglycosideAcetyltransferase obo:ARO_3000121)",
         "",
         "# =============================================================================",
         "# 2. SIO Upper-Level ObjectProperty Alignments & Deductive OWL 2 EL Property Chains",
@@ -486,10 +500,12 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
         "represses_efflux_of",
         "activates_efflux_of",
         "mediates_influx_of",
+        "represses_influx_of",
         "activates_prodrug",
         "activates_target_sensitivity_to",
         "inactivates_drug",
         "represses_inactivation_of",
+        "activates_inactivation_of",
         "is_molecular_target_of",
         "bypasses_target_of",
         "acquired_inactivates_drug",
@@ -511,9 +527,13 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
         "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
         # 4. Repressor negatively_regulates enzyme AND enzyme inactivates_drug D => repressor represses_inactivation_of D
         "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
-        # 5. Subunit is_part_of ARO determinant conferring resistance => confers_resistance_via_complex
+        # 5. Activator positively_regulates enzyme AND enzyme inactivates_drug D => activator activates_inactivation_of D
+        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        # 6. Repressor negatively_regulates porin AND porin mediates_influx_of D => repressor represses_influx_of D
+        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_influx_of) :represses_influx_of)",
+        # 7. Subunit is_part_of ARO determinant conferring resistance => confers_resistance_via_complex
         "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 obo:ARO_2000000) :confers_resistance_via_complex)",
-        # 6. Process agent + process target -> direct mechanistic causal edge!
+        # 8. Process agent + process target -> direct mechanistic causal edge!
         "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000063 sio:SIO_000291) sio:SIO_000294)",
         "",
         "# General SIO-grounded defined role classes (ELK classifies biological entities automatically!)",
@@ -524,7 +544,9 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
         "Declaration(Class(:EffluxActivator))",
         "EquivalentClasses(:EffluxActivator ObjectSomeValuesFrom(sio:SIO_001401 obo:ARO_3000159))",
         "Declaration(Class(:ChromosomalInactivatorRepressor))",
-        "EquivalentClasses(:ChromosomalInactivatorRepressor ObjectSomeValuesFrom(sio:SIO_001402 :ChromosomalBetaLactamase))",
+        "EquivalentClasses(:ChromosomalInactivatorRepressor ObjectSomeValuesFrom(sio:SIO_001402 :ChromosomalDrugInactivator))",
+        "Declaration(Class(:ChromosomalInactivatorActivator))",
+        "EquivalentClasses(:ChromosomalInactivatorActivator ObjectSomeValuesFrom(sio:SIO_001401 :ChromosomalDrugInactivator))",
         "Declaration(Class(:ProdrugActivator))",
         "EquivalentClasses(:ProdrugActivator ObjectSomeValuesFrom(sio:SIO_000063 :ProdrugBioactivationProcess))",
         "Declaration(Class(:DrugInfluxPorin))",
@@ -572,10 +594,12 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
                 (f"EffluxRepressorOf_{dt}", "efflux_repressor", f"ObjectSomeValuesFrom(:represses_efflux_of {d_ref})"),
                 (f"EffluxActivatorOf_{dt}", "efflux_activator", f"ObjectSomeValuesFrom(:activates_efflux_of {d_ref})"),
                 (f"PorinOf_{dt}", "porin", f"ObjectSomeValuesFrom(:mediates_influx_of {d_ref})"),
+                (f"PorinRepressorOf_{dt}", "porin_repressor", f"ObjectSomeValuesFrom(:represses_influx_of {d_ref})"),
                 (f"ProdrugActivatorOf_{dt}", "prodrug_activator", f"ObjectSomeValuesFrom(:activates_prodrug {d_ref})"),
                 (f"SensitivityActivatorOf_{dt}", "sensitivity_activator", f"ObjectSomeValuesFrom(:activates_target_sensitivity_to {d_ref})"),
                 (f"ChrInactivatorOf_{dt}", "chr_inactivator", f"ObjectSomeValuesFrom(:inactivates_drug {d_ref})"),
                 (f"ChrInactRepressorOf_{dt}", "chr_inact_repressor", f"ObjectSomeValuesFrom(:represses_inactivation_of {d_ref})"),
+                (f"ChrInactActivatorOf_{dt}", "chr_inact_activator", f"ObjectSomeValuesFrom(:activates_inactivation_of {d_ref})"),
                 (f"TargetOf_{dt}", "target", f"ObjectSomeValuesFrom(:is_molecular_target_of {d_ref})"),
                 (f"AcqInactivatorOf_{dt}", "acq_inactivator", f"ObjectSomeValuesFrom(:acquired_inactivates_drug {d_ref})"),
                 (f"AcqEffluxOf_{dt}", "acq_efflux", f"ObjectSomeValuesFrom(:acquired_efflux_of {d_ref})"),
@@ -605,15 +629,19 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
                 gi = declare_gene(pkey, act, "sio:SIO_010043")
                 lines.append(f"SubClassOf({gi} ObjectSomeValuesFrom(sio:SIO_001401 {ci}))")
 
-        # Chromosomal inactivators (e.g. AmpC) + their repressors (ampD/dacB)
+        # Chromosomal inactivators (e.g. AmpC, eis) + their repressors (ampD/dacB) and activators (ampR)
         for enz, espec in pspec["chromosomal_inactivators"].items():
-            ei = declare_gene(pkey, enz, ":ChromosomalBetaLactamase")
+            enz_cls = espec.get("enzyme_class", ":ChromosomalDrugInactivator")
+            ei = declare_gene(pkey, enz, enz_cls)
             lines.append(f"SubClassOf({ei} ObjectSomeValuesFrom(sio:SIO_000063 :DrugInactivationProcess))")
             for dname in espec["drugs"]:
                 lines.append(f"SubClassOf({ei} ObjectSomeValuesFrom(:inactivates_drug <{drugs[dname]}>))")
-            for rep in espec["repressors"]:
+            for rep in espec.get("repressors", []):
                 ri = declare_gene(pkey, rep, "sio:SIO_010043")
                 lines.append(f"SubClassOf({ri} ObjectSomeValuesFrom(sio:SIO_001402 {ei}))")
+            for act in espec.get("activators", []):
+                ai = declare_gene(pkey, act, "sio:SIO_010043")
+                lines.append(f"SubClassOf({ai} ObjectSomeValuesFrom(sio:SIO_001401 {ei}))")
 
         # Prodrug bioactivators
         for gene, dlist in pspec["prodrug_activators"].items():
@@ -622,12 +650,15 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
             for dname in dlist:
                 lines.append(f"SubClassOf({gi} ObjectSomeValuesFrom(:activates_prodrug <{drugs[dname]}>))")
 
-        # Porins
+        # Porins + transcriptional porin repressors (e.g. mexT -> oprD)
         for gene, dlist in pspec["porins"].items():
             gi = declare_gene(pkey, gene, "sio:SIO_010043")
             lines.append(f"SubClassOf({gi} ObjectSomeValuesFrom(sio:SIO_000063 :DrugInfluxProcess))")
             for dname in dlist:
                 lines.append(f"SubClassOf({gi} ObjectSomeValuesFrom(:mediates_influx_of <{drugs[dname]}>))")
+            for rep in pspec.get("porin_repressors", {}).get(gene, []):
+                ri = declare_gene(pkey, rep, "sio:SIO_010043")
+                lines.append(f"SubClassOf({ri} ObjectSomeValuesFrom(sio:SIO_001402 {gi}))")
 
         # Target-sensitivity activators (tlyA, gid)
         for gene, dlist in pspec["sensitivity_activators"].items():
@@ -800,8 +831,17 @@ def run_robot_reasoning_and_extract(
                     for cname, cs in pspec["efflux_complexes"].items()
                 },
                 "chromosomal_inactivators": {
-                    enz: {"repressors": list(es["repressors"]), "drugs": list(es["drugs"])}
+                    enz: {
+                        "repressors": list(es.get("repressors", [])),
+                        "activators": list(es.get("activators", [])),
+                        "drugs": list(es["drugs"]),
+                    }
                     for enz, es in pspec["chromosomal_inactivators"].items()
+                },
+                "porin_repressors": {
+                    por: sorted(reps)
+                    for por, reps in pspec.get("porin_repressors", {}).items()
+                    if reps
                 },
                 "per_drug_roles": {d: defaultdict(list) for d in pspec["drugs"]},
             }
@@ -833,6 +873,10 @@ def run_robot_reasoning_and_extract(
         assert "oprD" in pa_mem["porin"], f"ELK failed PA meropenem porin: {pa_mem}"
         pa_caz = circuits["pa"]["per_drug_roles"]["ceftazidime"]
         assert "ampD" in pa_caz["chr_inact_repressor"] and "dacB" in pa_caz["chr_inact_repressor"], f"ELK failed PA ceftazidime AmpC repressors: {pa_caz}"
+        assert "ampR" in pa_caz["chr_inact_activator"], f"ELK failed PA ceftazidime AmpC activator ampR: {pa_caz}"
+        pa_ipm = circuits["pa"]["per_drug_roles"]["imipenem"]
+        assert "mexT" in pa_ipm["porin_repressor"] and "mexE" not in pa_ipm.get("efflux_pump", []), f"ELK PA imipenem/mexT axiom mismatch: {pa_ipm}"
+        assert "Rv1979c" not in tb_bdq["efflux_repressor"], f"Spurious Rv1979c still in TB_MmpSL5 repressors: {tb_bdq}"
 
         sa_pen = circuits["sa"]["per_drug_roles"]["benzylpenicillin"]
         sa_oxa = circuits["sa"]["per_drug_roles"]["oxacillin"]

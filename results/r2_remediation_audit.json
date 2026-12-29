@@ -50,7 +50,7 @@
         "unionOf": 17
       }
     },
-    "ofn_equivalent_class_defs_count": 595,
+    "ofn_equivalent_class_defs_count": 694,
     "ofn_property_chains": [
       "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 :mediates_efflux_of) :mediates_efflux_of)",
       "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
@@ -59,7 +59,7 @@
       "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 obo:ARO_2000000) :confers_resistance_via_complex)",
       "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000063 sio:SIO_000291) sio:SIO_000294)"
     ],
-    "ofn_property_chains_count": 6,
+    "ofn_property_chains_count": 8,
     "reasoned_elk_owl": {
       "explicit_unsat_classes_count": 0,
       "non_el_constructor_counts": {

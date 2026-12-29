@@ -199,6 +199,26 @@ def compute_external_transportability_matrix(
         ("graph_vs_nokg", "v9_sio_kg_only_full_cal", "v8_mechanistic_no_kg_cal"),
         ("graph_vs_card", "v9_sio_kg_only_full_cal", "card_rgi_6_0_8_filtered"),
     ]
+    if "v9_sio_do_shuffled_cal" in bl["probs"]:
+        contrast_pairs.extend([
+            ("circ_vs_shuf", "v9_sio_do_full_cal", "v9_sio_do_shuffled_cal"),
+            ("graph_vs_shuf", "v9_sio_kg_only_full_cal", "v9_sio_do_shuffled_cal"),
+            ("shuf_vs_nokg", "v9_sio_do_shuffled_cal", "v8_mechanistic_no_kg_cal"),
+            ("shuf_vs_card", "v9_sio_do_shuffled_cal", "card_rgi_6_0_8_filtered"),
+        ])
+    if "v8_no_kg_symnorm_cal" in bl["probs"]:
+        contrast_pairs.extend([
+            ("circ_vs_nokg_sym", "v9_sio_do_full_cal", "v8_no_kg_symnorm_cal"),
+            ("graph_vs_nokg_sym", "v9_sio_kg_only_full_cal", "v8_no_kg_symnorm_cal"),
+            ("shuf_vs_nokg_sym", "v9_sio_do_shuffled_cal", "v8_no_kg_symnorm_cal"),
+            ("nokg_sym_vs_nokg_raw", "v8_no_kg_symnorm_cal", "v8_mechanistic_no_kg_cal"),
+        ])
+    if "v8_no_kg_symnorm_nodrop_cal" in bl["probs"]:
+        contrast_pairs.extend([
+            ("circ_vs_nokg_sym_nd", "v9_sio_do_full_cal", "v8_no_kg_symnorm_nodrop_cal"),
+            ("graph_vs_nokg_sym_nd", "v9_sio_kg_only_full_cal", "v8_no_kg_symnorm_nodrop_cal"),
+            ("shuf_vs_nokg_sym_nd", "v9_sio_do_shuffled_cal", "v8_no_kg_symnorm_nodrop_cal"),
+        ])
 
     # Shared cluster bootstrap weight matrix (n_boot x n_cl) used identically across ALL cells!
     rng = np.random.default_rng(seed)
@@ -539,6 +559,9 @@ def compute_6study_external_transportability_matrix(
         "card_rgi_6_0_8_filtered",
         "amrfinder_4_2_7_raw_rules",
     ]
+    for opt_m in ("v9_sio_do_shuffled_cal", "v8_no_kg_symnorm_cal", "v8_no_kg_symnorm_nodrop_cal"):
+        if opt_m in sa_sau["probs"] and opt_m in bl["probs"]:
+            models_common.append(opt_m)
     probs_6: dict[str, dict[str, dict[str, float]]] = {m: {d: {} for d in drugs_14} for m in models_common}
     for m in models_common:
         for d in sa_clean_drugs:
@@ -575,6 +598,26 @@ def compute_6study_external_transportability_matrix(
         ("graph_vs_nokg", "v9_sio_kg_only_full_cal", "v8_mechanistic_no_kg_cal"),
         ("graph_vs_card", "v9_sio_kg_only_full_cal", "card_rgi_6_0_8_filtered"),
     ]
+    if "v9_sio_do_shuffled_cal" in probs_6:
+        contrast_pairs.extend([
+            ("circ_vs_shuf", "v9_sio_do_full_cal", "v9_sio_do_shuffled_cal"),
+            ("graph_vs_shuf", "v9_sio_kg_only_full_cal", "v9_sio_do_shuffled_cal"),
+            ("shuf_vs_nokg", "v9_sio_do_shuffled_cal", "v8_mechanistic_no_kg_cal"),
+            ("shuf_vs_card", "v9_sio_do_shuffled_cal", "card_rgi_6_0_8_filtered"),
+        ])
+    if "v8_no_kg_symnorm_cal" in probs_6:
+        contrast_pairs.extend([
+            ("circ_vs_nokg_sym", "v9_sio_do_full_cal", "v8_no_kg_symnorm_cal"),
+            ("graph_vs_nokg_sym", "v9_sio_kg_only_full_cal", "v8_no_kg_symnorm_cal"),
+            ("shuf_vs_nokg_sym", "v9_sio_do_shuffled_cal", "v8_no_kg_symnorm_cal"),
+            ("nokg_sym_vs_nokg_raw", "v8_no_kg_symnorm_cal", "v8_mechanistic_no_kg_cal"),
+        ])
+    if "v8_no_kg_symnorm_nodrop_cal" in probs_6:
+        contrast_pairs.extend([
+            ("circ_vs_nokg_sym_nd", "v9_sio_do_full_cal", "v8_no_kg_symnorm_nodrop_cal"),
+            ("graph_vs_nokg_sym_nd", "v9_sio_kg_only_full_cal", "v8_no_kg_symnorm_nodrop_cal"),
+            ("shuf_vs_nokg_sym_nd", "v9_sio_do_shuffled_cal", "v8_no_kg_symnorm_nodrop_cal"),
+        ])
 
     rng = np.random.default_rng(seed)
     W = rng.multinomial(n_cl, np.full(n_cl, 1.0 / n_cl), size=n_boot).astype(np.float64)

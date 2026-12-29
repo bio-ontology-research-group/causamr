@@ -2056,6 +2056,8 @@
     "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
     "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
     "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+    "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+    "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_influx_of) :represses_influx_of)",
     "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 obo:ARO_2000000) :confers_resistance_via_complex)",
     "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000063 sio:SIO_000291) sio:SIO_000294)"
   ],
@@ -2069,49 +2071,61 @@
     {
       "has_local_nelly_property": true,
       "is_local_sio_chain_line_100": false,
-      "line": 175,
+      "line": 165,
       "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
     },
     {
       "has_local_nelly_property": true,
       "is_local_sio_chain_line_100": false,
-      "line": 213,
+      "line": 166,
       "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
     },
     {
       "has_local_nelly_property": true,
       "is_local_sio_chain_line_100": false,
-      "line": 262,
+      "line": 204,
+      "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
+    },
+    {
+      "has_local_nelly_property": true,
+      "is_local_sio_chain_line_100": false,
+      "line": 256,
       "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
     },
     {
       "has_local_nelly_property": false,
       "is_local_sio_chain_line_100": true,
-      "line": 267,
+      "line": 261,
       "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
     },
     {
       "has_local_nelly_property": false,
       "is_local_sio_chain_line_100": false,
-      "line": 274,
+      "line": 268,
       "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
     },
     {
       "has_local_nelly_property": true,
       "is_local_sio_chain_line_100": false,
-      "line": 282,
+      "line": 276,
+      "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
+    },
+    {
+      "has_local_nelly_property": true,
+      "is_local_sio_chain_line_100": false,
+      "line": 280,
       "summary": "Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://semanticscience.org/resource/SIO_000001> <http://semanticscience.org/resource/SIO_000000>) [SubObjectPropertyOf(ObjectPropertyC"
     }
   ],
   "r3_4_robot_report_error_rules": {
-    "missing_label": 49,
+    "missing_label": 53,
     "missing_ontology_description": 1,
     "missing_ontology_license": 1,
     "missing_ontology_title": 1
   },
   "r3_4_robot_report_warn_rules": {
-    "equivalent_class_axiom_no_genus": 595,
-    "missing_definition": 184
+    "equivalent_class_axiom_no_genus": 694,
+    "missing_definition": 187
   },
   "schema": "ismb2027-r3b-lossless-remediation-v1"
 }

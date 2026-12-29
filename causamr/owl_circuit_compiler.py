@@ -28,10 +28,12 @@ ROLE_CLASS_PREFIXES: list[tuple[str, str]] = [
     ("EffluxRepressorOf", "efflux_repressor"),
     ("EffluxActivatorOf", "efflux_activator"),
     ("PorinOf", "porin"),
+    ("PorinRepressorOf", "porin_repressor"),
     ("ProdrugActivatorOf", "prodrug_activator"),
     ("SensitivityActivatorOf", "sensitivity_activator"),
     ("ChrInactivatorOf", "chr_inactivator"),
     ("ChrInactRepressorOf", "chr_inact_repressor"),
+    ("ChrInactActivatorOf", "chr_inact_activator"),
     ("TargetOf", "target"),
     ("AcqInactivatorOf", "acq_inactivator"),
     ("AcqEffluxOf", "acq_efflux"),
@@ -43,10 +45,12 @@ PROP_TO_ROLE_TYPE: dict[str, str] = {
     "represses_efflux_of": "efflux_repressor",
     "activates_efflux_of": "efflux_activator",
     "mediates_influx_of": "porin",
+    "represses_influx_of": "porin_repressor",
     "activates_prodrug": "prodrug_activator",
     "activates_target_sensitivity_to": "sensitivity_activator",
     "inactivates_drug": "chr_inactivator",
     "represses_inactivation_of": "chr_inact_repressor",
+    "activates_inactivation_of": "chr_inact_activator",
     "is_molecular_target_of": "target",
     "acquired_inactivates_drug": "acq_inactivator",
     "acquired_efflux_of": "acq_efflux",
@@ -58,6 +62,8 @@ CHAIN_ROLES: dict[str, tuple[str, str, str]] = {
     "efflux_repressor": ("property_chain_2", SIO + "SIO_001402", "mediates_efflux_of"),
     "efflux_activator": ("property_chain_3", SIO + "SIO_001401", "mediates_efflux_of"),
     "chr_inact_repressor": ("property_chain_4", SIO + "SIO_001402", "inactivates_drug"),
+    "chr_inact_activator": ("property_chain_5", SIO + "SIO_001401", "inactivates_drug"),
+    "porin_repressor": ("property_chain_6", SIO + "SIO_001402", "mediates_influx_of"),
 }
 
 
@@ -318,9 +324,11 @@ def compile_circuits_from_owl(
     }
     proof_ledger: list[dict] = []
 
-    # Pre-index complex/enzyme drug links resolved via ELK closure (invariant to bridge rewrites!)
+    # Pre-index complex/enzyme/porin drug links resolved via ELK closure (invariant to bridge rewrites!)
+    prop_influx = default_ns + "mediates_influx_of"
     complex_drugs: dict[str, set[str]] = defaultdict(set)
     enz_drugs: dict[str, set[str]] = defaultdict(set)
+    porin_drugs: dict[str, set[str]] = defaultdict(set)
     for (p_iri, o_iri), hset in holders.items():
         if p_iri == prop_efflux:
             for c_iri in hset & parsed["complex_iris"]:
@@ -328,18 +336,26 @@ def compile_circuits_from_owl(
         elif p_iri == prop_inact:
             for g_iri in hset & parsed["gene_iris"]:
                 enz_drugs[g_iri].add(o_iri)
+        elif p_iri == prop_influx:
+            for g_iri in hset & parsed["gene_iris"]:
+                porin_drugs[g_iri].add(o_iri)
 
-    # Pre-index complex subunits/repressors/activators and enzyme repressors via ELK closure
+    # Pre-index complex subunits/repressors/activators, enzyme repressors/activators, and porin repressors via ELK closure
     complex_subunits: dict[str, set[str]] = defaultdict(set)
     complex_repressors: dict[str, set[str]] = defaultdict(set)
     complex_activators: dict[str, set[str]] = defaultdict(set)
     enz_repressors: dict[str, set[str]] = defaultdict(set)
+    enz_activators: dict[str, set[str]] = defaultdict(set)
+    porin_repressors_iri: dict[str, set[str]] = defaultdict(set)
     for c_iri in parsed["complex_iris"]:
         complex_subunits[c_iri] = holders.get((prop_part_of, c_iri), set()) & parsed["gene_iris"]
         complex_repressors[c_iri] = holders.get((prop_neg_reg, c_iri), set()) & parsed["gene_iris"]
         complex_activators[c_iri] = holders.get((prop_pos_reg, c_iri), set()) & parsed["gene_iris"]
     for e_iri in enz_drugs:
         enz_repressors[e_iri] = holders.get((prop_neg_reg, e_iri), set()) & parsed["gene_iris"]
+        enz_activators[e_iri] = holders.get((prop_pos_reg, e_iri), set()) & parsed["gene_iris"]
+    for p_iri in porin_drugs:
+        porin_repressors_iri[p_iri] = holders.get((prop_neg_reg, p_iri), set()) & parsed["gene_iris"]
 
     # Map direct existential axioms literally present in .ofn (or equivalent bridge) for provenance
     direct_sub_map: dict[tuple[str, str, str], str] = {
@@ -370,9 +386,14 @@ def compile_circuits_from_owl(
             elif rtype in CHAIN_ROLES:
                 chain_name, rel1_iri, rel2_local = CHAIN_ROLES[rtype]
                 rel2_iri = default_ns + rel2_local
-                # Find the intermediate complex or enzyme witnessing the 2-hop chain
+                # Find the intermediate complex, enzyme, or porin witnessing the 2-hop chain
                 intermediates = []
-                cand_mids = parsed["complex_iris"] if rel2_local == "mediates_efflux_of" else set(enz_drugs.keys())
+                if rel2_local == "mediates_efflux_of":
+                    cand_mids = parsed["complex_iris"]
+                elif rel2_local == "mediates_influx_of":
+                    cand_mids = set(porin_drugs.keys())
+                else:
+                    cand_mids = set(enz_drugs.keys())
                 for mid in sorted(cand_mids):
                     if s_iri in holders.get((rel1_iri, mid), set()) and mid in holders.get((rel2_iri, d_iri), set()):
                         intermediates.append(mid)
@@ -457,17 +478,44 @@ def compile_circuits_from_owl(
                 if include_chain_roles
                 else []
             )
+            acts = (
+                sorted(s for g in enz_activators.get(e_iri, set()) if (s := _resolve_entity_symbol(g, pk, parsed)) is not None)
+                if include_chain_roles
+                else []
+            )
             if include_chain_roles:
                 for dn in e_drugs:
                     for g in reps:
                         if g not in per_drug_roles[pk][dn].get("chr_inact_repressor", []):
                             raise AssertionError(f"ELK Chain 4 inconsistency: {pk}:{ename}:{g} not entailed for {dn}")
-            chr_inact_out[ename] = {"repressors": reps, "drugs": e_drugs}
+                    for g in acts:
+                        if g not in per_drug_roles[pk][dn].get("chr_inact_activator", []):
+                            raise AssertionError(f"ELK Chain 5 inconsistency: {pk}:{ename}:{g} not entailed for {dn}")
+            chr_inact_out[ename] = {"repressors": reps, "activators": acts, "drugs": e_drugs}
+
+        por_rep_out: dict[str, list[str]] = {}
+        if include_chain_roles:
+            for p_iri in sorted(porin_drugs):
+                pname = _resolve_entity_symbol(p_iri, pk, parsed)
+                if pname is None:
+                    continue
+                reps = sorted(s for g in porin_repressors_iri.get(p_iri, set()) if (s := _resolve_entity_symbol(g, pk, parsed)) is not None)
+                if not reps:
+                    continue
+                p_drugs = sorted(
+                    dn for di in porin_drugs.get(p_iri, set()) for dn in iri_to_d.get(di, set())
+                )
+                for dn in p_drugs:
+                    for g in reps:
+                        if g not in per_drug_roles[pk][dn].get("porin_repressor", []):
+                            raise AssertionError(f"ELK Chain 6 inconsistency: {pk}:{pname}:{g} not entailed for {dn}")
+                por_rep_out[pname] = reps
 
         circuits[pk] = {
             "drugs": dmap,
             "complexes": comp_out,
             "chromosomal_inactivators": chr_inact_out,
+            "porin_repressors": por_rep_out,
             "per_drug_roles": per_drug_roles[pk],
         }
 
@@ -562,6 +610,19 @@ def diff_circuits_bidirectional(compiled: dict, shipped: dict) -> dict:
                     "extra_in_compiled": sorted(set(cv) - set(sv)),
                 }
 
+    # Porin repressors
+    cp, sp = compiled.get("porin_repressors", {}), shipped.get("porin_repressors", {})
+    por_rep_diffs = {}
+    for pname in sorted(set(cp) | set(sp)):
+        cv = sorted(cp.get(pname, []))
+        sv = sorted(sp.get(pname, []))
+        if cv != sv:
+            por_rep_diffs[pname] = {
+                "missing_in_compiled": sorted(set(sv) - set(cv)),
+                "extra_in_compiled": sorted(set(cv) - set(sv)),
+            }
+    report["porin_repressor_diffs"] = por_rep_diffs
+
     has_semantic_diff = any([
         report["drugs_missing_in_compiled"],
         report["drugs_extra_in_compiled"],
@@ -572,6 +633,7 @@ def diff_circuits_bidirectional(compiled: dict, shipped: dict) -> dict:
         report["chr_inact_missing_in_compiled"],
         report["chr_inact_extra_in_compiled"],
         report["chr_inact_field_diffs"],
+        report["porin_repressor_diffs"],
         report["role_drugs_missing_in_compiled"],
         report["role_drugs_extra_in_compiled"],
         report["role_nonempty_diffs"],
@@ -655,6 +717,7 @@ def diff_circuits_bidirectional(compiled: dict, shipped: dict) -> dict:
         report["chr_inact_missing_in_compiled"],
         report["chr_inact_extra_in_compiled"],
         aro_chr_diffs,
+        report["porin_repressor_diffs"],
         aro_role_diffs,
     ])
     return report

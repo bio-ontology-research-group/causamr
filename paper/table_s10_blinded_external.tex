@@ -30,9 +30,16 @@ Kenya/Somalia (PRJNA819273; dromedary, 2000--2014 [3/33 blank]) & 33/33 (6) & 8 
 6-study shared 4 drugs (CLI/ERY/GEN/TET): Equal 5 multi-cl. & 1,706 (4) & 49 & -- & -- & +0.00029 [-0.00108, +0.00164] & -0.03320 [-0.04586, -0.01998] & -- & -0.01161 [-0.02149, -0.00494] \\
 6-study distant ($\text{Mash} \ge 0.005$; 125 Sau + 74 BV-BRC; seed 20261228) & 199 (14) & 21 & 0.05342 & 0.05352 & -0.00010 [-0.01604, +0.00374] & -0.08233 [-0.12607, -0.05156] & 0.05509 & -0.00168 [-0.02257, +0.00754] \\
 \midrule
-Graph-only comparator panel (incl.\ cur., no circuit) & Scored (ep.) & Cl. & No-KG & Graph-only & -- & $\Delta$ (Graph $-$ No-KG) [95\% CI] & CARD filt. & $\Delta$ (Graph $-$ CARD) [95\% CI] \\
+Graph-only vs controls (raw No-KG, Shuffled, sym-norm No-KG, CARD) & Scored (ep.) & Cl. & Comparator & Graph-only & $\Delta$ (Graph $-$ Comp.) [95\% CI] & $\Delta$ (Comp.\ $-$ Raw No-KG) [95\% CI] & CARD filt. & $\Delta$ (Graph $-$ CARD) [95\% CI] \\
 \midrule
-6-study 14 source-defined endpoints: Pooled graph-only & 1,878 (14) & 49 & 0.13882 & 0.06671 & -- & -0.07211 [-0.08962, -0.05049] & 0.07464 & -0.00793 [-0.01551, -0.00147] \\
+6-study 14D pooled: vs Raw Null KG (acc.-keyed, drop 0.35) & 1,878 (14) & 49 & 0.13882 & 0.06671 & -0.07211 [-0.08962, -0.05049] & ref & 0.07464 & -0.00793 [-0.01551, -0.00147] \\
+6-study 14D pooled: vs Shuffled+reindexed (sym-norm, bijective) & 1,878 (14) & 49 & 0.09088 & 0.06671 & -0.02417 [-0.03198, -0.01428] & -0.04794 [-0.06077, -0.03297] & 0.07464 & -0.00793 [-0.01551, -0.00147] \\
+6-study 14D pooled: vs Null KG (sym-norm, drop 0.35) & 1,878 (14) & 49 & 0.13119 & 0.06671 & -0.06448 [-0.08132, -0.04451] & -0.00763 [-0.01392, -0.00090] & 0.07464 & -0.00793 [-0.01551, -0.00147] \\
+6-study 14D pooled: vs Null KG (sym-norm, drop 0.0) & 1,878 (14) & 49 & 0.13010 & 0.06671 & -0.06339 [-0.08018, -0.04350] & -- & 0.07464 & -0.00793 [-0.01551, -0.00147] \\
+6-study 4D pooled: vs Shuffled+reindexed & 1,869 (4) & 49 & 0.09223 & 0.08786 & -0.00437 [-0.00934, -0.00036] & -0.03837 [-0.05632, -0.02192] & 0.10449 & -0.01663 [-0.03165, -0.00558] \\
+6-study 4D pooled: vs Null KG (sym-norm, drop 0.35) & 1,869 (4) & 49 & 0.12834 & 0.08786 & -0.04048 [-0.07399, -0.01724] & -- & 0.10449 & -0.01663 [-0.03165, -0.00558] \\
+\midrule
+5-study post-v9 BV-BRC sensitivity stratum & Scored (dr.) & Cl. & CausAMR & Graph-only & $\Delta$ (Circ $-$ Graph) [95\% CI] & $\Delta$ (Circ $-$ No-KG) [95\% CI] & CARD filt.\ & $\Delta$ (Circ $-$ CARD) [95\% CI] \\
 \midrule
 5-study post-v9 BV-BRC only (native 13D): Pooled & 1,296 (13) & 47 & 0.06416 & 0.06485 & -0.00069 [-0.00293, +0.00121] & -0.02755 [-0.04078, -0.01599] & 0.07573 & -0.01157 [-0.01932, -0.00487] \\
 5-study post-v9 BV-BRC only (native 13D): Eq. 4 multi-cl. & 1,124 (13) & 47 & -- & -- & +0.00037 [-0.00087, +0.00150] & -0.02364 [-0.03127, -0.01414] & -- & -0.00948 [-0.01545, -0.00486] \\

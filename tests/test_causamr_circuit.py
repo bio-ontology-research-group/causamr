@@ -122,3 +122,68 @@ def test_porin_plus_efflux_synergy_and_prodrug_lof():
     assert z_both[1, 0] > z_mexr[1, 0] > 0.0
     assert np.isclose(z_both[1, 0], z_oprd[1, 0] + z_mexr[1, 0], atol=1e-3)
     assert z_katg[2, 0] > 0.5 and np.all(z_katg[:2] == 0.0)
+
+
+def test_repaired_ampr_ampc_epistasis_and_mext_oprd_repression():
+    """R8.3: ampR activates AmpC (suppressed by ampC LoF) and mexT represses OprD porin influx."""
+    cc = {
+        "taxon": "NCBITaxon:287",
+        "drugs": {
+            "CAZ": "http://purl.obolibrary.org/obo/ARO_0000060",
+            "IPM": "http://purl.obolibrary.org/obo/ARO_3000170",
+            "CIP": "http://purl.obolibrary.org/obo/ARO_0000036",
+        },
+        "complexes": {
+            "PA_MexEF_OprN": {
+                "subunits": ["mexE", "mexF", "oprN"],
+                "repressors": ["mexS"],
+                "activators": ["mexT"],
+                "drugs": ["CIP"],
+            }
+        },
+        "chromosomal_inactivators": {
+            "ampC": {"repressors": ["ampD"], "activators": ["ampR"], "drugs": ["CAZ"]},
+        },
+        "porin_repressors": {"oprD": ["mexT"]},
+        "per_drug_roles": {
+            "CAZ": {"chr_inactivator": ["ampC"], "chr_inact_repressor": ["ampD"], "chr_inact_activator": ["ampR"]},
+            "IPM": {"porin": ["oprD"], "porin_repressor": ["mexT"]},
+            "CIP": {"efflux_pump": ["mexE", "mexF", "oprN"], "efflux_repressor": ["mexS"], "efflux_activator": ["mexT"]},
+        },
+    }
+    spec = compile_do_circuit_spec(cc, [cc["drugs"]["CAZ"], cc["drugs"]["IPM"], cc["drugs"]["CIP"]])
+    params = _init_params(spec)
+
+    # 1. ampR gain-of-function raises CAZ Delta_do; adding ampC LoF suppresses it sharply (epistasis!)
+    z_ampr = forward_do_circuit_numpy_fp64(
+        extract_sample_do_state([{"feature": "PAO1_VAR:ampR|D135N", "subtype": "POINT"}], spec),
+        spec, params,
+    )
+    z_ampr_ko = forward_do_circuit_numpy_fp64(
+        extract_sample_do_state([
+            {"feature": "PAO1_VAR:ampR|D135N", "subtype": "POINT"},
+            {"feature": "PAO1_LOF:ampC", "subtype": "POINT_DISRUPT"},
+        ], spec),
+        spec, params,
+    )
+    assert z_ampr[0, 0] > 0.2 and z_ampr_ko[0, 0] < z_ampr[0, 0] * 0.25
+    assert z_ampr[1, 0] == 0.0 and z_ampr[2, 0] == 0.0
+
+    # 2. mexT activation represses OprD (raising IPM via influx shift, NOT efflux) and activates MexEF-OprN for CIP
+    z_mext = forward_do_circuit_numpy_fp64(
+        extract_sample_do_state([{"feature": "PAO1_VAR:mexT|G257S", "subtype": "POINT"}], spec),
+        spec, params,
+    )
+    assert z_mext[1, 0] > 0.1 and z_mext[1, 1] > 0.1 and z_mext[1, 3] == 0.0  # IPM via influx, zero efflux!
+    assert z_mext[2, 0] > 0.1 and z_mext[2, 3] > 0.1  # CIP via MexEF-OprN efflux!
+
+
+def test_pa_intrinsic_fosa_exclusion_case_insensitive():
+    """R8.11: Intrinsic fosA must be excluded case-insensitively in both do_intervention and pa_pack_and_benchmark."""
+    from pathlib import Path
+    src = Path(__file__).resolve().parent.parent / "causamr/pa_pack_and_benchmark.py"
+    txt = src.read_text(encoding="utf-8")
+    assert '"fosA"' not in txt, "Uppercase 'fosA' in sym.lower().startswith(...) is unreachable!"
+    assert '"fosa"' in txt
+    from causamr.do_intervention import _PA_INTRINSIC_PREFIXES
+    assert any("fosA".lower().startswith(p) for p in _PA_INTRINSIC_PREFIXES)

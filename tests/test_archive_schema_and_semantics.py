@@ -96,7 +96,7 @@ def test_circuit_monotone_epistasis_over_200_random_parameter_draws():
 
 
 def test_owl_compiler_audit_specific_witnesses_and_rewrites():
-    """R5.1 & R5.2: Verify archived R5 OWL compiler audit, 316/316 proof ledger, rewrites, and exact HermiT witness."""
+    """Verify archived R5 OWL compiler audit, 312/312 proof ledger, rewrites, and exact HermiT witness."""
     audit_path = REPO_ROOT / "results/r5_owl_compiler_audit.json"
     if not audit_path.is_file():
         pytest.skip("r5_owl_compiler_audit.json not staged in this working tree")

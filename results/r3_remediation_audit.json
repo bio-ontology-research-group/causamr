@@ -10,26 +10,29 @@
       "WARN": 779
     },
     "robot_validate_profile_el_local_ofn": {
-      "n_violations": 1147,
+      "n_violations": 1243,
       "returncode": 1,
       "sample": [
-        "OWL 2 EL Profile Report: Ontology and imports closure NOT in profile. The following violations are present:",
-        "Use of undeclared class: <http://semanticscience.org/resource/SIO_010043> [SubClassOf(<https://w3id.org/nelly/amr#Gene_pa_mexT> <http://semanticscience.org/resource/SIO_010043>) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
         "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_3000159> [SubClassOf(<https://w3id.org/nelly/amr#Complex_tb_TB_MmpSL5> <http://purl.obolibrary.org/obo/ARO_3000159>) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
+        "Use of undeclared class: <http://semanticscience.org/resource/SIO_010043> [SubClassOf(<https://w3id.org/nelly/amr#Gene_pa_mexT> <http://semanticscience.org/resource/SIO_010043>) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
         "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_0000052> [EquivalentClasses(<https://w3id.org/nelly/amr#AcqEffluxOf_sa_tobramycin> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#acquired_efflux_of> <http://purl.obolibrary.org/obo/ARO_0000052>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
-        "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_0000074> [SubClassOf(<https://w3id.org/nelly/amr#Gene_sa_parE> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#is_molecular_target_of> <http://purl.obolibrary.org/obo/ARO_0000074>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
         "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_0000036> [EquivalentClasses(<https://w3id.org/nelly/amr#EffluxRepressorOf_sa_ciprofloxacin> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#represses_efflux_of> <http://purl.obolibrary.org/obo/ARO_0000036>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
+        "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_0000074> [SubClassOf(<https://w3id.org/nelly/amr#Gene_sa_parE> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#is_molecular_target_of> <http://purl.obolibrary.org/obo/ARO_0000074>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
         "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_3004021> [EquivalentClasses(<https://w3id.org/nelly/amr#TargetOf_pa_piperacillin_tazobactam> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#is_molecular_target_of> <http://purl.obolibrary.org/obo/ARO_3004021>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
         "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_3000708> [SubClassOf(<https://w3id.org/nelly/amr#Gene_pa_gyrB> <http://purl.obolibrary.org/obo/ARO_3000708>) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
         "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_3007382> [EquivalentClasses(<https://w3id.org/nelly/amr#AcqEffluxOf_sa_gentamicin> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#acquired_efflux_of> <http://purl.obolibrary.org/obo/ARO_3007382>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
-        "Use of undeclared class: <http://semanticscience.org/resource/SIO_010043> [SubClassOf(<https://w3id.org/nelly/amr#Gene_pa_oprJ> <http://semanticscience.org/resource/SIO_010043>) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]"
-      ]
+        "Use of undeclared class: <http://semanticscience.org/resource/SIO_010043> [SubClassOf(<https://w3id.org/nelly/amr#Gene_pa_oprJ> <http://semanticscience.org/resource/SIO_010043>) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
+        "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_0000006> [EquivalentClasses(<https://w3id.org/nelly/amr#ProdrugActivatorOf_sa_erythromycin> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#activates_prodrug> <http://purl.obolibrary.org/obo/ARO_0000006>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]"
+      ],
+      "violation_type_counts": {
+        "Use of undeclared class": 1047,
+        "Use of undeclared object property": 196
+      }
     },
     "robot_validate_profile_el_merged_owl": {
-      "n_violations": 299,
+      "n_violations": 300,
       "returncode": 1,
       "sample": [
-        "OWL 2 EL Profile Report: Ontology and imports closure NOT in profile. The following violations are present:",
         "Class expressions not allowed in profile: ObjectUnionOf [EquivalentClasses(<http://semanticscience.org/resource/SIO_000511> ObjectUnionOf(<http://semanticscience.org/resource/SIO_000512> <http://semanticscience.org/resource/SIO_000516> <http://semanticscience.org/resource/SIO_000539>)) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
         "Class expressions not allowed in profile: ObjectExactCardinality [SubClassOf(<http://semanticscience.org/resource/SIO_000617> ObjectExactCardinality(0 <http://semanticscience.org/resource/SIO_000059> <http://semanticscience.org/resource/SIO_000000>)) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
         "Class expressions not allowed in profile: ObjectAllValuesFrom [SubClassOf(<http://semanticscience.org/resource/SIO_001433> ObjectAllValuesFrom(<http://semanticscience.org/resource/SIO_000053> <http://semanticscience.org/resource/SIO_001430>)) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
@@ -38,7 +41,8 @@
         "Class expressions not allowed in profile: ObjectMinCardinality [SubClassOf(<http://semanticscience.org/resource/SIO_000593> ObjectIntersectionOf(ObjectMinCardinality(2 <http://semanticscience.org/resource/SIO_000355> <http://semanticscience.org/resource/SIO_000701>) ObjectMinCardinality(2 <http://semanticscience.org/resource/SIO_000355> <http://semanticscience.org/resource/SIO_000702>))) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
         "Class expressions not allowed in profile: ObjectAllValuesFrom [SubClassOf(<http://semanticscience.org/resource/SIO_001430> ObjectAllValuesFrom(<http://semanticscience.org/resource/SIO_000053> <http://semanticscience.org/resource/SIO_001431>)) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
         "Axiom type not allowed in profile [IrreflexiveObjectProperty(<http://semanticscience.org/resource/SIO_000093>) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
-        "Axiom type not allowed in profile [SymmetricObjectProperty(<http://semanticscience.org/resource/SIO_000497>) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]"
+        "Axiom type not allowed in profile [SymmetricObjectProperty(<http://semanticscience.org/resource/SIO_000497>) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]",
+        "Class expressions not allowed in profile: ObjectExactCardinality [SubClassOf(<http://semanticscience.org/resource/SIO_011118> ObjectExactCardinality(2 <http://semanticscience.org/resource/SIO_000369> <http://semanticscience.org/resource/SIO_010044>)) in OntologyID(OntologyIRI(<http://semanticscience.org/ontology/sio.owl>) VersionIRI(<http://semanticscience.org/ontology/sio/v1.64/sio-release.owl>))]"
       ],
       "violation_type_counts": {
         "Axiom type not allowed in profile [AsymmetricObjectProperty(<http": 2,
@@ -48,8 +52,7 @@
         "Axiom type not allowed in profile [IrreflexiveObjectProperty(<http": 3,
         "Axiom type not allowed in profile [SymmetricObjectProperty(<http": 35,
         "Class expressions not allowed in profile": 130,
-        "Last property in chain not in imposed data range for data range": 7,
-        "OWL 2 EL Profile Report": 1,
+        "Last property in chain not in imposed data range for data range": 9,
         "Use of data range not in profile": 16
       }
     },

@@ -1,24 +1,28 @@
 {
   "counts_by_pathogen_rule": {
-    "pa|direct_existential_axiom": 55,
-    "pa|property_chain_1": 53,
-    "pa|property_chain_2": 34,
-    "pa|property_chain_3": 15,
+    "pa|direct_existential_axiom": 50,
+    "pa|property_chain_1": 50,
+    "pa|property_chain_2": 33,
+    "pa|property_chain_3": 14,
     "pa|property_chain_4": 24,
+    "pa|property_chain_5": 6,
+    "pa|property_chain_6": 2,
     "sa|direct_existential_axiom": 78,
     "sa|property_chain_1": 4,
     "sa|property_chain_2": 4,
     "sa|property_chain_3": 4,
     "tb|direct_existential_axiom": 37,
     "tb|property_chain_1": 4,
-    "tb|property_chain_2": 4
+    "tb|property_chain_2": 2
   },
   "counts_by_rule": {
-    "direct_existential_axiom": 170,
-    "property_chain_1": 61,
-    "property_chain_2": 42,
-    "property_chain_3": 19,
-    "property_chain_4": 24
+    "direct_existential_axiom": 165,
+    "property_chain_1": 58,
+    "property_chain_2": 39,
+    "property_chain_3": 18,
+    "property_chain_4": 24,
+    "property_chain_5": 6,
+    "property_chain_6": 2
   },
   "entries": [
     {
@@ -679,6 +683,108 @@
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#AcqInactivatorOf_sa_tobramycin",
       "role_type": "acq_inactivator",
+      "verified_by_chain_drop_and_ofn_premise": true
+    },
+    {
+      "derivation_rule": "property_chain_5",
+      "drug": "aztreonam",
+      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3000550",
+      "entity": "ampR",
+      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
+      "pathogen": "pa",
+      "premises": [
+        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(sio:SIO_001401 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3000550>))",
+        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        "EquivalentClasses(:ChrInactActivatorOf_pa_aztreonam ObjectSomeValuesFrom(:activates_inactivation_of <http://purl.obolibrary.org/obo/ARO_3000550>))"
+      ],
+      "role_class_iri": "https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_aztreonam",
+      "role_type": "chr_inact_activator",
+      "verified_by_chain_drop_and_ofn_premise": true
+    },
+    {
+      "derivation_rule": "property_chain_5",
+      "drug": "cefepime",
+      "drug_iri": "http://purl.obolibrary.org/obo/ARO_0000059",
+      "entity": "ampR",
+      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
+      "pathogen": "pa",
+      "premises": [
+        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(sio:SIO_001401 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_0000059>))",
+        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        "EquivalentClasses(:ChrInactActivatorOf_pa_cefepime ObjectSomeValuesFrom(:activates_inactivation_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
+      ],
+      "role_class_iri": "https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_cefepime",
+      "role_type": "chr_inact_activator",
+      "verified_by_chain_drop_and_ofn_premise": true
+    },
+    {
+      "derivation_rule": "property_chain_5",
+      "drug": "ceftazidime",
+      "drug_iri": "http://purl.obolibrary.org/obo/ARO_0000060",
+      "entity": "ampR",
+      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
+      "pathogen": "pa",
+      "premises": [
+        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(sio:SIO_001401 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_0000060>))",
+        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        "EquivalentClasses(:ChrInactActivatorOf_pa_ceftazidime ObjectSomeValuesFrom(:activates_inactivation_of <http://purl.obolibrary.org/obo/ARO_0000060>))"
+      ],
+      "role_class_iri": "https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_ceftazidime",
+      "role_type": "chr_inact_activator",
+      "verified_by_chain_drop_and_ofn_premise": true
+    },
+    {
+      "derivation_rule": "property_chain_5",
+      "drug": "ceftazidime_avibactam",
+      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3007072",
+      "entity": "ampR",
+      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
+      "pathogen": "pa",
+      "premises": [
+        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(sio:SIO_001401 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3007072>))",
+        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        "EquivalentClasses(:ChrInactActivatorOf_pa_ceftazidime_avibactam ObjectSomeValuesFrom(:activates_inactivation_of <http://purl.obolibrary.org/obo/ARO_3007072>))"
+      ],
+      "role_class_iri": "https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_ceftazidime_avibactam",
+      "role_type": "chr_inact_activator",
+      "verified_by_chain_drop_and_ofn_premise": true
+    },
+    {
+      "derivation_rule": "property_chain_5",
+      "drug": "ceftolozane_tazobactam",
+      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3004724",
+      "entity": "ampR",
+      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
+      "pathogen": "pa",
+      "premises": [
+        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(sio:SIO_001401 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3004724>))",
+        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        "EquivalentClasses(:ChrInactActivatorOf_pa_ceftolozane_tazobactam ObjectSomeValuesFrom(:activates_inactivation_of <http://purl.obolibrary.org/obo/ARO_3004724>))"
+      ],
+      "role_class_iri": "https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_ceftolozane_tazobactam",
+      "role_type": "chr_inact_activator",
+      "verified_by_chain_drop_and_ofn_premise": true
+    },
+    {
+      "derivation_rule": "property_chain_5",
+      "drug": "piperacillin_tazobactam",
+      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3004021",
+      "entity": "ampR",
+      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
+      "pathogen": "pa",
+      "premises": [
+        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(sio:SIO_001401 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3004021>))",
+        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        "EquivalentClasses(:ChrInactActivatorOf_pa_piperacillin_tazobactam ObjectSomeValuesFrom(:activates_inactivation_of <http://purl.obolibrary.org/obo/ARO_3004021>))"
+      ],
+      "role_class_iri": "https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_piperacillin_tazobactam",
+      "role_type": "chr_inact_activator",
       "verified_by_chain_drop_and_ofn_premise": true
     },
     {
@@ -1366,23 +1472,6 @@
     },
     {
       "derivation_rule": "property_chain_3",
-      "drug": "imipenem",
-      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3000170",
-      "entity": "mexT",
-      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexT",
-      "pathogen": "pa",
-      "premises": [
-        "SubClassOf(:Gene_pa_mexT ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexEF_OprN))",
-        "SubClassOf(:Complex_pa_PA_MexEF_OprN ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3000170>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
-        "EquivalentClasses(:EffluxActivatorOf_pa_imipenem ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_3000170>))"
-      ],
-      "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_imipenem",
-      "role_type": "efflux_activator",
-      "verified_by_chain_drop_and_ofn_premise": true
-    },
-    {
-      "derivation_rule": "property_chain_3",
       "drug": "levofloxacin",
       "drug_iri": "http://purl.obolibrary.org/obo/ARO_0000071",
       "entity": "mexT",
@@ -2058,57 +2147,6 @@
         "EquivalentClasses(:EffluxPumpOf_pa_gentamicin ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3007382>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxPumpOf_pa_gentamicin",
-      "role_type": "efflux_pump",
-      "verified_by_chain_drop_and_ofn_premise": true
-    },
-    {
-      "derivation_rule": "property_chain_1",
-      "drug": "imipenem",
-      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3000170",
-      "entity": "mexE",
-      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexE",
-      "pathogen": "pa",
-      "premises": [
-        "SubClassOf(:Gene_pa_mexE ObjectSomeValuesFrom(sio:SIO_000068 :Complex_pa_PA_MexEF_OprN))",
-        "SubClassOf(:Complex_pa_PA_MexEF_OprN ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3000170>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 :mediates_efflux_of) :mediates_efflux_of)",
-        "EquivalentClasses(:EffluxPumpOf_pa_imipenem ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3000170>))"
-      ],
-      "role_class_iri": "https://w3id.org/nelly/amr#EffluxPumpOf_pa_imipenem",
-      "role_type": "efflux_pump",
-      "verified_by_chain_drop_and_ofn_premise": true
-    },
-    {
-      "derivation_rule": "property_chain_1",
-      "drug": "imipenem",
-      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3000170",
-      "entity": "mexF",
-      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexF",
-      "pathogen": "pa",
-      "premises": [
-        "SubClassOf(:Gene_pa_mexF ObjectSomeValuesFrom(sio:SIO_000068 :Complex_pa_PA_MexEF_OprN))",
-        "SubClassOf(:Complex_pa_PA_MexEF_OprN ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3000170>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 :mediates_efflux_of) :mediates_efflux_of)",
-        "EquivalentClasses(:EffluxPumpOf_pa_imipenem ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3000170>))"
-      ],
-      "role_class_iri": "https://w3id.org/nelly/amr#EffluxPumpOf_pa_imipenem",
-      "role_type": "efflux_pump",
-      "verified_by_chain_drop_and_ofn_premise": true
-    },
-    {
-      "derivation_rule": "property_chain_1",
-      "drug": "imipenem",
-      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3000170",
-      "entity": "oprN",
-      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_oprN",
-      "pathogen": "pa",
-      "premises": [
-        "SubClassOf(:Gene_pa_oprN ObjectSomeValuesFrom(sio:SIO_000068 :Complex_pa_PA_MexEF_OprN))",
-        "SubClassOf(:Complex_pa_PA_MexEF_OprN ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3000170>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 :mediates_efflux_of) :mediates_efflux_of)",
-        "EquivalentClasses(:EffluxPumpOf_pa_imipenem ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3000170>))"
-      ],
-      "role_class_iri": "https://w3id.org/nelly/amr#EffluxPumpOf_pa_imipenem",
       "role_type": "efflux_pump",
       "verified_by_chain_drop_and_ofn_premise": true
     },
@@ -2913,23 +2951,6 @@
     },
     {
       "derivation_rule": "property_chain_2",
-      "drug": "imipenem",
-      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3000170",
-      "entity": "mexS",
-      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexS",
-      "pathogen": "pa",
-      "premises": [
-        "SubClassOf(:Gene_pa_mexS ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexEF_OprN))",
-        "SubClassOf(:Complex_pa_PA_MexEF_OprN ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3000170>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
-        "EquivalentClasses(:EffluxRepressorOf_pa_imipenem ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3000170>))"
-      ],
-      "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_imipenem",
-      "role_type": "efflux_repressor",
-      "verified_by_chain_drop_and_ofn_premise": true
-    },
-    {
-      "derivation_rule": "property_chain_2",
       "drug": "levofloxacin",
       "drug_iri": "http://purl.obolibrary.org/obo/ARO_0000071",
       "entity": "mexR",
@@ -3219,23 +3240,6 @@
     },
     {
       "derivation_rule": "property_chain_2",
-      "drug": "BDQ",
-      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3004492",
-      "entity": "Rv1979c",
-      "entity_iri": "https://w3id.org/nelly/amr#Gene_tb_Rv1979c",
-      "pathogen": "tb",
-      "premises": [
-        "SubClassOf(:Gene_tb_Rv1979c ObjectSomeValuesFrom(sio:SIO_001402 :Complex_tb_TB_MmpSL5))",
-        "SubClassOf(:Complex_tb_TB_MmpSL5 ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3004492>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
-        "EquivalentClasses(:EffluxRepressorOf_tb_BDQ ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3004492>))"
-      ],
-      "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_tb_BDQ",
-      "role_type": "efflux_repressor",
-      "verified_by_chain_drop_and_ofn_premise": true
-    },
-    {
-      "derivation_rule": "property_chain_2",
       "drug": "CFZ",
       "drug_iri": "http://purl.obolibrary.org/obo/ARO_3004012",
       "entity": "Rv0678",
@@ -3243,23 +3247,6 @@
       "pathogen": "tb",
       "premises": [
         "SubClassOf(:Gene_tb_Rv0678 ObjectSomeValuesFrom(sio:SIO_001402 :Complex_tb_TB_MmpSL5))",
-        "SubClassOf(:Complex_tb_TB_MmpSL5 ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3004012>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
-        "EquivalentClasses(:EffluxRepressorOf_tb_CFZ ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3004012>))"
-      ],
-      "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_tb_CFZ",
-      "role_type": "efflux_repressor",
-      "verified_by_chain_drop_and_ofn_premise": true
-    },
-    {
-      "derivation_rule": "property_chain_2",
-      "drug": "CFZ",
-      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3004012",
-      "entity": "Rv1979c",
-      "entity_iri": "https://w3id.org/nelly/amr#Gene_tb_Rv1979c",
-      "pathogen": "tb",
-      "premises": [
-        "SubClassOf(:Gene_tb_Rv1979c ObjectSomeValuesFrom(sio:SIO_001402 :Complex_tb_TB_MmpSL5))",
         "SubClassOf(:Complex_tb_TB_MmpSL5 ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3004012>))",
         "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_tb_CFZ ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3004012>))"
@@ -3326,6 +3313,40 @@
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#PorinOf_sa_fosfomycin",
       "role_type": "porin",
+      "verified_by_chain_drop_and_ofn_premise": true
+    },
+    {
+      "derivation_rule": "property_chain_6",
+      "drug": "imipenem",
+      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3000170",
+      "entity": "mexT",
+      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexT",
+      "pathogen": "pa",
+      "premises": [
+        "SubClassOf(:Gene_pa_mexT ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_oprD))",
+        "SubClassOf(:Gene_pa_oprD ObjectSomeValuesFrom(:mediates_influx_of <http://purl.obolibrary.org/obo/ARO_3000170>))",
+        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_influx_of) :represses_influx_of)",
+        "EquivalentClasses(:PorinRepressorOf_pa_imipenem ObjectSomeValuesFrom(:represses_influx_of <http://purl.obolibrary.org/obo/ARO_3000170>))"
+      ],
+      "role_class_iri": "https://w3id.org/nelly/amr#PorinRepressorOf_pa_imipenem",
+      "role_type": "porin_repressor",
+      "verified_by_chain_drop_and_ofn_premise": true
+    },
+    {
+      "derivation_rule": "property_chain_6",
+      "drug": "meropenem",
+      "drug_iri": "http://purl.obolibrary.org/obo/ARO_0000073",
+      "entity": "mexT",
+      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexT",
+      "pathogen": "pa",
+      "premises": [
+        "SubClassOf(:Gene_pa_mexT ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_oprD))",
+        "SubClassOf(:Gene_pa_oprD ObjectSomeValuesFrom(:mediates_influx_of <http://purl.obolibrary.org/obo/ARO_0000073>))",
+        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_influx_of) :represses_influx_of)",
+        "EquivalentClasses(:PorinRepressorOf_pa_meropenem ObjectSomeValuesFrom(:represses_influx_of <http://purl.obolibrary.org/obo/ARO_0000073>))"
+      ],
+      "role_class_iri": "https://w3id.org/nelly/amr#PorinRepressorOf_pa_meropenem",
+      "role_type": "porin_repressor",
       "verified_by_chain_drop_and_ofn_premise": true
     },
     {
@@ -3962,21 +3983,6 @@
       "derivation_rule": "direct_existential_axiom",
       "drug": "cefepime",
       "drug_iri": "http://purl.obolibrary.org/obo/ARO_0000059",
-      "entity": "ampR",
-      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
-      "pathogen": "pa",
-      "premises": [
-        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "EquivalentClasses(:TargetOf_pa_cefepime ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
-      ],
-      "role_class_iri": "https://w3id.org/nelly/amr#TargetOf_pa_cefepime",
-      "role_type": "target",
-      "verified_by_chain_drop_and_ofn_premise": true
-    },
-    {
-      "derivation_rule": "direct_existential_axiom",
-      "drug": "cefepime",
-      "drug_iri": "http://purl.obolibrary.org/obo/ARO_0000059",
       "entity": "ftsI",
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ftsI",
       "pathogen": "pa",
@@ -3985,21 +3991,6 @@
         "EquivalentClasses(:TargetOf_pa_cefepime ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#TargetOf_pa_cefepime",
-      "role_type": "target",
-      "verified_by_chain_drop_and_ofn_premise": true
-    },
-    {
-      "derivation_rule": "direct_existential_axiom",
-      "drug": "ceftazidime",
-      "drug_iri": "http://purl.obolibrary.org/obo/ARO_0000060",
-      "entity": "ampR",
-      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
-      "pathogen": "pa",
-      "premises": [
-        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_0000060>))",
-        "EquivalentClasses(:TargetOf_pa_ceftazidime ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_0000060>))"
-      ],
-      "role_class_iri": "https://w3id.org/nelly/amr#TargetOf_pa_ceftazidime",
       "role_type": "target",
       "verified_by_chain_drop_and_ofn_premise": true
     },
@@ -4022,21 +4013,6 @@
       "derivation_rule": "direct_existential_axiom",
       "drug": "ceftazidime_avibactam",
       "drug_iri": "http://purl.obolibrary.org/obo/ARO_3007072",
-      "entity": "ampC",
-      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampC",
-      "pathogen": "pa",
-      "premises": [
-        "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_3007072>))",
-        "EquivalentClasses(:TargetOf_pa_ceftazidime_avibactam ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_3007072>))"
-      ],
-      "role_class_iri": "https://w3id.org/nelly/amr#TargetOf_pa_ceftazidime_avibactam",
-      "role_type": "target",
-      "verified_by_chain_drop_and_ofn_premise": true
-    },
-    {
-      "derivation_rule": "direct_existential_axiom",
-      "drug": "ceftazidime_avibactam",
-      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3007072",
       "entity": "ftsI",
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ftsI",
       "pathogen": "pa",
@@ -4045,21 +4021,6 @@
         "EquivalentClasses(:TargetOf_pa_ceftazidime_avibactam ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_3007072>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#TargetOf_pa_ceftazidime_avibactam",
-      "role_type": "target",
-      "verified_by_chain_drop_and_ofn_premise": true
-    },
-    {
-      "derivation_rule": "direct_existential_axiom",
-      "drug": "ceftolozane_tazobactam",
-      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3004724",
-      "entity": "ampC",
-      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampC",
-      "pathogen": "pa",
-      "premises": [
-        "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_3004724>))",
-        "EquivalentClasses(:TargetOf_pa_ceftolozane_tazobactam ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_3004724>))"
-      ],
-      "role_class_iri": "https://w3id.org/nelly/amr#TargetOf_pa_ceftolozane_tazobactam",
       "role_type": "target",
       "verified_by_chain_drop_and_ofn_premise": true
     },
@@ -4240,21 +4201,6 @@
         "EquivalentClasses(:TargetOf_pa_meropenem ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_0000073>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#TargetOf_pa_meropenem",
-      "role_type": "target",
-      "verified_by_chain_drop_and_ofn_premise": true
-    },
-    {
-      "derivation_rule": "direct_existential_axiom",
-      "drug": "piperacillin_tazobactam",
-      "drug_iri": "http://purl.obolibrary.org/obo/ARO_3004021",
-      "entity": "ampR",
-      "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
-      "pathogen": "pa",
-      "premises": [
-        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_3004021>))",
-        "EquivalentClasses(:TargetOf_pa_piperacillin_tazobactam ObjectSomeValuesFrom(:is_molecular_target_of <http://purl.obolibrary.org/obo/ARO_3004021>))"
-      ],
-      "role_class_iri": "https://w3id.org/nelly/amr#TargetOf_pa_piperacillin_tazobactam",
       "role_type": "target",
       "verified_by_chain_drop_and_ofn_premise": true
     },
@@ -5054,7 +5000,7 @@
       "verified_by_chain_drop_and_ofn_premise": true
     }
   ],
-  "n_entries_total": 316,
-  "n_entries_verified": 316,
+  "n_entries_total": 312,
+  "n_entries_verified": 312,
   "schema": "causamr-r5-owl-proof-ledger-v1"
 }

@@ -96,6 +96,11 @@ def compile_do_circuit_spec(causal_circuit: dict, drug_iris: list, shuffle_seed:
     for enz, espec in chr_inact_raw.items():
         entities.add(enz)
         entities.update(espec.get("repressors", []))
+        entities.update(espec.get("activators", []))
+    porin_rep_raw = causal_circuit.get("porin_repressors", {})
+    for por, reps in porin_rep_raw.items():
+        entities.add(por)
+        entities.update(reps)
     per_drug_roles = causal_circuit.get("per_drug_roles", {})
     for dname in drug_names:
         if dname and dname in per_drug_roles:
@@ -139,7 +144,7 @@ def compile_do_circuit_spec(causal_circuit: dict, drug_iris: list, shuffle_seed:
             "drug_indices": sorted(set(d_idxs)),
         })
 
-    # Indexed chromosomal inactivators (e.g., PA AmpC repressed by ampD/dacB; TB eis)
+    # Indexed chromosomal inactivators (e.g., PA AmpC repressed by ampD/dacB & activated by ampR; TB eis)
     chr_inactivators = []
     for enz in sorted(chr_inact_raw):
         es = chr_inact_raw[enz]
@@ -152,8 +157,17 @@ def compile_do_circuit_spec(causal_circuit: dict, drug_iris: list, shuffle_seed:
             "name": enz,
             "enzyme_idx": ent_to_idx[enz],
             "repressors": [ent_to_idx[g] for g in es.get("repressors", []) if g in ent_to_idx],
+            "activators": [ent_to_idx[g] for g in es.get("activators", []) if g in ent_to_idx],
             "drug_indices": sorted(set(d_idxs)),
         })
+
+    # Indexed porin transcriptional repressors (e.g., PA mexT -> oprD)
+    porin_repressors = {}
+    for por, reps in porin_rep_raw.items():
+        if por in ent_to_idx:
+            r_idxs = [ent_to_idx[g] for g in reps if g in ent_to_idx]
+            if r_idxs:
+                porin_repressors[ent_to_idx[por]] = r_idxs
 
     # Per-drug role entity indices
     role_keys = (
@@ -177,10 +191,11 @@ def compile_do_circuit_spec(causal_circuit: dict, drug_iris: list, shuffle_seed:
         entry["drug_name"] = dname
         per_drug.append(entry)
 
-    # Identify entities that act as activators (missense in two-component activators can cause GoF)
-    activator_entities = sorted({
-        g for cs in complexes_raw.values() for g in cs.get("activators", [])
-    })
+    # Identify entities that act as activators (missense/promoter in activators can cause GoF)
+    activator_entities = sorted(
+        {g for cs in complexes_raw.values() for g in cs.get("activators", [])}
+        | {g for es in chr_inact_raw.values() for g in es.get("activators", [])}
+    )
 
     return {
         "taxon": causal_circuit.get("taxon", ""),
@@ -191,6 +206,7 @@ def compile_do_circuit_spec(causal_circuit: dict, drug_iris: list, shuffle_seed:
         "activator_entities": activator_entities,
         "complexes": complexes,
         "chr_inactivators": chr_inactivators,
+        "porin_repressors": porin_repressors,
         "per_drug": per_drug,
     }
 
@@ -438,16 +454,20 @@ class MechanisticDoCircuit(_BaseModule):
             for d_idx in comp["drug_indices"]:
                 F_efflux[:, d_idx] = F_efflux[:, d_idx] + flux_p
 
-        # 2. Chromosomal inactivators (e.g. AmpC derepressed by ampD/dacB; gated by intact AmpC!)
+        # 2. Chromosomal inactivators (e.g. AmpC derepressed by ampD/dacB, activated by ampR; gated by intact AmpC!)
         C_inact = torch.zeros((B, self.num_drugs), dtype=dtype, device=device)
         for ci in self.spec["chr_inactivators"]:
             e_idx = ci["enzyme_idx"]
             a_enz = 1.0 - eta_pump_lof * u_lof[:, e_idx]
             e_expr = torch.full((B,), self.eps_basal, dtype=dtype, device=device)
-            e_expr = e_expr + ent_w[e_idx] * eta_prom[e_idx] * u_prom[:, e_idx]
+            enz_gain = (eta_prom[e_idx] * u_prom[:, e_idx] + eta_mis[e_idx] * u_mis[:, e_idx]).clamp(0.0, 1.0)
+            e_expr = e_expr + ent_w[e_idx] * enz_gain
             for r_idx in ci["repressors"]:
                 rep_loss = (eta_rep_lof * u_lof[:, r_idx] + eta_mis[r_idx] * u_mis[:, r_idx]).clamp(0.0, 1.0)
                 e_expr = e_expr + ent_w[r_idx] * rep_loss
+            for a_idx in ci.get("activators", []):
+                act_gain = (eta_mis[a_idx] * u_mis[:, a_idx] + eta_prom[a_idx] * u_prom[:, a_idx]).clamp(0.0, 1.0)
+                e_expr = e_expr + ent_w[a_idx] * act_gain
             c_chr = e_expr * a_enz
             for d_idx in ci["drug_indices"]:
                 C_inact[:, d_idx] = C_inact[:, d_idx] + c_chr
@@ -472,12 +492,16 @@ class MechanisticDoCircuit(_BaseModule):
                     acc = acc + ent_w[g_idx] * eta_acq * u_acq[:, g_idx]
                 C_inact[:, d_idx] = C_inact[:, d_idx] + acc
 
-            # Porin influx (passive transport SIO_000562)
+            # Porin influx (passive transport SIO_000562 + transcriptional porin repressors e.g. mexT -> oprD)
             if dspec["porin"]:
                 prod = torch.ones((B,), dtype=dtype, device=device)
                 al = alpha_porin[d_idx]
+                por_reps_map = self.spec.get("porin_repressors", {})
                 for g_idx in dspec["porin"]:
-                    loss = (eta_porin_lof * u_lof[:, g_idx] + eta_mis[g_idx] * u_mis[:, g_idx]).clamp(0.0, 1.0)
+                    raw_loss = eta_porin_lof * u_lof[:, g_idx] + eta_mis[g_idx] * u_mis[:, g_idx]
+                    for pr_idx in por_reps_map.get(g_idx, []):
+                        raw_loss = raw_loss + eta_mis[pr_idx] * u_mis[:, pr_idx] + eta_prom[pr_idx] * u_prom[:, pr_idx]
+                    loss = raw_loss.clamp(0.0, 1.0)
                     prod = prod * (al + (1.0 - al) * (1.0 - loss))
                 F_influx[:, d_idx] = prod
 
@@ -582,10 +606,14 @@ def forward_do_circuit_numpy_fp64(do_state: np.ndarray, spec: dict, params: dict
         for ci in spec["chr_inactivators"]:
             e_idx = ci["enzyme_idx"]
             a_enz = 1.0 - eta_pump_lof * u_lof[e_idx]
-            e_expr = eps_basal + ent_w[e_idx] * eta_prom[e_idx] * u_prom[e_idx]
+            enz_gain = min(1.0, max(0.0, eta_prom[e_idx] * u_prom[e_idx] + eta_mis[e_idx] * u_mis[e_idx]))
+            e_expr = eps_basal + ent_w[e_idx] * enz_gain
             for r_idx in ci["repressors"]:
                 rep_loss = min(1.0, max(0.0, eta_rep_lof * u_lof[r_idx] + eta_mis[r_idx] * u_mis[r_idx]))
                 e_expr += ent_w[r_idx] * rep_loss
+            for a_idx in ci.get("activators", []):
+                act_gain = min(1.0, max(0.0, eta_mis[a_idx] * u_mis[a_idx] + eta_prom[a_idx] * u_prom[a_idx]))
+                e_expr += ent_w[a_idx] * act_gain
             c_chr = e_expr * a_enz
             for d_idx in ci["drug_indices"]:
                 C_inact[d_idx] += c_chr
@@ -593,6 +621,7 @@ def forward_do_circuit_numpy_fp64(do_state: np.ndarray, spec: dict, params: dict
         F_influx = np.ones((n_d,), dtype=np.float64)
         F_act = np.ones((n_d,), dtype=np.float64)
         V_target = np.ones((n_d,), dtype=np.float64)
+        por_reps_map = spec.get("porin_repressors", {})
 
         for d_idx, dspec in enumerate(spec["per_drug"]):
             for g_idx in dspec["acq_efflux"]:
@@ -603,7 +632,10 @@ def forward_do_circuit_numpy_fp64(do_state: np.ndarray, spec: dict, params: dict
                 prod = 1.0
                 al = alpha_porin[d_idx]
                 for g_idx in dspec["porin"]:
-                    loss = min(1.0, max(0.0, eta_porin_lof * u_lof[g_idx] + eta_mis[g_idx] * u_mis[g_idx]))
+                    raw_loss = eta_porin_lof * u_lof[g_idx] + eta_mis[g_idx] * u_mis[g_idx]
+                    for pr_idx in por_reps_map.get(g_idx, []):
+                        raw_loss += eta_mis[pr_idx] * u_mis[pr_idx] + eta_prom[pr_idx] * u_prom[pr_idx]
+                    loss = min(1.0, max(0.0, raw_loss))
                     prod *= (al + (1.0 - al) * (1.0 - loss))
                 F_influx[d_idx] = prod
             act_genes = dspec["prodrug_activator"] + dspec["sensitivity_activator"]

@@ -26,7 +26,9 @@ ERROR	missing_label	RO:0002212	rdfs:label
 ERROR	missing_label	RO:0002213	rdfs:label	
 ERROR	missing_label	RO:0012006	rdfs:label	
 ERROR	missing_label	http://semanticscience.org/resource/SIO_000294	rdfs:label	
+ERROR	missing_label	https://w3id.org/nelly/amr#ChromosomalAminoglycosideAcetyltransferase	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#ChromosomalBetaLactamase	rdfs:label	
+ERROR	missing_label	https://w3id.org/nelly/amr#ChromosomalDrugInactivator	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#DrugEffluxProcess	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#DrugInactivationProcess	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#DrugInfluxProcess	rdfs:label	
@@ -38,6 +40,7 @@ ERROR	missing_label	https://w3id.org/nelly/amr#TargetSensitivityActivationProces
 ERROR	missing_label	https://w3id.org/nelly/amr#acquired_efflux_of	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#acquired_inactivates_drug	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#activates_efflux_of	rdfs:label	
+ERROR	missing_label	https://w3id.org/nelly/amr#activates_inactivation_of	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#activates_prodrug	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#activates_target_sensitivity_to	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#bypasses_target_of	rdfs:label	
@@ -48,6 +51,7 @@ ERROR	missing_label	https://w3id.org/nelly/amr#mediates_efflux_of	rdfs:label
 ERROR	missing_label	https://w3id.org/nelly/amr#mediates_influx_of	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#represses_efflux_of	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#represses_inactivation_of	rdfs:label	
+ERROR	missing_label	https://w3id.org/nelly/amr#represses_influx_of	rdfs:label	
 ERROR	missing_ontology_description	https://w3id.org/nelly/amr#sio-mechanistic-kb	dc:description	
 ERROR	missing_ontology_license	https://w3id.org/nelly/amr#sio-mechanistic-kb	dc:license	
 ERROR	missing_ontology_title	https://w3id.org/nelly/amr#sio-mechanistic-kb	dc:title	
@@ -149,6 +153,55 @@ WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#AcqInactivatorOf
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#AcqInactivatorOf_tb_PZA	https://w3id.org/nelly/amr#acquired_inactivates_drug	ARO:3003413
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#AcqInactivatorOf_tb_RIF	https://w3id.org/nelly/amr#acquired_inactivates_drug	ARO:3000169
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#AcqInactivatorOf_tb_STM	https://w3id.org/nelly/amr#acquired_inactivates_drug	ARO:0000040
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_amikacin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000013
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_aztreonam	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3000550
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_cefepime	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000059
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_ceftazidime	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000060
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_ceftazidime_avibactam	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3007072
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_ceftolozane_tazobactam	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3004724
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_ciprofloxacin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000036
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_gentamicin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3007382
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_imipenem	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3000170
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_levofloxacin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000071
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_meropenem	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000073
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_piperacillin_tazobactam	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3004021
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_tobramycin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000052
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_benzylpenicillin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3000632
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_cefoxitin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000008
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_chloramphenicol	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3000385
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_ciprofloxacin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000036
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_clindamycin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000066
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_erythromycin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000006
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_fosfomycin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000025
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_fusidic_acid	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3000759
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_gentamicin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3007382
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_levofloxacin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000071
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_linezolid	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000072
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_methicillin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000015
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_moxifloxacin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000074
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_mupirocin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3000554
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_oxacillin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000056
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_rifampicin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3000169
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_tetracycline	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000051
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_tobramycin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000052
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_trimethoprim	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3000188
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_sa_vancomycin	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000028
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_AMI	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000013
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_BDQ	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3004492
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_CAP	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3003993
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_CFZ	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3004012
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_DLM	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3004490
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_EMB	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3000497
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_ETH	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3003474
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_INH	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3000520
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_KAN	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000049
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_LEV	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000071
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_LZD	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000072
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_MXF	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000074
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_OFX	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3000663
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_PZA	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3003413
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_RIF	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:3000169
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactActivatorOf_tb_STM	https://w3id.org/nelly/amr#activates_inactivation_of	ARO:0000040
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_amikacin	https://w3id.org/nelly/amr#represses_inactivation_of	ARO:0000013
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_aztreonam	https://w3id.org/nelly/amr#represses_inactivation_of	ARO:3000550
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_cefepime	https://w3id.org/nelly/amr#represses_inactivation_of	ARO:0000059
@@ -247,7 +300,8 @@ WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactivatorOf
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactivatorOf_tb_PZA	https://w3id.org/nelly/amr#inactivates_drug	ARO:3003413
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactivatorOf_tb_RIF	https://w3id.org/nelly/amr#inactivates_drug	ARO:3000169
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactivatorOf_tb_STM	https://w3id.org/nelly/amr#inactivates_drug	ARO:0000040
-WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChromosomalInactivatorRepressor	http://semanticscience.org/resource/SIO_001402	https://w3id.org/nelly/amr#ChromosomalBetaLactamase
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChromosomalInactivatorActivator	http://semanticscience.org/resource/SIO_001401	https://w3id.org/nelly/amr#ChromosomalDrugInactivator
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChromosomalInactivatorRepressor	http://semanticscience.org/resource/SIO_001402	https://w3id.org/nelly/amr#ChromosomalDrugInactivator
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#DrugInactivatingEnzyme	http://semanticscience.org/resource/SIO_000063	https://w3id.org/nelly/amr#DrugInactivationProcess
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#DrugInfluxPorin	http://semanticscience.org/resource/SIO_000063	https://w3id.org/nelly/amr#DrugInfluxProcess
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxActivator	http://semanticscience.org/resource/SIO_001401	ARO:3000159
@@ -449,6 +503,55 @@ WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinOf_tb_OFX	h
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinOf_tb_PZA	https://w3id.org/nelly/amr#mediates_influx_of	ARO:3003413
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinOf_tb_RIF	https://w3id.org/nelly/amr#mediates_influx_of	ARO:3000169
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinOf_tb_STM	https://w3id.org/nelly/amr#mediates_influx_of	ARO:0000040
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_amikacin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000013
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_aztreonam	https://w3id.org/nelly/amr#represses_influx_of	ARO:3000550
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_cefepime	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000059
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_ceftazidime	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000060
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_ceftazidime_avibactam	https://w3id.org/nelly/amr#represses_influx_of	ARO:3007072
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_ceftolozane_tazobactam	https://w3id.org/nelly/amr#represses_influx_of	ARO:3004724
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_ciprofloxacin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000036
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_gentamicin	https://w3id.org/nelly/amr#represses_influx_of	ARO:3007382
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_imipenem	https://w3id.org/nelly/amr#represses_influx_of	ARO:3000170
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_levofloxacin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000071
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_meropenem	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000073
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_piperacillin_tazobactam	https://w3id.org/nelly/amr#represses_influx_of	ARO:3004021
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_pa_tobramycin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000052
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_benzylpenicillin	https://w3id.org/nelly/amr#represses_influx_of	ARO:3000632
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_cefoxitin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000008
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_chloramphenicol	https://w3id.org/nelly/amr#represses_influx_of	ARO:3000385
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_ciprofloxacin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000036
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_clindamycin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000066
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_erythromycin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000006
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_fosfomycin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000025
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_fusidic_acid	https://w3id.org/nelly/amr#represses_influx_of	ARO:3000759
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_gentamicin	https://w3id.org/nelly/amr#represses_influx_of	ARO:3007382
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_levofloxacin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000071
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_linezolid	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000072
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_methicillin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000015
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_moxifloxacin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000074
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_mupirocin	https://w3id.org/nelly/amr#represses_influx_of	ARO:3000554
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_oxacillin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000056
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_rifampicin	https://w3id.org/nelly/amr#represses_influx_of	ARO:3000169
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_tetracycline	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000051
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_tobramycin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000052
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_trimethoprim	https://w3id.org/nelly/amr#represses_influx_of	ARO:3000188
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_sa_vancomycin	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000028
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_AMI	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000013
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_BDQ	https://w3id.org/nelly/amr#represses_influx_of	ARO:3004492
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_CAP	https://w3id.org/nelly/amr#represses_influx_of	ARO:3003993
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_CFZ	https://w3id.org/nelly/amr#represses_influx_of	ARO:3004012
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_DLM	https://w3id.org/nelly/amr#represses_influx_of	ARO:3004490
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_EMB	https://w3id.org/nelly/amr#represses_influx_of	ARO:3000497
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_ETH	https://w3id.org/nelly/amr#represses_influx_of	ARO:3003474
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_INH	https://w3id.org/nelly/amr#represses_influx_of	ARO:3000520
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_KAN	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000049
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_LEV	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000071
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_LZD	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000072
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_MXF	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000074
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_OFX	https://w3id.org/nelly/amr#represses_influx_of	ARO:3000663
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_PZA	https://w3id.org/nelly/amr#represses_influx_of	ARO:3003413
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_RIF	https://w3id.org/nelly/amr#represses_influx_of	ARO:3000169
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#PorinRepressorOf_tb_STM	https://w3id.org/nelly/amr#represses_influx_of	ARO:0000040
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ProdrugActivator	http://semanticscience.org/resource/SIO_000063	https://w3id.org/nelly/amr#ProdrugBioactivationProcess
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ProdrugActivatorOf_pa_amikacin	https://w3id.org/nelly/amr#activates_prodrug	ARO:0000013
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ProdrugActivatorOf_pa_aztreonam	https://w3id.org/nelly/amr#activates_prodrug	ARO:3000550
@@ -673,7 +776,9 @@ WARN	missing_definition	RO:0002212	IAO:0000115
 WARN	missing_definition	RO:0002213	IAO:0000115	
 WARN	missing_definition	RO:0012006	IAO:0000115	
 WARN	missing_definition	http://semanticscience.org/resource/SIO_000294	IAO:0000115	
+WARN	missing_definition	https://w3id.org/nelly/amr#ChromosomalAminoglycosideAcetyltransferase	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#ChromosomalBetaLactamase	IAO:0000115	
+WARN	missing_definition	https://w3id.org/nelly/amr#ChromosomalDrugInactivator	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#Complex_pa_PA_MexAB_OprM	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#Complex_pa_PA_MexCD_OprJ	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#Complex_pa_PA_MexEF_OprN	IAO:0000115	
@@ -800,7 +905,6 @@ WARN	missing_definition	https://w3id.org/nelly/amr#Gene_tb_Rv1484	IAO:0000115
 WARN	missing_definition	https://w3id.org/nelly/amr#Gene_tb_Rv1630	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#Gene_tb_Rv1694	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#Gene_tb_Rv1908c	IAO:0000115	
-WARN	missing_definition	https://w3id.org/nelly/amr#Gene_tb_Rv1979c	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#Gene_tb_Rv2043c	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#Gene_tb_Rv2416c	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#Gene_tb_Rv2983	IAO:0000115	
@@ -820,6 +924,7 @@ WARN	missing_definition	https://w3id.org/nelly/amr#TargetSensitivityActivationPr
 WARN	missing_definition	https://w3id.org/nelly/amr#acquired_efflux_of	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#acquired_inactivates_drug	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#activates_efflux_of	IAO:0000115	
+WARN	missing_definition	https://w3id.org/nelly/amr#activates_inactivation_of	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#activates_prodrug	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#activates_target_sensitivity_to	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#bypasses_target_of	IAO:0000115	
@@ -830,3 +935,4 @@ WARN	missing_definition	https://w3id.org/nelly/amr#mediates_efflux_of	IAO:000011
 WARN	missing_definition	https://w3id.org/nelly/amr#mediates_influx_of	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#represses_efflux_of	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#represses_inactivation_of	IAO:0000115	
+WARN	missing_definition	https://w3id.org/nelly/amr#represses_influx_of	IAO:0000115	

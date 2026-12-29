@@ -575,7 +575,9 @@
   "locked_predictions_crosswalk": {
     "added_post_lock_factorial_or_ap": [
       "sa_kg_asserted_circ_full_full_cal",
-      "sa_kg_elk_circ_direct_full_cal"
+      "sa_kg_elk_circ_direct_full_cal",
+      "v8_no_kg_symnorm_cal",
+      "v8_no_kg_symnorm_nodrop_cal"
     ],
     "locked_and_archived": [
       "amrfinder_4_2_7_raw_rules",
