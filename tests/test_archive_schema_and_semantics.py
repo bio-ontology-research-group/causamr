@@ -242,6 +242,9 @@ def test_verifier_catches_archive_macro_mutation(tmp_path):
         ("numTBGapFullBrier", "0.99999"),
         ("numExtDirBinVsCardDiff", "+0.99999"),
         ("numFactTBCircOnlyErr", "999"),
+        ("numSixNatPoolNoKGDiff", "+0.99999"),
+        ("numTBWhoThreeExactDiff", "+0.99999"),
+        ("numPAExtFullVsNoKGDiff", "-0.99999"),
     ):
         target = f"\\newcommand{{\\{mname}}}{{"
         assert target in txt, f"Expected {mname} macro in paper/numbers.tex"

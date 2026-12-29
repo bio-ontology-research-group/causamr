@@ -35,14 +35,21 @@ import numpy as np
 from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from r5_transportability_and_corp import compute_external_transportability_matrix, corp_panel_contrast
+from r5_transportability_and_corp import (
+    compute_6study_external_transportability_matrix,
+    compute_external_transportability_matrix,
+    corp_panel_contrast,
+)
 
 
 REQUIRED_ARCHIVES = (
     "sa_public_eval.json.gz",
     "sa_saudi_eval.json.gz",
+    "sa_6study_joint_clusters.json.gz",
     "tb_cryptic_eval.json.gz",
     "pa_eval.json.gz",
+    "pa_external_eval.json.gz",
+    "pa_external_predictions_locked.json.gz",
     "hiv1_eval.json.gz",
     "yeast_fold_internal_eval.json.gz",
     "sa_elk_ablation_eval.json.gz",
@@ -630,10 +637,11 @@ def load_gz(path: Path) -> dict:
 
 
 def unpack_tb_archive(tb: dict, who_key: str | None = None):
-    """Unpack TB archive for 16D (who_key=None), Cm-15D WHO v2 ('who'), or 15D WHO v3 pos-proxy ('who_v3')."""
+    """Unpack TB archive for 16D (who_key=None), Cm-15D WHO v2 ('who'), WHO v3 pos-proxy ('who_v3'),
+    official 100%-cov TB-Profiler WHO v3.0 ('who_v3_exact'), or strict Group-3-abstain WHO v3.0 ('who_v3_exact_3state')."""
     if who_key is None:
         drugs = tb["drugs_16d"]
-    elif who_key in ("who", "who_v3"):
+    elif who_key in ("who", "who_v3", "who_v3_exact", "who_v3_exact_3state"):
         drugs = tb["drugs_cm15"]
     else:
         drugs = [d for d in tb["drugs_16d"] if who_key in tb["obs"][d] and any(v != -1 for v in tb["obs"][d][who_key])]
@@ -643,7 +651,12 @@ def unpack_tb_archive(tb: dict, who_key: str | None = None):
     mnames = list(next(iter(tb["obs"].values()))["p"].keys())
     probs = {m: {d: {} for d in drugs} for m in mnames}
     if who_key is not None:
-        wlabel = "who_v2_official" if who_key == "who" else "who_v3_pos_proxy"
+        wlabel = {
+            "who": "who_v2_official",
+            "who_v3": "who_v3_pos_proxy",
+            "who_v3_exact": "who_v3_exact_vcf",
+            "who_v3_exact_3state": "who_v3_exact_3state_vcf",
+        }.get(who_key, who_key)
         probs[wlabel] = {d: {} for d in drugs}
     cluster_of = {}
     for d in drugs:
@@ -699,6 +712,9 @@ def main():
         if not (ad / fname).is_file():
             if args.allow_partial and fname in (
                 "sa_blinded_external_eval.json.gz",
+                "sa_6study_joint_clusters.json.gz",
+                "pa_external_eval.json.gz",
+                "pa_external_predictions_locked.json.gz",
                 "assertion_preserving_deduction_eval.json.gz",
                 "tb_zeroshot_bdq_eval.json.gz",
                 "sierra_hivdb98_pattern_scores.json.gz",
@@ -720,6 +736,8 @@ def main():
         "catalogue_coding_sensitivity": {},
         "cefoxitin_diagnostics": {},
         "blinded_external": None,
+        "external_6study": None,
+        "pa_external": None,
         "assertion_preserving_deduction": None,
         "tb_zeroshot_bdq_cfz": None,
         "corp_decomposition_retrospective": {},
@@ -783,25 +801,32 @@ def main():
     sau_y11 = {d: sa_sau["labels"][d] for d in sa_sau["drugs_11d"]}
     sau_y12 = {d: sa_sau["labels"][d] for d in sa_sau["drugs_12d"]}
     sau_yll = {d: sa_sau["labels"][d] for d in sa_sau["drugs_lastline"]}
+    sa_sau_11_contrasts = [
+        ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
+        ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
+        ("v9_dual_sio_do_full", "v9_dual_kg_only_full"),
+        ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
+        ("v9_sio_do_full_cal", "amrfinder_4_2_7_raw_rules"),
+        ("v9_sio_do_full_cal", "fistarol_ext14_presence_gbt"),
+        ("v9_sio_do_full_cal", "amr_gnn_inductive"),
+    ]
+    sa_sau_12_contrasts = [
+        ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
+        ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
+        ("v9_dual_sio_do_full", "v9_dual_kg_only_full"),
+        ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
+    ]
+    if "v8_mechanistic_no_kg_cal" in sa_sau["probs"]:
+        sa_sau_11_contrasts.append(("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"))
+        sa_sau_12_contrasts.append(("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"))
     out["cohorts"]["sa_saudi_11d"] = evaluate_strict_panel(
         sau_y11, sa_sau["probs"], sa_sau["drugs_11d"], sa_sau["clusters"],
-        [
-            ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
-            ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
-            ("v9_dual_sio_do_full", "v9_dual_kg_only_full"),
-            ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
-            ("v9_sio_do_full_cal", "amrfinder_4_2_7_raw_rules"),
-        ],
+        sa_sau_11_contrasts,
         n_boot=args.n_boot,
     )
     out["cohorts"]["sa_saudi_12d"] = evaluate_strict_panel(
         sau_y12, sa_sau["probs"], sa_sau["drugs_12d"], sa_sau["clusters"],
-        [
-            ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
-            ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
-            ("v9_dual_sio_do_full", "v9_dual_kg_only_full"),
-            ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
-        ],
+        sa_sau_12_contrasts,
         n_boot=args.n_boot,
     )
     out["cohorts"]["sa_saudi_lastline_6d"] = evaluate_strict_panel(
@@ -965,6 +990,44 @@ def main():
             n_boot=args.n_boot, denom_by_drug=denom_w3,
         )
 
+    # Round 6 (R5c.10): Allele-exact contemporaneous 2026 WHO v3.0 caller from raw CRyPTIC VCFs
+    # Primary: official TB-Profiler v7 clinical protocol (Group 1+2 + rules.yml = R, else S, 100.0% coverage across all 277,208 graded tests!)
+    # Sensitivities: (a) on WHO v2.0 called set (259,742 tests) and (b) strict Group-3 abstention (208,490 tests).
+    y_w3e = p_w3e = d_w3e = cl_w3e = denom_w3e = None
+    if "who_v3_exact" in tb["obs"][d15[0]]:
+        y_w3e, p_w3e, d_w3e, cl_w3e, denom_w3e = unpack_tb_archive(tb, who_key="who_v3_exact")
+        out["cohorts"]["tb_whov3_exact_15d"] = evaluate_strict_panel(
+            y_w3e, p_w3e, d_w3e, cl_w3e,
+            [("v9_sio_do_full", "who_v3_exact_vcf"), ("v9_sio_do_no_curated", "who_v3_exact_vcf")],
+            n_boot=args.n_boot, denom_by_drug=denom_w3e,
+        )
+        out["cohorts"]["tb_whov3_exact_6gap"] = evaluate_strict_panel(
+            {d: y_w3e[d] for d in gap6}, p_w3e, gap6, cl_w3e,
+            [("v9_sio_do_full", "who_v3_exact_vcf")],
+            n_boot=args.n_boot, denom_by_drug={d: denom_w3e[d] for d in gap6},
+        )
+        out["cohorts"]["tb_whov3_exact_9nongap"] = evaluate_strict_panel(
+            {d: y_w3e[d] for d in nongap9}, p_w3e, nongap9, cl_w3e,
+            [("v9_sio_do_full", "who_v3_exact_vcf")],
+            n_boot=args.n_boot, denom_by_drug={d: denom_w3e[d] for d in nongap9},
+        )
+        # Sensitivity 1: WHO v3.0 exact scored on the exact WHO v2.0 called subset (259,742 tests)
+        p15_with_w3 = dict(p15)
+        p15_with_w3["who_v3_exact_vcf"] = {d: {s: p_w3e["who_v3_exact_vcf"][d][s] for s in y15[d]} for d in d15}
+        out["cohorts"]["tb_whov3_exact_on_v2called_15d"] = evaluate_strict_panel(
+            y15, p15_with_w3, d15, cl15,
+            [("v9_sio_do_full", "who_v3_exact_vcf")],
+            n_boot=args.n_boot, denom_by_drug=denom15,
+        )
+        # Sensitivity 2: Strict Group-3 abstention (excluding Group 3 'U')
+        if "who_v3_exact_3state" in tb["obs"][d15[0]]:
+            y_w3s, p_w3s, d_w3s, cl_w3s, denom_w3s = unpack_tb_archive(tb, who_key="who_v3_exact_3state")
+            out["cohorts"]["tb_whov3_exact_grp3_abstain_15d"] = evaluate_strict_panel(
+                y_w3s, p_w3s, d_w3s, cl_w3s,
+                [("v9_sio_do_full", "who_v3_exact_3state_vcf")],
+                n_boot=args.n_boot, denom_by_drug=denom_w3s,
+            )
+
     # R5.8 & R5.17: Require epistasis_all_52 AND verify EVERY label & WHO call directly against parent tb["obs"]!
     ep = tb["epistasis_32"]
     if "epistasis_all_52" not in tb:
@@ -1085,6 +1148,41 @@ def main():
         {"CFZ": {s: e52["y_cfz"][s] for s in derived_cfz_31}}, ep_cfz_probs, ["CFZ"], e52["clusters"], ep_contrasts_called, n_boot=args.n_boot,
     )
 
+    # Round 6 (R5c.10): Epistasis 52 double-mutant evaluation under official 100%-coverage WHO v3.0 (Group 1+2 + rules.yml)!
+    if "who_v3_exact" in tb["obs"]["BDQ"] and "who_v3_exact_raw_bdq" in e52:
+        parent_w3e_bdq = {i: w for i, w in zip(tb["obs"]["BDQ"]["idx"], tb["obs"]["BDQ"]["who_v3_exact"])}
+        parent_w3e_cfz = {i: w for i, w in zip(tb["obs"]["CFZ"]["idx"], tb["obs"]["CFZ"]["who_v3_exact"])}
+        for s in derived_bdq_32:
+            raw_w3 = e52["who_v3_exact_raw_bdq"][s]
+            exp_w3 = 1 if raw_w3 == "R" else 0
+            if int(parent_w3e_bdq[e52["idx_of_sid"][s]]) != exp_w3:
+                raise AssertionError(f"Parent obs BDQ WHO v3 exact mismatch for {s}")
+        for s in derived_cfz_33:
+            raw_w3 = e52["who_v3_exact_raw_cfz"][s]
+            exp_w3 = 1 if raw_w3 == "R" else 0
+            if int(parent_w3e_cfz[e52["idx_of_sid"][s]]) != exp_w3:
+                raise AssertionError(f"Parent obs CFZ WHO v3 exact mismatch for {s}")
+        ep_bdq_w3 = {m: v for m, v in ep_bdq_probs.items() if m != "WHO_v2_official"}
+        ep_bdq_w3["WHO_v3_exact_vcf"] = {"BDQ": {s: float(parent_w3e_bdq[e52["idx_of_sid"][s]]) for s in derived_bdq_32}}
+        ep_cfz_w3 = {m: v for m, v in ep_cfz_probs.items() if m != "WHO_v2_official"}
+        ep_cfz_w3["WHO_v3_exact_vcf"] = {"CFZ": {s: float(parent_w3e_cfz[e52["idx_of_sid"][s]]) for s in derived_cfz_33}}
+        w3_ep_contrasts = [
+            ("v9_sio_do_no_curated", "WHO_v3_exact_vcf"),
+            ("v9_sio_do_no_curated_norgcn", "WHO_v3_exact_vcf"),
+        ]
+        out["cohorts"]["tb_epistasis_32_bdq_whov3_exact"] = evaluate_strict_panel(
+            {"BDQ": e52["y_bdq"]}, ep_bdq_w3, ["BDQ"], e52["clusters"], w3_ep_contrasts, n_boot=args.n_boot,
+        )
+        out["cohorts"]["tb_epistasis_33_cfz_whov3_exact"] = evaluate_strict_panel(
+            {"CFZ": e52["y_cfz"]}, ep_cfz_w3, ["CFZ"], e52["clusters"], w3_ep_contrasts, n_boot=args.n_boot,
+        )
+        out["split_audits"]["tb_epistasis_all_52_derived"]["n_bdq_whov3_exact_r"] = sum(
+            1 for s in derived_bdq_32 if parent_w3e_bdq[e52["idx_of_sid"][s]] == 1
+        )
+        out["split_audits"]["tb_epistasis_all_52_derived"]["n_cfz_whov3_exact_r"] = sum(
+            1 for s in derived_cfz_33 if parent_w3e_cfz[e52["idx_of_sid"][s]] == 1
+        )
+
     # R5.18: Lossless archive verification of zero-label TB BDQ & CFZ AUROC + 20,000 cluster-bootstrap 95% CIs!
     zs_tb_path = ad / "tb_zeroshot_bdq_eval.json.gz"
     if zs_tb_path.is_file():
@@ -1108,11 +1206,15 @@ def main():
     out["cohorts"]["pa_13d"] = evaluate_strict_panel(
         pa["labels"], pa["probs"], pa["drugs"], pa["clusters"],
         [
-            ("v9_sio_do_no_curated", "v9_sio_kg_only_no_curated"),
             ("v9_sio_do_full", "v9_sio_kg_only_full"),
+            ("v9_sio_do_full", "v8_mechanistic_no_kg"),
+            ("v9_sio_do_full", "v9_sio_do_shuffled"),
+            ("v9_sio_do_full", "baseline_l2_logistic"),
+            ("v9_sio_do_full", "baseline_rf"),
+            ("v9_sio_do_full", "card_rgi_filtered"),
+            ("v9_sio_do_no_curated", "v9_sio_kg_only_no_curated"),
             ("v9_sio_do_no_curated", "v8_mechanistic_no_kg"),
             ("v9_sio_do_no_curated", "v9_sio_do_shuffled"),
-            ("v9_sio_do_full", "v9_sio_do_shuffled"),
             ("v9_sio_do_no_curated", "baseline_l2_logistic"),
             ("v9_sio_do_no_curated", "baseline_rf"),
             ("v9_sio_do_no_curated", "card_rgi_filtered"),
@@ -1420,6 +1522,108 @@ def main():
             "leave_one_site_out_clean": loso,
         }
 
+        # Round 6 Track 1: Unified 6-study external S. aureus transportability cohort
+        # (KAUST Saudi PRJEB59751 n=582 + 5 BV-BRC cohorts n=1,312 -> 1,894 QC genomes, 49 joint clusters)
+        jcl_path = ad / "sa_6study_joint_clusters.json.gz"
+        if jcl_path.is_file() and "v8_mechanistic_no_kg_cal" in sa_sau["probs"]:
+            jcl = load_gz(jcl_path)
+            if set(sa_sau["eval_ids"]) & set(bl["qc_ids"]):
+                raise AssertionError("Saudi PRJEB59751 overlaps 5-study BV-BRC external cohort!")
+            if jcl["n_total_genomes"] != len(sa_sau["eval_ids"]) + len(bl["qc_ids"]):
+                raise AssertionError("sa_6study_joint_clusters genome count mismatch!")
+            out["external_6study"] = compute_6study_external_transportability_matrix(
+                sa_sau, bl, jcl, reconciliation=rec_obj, n_boot=args.n_boot, n_boot_corp=1000, seed=20261228
+            )
+
+    # =========================================================================
+    # 9b. Round 6 Track 3 (R5c.11 & R5c.9): Pre-Registered, GitHub-Timestamped External PA Cohort
+    # =========================================================================
+    pa_ext_path = ad / "pa_external_eval.json.gz"
+    pa_ext = None
+    if pa_ext_path.is_file():
+        pa_ext = load_gz(pa_ext_path)
+        if set(pa_ext["qc_ids"]) & set(pa["clusters"].keys()):
+            raise AssertionError("External PA cohort overlaps 1,387 CV PA genomes!")
+        proof = pa_ext["preregistration_proof"]
+        if not proof.get("strictly_post_github_lock") or not (proof["labels_retrieved_utc"] > proof["github_commit_utc"]):
+            raise AssertionError("External PA pre-registration timestamp invariant failed!")
+        pa_locked_gz = ad / "pa_external_predictions_locked.json.gz"
+        pa_lock_audit = {"file": pa_locked_gz.name, "present": pa_locked_gz.is_file()}
+        if pa_locked_gz.is_file():
+            h_pa_lock = hashlib.sha256(pa_locked_gz.read_bytes()).hexdigest()
+            if h_pa_lock != proof["predictions_sha256"]:
+                raise AssertionError(f"PA locked predictions SHA mismatch: {h_pa_lock} != {proof['predictions_sha256']}")
+            pa_locked_obj = load_gz(pa_locked_gz)
+            n_pa_bit = 0
+            for mk in set(pa_locked_obj["models"]) & set(pa_ext["probs"]):
+                for d in pa_ext["drugs_all"]:
+                    if d not in pa_ext["probs"][mk]:
+                        continue
+                    for g, v in pa_ext["probs"][mk][d].items():
+                        if pa_locked_obj["models"][mk][d][g] != v:
+                            raise AssertionError(f"PA locked vs archived mismatch on {mk}:{d}:{g}")
+                        n_pa_bit += 1
+            pa_lock_audit.update({"sha256": h_pa_lock, "matches_receipt": True, "n_probabilities_bit_verified": n_pa_bit})
+        out["split_audits"]["pa_external"] = {
+            "n_train_cv": len(pa["clusters"]),
+            "n_external_qc": len(pa_ext["qc_ids"]),
+            "n_clusters": pa_ext["n_clusters"],
+            "n_overlap_with_cv": 0,
+            "strictly_post_github_lock": True,
+            "github_tag": proof["github_tag"],
+            "github_commit_utc": proof["github_commit_utc"],
+            "labels_retrieved_utc": proof["labels_retrieved_utc"],
+        }
+        pa_ext_prim_drugs = [d for d in pa_ext["primary_drugs_preregistered"] if len(pa_ext["labels"].get(d, {})) > 0]
+        pa_ext_all_drugs = list(pa_ext["drugs_evaluated"])
+        pa_ext_y_prim = {d: pa_ext["labels"][d] for d in pa_ext_prim_drugs}
+        pa_ext_y_all = {d: pa_ext["labels"][d] for d in pa_ext_all_drugs}
+        pa_ext_contrasts = [
+            ("v9_sio_do_full", "v8_mechanistic_no_kg"),
+            ("v9_sio_do_full", "v9_sio_kg_only_full"),
+            ("v9_sio_do_full", "v9_sio_do_shuffled"),
+            ("v9_sio_do_full", "baseline_l2_logistic"),
+            ("v9_sio_do_full", "baseline_rf"),
+            ("v9_sio_do_full", "card_rgi_filtered"),
+            ("v9_sio_do_full", "amrfinder_4_2_7_raw"),
+            ("v9_sio_do_no_curated", "v9_sio_kg_only_no_curated"),
+            ("v9_sio_do_no_curated", "v8_mechanistic_no_kg"),
+            ("v9_sio_do_no_curated", "v9_sio_do_full"),
+            ("v9_sio_do_no_curated", "baseline_rf"),
+            ("v9_sio_do_no_curated", "card_rgi_filtered"),
+        ]
+        pa_ext_contrasts = [
+            (m1, m2) for m1, m2 in pa_ext_contrasts if m1 in pa_ext["probs"] and m2 in pa_ext["probs"]
+        ]
+        ev_pa_prim = evaluate_strict_panel(
+            pa_ext_y_prim, pa_ext["probs"], pa_ext_prim_drugs, pa_ext["clusters"], pa_ext_contrasts, n_boot=args.n_boot
+        )
+        ev_pa_all = evaluate_strict_panel(
+            pa_ext_y_all, pa_ext["probs"], pa_ext_all_drugs, pa_ext["clusters"], pa_ext_contrasts, n_boot=args.n_boot
+        )
+        out["cohorts"]["pa_external_primary"] = ev_pa_prim
+        out["cohorts"]["pa_external_all"] = ev_pa_all
+        pa_ext_corp = {}
+        for ck, m1, m2 in (
+            ("full_vs_nokg", "v9_sio_do_full", "v8_mechanistic_no_kg"),
+            ("full_vs_graph", "v9_sio_do_full", "v9_sio_kg_only_full"),
+            ("full_vs_rf", "v9_sio_do_full", "baseline_rf"),
+            ("full_vs_card", "v9_sio_do_full", "card_rgi_filtered"),
+        ):
+            if m1 in pa_ext["probs"] and m2 in pa_ext["probs"]:
+                pa_ext_corp[ck] = corp_panel_contrast(
+                    pa_ext_y_prim, pa_ext["probs"][m1], pa_ext["probs"][m2], pa_ext_prim_drugs, pa_ext["clusters"], n_boot_corp=1000, seed=20261228
+                )
+        out["pa_external"] = {
+            "preregistration_proof": proof,
+            "lock_audit": pa_lock_audit,
+            "n_qc_genomes": len(pa_ext["qc_ids"]),
+            "n_clusters": pa_ext["n_clusters"],
+            "primary_drugs": pa_ext_prim_drugs,
+            "all_evaluated_drugs": pa_ext_all_drugs,
+            "corp_decomposition_primary": pa_ext_corp,
+        }
+
     # R5.11: Exact CORP/PAV Calibration-Discrimination Decomposition across Retrospective Cohorts!
     corp_retro_specs = [
         ("sa_pub_11d_circ_vs_graph", pub_y11, sa_pub["probs"]["v9_sio_do_full_cal"], sa_pub["probs"]["v9_sio_kg_only_full_cal"], sa_pub["drugs_11d"], sa_pub["clusters"]),
@@ -1429,11 +1633,15 @@ def main():
         ("sa_sau_11d_circ_vs_graph", sau_y11, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["v9_sio_kg_only_full_cal"], sa_sau["drugs_11d"], sa_sau["clusters"]),
         ("sa_sau_11d_circ_vs_card", sau_y11, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["card_rgi_6_0_8_filtered"], sa_sau["drugs_11d"], sa_sau["clusters"]),
         ("sa_sau_12d_circ_vs_graph", sau_y12, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["v9_sio_kg_only_full_cal"], sa_sau["drugs_12d"], sa_sau["clusters"]),
+        ("pa_13d_circ_vs_graph_full", pa["labels"], pa["probs"]["v9_sio_do_full"], pa["probs"]["v9_sio_kg_only_full"], pa["drugs"], pa["clusters"]),
+        ("pa_13d_circ_vs_nokg_full", pa["labels"], pa["probs"]["v9_sio_do_full"], pa["probs"]["v8_mechanistic_no_kg"], pa["drugs"], pa["clusters"]),
         ("pa_13d_circ_vs_graph_nc", pa["labels"], pa["probs"]["v9_sio_do_no_curated"], pa["probs"]["v9_sio_kg_only_no_curated"], pa["drugs"], pa["clusters"]),
         ("pa_13d_circ_vs_nokg_nc", pa["labels"], pa["probs"]["v9_sio_do_no_curated"], pa["probs"]["v8_mechanistic_no_kg"], pa["drugs"], pa["clusters"]),
         ("hiv1_24d_full_vs_nokg", hiv["labels"], hiv["probs"]["v8_mechanistic_full"], hiv["probs"]["v8_mechanistic_no_kg"], hiv["drugs"], hiv["clusters"]),
         ("hiv1_24d_full_vs_hivdb", hiv["labels"], hiv["probs"]["v8_mechanistic_full"], hiv["probs"]["hivdb_9_8_calibrated"], hiv["drugs"], hiv["clusters"]),
     ]
+    if "v8_mechanistic_no_kg_cal" in sa_sau["probs"]:
+        corp_retro_specs.append(("sa_sau_11d_circ_vs_nokg", sau_y11, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["v8_mechanistic_no_kg_cal"], sa_sau["drugs_11d"], sa_sau["clusters"]))
     for rkey, rym, rp1, rp2, rdl, rcl in corp_retro_specs:
         out["corp_decomposition_retrospective"][rkey] = corp_panel_contrast(
             rym, rp1, rp2, rdl, rcl, n_boot_corp=500, seed=20261228
@@ -1488,10 +1696,15 @@ def main():
         ("sa_sau_12d_card", sau_y12, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["card_rgi_6_0_8_filtered"], sa_sau["drugs_12d"], sa_sau["clusters"]),
         ("sa_sau_11d_amrf", sau_y11, sa_sau["probs"]["v9_sio_do_full_cal"], sa_sau["probs"]["amrfinder_4_2_7_raw_rules"], sa_sau["drugs_11d"], sa_sau["clusters"]),
         ("tb_cm15_who", y15, p15["v9_sio_do_full"], p15["who_v2_official"], d15, cl15),
+        ("pa_13d_full_card", pa["labels"], pa["probs"]["v9_sio_do_full"], pa["probs"]["card_rgi_filtered"], pa["drugs"], pa["clusters"]),
         ("pa_13d_card", pa["labels"], pa["probs"]["v9_sio_do_no_curated"], pa["probs"]["card_rgi_filtered"], pa["drugs"], pa["clusters"]),
     ]
+    if y_w3e is not None:
+        coding_specs.append(("tb_whov3_exact_15d", y_w3e, p_w3e["v9_sio_do_full"], p_w3e["who_v3_exact_vcf"], d_w3e, cl_w3e))
     if bl_path.is_file():
         coding_specs.append(("sa_blinded_clean_card", bl_y_clean, bl["probs"]["v9_sio_do_full_cal"], bl["probs"]["card_rgi_6_0_8_filtered"], bl_drugs_clean, bl["clusters"]))
+    if pa_ext is not None and "card_rgi_filtered" in pa_ext["probs"]:
+        coding_specs.append(("pa_external_primary_card", pa_ext_y_prim, pa_ext["probs"]["v9_sio_do_full"], pa_ext["probs"]["card_rgi_filtered"], pa_ext_prim_drugs, pa_ext["clusters"]))
     for cname, ym, pref, pcat, dl, clm in coding_specs:
         out["catalogue_coding_sensitivity"][cname] = {}
         for clbl, lo, hi in (("0.0/1.0", 0.0, 1.0), ("0.05/0.95", 0.05, 0.95), ("0.10/0.90", 0.10, 0.90)):
@@ -1567,12 +1780,32 @@ def main():
         _clin_row("tb_cm9_nongap", "v9_sio_do_full", "TB 9 non-gap drugs (exploratory): CausAMR+circ"),
         _clin_row("tb_cm9_nongap", "who_v2_official", "TB 9 non-gap drugs (exploratory): WHO v2.0"),
     ])
+    if "tb_whov3_exact_15d" in c:
+        clin_rows.extend([
+            _clin_row("tb_whov3_exact_15d", "v9_sio_do_full", "TB 15D (WHO v3.0 exact called subset): CausAMR+circ"),
+            _clin_row("tb_whov3_exact_15d", "who_v3_exact_vcf", "TB 15D (WHO v3.0 exact called subset): WHO v3.0 (2026)"),
+            _clin_row("tb_whov3_exact_6gap", "v9_sio_do_full", "TB 6 WHO-gap (WHO v3.0 exact called): CausAMR+circ"),
+            _clin_row("tb_whov3_exact_6gap", "who_v3_exact_vcf", "TB 6 WHO-gap (WHO v3.0 exact called): WHO v3.0 (2026)"),
+            _clin_row("tb_whov3_exact_9nongap", "v9_sio_do_full", "TB 9 non-gap (WHO v3.0 exact called): CausAMR+circ"),
+            _clin_row("tb_whov3_exact_9nongap", "who_v3_exact_vcf", "TB 9 non-gap (WHO v3.0 exact called): WHO v3.0 (2026)"),
+        ])
     clin_rows.extend([
-        _clin_row("pa_13d", "v9_sio_do_no_curated", "PA 13D: CausAMR+circ (no cur., expl.)"),
-        _clin_row("pa_13d", "v9_sio_kg_only_no_curated", "PA 13D: Graph-only (no cur.)"),
-        _clin_row("pa_13d", "v9_sio_do_full", "PA 13D: CausAMR+circ (full)"),
-        _clin_row("pa_13d", "baseline_l2_logistic", "PA 13D: L2 LR (C=0.5)"),
-        _clin_row("pa_13d", "card_rgi_filtered", "PA 13D: CARD RGI filt."),
+        _clin_row("pa_13d", "v9_sio_do_full", "PA 13D CV: CausAMR+circ (full, primary)"),
+        _clin_row("pa_13d", "v9_sio_kg_only_full", "PA 13D CV: Graph-only (full)"),
+        _clin_row("pa_13d", "v9_sio_do_no_curated", "PA 13D CV: CausAMR+circ (no cur., expl.)"),
+        _clin_row("pa_13d", "v9_sio_kg_only_no_curated", "PA 13D CV: Graph-only (no cur.)"),
+        _clin_row("pa_13d", "baseline_l2_logistic", "PA 13D CV: L2 LR (C=0.5)"),
+        _clin_row("pa_13d", "card_rgi_filtered", "PA 13D CV: CARD RGI filt."),
+    ])
+    if "pa_external_primary" in c:
+        clin_rows.extend([
+            _clin_row("pa_external_primary", "v9_sio_do_full", "PA External (pre-reg. primary): CausAMR+circ (full)"),
+            _clin_row("pa_external_primary", "v9_sio_kg_only_full", "PA External (pre-reg. primary): Graph-only (full)"),
+            _clin_row("pa_external_primary", "v8_mechanistic_no_kg", "PA External (pre-reg. primary): Null KG"),
+            _clin_row("pa_external_primary", "baseline_rf", "PA External (pre-reg. primary): Random Forest"),
+            _clin_row("pa_external_primary", "card_rgi_filtered", "PA External (pre-reg. primary): CARD RGI filt."),
+        ])
+    clin_rows.extend([
         _clin_row("hiv1_24d", "v8_mechanistic_full", "HIV-1 24D: CausAMR KG (full)"),
         _clin_row("hiv1_24d", "hivdb_9_8_calibrated", "HIV-1 24D: HIVDB v9.8 cal."),
         _clin_row("hiv1_23d_no_cab", "v8_mechanistic_full", "HIV-1 23D (excl. CAB): CausAMR KG"),
@@ -1667,6 +1900,7 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         ("sa_public_11d", "amr_gnn_inductive", "numSAPubAmrGnn"),
         ("sa_saudi_11d", "v9_sio_do_full_cal", "numSaudiBElDoFull"),
         ("sa_saudi_11d", "v9_sio_kg_only_full_cal", "numSaudiBElKgFull"),
+        ("sa_saudi_11d", "v8_mechanistic_no_kg_cal", "numSaudiBElVEightNoKG"),
         ("sa_saudi_11d", "card_rgi_6_0_8_filtered", "numSaudiBElCard"),
         ("sa_saudi_11d", "amrfinder_4_2_7_raw_rules", "numSaudiBElAmrf"),
         ("sa_saudi_11d", "resfinder_abricate_90", "numSaudiBElResf"),
@@ -1680,6 +1914,8 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         ("tb_16d", "v9_sio_do_shuffled", "numTBVNineShuf"),
         ("tb_cm15", "v9_sio_do_full", "numTBCmFull"),
         ("tb_cm15", "who_v2_official", "numTBCmWho"),
+        ("pa_13d", "v9_sio_do_full", "numPAVNineDoFull"),
+        ("pa_13d", "v9_sio_kg_only_full", "numPAVNineKgFull"),
         ("pa_13d", "v9_sio_do_no_curated", "numPAVNineDoNC"),
         ("pa_13d", "v9_sio_kg_only_no_curated", "numPAVNineKgNC"),
         ("pa_13d", "v8_mechanistic_no_kg", "numPAVEightNoKG"),
@@ -1717,6 +1953,7 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         ("sa_public_12d", "v9_dual_sio_do_full_minus_v9_dual_kg_only_full", "numSAPubDualTw"),
         ("sa_public_12d", "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered", "numSAPubTwVsCard"),
         ("sa_saudi_11d", "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal", "numSaudiBElMatchedFull"),
+        ("sa_saudi_11d", "v9_sio_do_full_cal_minus_v8_mechanistic_no_kg_cal", "numSaudiBElVsNoKG"),
         ("sa_saudi_11d", "v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered", "numSaudiBElVsCard"),
         ("sa_saudi_11d", "v9_sio_do_full_cal_minus_amrfinder_4_2_7_raw_rules", "numSaudiBElVsAmrf"),
         ("sa_saudi_12d", "v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal", "numSaudiBTwMatchedFull"),
@@ -1729,11 +1966,15 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         ("tb_cm15", "v9_sio_do_no_curated_minus_who_v2_official", "numTBCmNCVsWho"),
         ("tb_cm6_gap", "v9_sio_do_full_minus_who_v2_official", "numTBGapVsWho"),
         ("tb_cm9_nongap", "v9_sio_do_full_minus_who_v2_official", "numTBNonGapVsWho"),
-        ("pa_13d", "v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated", "numPAMatchedNC"),
         ("pa_13d", "v9_sio_do_full_minus_v9_sio_kg_only_full", "numPAMatchedFull"),
+        ("pa_13d", "v9_sio_do_full_minus_v8_mechanistic_no_kg", "numPAFullVsNoKG"),
+        ("pa_13d", "v9_sio_do_full_minus_v9_sio_do_shuffled", "numPAVsShufFull"),
+        ("pa_13d", "v9_sio_do_full_minus_baseline_l2_logistic", "numPAFullVsLR"),
+        ("pa_13d", "v9_sio_do_full_minus_baseline_rf", "numPAFullVsRF"),
+        ("pa_13d", "v9_sio_do_full_minus_card_rgi_filtered", "numPAFullVsCard"),
+        ("pa_13d", "v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated", "numPAMatchedNC"),
         ("pa_13d", "v9_sio_do_no_curated_minus_v8_mechanistic_no_kg", "numPAVsNoKG"),
         ("pa_13d", "v9_sio_do_no_curated_minus_v9_sio_do_shuffled", "numPAVsShuf"),
-        ("pa_13d", "v9_sio_do_full_minus_v9_sio_do_shuffled", "numPAVsShufFull"),
         ("pa_13d", "v9_sio_do_no_curated_minus_baseline_l2_logistic", "numPAVsLR"),
         ("pa_13d", "v9_sio_do_no_curated_minus_baseline_rf", "numPAVsRF"),
         ("pa_13d", "v9_sio_do_no_curated_minus_card_rgi_filtered", "numPAVsCard"),
@@ -2041,6 +2282,185 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         fc_cfz = c["tb_epistasis_33_cfz"]["paired_contrasts"]["v9_sio_do_no_curated_minus_tb_owl_asserted_only_no_curated"]
         chk_req("numAPTBCfzRgcnDiff", fc_cfz["obs_diff"], "{:+.5f}")
         chk_ci("numAPTBCfzRgcnCI", fc_cfz["ci95_low"], fc_cfz["ci95_high"], signed=True, req=True)
+
+    # Round 6 Track 1: Unified 6-study External S. aureus (KAUST Saudi PRJEB59751 + 5 BV-BRC studies, n=1,894)
+    if out.get("external_6study") is not None:
+        e6 = out["external_6study"]
+        tm6 = e6["transportability_matrix"]
+        ce6 = e6["corp_decomposition_external"]
+        sca6 = e6["shared_cluster_audit"]
+        chk("numSixExtN", sca6["n_genomes_total"], "{:,}")
+        chk("numSixExtScoredN", tm6["native_14d"]["n_scored_genomes"], "{:,}")
+        chk("numSixExtSharedN", tm6["shared_4d"]["n_scored_genomes"], "{:,}")
+        chk("numSixExtObs", tm6["native_14d"]["n_obs"], "{:,}")
+        chk("numSixExtCl", sca6["n_total_clusters"], "{:d}")
+        chk("numSixExtSpanCl", sca6["n_spanning_clusters"], "{:d}")
+        chk("numSixExtSpanGen", sca6["n_genomes_in_spanning_clusters"], "{:,}")
+        p6n = tm6["native_14d"]["pooled"]
+        chk("numSixNatDoBrier", p6n["circ_vs_graph"]["brier_1"])
+        chk("numSixNatKgBrier", p6n["circ_vs_graph"]["brier_2"])
+        chk("numSixNatNoKGBrier", p6n["circ_vs_nokg"]["brier_2"])
+        chk("numSixNatCardBrier", p6n["circ_vs_card"]["brier_2"])
+        chk("numSixNatAmrfBrier", p6n["circ_vs_amrf"]["brier_2"])
+        for ep_k, ep_p in (("native_14d", "Nat"), ("shared_4d", "ShFour")):
+            for wt_k, wt_p in (("pooled", "Pool"), ("equal_6_study", "EqSix"), ("equal_5_multicluster", "EqFive")):
+                for ck_k, ck_p in (("circ_vs_graph", "Graph"), ("circ_vs_nokg", "NoKG"), ("circ_vs_card", "Card"), ("circ_vs_amrf", "Amrf")):
+                    cell = tm6[ep_k][wt_k][ck_k]
+                    chk(f"numSix{ep_p}{wt_p}{ck_p}Diff", cell["obs_diff"], "{:+.5f}")
+                    chk_ci(f"numSix{ep_p}{wt_p}{ck_p}CI", cell["ci95"][0], cell["ci95"][1], signed=True, req=False)
+        for ep_k, ep_p in (("native_14d_pooled", "Nat"), ("shared_4d_pooled", "ShFour")):
+            for ck_k, ck_p in (("circ_vs_graph", "Graph"), ("circ_vs_nokg", "NoKG"), ("circ_vs_card", "Card"), ("circ_vs_amrf", "Amrf")):
+                cv = ce6[ep_k][ck_k]
+                chk(f"numSixCorp{ep_p}{ck_p}MCB", cv["delta_mcb"], "{:+.5f}")
+                chk(f"numSixCorp{ep_p}{ck_p}DSC", cv["delta_dsc"], "{:+.5f}")
+        lss6 = e6.get("label_source_sensitivity", {})
+        if "direct_binary_only" in lss6:
+            chk("numSixDirBinVsNoKGDiff", lss6["direct_binary_only"]["pooled"]["circ_vs_nokg"]["obs_diff"], "{:+.5f}")
+            chk_ci("numSixDirBinVsNoKGCI", *lss6["direct_binary_only"]["pooled"]["circ_vs_nokg"]["ci95"], signed=True, req=False)
+            chk("numSixDirBinVsCardDiff", lss6["direct_binary_only"]["pooled"]["circ_vs_card"]["obs_diff"], "{:+.5f}")
+            chk_ci("numSixDirBinVsCardCI", *lss6["direct_binary_only"]["pooled"]["circ_vs_card"]["ci95"], signed=True, req=False)
+        if "direct_binary_excl_bvbrc_tmp_smx" in lss6:
+            chk("numSixDirSingleVsCardDiff", lss6["direct_binary_excl_bvbrc_tmp_smx"]["pooled"]["circ_vs_card"]["obs_diff"], "{:+.5f}")
+            chk_ci("numSixDirSingleVsCardCI", *lss6["direct_binary_excl_bvbrc_tmp_smx"]["pooled"]["circ_vs_card"]["ci95"], signed=True, req=False)
+        ds6 = e6.get("distant_stratum")
+        if ds6:
+            chk("numSixDistN", ds6["n_distant_qc_genomes"], "{:,}")
+            chk("numSixDistDoBrier", ds6["pooled"]["circ_vs_graph"]["brier_1"])
+            chk("numSixDistKgBrier", ds6["pooled"]["circ_vs_graph"]["brier_2"])
+            chk("numSixDistNoKGBrier", ds6["pooled"]["circ_vs_nokg"]["brier_2"])
+            chk("numSixDistCardBrier", ds6["pooled"]["circ_vs_card"]["brier_2"])
+            chk("numSixDistVsNoKGDiff", ds6["pooled"]["circ_vs_nokg"]["obs_diff"], "{:+.5f}")
+            chk_ci("numSixDistVsNoKGCI", *ds6["pooled"]["circ_vs_nokg"]["ci95"], signed=True, req=False)
+            chk("numSixDistVsCardDiff", ds6["pooled"]["circ_vs_card"]["obs_diff"], "{:+.5f}")
+            chk_ci("numSixDistVsCardCI", *ds6["pooled"]["circ_vs_card"]["ci95"], signed=True, req=False)
+        c6_05 = e6["clinical_multi_threshold_14d"]["thresholds"]["0.5"]["models"]
+        chk("numSixClinFiveDoSens", c6_05["v9_sio_do_full_cal"]["macro_sens"] * 100.0, "{:.1f}\\%")
+        chk("numSixClinFiveDoSpec", c6_05["v9_sio_do_full_cal"]["macro_spec"] * 100.0, "{:.1f}\\%")
+        chk("numSixClinFiveDoFN", c6_05["v9_sio_do_full_cal"]["fn"], "{:,}")
+        chk("numSixClinFiveDoFP", c6_05["v9_sio_do_full_cal"]["fp"], "{:,}")
+        chk("numSixClinFiveCardSens", c6_05["card_rgi_6_0_8_filtered"]["macro_sens"] * 100.0, "{:.1f}\\%")
+        chk("numSixClinFiveCardSpec", c6_05["card_rgi_6_0_8_filtered"]["macro_spec"] * 100.0, "{:.1f}\\%")
+        chk("numSixClinFiveCardFN", c6_05["card_rgi_6_0_8_filtered"]["fn"], "{:,}")
+        chk("numSixClinFiveCardFP", c6_05["card_rgi_6_0_8_filtered"]["fp"], "{:,}")
+    if "v8_mechanistic_no_kg_cal" in c["sa_saudi_11d"]["models"]:
+        snkm = c["sa_saudi_11d"]["models"]["v8_mechanistic_no_kg_cal"]
+        snkc = c["sa_saudi_11d"]["paired_contrasts"]["v9_sio_do_full_cal_minus_v8_mechanistic_no_kg_cal"]
+        chk("numSaudiBElVEightNoKGBrier", snkm["macro_brier"])
+        chk_ci("numSaudiBElVEightNoKGCI", *snkm["brier_ci95"], signed=False, req=False)
+        chk("numSaudiBElVEightNoKGAUROC", snkm["macro_auroc"], "{:.4f}")
+        chk("numSaudiBElVEightNoKGFOne", snkm["macro_f1"], "{:.4f}")
+        chk("numSaudiBElVEightNoKGECE", snkm["macro_ece"])
+        chk("numSaudiBTwVEightNoKGBrier", c["sa_saudi_12d"]["models"]["v8_mechanistic_no_kg_cal"]["macro_brier"])
+        chk("numSaudiBElVsNoKGDiff", snkc["obs_diff"], "{:+.5f}")
+        chk_ci("numSaudiBElVsNoKGCI", snkc["ci95_low"], snkc["ci95_high"], signed=True, req=False)
+    pa_c = c["pa_13d"]["paired_contrasts"]
+    for ck_p, cp_p in (
+        ("v9_sio_do_full_minus_v8_mechanistic_no_kg", "numPAFullVsNoKG"),
+        ("v9_sio_do_full_minus_baseline_l2_logistic", "numPAFullVsLR"),
+        ("v9_sio_do_full_minus_baseline_rf", "numPAFullVsRF"),
+        ("v9_sio_do_full_minus_card_rgi_filtered", "numPAFullVsCard"),
+    ):
+        if ck_p in pa_c:
+            chk(f"{cp_p}Diff", pa_c[ck_p]["obs_diff"], "{:+.5f}")
+            chk_ci(f"{cp_p}CI", pa_c[ck_p]["ci95_low"], pa_c[ck_p]["ci95_high"], signed=True, req=False)
+
+    # Round 6 Track 2 (R5c.10): Allele-exact 2026 WHO v3.0 TB benchmarks
+    if "tb_whov3_exact_15d" in c:
+        w3m = c["tb_whov3_exact_15d"]["models"]
+        w3c = c["tb_whov3_exact_15d"]["paired_contrasts"]["v9_sio_do_full_minus_who_v3_exact_vcf"]
+        chk("numTBWhoThreeExactCausBrier", w3m["v9_sio_do_full"]["macro_brier"])
+        chk_ci("numTBWhoThreeExactCausCI", *w3m["v9_sio_do_full"]["brier_ci95"], signed=False, req=False)
+        chk("numTBWhoThreeExactCausAUROC", w3m["v9_sio_do_full"]["macro_auroc"], "{:.4f}")
+        chk("numTBWhoThreeExactCausFOne", w3m["v9_sio_do_full"]["macro_f1"], "{:.4f}")
+        chk("numTBWhoThreeExactCausECE", w3m["v9_sio_do_full"]["macro_ece"])
+        chk("numTBWhoThreeExactBrier", w3m["who_v3_exact_vcf"]["macro_brier"])
+        chk_ci("numTBWhoThreeExactCI", *w3m["who_v3_exact_vcf"]["brier_ci95"], signed=False, req=False)
+        chk("numTBWhoThreeExactAUROC", w3m["who_v3_exact_vcf"]["macro_auroc"], "{:.4f}")
+        chk("numTBWhoThreeExactFOne", w3m["who_v3_exact_vcf"]["macro_f1"], "{:.4f}")
+        chk("numTBWhoThreeExactECE", w3m["who_v3_exact_vcf"]["macro_ece"])
+        chk("numTBWhoThreeExactDiff", w3c["obs_diff"], "{:+.5f}")
+        chk_ci("numTBWhoThreeExactDiffCI", w3c["ci95_low"], w3c["ci95_high"], signed=True, req=False)
+        chk("numTBWhoThreeExactErrDiff", abs(w3c["error_diff_1_minus_2"]), "{:,}")
+        chk("numTBWhoThreeExactCausFN", w3m["v9_sio_do_full"]["total_fn"], "{:,}")
+        chk("numTBWhoThreeExactFN", w3m["who_v3_exact_vcf"]["total_fn"], "{:,}")
+        chk("numTBWhoThreeExactCausFP", w3m["v9_sio_do_full"]["total_fp"], "{:,}")
+        chk("numTBWhoThreeExactFP", w3m["who_v3_exact_vcf"]["total_fp"], "{:,}")
+        chk("numTBWhoThreeExactCausSens", w3m["v9_sio_do_full"]["macro_sensitivity"] * 100.0, "{:.1f}\\%")
+        chk("numTBWhoThreeExactSens", w3m["who_v3_exact_vcf"]["macro_sensitivity"] * 100.0, "{:.1f}\\%")
+        chk("numTBWhoThreeExactCausSpec", w3m["v9_sio_do_full"]["macro_specificity"] * 100.0, "{:.1f}\\%")
+        chk("numTBWhoThreeExactSpec", w3m["who_v3_exact_vcf"]["macro_specificity"] * 100.0, "{:.1f}\\%")
+        if "tb_whov3_exact_15d" in out["catalogue_coding_sensitivity"]:
+            cs3 = out["catalogue_coding_sensitivity"]["tb_whov3_exact_15d"]
+            chk("numTBWhoThreeZeroFiveDiff", cs3["0.05/0.95"]["diff"], "{:+.5f}")
+            chk_ci("numTBWhoThreeZeroFiveCI", *cs3["0.05/0.95"]["ci95"], signed=True, req=False)
+            chk("numTBWhoThreeTenDiff", cs3["0.10/0.90"]["diff"], "{:+.5f}")
+            chk_ci("numTBWhoThreeTenCI", *cs3["0.10/0.90"]["ci95"], signed=True, req=False)
+        w3g = c["tb_whov3_exact_6gap"]["paired_contrasts"]["v9_sio_do_full_minus_who_v3_exact_vcf"]
+        w3ng = c["tb_whov3_exact_9nongap"]["paired_contrasts"]["v9_sio_do_full_minus_who_v3_exact_vcf"]
+        chk("numTBWhoThreeGapDiff", w3g["obs_diff"], "{:+.5f}")
+        chk_ci("numTBWhoThreeGapCI", w3g["ci95_low"], w3g["ci95_high"], signed=True, req=False)
+        chk("numTBWhoThreeNonGapDiff", w3ng["obs_diff"], "{:+.5f}")
+        chk_ci("numTBWhoThreeNonGapCI", w3ng["ci95_low"], w3ng["ci95_high"], signed=True, req=False)
+        if "tb_whov3_exact_on_v2called_15d" in c:
+            w3o = c["tb_whov3_exact_on_v2called_15d"]["paired_contrasts"]["v9_sio_do_full_minus_who_v3_exact_vcf"]
+            chk("numTBWhoThreeOnTwoDiff", w3o["obs_diff"], "{:+.5f}")
+            chk_ci("numTBWhoThreeOnTwoCI", w3o["ci95_low"], w3o["ci95_high"], signed=True, req=False)
+        if "tb_whov3_exact_grp3_abstain_15d" in c:
+            w3a = c["tb_whov3_exact_grp3_abstain_15d"]["paired_contrasts"]["v9_sio_do_full_minus_who_v3_exact_3state_vcf"]
+            chk("numTBWhoThreeAbstDiff", w3a["obs_diff"], "{:+.5f}")
+            chk_ci("numTBWhoThreeAbstCI", w3a["ci95_low"], w3a["ci95_high"], signed=True, req=False)
+        if "tb_epistasis_33_cfz_whov3_exact" in c:
+            ep3_cfz_m = c["tb_epistasis_33_cfz_whov3_exact"]["models"]
+            ep3_cfz_c = c["tb_epistasis_33_cfz_whov3_exact"]["paired_contrasts"]["v9_sio_do_no_curated_minus_WHO_v3_exact_vcf"]
+            chk("numTBEpiWhoThreeBDQFP", c["tb_epistasis_32_bdq_whov3_exact"]["models"]["WHO_v3_exact_vcf"]["total_errors"], "{:d}")
+            chk("numTBEpiWhoThreeCFZFP", ep3_cfz_m["WHO_v3_exact_vcf"]["total_errors"], "{:d}")
+            chk("numTBEpiCausCFZFP", ep3_cfz_m["v9_sio_do_no_curated"]["total_errors"], "{:d}")
+            chk("numTBEpiWhoThreeCFZBrier", ep3_cfz_m["WHO_v3_exact_vcf"]["macro_brier"])
+            chk("numTBEpiCausCFZBrier", ep3_cfz_m["v9_sio_do_no_curated"]["macro_brier"])
+            chk("numTBEpiCFZVsWhoThreeDiff", ep3_cfz_c["obs_diff"], "{:+.5f}")
+            chk_ci("numTBEpiCFZVsWhoThreeCI", ep3_cfz_c["ci95_low"], ep3_cfz_c["ci95_high"], signed=True, req=False)
+
+    # Round 6 Track 3 (R5c.11 & R5c.9): Pre-registered External PA Cohort
+    if "pa_external_primary" in c:
+        pxm = c["pa_external_primary"]["models"]
+        pxc = c["pa_external_primary"]["paired_contrasts"]
+        for mk, mp in (
+            ("v9_sio_do_full", "numPAExtDoFull"),
+            ("v9_sio_kg_only_full", "numPAExtKgFull"),
+            ("v9_sio_do_no_curated", "numPAExtDoNC"),
+            ("v9_sio_kg_only_no_curated", "numPAExtKgNC"),
+            ("v8_mechanistic_no_kg", "numPAExtNoKG"),
+            ("v9_sio_do_shuffled", "numPAExtShuf"),
+            ("baseline_rf", "numPAExtRF"),
+            ("baseline_l2_logistic", "numPAExtLR"),
+            ("card_rgi_filtered", "numPAExtCard"),
+            ("resfinder_90", "numPAExtResf"),
+            ("amrfinder_4_2_7_raw", "numPAExtAmrf"),
+            ("ardap_rules", "numPAExtArdap"),
+        ):
+            if mk in pxm:
+                chk(f"{mp}Brier", pxm[mk]["macro_brier"])
+                chk_ci(f"{mp}CI", *pxm[mk]["brier_ci95"], signed=False, req=False)
+                if pxm[mk]["macro_auroc"] is not None:
+                    chk(f"{mp}AUROC", pxm[mk]["macro_auroc"], "{:.4f}")
+                if pxm[mk]["macro_f1"] is not None:
+                    chk(f"{mp}FOne", pxm[mk]["macro_f1"], "{:.4f}")
+                chk(f"{mp}ECE", pxm[mk]["macro_ece"])
+        for ck, cp in (
+            ("v9_sio_do_full_minus_v8_mechanistic_no_kg", "numPAExtFullVsNoKG"),
+            ("v9_sio_do_full_minus_v9_sio_kg_only_full", "numPAExtFullVsGraph"),
+            ("v9_sio_do_full_minus_baseline_rf", "numPAExtFullVsRF"),
+            ("v9_sio_do_full_minus_baseline_l2_logistic", "numPAExtFullVsLR"),
+            ("v9_sio_do_full_minus_card_rgi_filtered", "numPAExtFullVsCard"),
+            ("v9_sio_do_full_minus_amrfinder_4_2_7_raw", "numPAExtFullVsAmrf"),
+            ("v9_sio_do_full_minus_v9_sio_do_shuffled", "numPAExtFullVsShuf"),
+            ("v9_sio_do_no_curated_minus_v9_sio_do_full", "numPAExtNCVsFull"),
+            ("v9_sio_do_no_curated_minus_v8_mechanistic_no_kg", "numPAExtNCVsNoKG"),
+            ("v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated", "numPAExtNCVsGraph"),
+        ):
+            if ck in pxc:
+                chk(f"{cp}Diff", pxc[ck]["obs_diff"], "{:+.5f}")
+                chk_ci(f"{cp}CI", pxc[ck]["ci95_low"], pxc[ck]["ci95_high"], signed=True, req=False)
 
     # Audit used-macro coverage against paper/main.tex, paper/supplement.tex, AND generated paper/table_s*.tex (R5.16!)
     scan_files = list(tex_files or [])

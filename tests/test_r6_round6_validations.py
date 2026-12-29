@@ -1,0 +1,122 @@
+"""Round 6 portable verification tests:
+1. Unified 6-study external S. aureus joint Mash clustering (Saudi PRJEB59751 + 5 BV-BRC cohorts, n=1,894).
+2. Allele-exact 2026 WHO v3.0 TB parent-obs consistency & live mmpR5_rule clofazimine epistasis gap.
+3. GitHub-pre-registered external P. aeruginosa cohort (n=405, 143 clusters, tag pa-ext-lock-v1) timestamp & SHA-256 invariants.
+"""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load_gz(p: Path):
+    with gzip.open(p, "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_sa_6study_joint_clusters_and_saudi_external_invariants():
+    """Track 1: Verify Saudi PRJEB59751 + 5 BV-BRC cohorts form 1,894 disjoint QC genomes across 49 joint Mash clusters."""
+    sau_p = REPO_ROOT / "eval_archive/sa_saudi_eval.json.gz"
+    bl_p = REPO_ROOT / "eval_archive/sa_blinded_external_eval.json.gz"
+    jcl_p = REPO_ROOT / "eval_archive/sa_6study_joint_clusters.json.gz"
+    if not (sau_p.is_file() and bl_p.is_file() and jcl_p.is_file()):
+        pytest.skip("6-study external SA archives not yet synced into this working tree")
+
+    sau = _load_gz(sau_p)
+    bl = _load_gz(bl_p)
+    jcl = _load_gz(jcl_p)
+
+    # Zero overlap between Saudi PRJEB59751 and 5 BV-BRC cohorts
+    assert len(set(sau["eval_ids"]) & set(bl["qc_ids"])) == 0
+    assert "v8_mechanistic_no_kg_cal" in sau["probs"], "Matched public-1,750 v8 No-KG arm must be archived on Saudi PRJEB59751"
+    assert jcl["n_total_genomes"] == len(sau["eval_ids"]) + len(bl["qc_ids"]) == 1894
+    assert len(jcl["joint_cluster_of"]) == 1894
+    assert len(set(jcl["joint_cluster_of"].values())) == jcl["n_joint_clusters"]
+    assert jcl["n_joint_clusters"] > 20
+    # At least one Mash cluster must span Saudi PRJEB59751 and another study
+    by_cl: dict[str, set[str]] = {}
+    for g, c in jcl["joint_cluster_of"].items():
+        by_cl.setdefault(c, set()).add(jcl["site_of"][g])
+    n_span = sum(1 for st in by_cl.values() if len(st) >= 2)
+    assert n_span == jcl["n_spanning_clusters"] >= 1
+
+
+def test_tb_whov3_exact_parent_obs_and_cfz_epistasis_gap():
+    """Track 2 (R5c.10): Verify allele-exact 2026 WHO v3.0 calls across 38,422 TB isolates and CFZ mmpR5_rule gap."""
+    tb_p = REPO_ROOT / "eval_archive/tb_cryptic_eval.json.gz"
+    if not tb_p.is_file():
+        pytest.skip("tb_cryptic_eval.json.gz not yet synced into this working tree")
+
+    tb = _load_gz(tb_p)
+    assert "who_v3_exact" in tb["obs"]["BDQ"]
+    assert "who_v3_exact_3state" in tb["obs"]["BDQ"]
+    # Official 100%-coverage WHO v3.0 must contain only binary {0, 1} across all 15 WHO-graded drugs
+    graded15 = list(tb["drugs_cm15"])
+    assert len(graded15) == 15
+    for d in graded15:
+        vals = set(tb["obs"][d]["who_v3_exact"])
+        assert vals <= {0, 1}, f"Unexpected values in {d} who_v3_exact: {vals}"
+        assert len(tb["obs"][d]["who_v3_exact"]) == len(tb["obs"][d]["y"])
+
+    # Verify parent-obs agreement on all 52 held-out Rv0678--mmpL5/S5 double-mutants
+    e52 = tb["epistasis_all_52"]
+    assert "who_v3_exact_raw_bdq" in e52 and "who_v3_exact_raw_cfz" in e52
+    parent_bdq = dict(zip(tb["obs"]["BDQ"]["idx"], tb["obs"]["BDQ"]["who_v3_exact"]))
+    parent_cfz = dict(zip(tb["obs"]["CFZ"]["idx"], tb["obs"]["CFZ"]["who_v3_exact"]))
+    n_bdq_r = 0
+    for s in e52["y_bdq"]:
+        v = int(parent_bdq[e52["idx_of_sid"][s]])
+        assert v == (1 if e52["who_v3_exact_raw_bdq"][s] == "R" else 0)
+        n_bdq_r += v
+    n_cfz_r = 0
+    for s in e52["y_cfz"]:
+        v = int(parent_cfz[e52["idx_of_sid"][s]])
+        assert v == (1 if e52["who_v3_exact_raw_cfz"][s] == "R" else 0)
+        n_cfz_r += v
+    # WHO v3.0 rules.yml mmpR5_rule suppresses BDQ (0/32 FP) yet omits CFZ (31/33 FP)!
+    assert n_bdq_r == 0, f"Expected 0/32 BDQ FP under WHO v3.0 mmpR5_rule, got {n_bdq_r}"
+    assert n_cfz_r == 31, f"Expected 31/33 CFZ FP under WHO v3.0 rules.yml gap, got {n_cfz_r}"
+
+
+def test_pa_external_preregistered_github_lock_and_zero_cv_overlap():
+    """Track 3 (R5c.11 & R5c.9): Verify GitHub-timestamped pre-registration invariant and bit-exact locked PA predictions."""
+    pa_cv_p = REPO_ROOT / "eval_archive/pa_eval.json.gz"
+    pa_ext_p = REPO_ROOT / "eval_archive/pa_external_eval.json.gz"
+    pa_lock_p = REPO_ROOT / "eval_archive/pa_external_predictions_locked.json.gz"
+    if not (pa_cv_p.is_file() and pa_ext_p.is_file() and pa_lock_p.is_file()):
+        pytest.skip("Pre-registered external PA archives not yet synced into this working tree")
+
+    pa_cv = _load_gz(pa_cv_p)
+    pa_ext = _load_gz(pa_ext_p)
+    pa_lock = _load_gz(pa_lock_p)
+
+    # 1. Zero genome overlap with 1,387 PA CV cohort
+    assert len(set(pa_ext["qc_ids"]) & set(pa_cv["clusters"].keys())) == 0
+    assert len(pa_ext["qc_ids"]) == 405
+    assert pa_ext["n_clusters"] == 143
+
+    # 2. Strict third-party GitHub timestamp precedes BV-BRC label retrieval
+    proof = pa_ext["preregistration_proof"]
+    assert proof["github_tag"] == "pa-ext-lock-v1"
+    assert proof["strictly_post_github_lock"] is True
+    assert proof["labels_retrieved_utc"] > proof["github_commit_utc"]
+    assert proof["github_commit_utc"] >= proof["predictions_locked_utc"]
+
+    # 3. SHA-256 and bit-exact float64 parity between GitHub-locked predictions and evaluated archive
+    h = hashlib.sha256(pa_lock_p.read_bytes()).hexdigest()
+    assert h == proof["predictions_sha256"]
+    n_checked = 0
+    for m in set(pa_lock["models"]) & set(pa_ext["probs"]):
+        for d in pa_ext["drugs_all"]:
+            if d not in pa_ext["probs"][m]:
+                continue
+            for g, v in pa_ext["probs"][m][d].items():
+                assert pa_lock["models"][m][d][g] == v
+                n_checked += 1
+    assert n_checked >= 40_000

@@ -1,0 +1,107 @@
+{
+  "laboratory_typing_methods": {
+    "MIC": 18,
+    "unspecified": 4470
+  },
+  "n_clean_direct_binary_obs": 4457,
+  "n_clusters": 143,
+  "n_conflicting_gd_pairs_excluded": 8,
+  "n_eucast_mic_conversions": 0,
+  "n_qc_genomes": 405,
+  "n_raw_rows_intermediate_excluded": 3,
+  "n_raw_rows_mapped_direct_rs": 4488,
+  "n_raw_rows_missing_pheno_excluded": 6771,
+  "n_raw_rows_non_model_drugs": 3415,
+  "n_raw_rows_retrieved": 14677,
+  "per_drug_counts": {
+    "amikacin": {
+      "n": 399,
+      "n_neg": 378,
+      "n_pos": 21
+    },
+    "aztreonam": {
+      "n": 399,
+      "n_neg": 243,
+      "n_pos": 156
+    },
+    "cefepime": {
+      "n": 399,
+      "n_neg": 243,
+      "n_pos": 156
+    },
+    "ceftazidime": {
+      "n": 399,
+      "n_neg": 293,
+      "n_pos": 106
+    },
+    "ceftazidime/avibactam": {
+      "n": 399,
+      "n_neg": 375,
+      "n_pos": 24
+    },
+    "ceftolozane/tazobactam": {
+      "n": 399,
+      "n_neg": 343,
+      "n_pos": 56
+    },
+    "ciprofloxacin": {
+      "n": 405,
+      "n_neg": 290,
+      "n_pos": 115
+    },
+    "gentamicin": {
+      "n": 32,
+      "n_neg": 31,
+      "n_pos": 1
+    },
+    "imipenem": {
+      "n": 399,
+      "n_neg": 176,
+      "n_pos": 223
+    },
+    "levofloxacin": {
+      "n": 397,
+      "n_neg": 267,
+      "n_pos": 130
+    },
+    "meropenem": {
+      "n": 405,
+      "n_neg": 287,
+      "n_pos": 118
+    },
+    "piperacillin/tazobactam": {
+      "n": 26,
+      "n_neg": 25,
+      "n_pos": 1
+    },
+    "tobramycin": {
+      "n": 399,
+      "n_neg": 354,
+      "n_pos": 45
+    }
+  },
+  "preregistration_proof": {
+    "github_commit_sha": "3ef1673549f7d12d3d3b590b3505e34e4e93de38",
+    "github_commit_url": "https://github.com/bio-ontology-research-group/causamr/commit/3ef1673549f7d12d3d3b590b3505e34e4e93de38",
+    "github_commit_utc": "2026-12-29T10:04:59Z",
+    "github_repo": "bio-ontology-research-group/causamr",
+    "github_tag": "pa-ext-lock-v1",
+    "github_tag_url": "https://github.com/bio-ontology-research-group/causamr/releases/tag/pa-ext-lock-v1",
+    "labels_retrieved_utc": "2026-12-29T10:05:17Z",
+    "labels_sha256": "823f5ddb561afd525c12e304421c61ce72358c9f48c29ad06c1a53150ecb690c",
+    "predictions_locked_utc": "2026-12-29T10:04:08Z",
+    "predictions_sha256": "779a7ad461bdfbb31abbefe5e102ea9e23365d41a79eeb73042a50ee41902e76",
+    "protocol_sha256": "4905a1c227236327c8f25e3a2648ccdcc7c78cdd7723abd9dfd7653dbc1dde70",
+    "strictly_post_github_lock": true,
+    "verified_files_in_commit": [
+      "eval_archive/pa_external_predictions_locked.json.gz",
+      "results/pa_external_lock_receipt.json",
+      "results/pa_external_preregistered_protocol.json"
+    ]
+  },
+  "schema": "causamr-pa-external-label-reconciliation-v1",
+  "testing_standards": {
+    "CLSI": 18,
+    "unspecified": 4470
+  }
+}
