@@ -47,8 +47,67 @@ def test_sa_6study_joint_clusters_and_saudi_external_invariants():
     assert n_span == jcl["n_spanning_clusters"] >= 1
 
 
-def test_tb_whov3_exact_parent_obs_and_cfz_epistasis_gap():
-    """Track 2 (R5c.10): Verify allele-exact 2026 WHO v3.0 calls across 38,422 TB isolates and CFZ mmpR5_rule gap."""
+def test_sa_6study_offline_joint_cluster_replay():
+    """R6.18: Reconstruct exact 49 joint Mash clusters (31 spanning) offline from bundled cross-cohort edges."""
+    sau_p = REPO_ROOT / "eval_archive/sa_saudi_eval.json.gz"
+    bl_p = REPO_ROOT / "eval_archive/sa_blinded_external_eval.json.gz"
+    jcl_p = REPO_ROOT / "eval_archive/sa_6study_joint_clusters.json.gz"
+    edges_p = REPO_ROOT / "results/saudi_to_blinded_le005_edges.tsv.gz"
+    if not all(p.is_file() for p in (sau_p, bl_p, jcl_p, edges_p)):
+        pytest.skip("6-study offline edge list or archives not staged in this working tree")
+
+    sau = _load_gz(sau_p)
+    bl = _load_gz(bl_p)
+    jcl = _load_gz(jcl_p)
+    all_ids = sorted(set(sau["eval_ids"]) | set(bl["qc_ids"]))
+    parent = {g: g for g in all_ids}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a: str, b: str) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    # Within-study existing Mash <= 0.005 clusters
+    by_cl: dict[str, list[str]] = {}
+    for g, c in sau["clusters"].items():
+        if g in parent:
+            by_cl.setdefault(f"sau:{c}", []).append(g)
+    for g, c in bl["clusters"].items():
+        if g in parent:
+            by_cl.setdefault(f"bl:{c}", []).append(g)
+    for members in by_cl.values():
+        for m in members[1:]:
+            union(members[0], m)
+
+    # Cross-cohort Mash <= 0.005 edges from bundled results/saudi_to_blinded_le005_edges.tsv.gz
+    with gzip.open(edges_p, "rt", encoding="utf-8") as f:
+        for line in f:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) < 3:
+                continue
+            g1, g2, d = parts[0], parts[1], float(parts[2])
+            if d <= 0.005 and g1 in parent and g2 in parent:
+                union(g1, g2)
+
+    # Check exact partition equality with sa_6study_joint_clusters.json.gz
+    rebuilt_parts: dict[str, set[str]] = {}
+    for g in all_ids:
+        rebuilt_parts.setdefault(find(g), set()).add(g)
+    archived_parts: dict[str, set[str]] = {}
+    for g, c in jcl["joint_cluster_of"].items():
+        archived_parts.setdefault(c, set()).add(g)
+    assert len(rebuilt_parts) == jcl["n_joint_clusters"] == 49
+    assert {frozenset(v) for v in rebuilt_parts.values()} == {frozenset(v) for v in archived_parts.values()}
+
+
+def test_tb_whov3_exact_parent_obs_and_official_tbp7_holdout_parity():
+    """Track 2 (R5c.10 & R6.2): Verify WHO v3.0 calls across 38,422 TB isolates and exact parity with official TB-Profiler v7.0.1."""
     tb_p = REPO_ROOT / "eval_archive/tb_cryptic_eval.json.gz"
     if not tb_p.is_file():
         pytest.skip("tb_cryptic_eval.json.gz not yet synced into this working tree")
@@ -56,7 +115,6 @@ def test_tb_whov3_exact_parent_obs_and_cfz_epistasis_gap():
     tb = _load_gz(tb_p)
     assert "who_v3_exact" in tb["obs"]["BDQ"]
     assert "who_v3_exact_3state" in tb["obs"]["BDQ"]
-    # Official 100%-coverage WHO v3.0 must contain only binary {0, 1} across all 15 WHO-graded drugs
     graded15 = list(tb["drugs_cm15"])
     assert len(graded15) == 15
     for d in graded15:
@@ -79,9 +137,19 @@ def test_tb_whov3_exact_parent_obs_and_cfz_epistasis_gap():
         v = int(parent_cfz[e52["idx_of_sid"][s]])
         assert v == (1 if e52["who_v3_exact_raw_cfz"][s] == "R" else 0)
         n_cfz_r += v
-    # WHO v3.0 rules.yml mmpR5_rule suppresses BDQ (0/32 FP) yet omits CFZ (31/33 FP)!
-    assert n_bdq_r == 0, f"Expected 0/32 BDQ FP under WHO v3.0 mmpR5_rule, got {n_bdq_r}"
-    assert n_cfz_r == 31, f"Expected 31/33 CFZ FP under WHO v3.0 rules.yml gap, got {n_cfz_r}"
+    # Official TB-Profiler v7.0.1 produces 0/32 BDQ FP and 1/33 CFZ FP (mmpS5 LoF omitted by rules.yml)
+    assert n_bdq_r == 0, f"Expected 0/32 BDQ FP matching official TB-Profiler v7.0.1, got {n_bdq_r}"
+    assert n_cfz_r == 1, f"Expected 1/33 CFZ FP matching official TB-Profiler v7.0.1 (mmpS5 LoF), got {n_cfz_r}"
+
+    # Verify bit-exact parity against official TB-Profiler v7.0.1 archived 552-isolate calls
+    tbp7_p = REPO_ROOT / "eval_archive/tb_tbp7_552_official_calls.json.gz"
+    if tbp7_p.is_file():
+        tbp7 = _load_gz(tbp7_p)
+        c2 = tbp7["calls_2state"]
+        for s in e52["y_bdq"]:
+            assert (1 if c2[s]["BDQ"] == "R" else 0) == int(parent_bdq[e52["idx_of_sid"][s]])
+        for s in e52["y_cfz"]:
+            assert (1 if c2[s]["CFZ"] == "R" else 0) == int(parent_cfz[e52["idx_of_sid"][s]])
 
 
 def test_pa_external_preregistered_github_lock_and_zero_cv_overlap():

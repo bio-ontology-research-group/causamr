@@ -94,6 +94,7 @@ def main():
         "matches_lock_receipt": (locked_sha == receipt["predictions_sha256"]),
         "n_locked_arms": len(locked_arms),
         "n_archived_arms_v1_2": len(archived_arms),
+        "n_archived_arms_v1_3": len(archived_arms),
         "locked_and_archived": sorted(set(locked_arms) & set(archived_arms)),
         "locked_only_auxiliary": sorted(set(locked_arms) - set(archived_arms)),
         "added_post_lock_factorial_or_ap": sorted(set(archived_arms) - set(locked_arms)),
@@ -199,13 +200,24 @@ def main():
             "measurement_units": dict(by_drug_unit[d]),
         }
 
+    n_mapped_14 = sum(sum(v.values()) for v in by_drug_raw_ab.values())
+    n_non_model = len(rows) - n_mapped_14
+    clean_13_drugs = set(bl_arch["drugs_clean"])
+    n_eucast_clean_13d = sum(
+        len(bl_arch["labels"][d].keys() & eucast_mic_gids[d] - direct_binary_gids[d])
+        for d in clean_13_drugs
+    )
+
     out = {
         "schema": "causamr-r5-external-label-reconciliation-v1",
         "n_genomes_eligible": len(gids),
         "n_raw_rows_fetched": len(rows),
+        "n_raw_rows_mapped_to_14_model_drugs": n_mapped_14,
+        "n_raw_rows_non_model_drugs": n_non_model,
         "locked_predictions_crosswalk": crosswalk,
         "eucast_mic_audit": {
             "total_eucast_mic_rows": int(sum(eucast_mic_units.values())),
+            "n_eucast_mic_rows_in_clean_13d": int(n_eucast_clean_13d),
             "units_observed": dict(eucast_mic_units),
             "methods_observed": dict(eucast_mic_methods),
             "all_units_mg_per_L": (set(eucast_mic_units.keys()) == {"mg/L"}),

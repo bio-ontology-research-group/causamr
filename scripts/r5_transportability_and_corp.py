@@ -277,12 +277,20 @@ def compute_external_transportability_matrix(
                 S_val = np.stack(site_b_valid, axis=1)
                 n_vs = S_val.sum(axis=1)
                 draws = S_diff.sum(axis=1) / np.maximum(n_vs, 1)
+                all_present_mask = n_vs == len(site_subset)
+                draws_all_present = draws[all_present_mask]
                 out_c[cname] = {
                     "obs_diff": float(np.mean(site_obs_diffs)),
                     "per_site_obs_diffs": {st: float(v) for st, v in zip(site_subset, site_obs_diffs)},
                     "ci95": [float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))],
                     "boot_se": float(np.std(draws, ddof=1)),
                     "draws_missing_any_site": int(np.sum(n_vs < len(site_subset))),
+                    "n_complete_draws": int(np.sum(all_present_mask)),
+                    "ci95_all_studies_present": (
+                        [float(np.percentile(draws_all_present, 2.5)), float(np.percentile(draws_all_present, 97.5))]
+                        if len(draws_all_present) >= 100
+                        else None
+                    ),
                     "n_sites_negative": int(sum(1 for v in site_obs_diffs if v < 0)),
                 }
         return out_c
@@ -290,11 +298,20 @@ def compute_external_transportability_matrix(
     y_shared4 = {d: y_clean[d] for d in shared_4d}
     n_scored_shared4 = len({g for d in shared_4d for g in y_shared4[d]})
     n_scored_native13 = len({g for d in drugs_clean for g in y_clean[d]})
+    n_scored_mc13 = len({g for d in drugs_clean for g in y_clean[d] if site_of[g] in multi_cluster_sites})
+    n_scored_mc4 = len({g for d in shared_4d for g in y_shared4[d] if site_of[g] in multi_cluster_sites})
+    n_cl_native13 = len({str(clusters[g]) for d in drugs_clean for g in y_clean[d]})
+    n_cl_shared4 = len({str(clusters[g]) for d in shared_4d for g in y_shared4[d]})
+    n_cl_mc13 = len({str(clusters[g]) for d in drugs_clean for g in y_clean[d] if site_of[g] in multi_cluster_sites})
+    n_cl_mc4 = len({str(clusters[g]) for d in shared_4d for g in y_shared4[d] if site_of[g] in multi_cluster_sites})
 
     matrix = {
         "native_13d": {
             "drugs": drugs_clean,
             "n_scored_genomes": n_scored_native13,
+            "n_clusters": n_cl_native13,
+            "n_scored_genomes_multicluster": n_scored_mc13,
+            "n_clusters_multicluster": n_cl_mc13,
             "n_obs": int(sum(len(y_clean[d]) for d in drugs_clean)),
             "pooled": _eval_weighted_cell(y_clean, drugs_clean, "pooled", sites),
             "equal_5_study": _eval_weighted_cell(y_clean, drugs_clean, "equal_study", sites),
@@ -303,6 +320,9 @@ def compute_external_transportability_matrix(
         "shared_4d": {
             "drugs": shared_4d,
             "n_scored_genomes": n_scored_shared4,
+            "n_clusters": n_cl_shared4,
+            "n_scored_genomes_multicluster": n_scored_mc4,
+            "n_clusters_multicluster": n_cl_mc4,
             "n_obs": int(sum(len(y_shared4[d]) for d in shared_4d)),
             "pooled": _eval_weighted_cell(y_shared4, shared_4d, "pooled", sites),
             "equal_5_study": _eval_weighted_cell(y_shared4, shared_4d, "equal_study", sites),
@@ -627,12 +647,20 @@ def compute_6study_external_transportability_matrix(
                 S_val = np.stack(site_b_valid, axis=1)
                 n_vs = S_val.sum(axis=1)
                 draws = S_diff.sum(axis=1) / np.maximum(n_vs, 1)
+                all_present_mask = n_vs == len(site_subset)
+                draws_all_present = draws[all_present_mask]
                 out_c[cname] = {
                     "obs_diff": float(np.mean(site_obs_diffs)),
                     "per_site_obs_diffs": {st: float(v) for st, v in zip(site_subset, site_obs_diffs)},
                     "ci95": [float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))],
                     "boot_se": float(np.std(draws, ddof=1)),
                     "draws_missing_any_site": int(np.sum(n_vs < len(site_subset))),
+                    "n_complete_draws": int(np.sum(all_present_mask)),
+                    "ci95_all_studies_present": (
+                        [float(np.percentile(draws_all_present, 2.5)), float(np.percentile(draws_all_present, 97.5))]
+                        if len(draws_all_present) >= 100
+                        else None
+                    ),
                     "n_sites_negative": int(sum(1 for v in site_obs_diffs if v < 0)),
                 }
         return out_c
@@ -847,3 +875,120 @@ def compute_6study_external_transportability_matrix(
         "label_source_sensitivity": label_source_sens,
         "clinical_multi_threshold_14d": _multi_threshold_6(y_clean, drugs_14),
     }
+
+
+def compute_panel_multi_threshold(
+    ym: dict,
+    probs_map: dict,
+    dl: list[str],
+    clusters: dict,
+    models_eval: list[str],
+    paired_specs: list[tuple[str, str, str]],
+    thresholds: tuple[float, ...] = (0.3, 0.5, 0.7),
+    n_boot: int = 20000,
+    seed: int = 20261227,
+) -> dict:
+    """Cluster-bootstrap multi-threshold clinical evaluation (macro/micro sens & spec, FN/FP, paired CIs)."""
+    all_cl = sorted({str(clusters[g]) for d in dl for g in ym[d]})
+    cl_to_i = {c: i for i, c in enumerate(all_cl)}
+    n_cl = len(all_cl)
+    n_d = len(dl)
+    rng = np.random.default_rng(seed)
+    W = rng.multinomial(n_cl, np.full(n_cl, 1.0 / n_cl), size=n_boot).astype(np.float64)
+
+    block = {
+        "n_drugs": n_d,
+        "drugs": list(dl),
+        "n_clusters": n_cl,
+        "n_boot": n_boot,
+        "seed": seed,
+        "n_pos": int(sum(1 for d in dl for v in ym[d].values() if v >= 0.5)),
+        "n_neg": int(sum(1 for d in dl for v in ym[d].values() if v < 0.5)),
+        "per_drug_pos_neg": {
+            d: {
+                "n": len(ym[d]),
+                "n_pos": int(sum(1 for v in ym[d].values() if v >= 0.5)),
+                "n_neg": int(sum(1 for v in ym[d].values() if v < 0.5)),
+            }
+            for d in dl
+        },
+        "thresholds": {},
+    }
+    for thr in thresholds:
+        tkey = f"{thr:.1f}"
+        m_out = {}
+        b_macro_sens, b_macro_spec = {}, {}
+        b_micro_sens, b_micro_spec = {}, {}
+        for mk in models_eval:
+            pm = probs_map[mk]
+            tp_m = np.zeros((n_d, n_cl), dtype=np.float64)
+            pos_m = np.zeros((n_d, n_cl), dtype=np.float64)
+            tn_m = np.zeros((n_d, n_cl), dtype=np.float64)
+            neg_m = np.zeros((n_d, n_cl), dtype=np.float64)
+            for di, d in enumerate(dl):
+                for g, yv in ym[d].items():
+                    ci = cl_to_i[str(clusters[g])]
+                    pr = pm[d][g]
+                    if yv >= 0.5:
+                        pos_m[di, ci] += 1.0
+                        if pr >= thr:
+                            tp_m[di, ci] += 1.0
+                    else:
+                        neg_m[di, ci] += 1.0
+                        if pr < thr:
+                            tn_m[di, ci] += 1.0
+            d_tp, d_pos = tp_m.sum(axis=1), pos_m.sum(axis=1)
+            d_tn, d_neg = tn_m.sum(axis=1), neg_m.sum(axis=1)
+            tot_tp, tot_pos = int(d_tp.sum()), int(d_pos.sum())
+            tot_tn, tot_neg = int(d_tn.sum()), int(d_neg.sum())
+            obs_macro_sens = float(np.mean(d_tp / d_pos))
+            obs_macro_spec = float(np.mean(d_tn / d_neg))
+            obs_micro_sens = float(tot_tp / tot_pos)
+            obs_micro_spec = float(tot_tn / tot_neg)
+
+            btp, bpos = W @ tp_m.T, W @ pos_m.T
+            btn, bneg = W @ tn_m.T, W @ neg_m.T
+            vp, vn = bpos > 0, bneg > 0
+            nvp, nvn = vp.sum(axis=1), vn.sum(axis=1)
+            bm_sens = np.where(vp, btp / np.where(vp, bpos, 1.0), 0.0).sum(axis=1) / np.maximum(nvp, 1)
+            bm_spec = np.where(vn, btn / np.where(vn, bneg, 1.0), 0.0).sum(axis=1) / np.maximum(nvn, 1)
+            bmi_sens = btp.sum(axis=1) / np.maximum(bpos.sum(axis=1), 1.0)
+            bmi_spec = btn.sum(axis=1) / np.maximum(bneg.sum(axis=1), 1.0)
+            b_macro_sens[mk], b_macro_spec[mk] = bm_sens, bm_spec
+            b_micro_sens[mk], b_micro_spec[mk] = bmi_sens, bmi_spec
+
+            m_out[mk] = {
+                "tp": tot_tp, "fn": tot_pos - tot_tp, "n_pos": tot_pos,
+                "tn": tot_tn, "fp": tot_neg - tot_tn, "n_neg": tot_neg,
+                "macro_sens": obs_macro_sens,
+                "macro_sens_ci95": [float(np.percentile(bm_sens, 2.5)), float(np.percentile(bm_sens, 97.5))],
+                "macro_spec": obs_macro_spec,
+                "macro_spec_ci95": [float(np.percentile(bm_spec, 2.5)), float(np.percentile(bm_spec, 97.5))],
+                "micro_sens": obs_micro_sens,
+                "micro_sens_ci95": [float(np.percentile(bmi_sens, 2.5)), float(np.percentile(bmi_sens, 97.5))],
+                "micro_spec": obs_micro_spec,
+                "micro_spec_ci95": [float(np.percentile(bmi_spec, 2.5)), float(np.percentile(bmi_spec, 97.5))],
+                "boot_draws_missing_any_pos_drug": int(np.sum(nvp < n_d)),
+                "boot_draws_missing_any_neg_drug": int(np.sum(nvn < n_d)),
+            }
+
+        paired_out = {}
+        for ptag, m1, m2 in paired_specs:
+            d_ms = b_macro_sens[m1] - b_macro_sens[m2]
+            d_mp = b_macro_spec[m1] - b_macro_spec[m2]
+            d_is = b_micro_sens[m1] - b_micro_sens[m2]
+            d_ip = b_micro_spec[m1] - b_micro_spec[m2]
+            paired_out[ptag] = {
+                "macro_sens_diff": m_out[m1]["macro_sens"] - m_out[m2]["macro_sens"],
+                "macro_sens_diff_ci95": [float(np.percentile(d_ms, 2.5)), float(np.percentile(d_ms, 97.5))],
+                "macro_spec_diff": m_out[m1]["macro_spec"] - m_out[m2]["macro_spec"],
+                "macro_spec_diff_ci95": [float(np.percentile(d_mp, 2.5)), float(np.percentile(d_mp, 97.5))],
+                "micro_sens_diff": m_out[m1]["micro_sens"] - m_out[m2]["micro_sens"],
+                "micro_sens_diff_ci95": [float(np.percentile(d_is, 2.5)), float(np.percentile(d_is, 97.5))],
+                "micro_spec_diff": m_out[m1]["micro_spec"] - m_out[m2]["micro_spec"],
+                "micro_spec_diff_ci95": [float(np.percentile(d_ip, 2.5)), float(np.percentile(d_ip, 97.5))],
+                "fn_diff": m_out[m1]["fn"] - m_out[m2]["fn"],
+                "fp_diff": m_out[m1]["fp"] - m_out[m2]["fp"],
+            }
+        block["thresholds"][tkey] = {"models": m_out, "paired": paired_out}
+    return block

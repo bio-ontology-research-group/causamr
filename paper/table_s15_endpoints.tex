@@ -3,7 +3,7 @@
 \setlength{\tabcolsep}{1.8pt}
 \setlength{\LTcapwidth}{\textwidth}
 \begin{longtable}{@{}l>{\raggedright\arraybackslash}p{3.10cm}rrrr>{\raggedright\arraybackslash}p{2.25cm}cc@{}}
-\caption{\textbf{Complete per-endpoint outcome dictionary, upstream exclusions, and calibration across all eight cohorts (120 endpoints, evaluation archive).} Each cohort banner specifies the exact Reference (Ref) and Comparator (Comp) models shown in the rightmost columns; the ofloxacin comparator exception is labelled in its row, and the \textit{S.~cerevisiae} positive class is explicitly defined as high liquid growth ($\ge$75th training-fold percentile). Every Brier, AUROC, and 10-bin ECE entry is rounded once from \texttt{eval\_archive/} (lossless float64 for bacteria and HIV-1; six-decimal upstream probabilities for yeast). Full TSV: \texttt{eval\_archive/endpoint\_dictionary.tsv}.}\label{tab:s15}\\
+\caption{\textbf{Complete per-endpoint outcome dictionary, upstream exclusions, and calibration across all eight cohorts (135 endpoints, evaluation archive).} Each cohort banner specifies the exact Reference (Ref) and Comparator (Comp) models shown in the rightmost columns; the ofloxacin comparator exception is labelled in its row, and the \textit{S.~cerevisiae} positive class is explicitly defined as high liquid growth ($\ge$75th training-fold percentile). Every Brier, AUROC, and 10-bin ECE entry is rounded once from \texttt{eval\_archive/} (lossless float64 for bacteria and HIV-1; six-decimal upstream probabilities for yeast). Full TSV: \texttt{eval\_archive/endpoint\_dictionary.tsv}.}\label{tab:s15}\\
 \toprule
 Cohort & Endpoint & $n$ & $n_R$ & $n_S$ & Prev. & Starting denom. / exclusions & \shortstack{Ref\\(Br/AUC/ECE)} & \shortstack{Comp\\(Br/AUC/ECE)} \\
 \midrule
@@ -73,24 +73,42 @@ SA External & tetracycline & 1,162 & 193 & 969 & 16.6\% & of 1,312 QC: 150 witho
 SA External & tobramycin & 54 & 1 & 53 & 1.9\% & of 1,312 QC: 1,258 without a binary result; 54 EUCAST MIC; clean panel & 0.003/1.000/0.008 & 0.003/1.000/0.050 \\
 SA External & trimethoprim & 1,194 & 159 & 1,035 & 13.3\% & of 1,312 QC: 118 without a binary result; TMP/SMX proxy; clean panel & 0.050/0.938/0.025 & 0.052/0.907/0.052 \\
 \midrule
-\multicolumn{9}{@{}p{\dimexpr\textwidth-2\tabcolsep}@{}}{\textbf{\textit{M.~tuberculosis} (16D):} Ref: CausAMR+circuit (full) $|$ Comp: WHO~v2.0 on 15 graded drugs (Graph-only on ungraded OFX; WHO~v3.0 exact in Table~S7/S8)} \\
+\multicolumn{9}{@{}p{\dimexpr\textwidth-2\tabcolsep}@{}}{\textbf{\textit{M.~tuberculosis} (16D vs historical WHO~v2.0):} Ref: CausAMR+circuit (full) $|$ Comp: WHO~v2.0 on 15 graded drugs (Graph-only on ungraded OFX)} \\
 \midrule
-M. tuberc. & AMI & 17,445 & 1,390 & 16,055 & 8.0\% & of 18,762: 1,317 WHO v2 abst.; pre-pack excl. unknown & 0.023/0.933/0.006 & 0.025/0.933/0.025 \\
-M. tuberc. & BDQ & 11,643 & 769 & 10,874 & 6.6\% & of 12,015: 372 WHO v2 abst.; pre-pack excl. unknown & 0.036/0.903/0.007 & 0.040/0.750/0.040 \\
-M. tuberc. & CAP & 12,014 & 1,023 & 10,991 & 8.5\% & of 12,472: 458 WHO v2 abst.; pre-pack excl. unknown & 0.036/0.905/0.005 & 0.037/0.894/0.037 \\
-M. tuberc. & CFZ & 12,886 & 364 & 12,522 & 2.8\% & of 13,323: 437 WHO v2 abst.; pre-pack excl. unknown & 0.025/0.760/0.003 & 0.032/0.547/0.032 \\
-M. tuberc. & DLM & 7,902 & 90 & 7,812 & 1.1\% & of 10,290: 2,388 WHO v2 abst.; pre-pack excl. unknown & 0.009/0.689/0.002 & 0.010/0.616/0.010 \\
-M. tuberc. & EMB & 29,617 & 4,434 & 25,183 & 15.0\% & of 31,330: 1,713 WHO v2 abst.; pre-pack excl. unknown & 0.051/0.957/0.004 & 0.078/0.930/0.078 \\
-M. tuberc. & ETH & 12,450 & 2,273 & 10,177 & 18.3\% & of 14,457: 2,007 WHO v2 abst.; pre-pack excl. unknown & 0.091/0.881/0.031 & 0.101/0.900/0.101 \\
-M. tuberc. & INH & 33,100 & 12,477 & 20,623 & 37.7\% & of 34,356: 1,256 WHO v2 abst.; pre-pack excl. unknown & 0.041/0.963/0.011 & 0.020/0.978/0.020 \\
-M. tuberc. & KAN & 17,159 & 1,692 & 15,467 & 9.9\% & of 18,283: 1,124 WHO v2 abst.; pre-pack excl. unknown & 0.039/0.919/0.004 & 0.040/0.907/0.040 \\
-M. tuberc. & LEV & 10,493 & 2,048 & 8,445 & 19.5\% & of 11,259: 766 WHO v2 abst.; pre-pack excl. unknown & 0.047/0.941/0.010 & 0.041/0.945/0.041 \\
-M. tuberc. & LZD & 14,482 & 235 & 14,247 & 1.6\% & of 15,653: 1,171 WHO v2 abst.; pre-pack excl. unknown & 0.011/0.831/0.002 & 0.012/0.747/0.012 \\
-M. tuberc. & MXF & 15,631 & 2,588 & 13,043 & 16.6\% & of 16,849: 1,218 WHO v2 abst.; pre-pack excl. unknown & 0.057/0.939/0.009 & 0.079/0.929/0.079 \\
-M. tuberc. & OFX & 11,602 & 2,465 & 9,137 & 21.2\% & of 11,602: WHO v2 ungraded (Comp = Graph-only 16D); pre-pack excl. unknown & 0.045/0.939/0.008 & 0.046/0.940/0.012 \\
-M. tuberc. & PZA & 19,726 & 2,764 & 16,962 & 14.0\% & of 20,097: 371 WHO v2 abst.; pre-pack excl. unknown & 0.049/0.945/0.013 & 0.045/0.915/0.045 \\
-M. tuberc. & RIF & 33,560 & 10,360 & 23,200 & 30.9\% & of 34,373: 813 WHO v2 abst.; pre-pack excl. unknown & 0.022/0.984/0.003 & 0.024/0.976/0.024 \\
-M. tuberc. & STM & 11,634 & 3,665 & 7,969 & 31.5\% & of 13,689: 2,055 WHO v2 abst.; pre-pack excl. unknown & 0.048/0.967/0.008 & 0.058/0.943/0.058 \\
+M. tuberc. & AMI & 17,445 & 1,390 & 16,055 & 8.0\% & of 18,762: 1,317 WHO v2 abst.; pre-pack excl. unavailable & 0.023/0.933/0.006 & 0.025/0.933/0.025 \\
+M. tuberc. & BDQ & 11,643 & 769 & 10,874 & 6.6\% & of 12,015: 372 WHO v2 abst.; pre-pack excl. unavailable & 0.036/0.903/0.007 & 0.040/0.750/0.040 \\
+M. tuberc. & CAP & 12,014 & 1,023 & 10,991 & 8.5\% & of 12,472: 458 WHO v2 abst.; pre-pack excl. unavailable & 0.036/0.905/0.005 & 0.037/0.894/0.037 \\
+M. tuberc. & CFZ & 12,886 & 364 & 12,522 & 2.8\% & of 13,323: 437 WHO v2 abst.; pre-pack excl. unavailable & 0.025/0.760/0.003 & 0.032/0.547/0.032 \\
+M. tuberc. & DLM & 7,902 & 90 & 7,812 & 1.1\% & of 10,290: 2,388 WHO v2 abst.; pre-pack excl. unavailable & 0.009/0.689/0.002 & 0.010/0.616/0.010 \\
+M. tuberc. & EMB & 29,617 & 4,434 & 25,183 & 15.0\% & of 31,330: 1,713 WHO v2 abst.; pre-pack excl. unavailable & 0.051/0.957/0.004 & 0.078/0.930/0.078 \\
+M. tuberc. & ETH & 12,450 & 2,273 & 10,177 & 18.3\% & of 14,457: 2,007 WHO v2 abst.; pre-pack excl. unavailable & 0.091/0.881/0.031 & 0.101/0.900/0.101 \\
+M. tuberc. & INH & 33,100 & 12,477 & 20,623 & 37.7\% & of 34,356: 1,256 WHO v2 abst.; pre-pack excl. unavailable & 0.041/0.963/0.011 & 0.020/0.978/0.020 \\
+M. tuberc. & KAN & 17,159 & 1,692 & 15,467 & 9.9\% & of 18,283: 1,124 WHO v2 abst.; pre-pack excl. unavailable & 0.039/0.919/0.004 & 0.040/0.907/0.040 \\
+M. tuberc. & LEV & 10,493 & 2,048 & 8,445 & 19.5\% & of 11,259: 766 WHO v2 abst.; pre-pack excl. unavailable & 0.047/0.941/0.010 & 0.041/0.945/0.041 \\
+M. tuberc. & LZD & 14,482 & 235 & 14,247 & 1.6\% & of 15,653: 1,171 WHO v2 abst.; pre-pack excl. unavailable & 0.011/0.831/0.002 & 0.012/0.747/0.012 \\
+M. tuberc. & MXF & 15,631 & 2,588 & 13,043 & 16.6\% & of 16,849: 1,218 WHO v2 abst.; pre-pack excl. unavailable & 0.057/0.939/0.009 & 0.079/0.929/0.079 \\
+M. tuberc. & OFX & 11,602 & 2,465 & 9,137 & 21.2\% & of 11,602: WHO v2 ungraded (Comp = Graph-only 16D); pre-pack excl. unavailable & 0.045/0.939/0.008 & 0.046/0.940/0.012 \\
+M. tuberc. & PZA & 19,726 & 2,764 & 16,962 & 14.0\% & of 20,097: 371 WHO v2 abst.; pre-pack excl. unavailable & 0.049/0.945/0.013 & 0.045/0.915/0.045 \\
+M. tuberc. & RIF & 33,560 & 10,360 & 23,200 & 30.9\% & of 34,373: 813 WHO v2 abst.; pre-pack excl. unavailable & 0.022/0.984/0.003 & 0.024/0.976/0.024 \\
+M. tuberc. & STM & 11,634 & 3,665 & 7,969 & 31.5\% & of 13,689: 2,055 WHO v2 abst.; pre-pack excl. unavailable & 0.048/0.967/0.008 & 0.058/0.943/0.058 \\
+\midrule
+\multicolumn{9}{@{}p{\dimexpr\textwidth-2\tabcolsep}@{}}{\textbf{\textit{M.~tuberculosis} (15 WHO-graded drugs vs 2026 WHO~v3.0 binary caller, 100\% coverage):} Ref: CausAMR+circuit (full) $|$ Comp: 2026 WHO~v3.0 binary implementation (Group~3 coded S)} \\
+\midrule
+M. tuberc. v3 & AMI & 18,762 & 1,424 & 17,338 & 7.6\% & all 18,762 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.023/0.928/0.006 & 0.028/0.894/0.028 \\
+M. tuberc. v3 & BDQ & 12,015 & 855 & 11,160 & 7.1\% & all 12,015 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.037/0.909/0.008 & 0.045/0.731/0.045 \\
+M. tuberc. v3 & CAP & 12,472 & 1,056 & 11,416 & 8.5\% & all 12,472 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.037/0.905/0.005 & 0.041/0.851/0.041 \\
+M. tuberc. v3 & CFZ & 13,323 & 394 & 12,929 & 3.0\% & all 13,323 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.026/0.759/0.004 & 0.034/0.548/0.034 \\
+M. tuberc. v3 & DLM & 10,290 & 130 & 10,160 & 1.3\% & all 10,290 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.011/0.686/0.002 & 0.012/0.588/0.012 \\
+M. tuberc. v3 & EMB & 31,330 & 4,756 & 26,574 & 15.2\% & all 31,330 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.053/0.956/0.003 & 0.084/0.895/0.084 \\
+M. tuberc. v3 & ETH & 14,457 & 2,698 & 11,759 & 18.7\% & all 14,457 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.097/0.872/0.028 & 0.111/0.851/0.111 \\
+M. tuberc. v3 & INH & 34,356 & 12,884 & 21,472 & 37.5\% & all 34,356 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.045/0.961/0.012 & 0.029/0.966/0.029 \\
+M. tuberc. v3 & KAN & 18,283 & 1,724 & 16,559 & 9.4\% & all 18,283 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.039/0.915/0.004 & 0.043/0.873/0.043 \\
+M. tuberc. v3 & LEV & 11,259 & 2,093 & 9,166 & 18.6\% & all 11,259 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.047/0.940/0.009 & 0.052/0.907/0.052 \\
+M. tuberc. v3 & LZD & 15,653 & 259 & 15,394 & 1.7\% & all 15,653 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.012/0.825/0.002 & 0.012/0.707/0.012 \\
+M. tuberc. v3 & MXF & 16,849 & 2,629 & 14,220 & 15.6\% & all 16,849 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.055/0.938/0.008 & 0.079/0.902/0.079 \\
+M. tuberc. v3 & PZA & 20,097 & 2,879 & 17,218 & 14.3\% & all 20,097 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.051/0.943/0.013 & 0.054/0.877/0.054 \\
+M. tuberc. v3 & RIF & 34,373 & 10,397 & 23,976 & 30.2\% & all 34,373 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.022/0.984/0.002 & 0.029/0.967/0.029 \\
+M. tuberc. v3 & STM & 13,689 & 4,377 & 9,312 & 32.0\% & all 13,689 graded (100\% cov., Group 3 coded S); pre-pack excl. unavailable & 0.066/0.957/0.015 & 0.105/0.865/0.105 \\
 \midrule
 \multicolumn{9}{@{}p{\dimexpr\textwidth-2\tabcolsep}@{}}{\textbf{\textit{P.~aeruginosa} CV (13D, fixed full primary):} Ref: CausAMR+circuit (full) $|$ Comp: CARD RGI 6.0.8 filt.\ ($\{1.0, 0.0\}$)} \\
 \midrule

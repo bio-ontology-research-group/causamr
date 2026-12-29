@@ -229,7 +229,7 @@ def test_locked_external_predictions_match_receipt_and_archive():
 
 
 def test_verifier_catches_archive_macro_mutation(tmp_path):
-    """R5.16 & R5c.12: Mutating verified archive-derived macros must fail verification."""
+    """R5.16, R5c.12, & R6.17: Mutating verified archive-derived macros (incl. counts & distance strata) must fail."""
     import verify_evaluation_archive as vea
 
     numbers_src = REPO_ROOT / "paper/numbers.tex"
@@ -245,6 +245,9 @@ def test_verifier_catches_archive_macro_mutation(tmp_path):
         ("numSixNatPoolNoKGDiff", "+0.99999"),
         ("numTBWhoThreeExactDiff", "+0.99999"),
         ("numPAExtFullVsNoKGDiff", "-0.99999"),
+        ("numTBWhoThreeExactAllObs", "999"),
+        ("numSixDistCl", "999"),
+        ("numDistPubAFist", "0.99999"),
     ):
         target = f"\\newcommand{{\\{mname}}}{{"
         assert target in txt, f"Expected {mname} macro in paper/numbers.tex"
@@ -254,6 +257,28 @@ def test_verifier_catches_archive_macro_mutation(tmp_path):
         mut_path.write_text(txt[:idx] + bad_val + txt[end:])
         _, mismatches, _ = vea.verify_numbers_tex(mut_path, res)
         assert any(mname in m for m in mismatches), f"Mutation of {mname} was NOT caught! mismatches={mismatches}"
+
+
+def test_verifier_catches_unmapped_and_undefined_used_macros(tmp_path):
+    """R6.17: Any used macro lacking either archive verification or an explicit source-map entry must fail."""
+    import verify_evaluation_archive as vea
+
+    numbers_src = REPO_ROOT / "paper/numbers.tex"
+    metrics_src = REPO_ROOT / "results/archive_verified_metrics.json"
+    if not (numbers_src.is_file() and metrics_src.is_file()):
+        pytest.skip("paper/numbers.tex or results/archive_verified_metrics.json not staged")
+    res = json.loads(metrics_src.read_text())
+
+    # 1. Defined in numbers.tex and used in TeX, but neither archive-verified nor in non_archive_source_map
+    fake_num = tmp_path / "numbers_extra.tex"
+    fake_num.write_text(numbers_src.read_text() + "\\newcommand{\\numFakeUnmappedMetric}{42}\n")
+    fake_tex = tmp_path / "fake.tex"
+    fake_tex.write_text("Value is \\numFakeUnmappedMetric{} and undefined \\numMissingFromDef{}.\n")
+    _, mismatches, inv = vea.verify_numbers_tex(fake_num, res, tex_files=[fake_tex])
+    assert "numFakeUnmappedMetric" in inv["unmapped_used_macros"]
+    assert "numMissingFromDef" in inv["missing_from_numbers_tex"]
+    assert any(m[0] == "numFakeUnmappedMetric" for m in mismatches)
+    assert any(m[0] == "numMissingFromDef" for m in mismatches)
 
 
 def test_verifier_rejects_deleted_endpoint_labels_and_predictions():
@@ -268,3 +293,39 @@ def test_verifier_rejects_deleted_endpoint_labels_and_predictions():
     clusters = {"s1": "c1", "s2": "c2"}
     with pytest.raises(AssertionError, match="Missing ground-truth labels"):
         vea.evaluate_strict_panel(y, probs, ["d1", "d2"], clusters, [("m1", "m2")], n_boot=50)
+
+
+def test_external_pa_entry_point_rejects_deleted_endpoint_and_model(tmp_path):
+    """R6.16: Deleting a primary drug or locked model must fail verify_external_pa_archive() BEFORE filtering."""
+    import verify_evaluation_archive as vea
+
+    pa_ext_p = REPO_ROOT / "eval_archive/pa_external_eval.json.gz"
+    pa_lock_p = REPO_ROOT / "eval_archive/pa_external_predictions_locked.json.gz"
+    pa_cv_p = REPO_ROOT / "eval_archive/pa_eval.json.gz"
+    proto_p = REPO_ROOT / "results/pa_external_preregistered_protocol.json"
+    rec_p = REPO_ROOT / "results/r6_pa_external_label_reconciliation.json"
+    if not all(p.is_file() for p in (pa_ext_p, pa_lock_p, pa_cv_p, proto_p, rec_p)):
+        pytest.skip("External PA archives/manifests not staged in this working tree")
+
+    pa_cv = vea.load_gz(pa_cv_p)
+    cv_ids = set(pa_cv["clusters"].keys())
+    proto = json.loads(proto_p.read_text())
+    rec = json.loads(rec_p.read_text())
+    locked_obj = vea.load_gz(pa_lock_p)
+    locked_sha = hashlib.sha256(pa_lock_p.read_bytes()).hexdigest()
+
+    # Case 1: Simultaneously delete a primary drug from labels, probs, drugs_evaluated, and primary_drugs_preregistered
+    pa_ext_bad = vea.load_gz(pa_ext_p)
+    pa_ext_bad["labels"].pop("ceftazidime", None)
+    for m in pa_ext_bad["probs"]:
+        pa_ext_bad["probs"][m].pop("ceftazidime", None)
+    pa_ext_bad["primary_drugs_preregistered"] = [d for d in pa_ext_bad["primary_drugs_preregistered"] if d != "ceftazidime"]
+    pa_ext_bad["drugs_evaluated"] = [d for d in pa_ext_bad["drugs_evaluated"] if d != "ceftazidime"]
+    with pytest.raises(AssertionError):
+        vea.verify_external_pa_archive(pa_ext_bad, proto, cv_ids, locked_obj, locked_sha, rec, n_boot=50, n_boot_corp=50)
+
+    # Case 2: Drop a locked model from probs
+    pa_ext_bad2 = vea.load_gz(pa_ext_p)
+    pa_ext_bad2["probs"].pop("baseline_rf", None)
+    with pytest.raises(AssertionError):
+        vea.verify_external_pa_archive(pa_ext_bad2, proto, cv_ids, locked_obj, locked_sha, rec, n_boot=50, n_boot_corp=50)

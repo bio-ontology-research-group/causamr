@@ -1,0 +1,1078 @@
+{
+  "container": "quay.io/biocontainers/tb-profiler:7.0.1--pyhdfd78af_0",
+  "elapsed_s": 402.6,
+  "holdout_52_records": {
+    "site.00.subj.PERU_00-R1547.lab.00-R1547.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.00.subj.PERU_01-R0272.lab.01-R0272.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.00.subj.PERU_01-R0451.lab.01-R0451.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.00.subj.PERU_02-R0099.lab.02-R0099.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.00.subj.PERU_02-R0948.lab.02-R0948.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.00.subj.PERU_02-R1942.lab.02-R1942.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.00.subj.PERU_2556.lab.01-R1305.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.00.subj.PERU_2556.lab.02-R0417.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.03.subj.6579-09_LIB8769.lab.6579-09_LIB8769.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.04.subj.06778.lab.930421.iso.1": {
+      "dr_details": [
+        [
+          "mmpR5",
+          "c.144dupC",
+          1.0,
+          [
+            [
+              "bedaquiline",
+              "Assoc w R"
+            ],
+            [
+              "clofazimine",
+              "Assoc w R"
+            ]
+          ]
+        ]
+      ],
+      "has_mmpl5_lof": false,
+      "has_mmps5_lof": true,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": "R",
+      "notes": [],
+      "tbp7_bdq_2state": "R",
+      "tbp7_bdq_3state": "R",
+      "tbp7_cfz_2state": "R",
+      "tbp7_cfz_3state": "R",
+      "y_bdq": null,
+      "y_cfz": 0
+    },
+    "site.05.subj.LI2041509.lab.14722_7_77.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.05.subj.LI2185509.lab.14893_2_29.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.05.subj.LR-2272.lab.FN-01204-17.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.LR-2562.lab.FN-00417-17.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.LR-3022.lab.CR-01795-15.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": 0
+    },
+    "site.05.subj.LR-3129.lab.CR-00117-15.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.05.subj.LR-3157.lab.CR-00997-16.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.05.subj.LR-3209.lab.CR-01060-15.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.05.subj.LR-3302.lab.CR-01386-16.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.LR-3344.lab.CR-00093-17.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.LR-3487.lab.CR-01977-15.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.LR-3533.lab.CR-00689-16.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.LR-3572.lab.CR-00107-17.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.LR-3673.lab.CR-00871-18.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.LR-3757.lab.CR-02199-15.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": null
+    },
+    "site.05.subj.LS-0343.lab.LS-06941-18.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": null,
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": null
+    },
+    "site.05.subj.LS-0683.lab.LS-09080-18.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.LS-1291.lab.MA-02766-18.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.LS-1667.lab.MA-01701-19.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.LS-1739.lab.LS-04767-19.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PHO-0894.lab.HO-109.iso.2": {
+      "dr_details": [
+        [
+          "eis",
+          "c.-12C>T",
+          1.0,
+          [
+            [
+              "kanamycin",
+              "Assoc w R"
+            ]
+          ]
+        ]
+      ],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": 0
+    },
+    "site.05.subj.PMFR-0663.lab.MFR-014.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PMFR-0677.lab.MFR-061.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PMFR-0686.lab.MFR-085.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PMFR-0732.lab.MFR-221.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PMK-1032.lab.MK-2061.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PMOP-0540.lab.MOP-066.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PMOP-0623.lab.MOP-187.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PMOP-0626.lab.MOP-190.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PMOP-0630.lab.MOP-195.iso.2": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PMOP-0638.lab.MOP-207.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PPAR-0896.lab.PAR-044.iso.2": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PSLM-0788.lab.SLM-046.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PSLM-0809.lab.SLM-069.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.05.subj.PTPI-0905.lab.TPI-973.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.605delG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.198dupG). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.07.subj.3C631F0D-278D-45DF-9946-963C09D5272D.lab.3C631F0D-278D-45DF-9946-963C09D5272D.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.07.subj.62AB6AB5-0DD3-4289-88AD-90651DA3F5F6.lab.62AB6AB5-0DD3-4289-88AD-90651DA3F5F6.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.07.subj.F35DE596-6940-4BE4-BCD7-C0E83ECD9BFC.lab.F35DE596-6940-4BE4-BCD7-C0E83ECD9BFC.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": null,
+      "local_v7parity_cfz_3state": null,
+      "notes": [],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": null,
+      "y_cfz": null
+    },
+    "site.08.subj.02TB2264.lab.25792.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": false,
+      "has_mmps5_lof": true,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.11.subj.XTB_17-514.lab.XTB_17-514.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.1887dupG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.424dupC). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.11.subj.XTB_18-014.lab.XTB_18-014.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": true,
+      "has_mmps5_lof": false,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [
+        "Mutation(s) detected in mmpL5 (c.1887dupG) which may abrogate the effect of the genetically linked mmpR5 mutation(s) (c.424dupC). Please consult the raw data for more information."
+      ],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    },
+    "site.27.subj.HCMC2064.lab.25792.iso.1": {
+      "dr_details": [],
+      "has_mmpl5_lof": false,
+      "has_mmps5_lof": true,
+      "local_v7parity_bdq_3state": "U",
+      "local_v7parity_cfz_3state": "U",
+      "notes": [],
+      "tbp7_bdq_2state": "S",
+      "tbp7_bdq_3state": "S",
+      "tbp7_cfz_2state": "S",
+      "tbp7_cfz_3state": "S",
+      "y_bdq": 0,
+      "y_cfz": 0
+    }
+  },
+  "holdout_52_summary": {
+    "bdq_fp": 0,
+    "bdq_mmpl5_fp": 0,
+    "bdq_mmpl5_n": 30,
+    "bdq_mmps5_fp": 0,
+    "bdq_mmps5_n": 2,
+    "cfz_fp": 1,
+    "cfz_mmpl5_fp": 0,
+    "cfz_mmpl5_n": 30,
+    "cfz_mmps5_fp": 1,
+    "cfz_mmps5_n": 3,
+    "n_bdq": 32,
+    "n_cfz": 33,
+    "n_total": 52,
+    "parity_exact": 65,
+    "parity_total": 65
+  },
+  "n_failures": 0,
+  "schema": "causamr-r7-tbprofiler-v7-official-audit-v2",
+  "stratified_500_summary": {
+    "agree_2state": 4734,
+    "agree_3state": 3593,
+    "discrepancy_examples": {
+      "INH": [
+        {
+          "loc3": "U",
+          "sid": "site.02.subj.0958.lab.22A197.iso.1",
+          "tbp3": "R"
+        }
+      ]
+    },
+    "n_isolates": 500,
+    "n_labeled_pairs": 4735,
+    "pct_agree_2state": 99.979,
+    "pct_agree_3state": 75.882,
+    "per_drug": {
+      "AMI": {
+        "agree_2state": 385,
+        "agree_3state": 294,
+        "both_R": 77,
+        "both_S": 308,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 385,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 76.364,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "BDQ": {
+        "agree_2state": 264,
+        "agree_3state": 48,
+        "both_R": 31,
+        "both_S": 233,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 264,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 18.182,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "CAP": {
+        "agree_2state": 243,
+        "agree_3state": 191,
+        "both_R": 47,
+        "both_S": 196,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 243,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 78.601,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "CFZ": {
+        "agree_2state": 298,
+        "agree_3state": 225,
+        "both_R": 26,
+        "both_S": 272,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 298,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 75.503,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "DLM": {
+        "agree_2state": 251,
+        "agree_3state": 172,
+        "both_R": 14,
+        "both_S": 237,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 251,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 68.526,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "EMB": {
+        "agree_2state": 401,
+        "agree_3state": 324,
+        "both_R": 175,
+        "both_S": 226,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 401,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 80.798,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "ETH": {
+        "agree_2state": 312,
+        "agree_3state": 175,
+        "both_R": 113,
+        "both_S": 199,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 312,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 56.09,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "INH": {
+        "agree_2state": 445,
+        "agree_3state": 397,
+        "both_R": 281,
+        "both_S": 164,
+        "kappa_2state": 0.99518,
+        "n_labeled_pairs": 446,
+        "pct_agree_2state": 99.776,
+        "pct_agree_3state": 89.013,
+        "tbp7_R_local_S": 1,
+        "tbp7_S_local_R": 0
+      },
+      "KAN": {
+        "agree_2state": 358,
+        "agree_3state": 277,
+        "both_R": 82,
+        "both_S": 276,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 358,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 77.374,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "LEV": {
+        "agree_2state": 266,
+        "agree_3state": 215,
+        "both_R": 86,
+        "both_S": 180,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 266,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 80.827,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "LZD": {
+        "agree_2state": 343,
+        "agree_3state": 303,
+        "both_R": 21,
+        "both_S": 322,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 343,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 88.338,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "MXF": {
+        "agree_2state": 345,
+        "agree_3state": 273,
+        "both_R": 122,
+        "both_S": 223,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 345,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 79.13,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "PZA": {
+        "agree_2state": 195,
+        "agree_3state": 170,
+        "both_R": 73,
+        "both_S": 122,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 195,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 87.179,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "RIF": {
+        "agree_2state": 448,
+        "agree_3state": 394,
+        "both_R": 264,
+        "both_S": 184,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 448,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 87.946,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      },
+      "STM": {
+        "agree_2state": 180,
+        "agree_3state": 135,
+        "both_R": 75,
+        "both_S": 105,
+        "kappa_2state": 1.0,
+        "n_labeled_pairs": 180,
+        "pct_agree_2state": 100.0,
+        "pct_agree_3state": 75.0,
+        "tbp7_R_local_S": 0,
+        "tbp7_S_local_R": 0
+      }
+    },
+    "seed": 20261229,
+    "tbp7_R_local_S": 1,
+    "tbp7_S_local_R": 0
+  },
+  "tbdb_branch": "who_v3",
+  "tbdb_commit": "618cf0ff",
+  "tbprofiler_version": "7.0.1"
+}

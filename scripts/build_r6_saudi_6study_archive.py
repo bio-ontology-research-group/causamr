@@ -14,11 +14,13 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-BASE = Path("/home/leechuck/Public/software/project-nelly/ismb2027")
+BASE = Path(__file__).resolve().parent.parent
 SA_EVAL_PATH = BASE / "eval_archive/sa_saudi_eval.json.gz"
 BL_EVAL_PATH = BASE / "eval_archive/sa_blinded_external_eval.json.gz"
 SA_NOKG_PATH = BASE / "results/r6_saudi_v8_no_kg_cal.json.gz"
-CROSS_MASH_PATH = BASE / "results/saudi_to_blinded_le001.tsv"
+CROSS_MASH_GZ_PATH = BASE / "results/saudi_to_blinded_le005_edges.tsv.gz"
+CROSS_MASH_TSV_PATH = BASE / "results/saudi_to_blinded_le001.tsv"
+CROSS_MASH_PATH = CROSS_MASH_GZ_PATH if CROSS_MASH_GZ_PATH.is_file() else CROSS_MASH_TSV_PATH
 JOINT_CL_PATH = BASE / "eval_archive/sa_6study_joint_clusters.json.gz"
 
 
@@ -109,7 +111,8 @@ def main() -> None:
     n_cross_edges_005_qc = 0
     matched_sa: set[str] = set()
     matched_bl: set[str] = set()
-    with open(CROSS_MASH_PATH, "r", encoding="utf-8") as f:
+    opener = gzip.open if str(CROSS_MASH_PATH).endswith(".gz") else open
+    with opener(CROSS_MASH_PATH, "rt", encoding="utf-8") as f:
         for line in f:
             parts = line.rstrip("\n").split("\t")
             if len(parts) < 3:
@@ -123,6 +126,11 @@ def main() -> None:
                     n_cross_edges_005_qc += 1
                     matched_sa.add(g1)
                     matched_bl.add(g2)
+                elif g2 in sa_ids and g1 in bl_ids:
+                    union(f"SA:{sa_ev['clusters'][g2]}", f"BL:{bl_ev['clusters'][g1]}")
+                    n_cross_edges_005_qc += 1
+                    matched_sa.add(g2)
+                    matched_bl.add(g1)
 
     raw_root_of: dict[str, str] = {}
     for g, c in sa_ev["clusters"].items():

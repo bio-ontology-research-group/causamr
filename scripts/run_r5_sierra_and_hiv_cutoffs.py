@@ -317,8 +317,10 @@ def main():
         }
         # 1. Threshold-free ranking AUROC using frozen CausAMR OOF probabilities vs raw Sierra HIVDB 9.8 scores!
         auroc_causamr, auroc_sierra, auroc_nokg = {}, {}, {}
-        # 2. Out-of-fold logistic recalibration of frozen CausAMR logits AND raw Sierra HIVDB 9.8 scores to the new cutoff!
-        #    (Strict outer-fold separation using the EXACT same 5 folds!)
+        # 2. Exploratory out-of-fold logistic recalibration of frozen CausAMR logits AND raw Sierra HIVDB 9.8 scores
+        #    to the new cutoff across the same 5 folds. Because frozen CausAMR OOF logits depend indirectly on
+        #    held-out 3.5-fold outcomes from other folds' training fits, these recalibrated Brier differences are
+        #    exploratory; threshold-free ranking AUROC above is unaffected.
         recal_causamr = {d: {} for d in pi_drugs}
         recal_sierra = {d: {} for d in pi_drugs}
         recal_nokg = {d: {} for d in pi_drugs}

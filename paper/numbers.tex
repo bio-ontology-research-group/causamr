@@ -225,7 +225,7 @@
 \newcommand{\numDistSauDKg}{0.06746}
 \newcommand{\numDistSauDMiss}{0}
 \newcommand{\numDistSauDN}{125}
-\newcommand{\numEndpointDictCount}{120}
+\newcommand{\numEndpointDictCount}{135}
 \newcommand{\numExtDirBinVsCardCI}{[-0.02387, -0.00726]}
 \newcommand{\numExtDirBinVsCardDiff}{-0.01438}
 \newcommand{\numExtDirSingleVsCardCI}{[-0.02562, -0.00816]}
@@ -480,6 +480,9 @@
 \newcommand{\numPAElkVsAssKgNCDiff}{+0.00124}
 \newcommand{\numPAElkVsNoElkNCCI}{[-0.00538, +0.00329]}
 \newcommand{\numPAElkVsNoElkNCDiff}{-0.00091}
+\newcommand{\numPAExtAllNoKGCI}{[+0.02493, +0.04514]}
+\newcommand{\numPAExtAllNoKGDiff}{+0.03398}
+\newcommand{\numPAExtAllObs}{4,457}
 \newcommand{\numPAExtAmrfAUROC}{0.7115}
 \newcommand{\numPAExtAmrfBrier}{0.29747}
 \newcommand{\numPAExtAmrfCI}{[0.26771, 0.33088]}
@@ -522,6 +525,13 @@
 \newcommand{\numPAExtFullVsRFDiff}{+0.03544}
 \newcommand{\numPAExtFullVsShufCI}{[-0.03156, -0.00450]}
 \newcommand{\numPAExtFullVsShufDiff}{-0.01735}
+\newcommand{\numPAExtGraphNBelowMargin}{6}
+\newcommand{\numPAExtGraphNLower}{7}
+\newcommand{\numPAExtGtFiveN}{84}
+\newcommand{\numPAExtHolmCardP}{0.0221}
+\newcommand{\numPAExtHolmGraphP}{0.0031}
+\newcommand{\numPAExtHolmNCP}{0.8603}
+\newcommand{\numPAExtHolmRFP}{0.0002}
 \newcommand{\numPAExtKgFullAUROC}{0.8311}
 \newcommand{\numPAExtKgFullBrier}{0.14240}
 \newcommand{\numPAExtKgFullCI}{[0.12235, 0.16223]}
@@ -537,6 +547,7 @@
 \newcommand{\numPAExtLRCI}{[0.09748, 0.11875]}
 \newcommand{\numPAExtLRECE}{0.11475}
 \newcommand{\numPAExtLRFOne}{0.7415}
+\newcommand{\numPAExtLeFiveN}{321}
 \newcommand{\numPAExtN}{405}
 \newcommand{\numPAExtNCVsFullCI}{[-0.00619, +0.00480]}
 \newcommand{\numPAExtNCVsFullDiff}{-0.00045}
@@ -544,12 +555,15 @@
 \newcommand{\numPAExtNCVsGraphDiff}{-0.00003}
 \newcommand{\numPAExtNCVsNoKGCI}{[+0.02647, +0.04749]}
 \newcommand{\numPAExtNCVsNoKGDiff}{+0.03645}
+\newcommand{\numPAExtNineDNoKGCI}{[+0.02893, +0.05439]}
+\newcommand{\numPAExtNineDNoKGDiff}{+0.04072}
 \newcommand{\numPAExtNoKGAUROC}{0.8897}
 \newcommand{\numPAExtNoKGBrier}{0.09580}
 \newcommand{\numPAExtNoKGCI}{[0.08514, 0.10724]}
 \newcommand{\numPAExtNoKGECE}{0.08214}
 \newcommand{\numPAExtNoKGFOne}{0.7738}
 \newcommand{\numPAExtObs}{3,659}
+\newcommand{\numPAExtPrimObs}{3,659}
 \newcommand{\numPAExtRFAUROC}{0.9126}
 \newcommand{\numPAExtRFBrier}{0.09726}
 \newcommand{\numPAExtRFCI}{[0.09033, 0.10452]}
@@ -922,6 +936,7 @@
 \newcommand{\numSierraDefSampleN}{57}
 \newcommand{\numSierraMatchPairs}{32,313}
 \newcommand{\numSierraRawAUROC}{0.9496}
+\newcommand{\numSierraRetNonEmptyPatN}{5,185}
 \newcommand{\numSierraRetPatN}{31,173}
 \newcommand{\numSierraRetSampleN}{32,256}
 \newcommand{\numSierraTotalPairs}{32,313}
@@ -933,6 +948,10 @@
 \newcommand{\numSixClinFiveDoFP}{739}
 \newcommand{\numSixClinFiveDoSens}{86.6\%}
 \newcommand{\numSixClinFiveDoSpec}{93.3\%}
+\newcommand{\numSixClinFiveSensDiff}{+2.1}
+\newcommand{\numSixClinFiveSensDiffCI}{[-4.6, +7.0]}
+\newcommand{\numSixClinFiveSpecDiff}{+0.9}
+\newcommand{\numSixClinFiveSpecDiffCI}{[+0.3, +1.6]}
 \newcommand{\numSixCorpNatAmrfDSC}{+0.01250}
 \newcommand{\numSixCorpNatAmrfMCB}{-0.00919}
 \newcommand{\numSixCorpNatCardDSC}{+0.00816}
@@ -987,6 +1006,10 @@
 \newcommand{\numSixNatEqFiveGraphDiff}{-0.00005}
 \newcommand{\numSixNatEqFiveNoKGCI}{[-0.04582, -0.02701]}
 \newcommand{\numSixNatEqFiveNoKGDiff}{-0.03730}
+\newcommand{\numSixNatEqSixAllAmrfCI}{[-0.01764, -0.00766]}
+\newcommand{\numSixNatEqSixAllCardCI}{[-0.01309, -0.00476]}
+\newcommand{\numSixNatEqSixAllGraphCI}{[-0.00147, +0.00025]}
+\newcommand{\numSixNatEqSixAllNoKGCI}{[-0.04248, -0.02739]}
 \newcommand{\numSixNatEqSixAmrfCI}{[-0.02012, -0.00785]}
 \newcommand{\numSixNatEqSixAmrfDiff}{-0.01195}
 \newcommand{\numSixNatEqSixCardCI}{[-0.01426, -0.00468]}
@@ -1013,6 +1036,10 @@
 \newcommand{\numSixShFourEqFiveGraphDiff}{+0.00029}
 \newcommand{\numSixShFourEqFiveNoKGCI}{[-0.04586, -0.01998]}
 \newcommand{\numSixShFourEqFiveNoKGDiff}{-0.03320}
+\newcommand{\numSixShFourEqSixAllAmrfCI}{[-0.01561, -0.00553]}
+\newcommand{\numSixShFourEqSixAllCardCI}{[-0.01915, -0.00549]}
+\newcommand{\numSixShFourEqSixAllGraphCI}{[-0.00201, +0.00015]}
+\newcommand{\numSixShFourEqSixAllNoKGCI}{[-0.04474, -0.02446]}
 \newcommand{\numSixShFourEqSixAmrfCI}{[-0.01565, -0.00498]}
 \newcommand{\numSixShFourEqSixAmrfDiff}{-0.00892}
 \newcommand{\numSixShFourEqSixCardCI}{[-0.01948, -0.00491]}
@@ -1069,8 +1096,8 @@
 \newcommand{\numTBEpiAllFullDiff}{-0.24613}
 \newcommand{\numTBEpiCFZDropHi}{64}
 \newcommand{\numTBEpiCFZDropLo}{59}
-\newcommand{\numTBEpiCFZVsWhoThreeCI}{[-0.99227, -0.76970]}
-\newcommand{\numTBEpiCFZVsWhoThreeDiff}{-0.92965}
+\newcommand{\numTBEpiCFZVsWhoThreeCI}{[-0.10947, +0.01224]}
+\newcommand{\numTBEpiCFZVsWhoThreeDiff}{-0.02056}
 \newcommand{\numTBEpiCausCFZBrier}{0.00974}
 \newcommand{\numTBEpiCausCFZFP}{0}
 \newcommand{\numTBEpiDisjointComps}{17}
@@ -1121,8 +1148,8 @@
 \newcommand{\numTBEpiWhoBrier}{0.00000}
 \newcommand{\numTBEpiWhoCFZBrier}{0.03226}
 \newcommand{\numTBEpiWhoThreeBDQFP}{0}
-\newcommand{\numTBEpiWhoThreeCFZBrier}{0.93939}
-\newcommand{\numTBEpiWhoThreeCFZFP}{31}
+\newcommand{\numTBEpiWhoThreeCFZBrier}{0.03030}
+\newcommand{\numTBEpiWhoThreeCFZFP}{1}
 \newcommand{\numTBFullObs}{288,810}
 \newcommand{\numTBGapCmObs}{96,256}
 \newcommand{\numTBGapFullBrier}{0.03018}
@@ -1147,6 +1174,11 @@
 \newcommand{\numTBNonGapVsWhoCI}{[-0.00398, -0.00014]}
 \newcommand{\numTBNonGapVsWhoDiff}{-0.00207}
 \newcommand{\numTBNonGapWhoBrier}{0.04716}
+\newcommand{\numTBPSevenHoldoutBDQFP}{0}
+\newcommand{\numTBPSevenHoldoutCFZFP}{1}
+\newcommand{\numTBPSevenStratAgree}{4,734}
+\newcommand{\numTBPSevenStratPairs}{4,735}
+\newcommand{\numTBPSevenStratPct}{99.98\%}
 \newcommand{\numTBPosGraded}{2,193}
 \newcommand{\numTBPosMultiAllele}{804}
 \newcommand{\numTBRvIntactComps}{119}
@@ -1182,12 +1214,14 @@
 \newcommand{\numTBWhoAbstainOther}{17,466}
 \newcommand{\numTBWhoGapSens}{52.3\%}
 \newcommand{\numTBWhoNonGapSens}{91.0\%}
-\newcommand{\numTBWhoThreeAbstCI}{[-0.01456, -0.01010]}
-\newcommand{\numTBWhoThreeAbstDiff}{-0.01232}
-\newcommand{\numTBWhoThreeExactAUROC}{0.8093}
+\newcommand{\numTBWhoThreeAbstCI}{[-0.01096, -0.00672]}
+\newcommand{\numTBWhoThreeAbstDiff}{-0.00882}
+\newcommand{\numTBWhoThreeBrierWins}{14}
+\newcommand{\numTBWhoThreeErrWins}{8}
+\newcommand{\numTBWhoThreeExactAUROC}{0.8282}
 \newcommand{\numTBWhoThreeExactAllObs}{277,208}
-\newcommand{\numTBWhoThreeExactBrier}{0.05647}
-\newcommand{\numTBWhoThreeExactCI}{[0.05139, 0.06162]}
+\newcommand{\numTBWhoThreeExactBrier}{0.05050}
+\newcommand{\numTBWhoThreeExactCI}{[0.04615, 0.05494]}
 \newcommand{\numTBWhoThreeExactCausAUROC}{0.8985}
 \newcommand{\numTBWhoThreeExactCausBrier}{0.04149}
 \newcommand{\numTBWhoThreeExactCausCI}{[0.03812, 0.04500]}
@@ -1197,25 +1231,26 @@
 \newcommand{\numTBWhoThreeExactCausFP}{5,414}
 \newcommand{\numTBWhoThreeExactCausSens}{63.8\%}
 \newcommand{\numTBWhoThreeExactCausSpec}{97.7\%}
-\newcommand{\numTBWhoThreeExactDiff}{-0.01498}
-\newcommand{\numTBWhoThreeExactDiffCI}{[-0.01716, -0.01282]}
-\newcommand{\numTBWhoThreeExactECE}{0.05647}
-\newcommand{\numTBWhoThreeExactErrDiff}{1,575}
-\newcommand{\numTBWhoThreeExactFN}{9,318}
-\newcommand{\numTBWhoThreeExactFOne}{0.6773}
-\newcommand{\numTBWhoThreeExactFP}{6,448}
-\newcommand{\numTBWhoThreeExactSens}{64.5\%}
-\newcommand{\numTBWhoThreeExactSpec}{97.4\%}
-\newcommand{\numTBWhoThreeGapCI}{[-0.01075, -0.00735]}
-\newcommand{\numTBWhoThreeGapDiff}{-0.00896}
-\newcommand{\numTBWhoThreeNonGapCI}{[-0.02245, -0.01560]}
-\newcommand{\numTBWhoThreeNonGapDiff}{-0.01900}
-\newcommand{\numTBWhoThreeOnTwoCI}{[-0.01513, -0.01076]}
-\newcommand{\numTBWhoThreeOnTwoDiff}{-0.01294}
-\newcommand{\numTBWhoThreeTenCI}{[-0.01512, -0.01231]}
-\newcommand{\numTBWhoThreeTenDiff}{-0.01369}
-\newcommand{\numTBWhoThreeZeroFiveCI}{[-0.01360, -0.01011]}
-\newcommand{\numTBWhoThreeZeroFiveDiff}{-0.01184}
+\newcommand{\numTBWhoThreeExactDiff}{-0.00901}
+\newcommand{\numTBWhoThreeExactDiffCI}{[-0.01057, -0.00746]}
+\newcommand{\numTBWhoThreeExactECE}{0.05050}
+\newcommand{\numTBWhoThreeExactErrDiff}{+410}
+\newcommand{\numTBWhoThreeExactFN}{6,633}
+\newcommand{\numTBWhoThreeExactFOne}{0.7037}
+\newcommand{\numTBWhoThreeExactFP}{7,148}
+\newcommand{\numTBWhoThreeExactSens}{68.7\%}
+\newcommand{\numTBWhoThreeExactSpec}{97.0\%}
+\newcommand{\numTBWhoThreeGapCI}{[-0.01006, -0.00688]}
+\newcommand{\numTBWhoThreeGapDiff}{-0.00840}
+\newcommand{\numTBWhoThreeGrpThreeObs}{68,018}
+\newcommand{\numTBWhoThreeNonGapCI}{[-0.01161, -0.00727]}
+\newcommand{\numTBWhoThreeNonGapDiff}{-0.00942}
+\newcommand{\numTBWhoThreeOnTwoCI}{[-0.00795, -0.00526]}
+\newcommand{\numTBWhoThreeOnTwoDiff}{-0.00663}
+\newcommand{\numTBWhoThreeTenCI}{[-0.01007, -0.00787]}
+\newcommand{\numTBWhoThreeTenDiff}{-0.00891}
+\newcommand{\numTBWhoThreeZeroFiveCI}{[-0.00776, -0.00523]}
+\newcommand{\numTBWhoThreeZeroFiveDiff}{-0.00646}
 \newcommand{\numTBZeroShotAMI}{0.8551}
 \newcommand{\numTBZeroShotAUROC}{0.7133}
 \newcommand{\numTBZeroShotBDQ}{0.8127}
@@ -1262,6 +1297,7 @@
 \newcommand{\numTransShFourPoolGraphDiff}{+0.00044}
 \newcommand{\numTransShFourPoolNoKGCI}{[-0.06067, -0.01521]}
 \newcommand{\numTransShFourPoolNoKGDiff}{-0.03888}
-\newcommand{\numVerifierChecked}{839}
-\newcommand{\numVerifierUsedChecked}{479}
-\newcommand{\numVerifierUsedTotal}{808}
+\newcommand{\numVerifierCheckCalls}{959}
+\newcommand{\numVerifierChecked}{944}
+\newcommand{\numVerifierUsedChecked}{584}
+\newcommand{\numVerifierUsedTotal}{834}
