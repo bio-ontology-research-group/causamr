@@ -758,10 +758,39 @@ def verify_all(causamr_root: Path, n_boot: int = 20000) -> dict:
         tb_r12["cv16d"]["causamr_monotone_full"], tb_ev_arch, tb_pack, drugs15, n_boot=n_boot
     )
 
-    # Full 15-drug + BDQ/CFZ zero-label ELK vs Direct vs WHO v3.0 (R12.5)
+    # Full 15-drug + BDQ/CFZ zero-label ELK vs Direct vs WHO v3.0 — strictly replayed from obs (R12.5/R12c.7)
     zs16_raw = tb_r12["zeroshot_16d"]
+    assert "obs" in zs16_raw or "scores" in zs16_raw, "TB zeroshot_16d archive lacks observation-level scores/obs"
     zs16_sum = {}
-    if "scores" in zs16_raw:
+    idx_to_sid_tb = {i: s for i, s in enumerate(sids_tb)}
+    zs_elk_by_d: dict[str, dict[int, float]] = {}
+    if "obs" in zs16_raw:
+        for dr in drugs16:
+            ob_z = zs16_raw["obs"][dr]
+            idxs_z = ob_z["idx"]
+            yy = np.array(ob_z["y"], dtype=np.float64)
+            se = np.array(ob_z["delta_elk"], dtype=np.float64)
+            sd = np.array(ob_z["delta_direct"], dtype=np.float64)
+            expected_n = len(tb_lbls[dr])
+            assert len(idxs_z) == expected_n == len(yy) == len(se) == len(sd), (
+                f"TB zeroshot_16d coverage mismatch for {dr}: {len(idxs_z)} vs {expected_n}"
+            )
+            assert np.isfinite(se).all() and np.isfinite(sd).all(), f"Non-finite TB zeroshot scores for {dr}"
+            # Verify 100% key and label identity against tb_pack
+            for ii, yv in zip(idxs_z, yy):
+                sid = idx_to_sid_tb[int(ii)]
+                assert sid in tb_lbls[dr] and abs(float(tb_lbls[dr][sid]) - float(yv)) < 1e-12, (
+                    f"TB zeroshot_16d label mismatch for {dr}:{sid}"
+                )
+            zs_elk_by_d[dr] = {int(ii): float(sv) for ii, sv in zip(idxs_z, se)}
+            zs16_sum[dr] = {
+                "n": len(yy),
+                "auroc_elk": round(float(roc_auc_score(yy, se)), 5),
+                "auroc_direct": round(float(roc_auc_score(yy, sd)), 5),
+                "ap_elk": round(float(average_precision_score(yy, se)), 5),
+                "ap_direct": round(float(average_precision_score(yy, sd)), 5),
+            }
+    else:
         for dr in drugs16:
             ids_d = [s for s in sids_tb if s in tb_lbls[dr]]
             yy = np.array([tb_lbls[dr][s] for s in ids_d], dtype=np.float64)
@@ -774,8 +803,6 @@ def verify_all(causamr_root: Path, n_boot: int = 20000) -> dict:
                 "ap_elk": round(float(average_precision_score(yy, se)), 5),
                 "ap_direct": round(float(average_precision_score(yy, sd)), 5),
             }
-    else:
-        zs16_sum = zs16_raw.get("summary", {})
 
     who_zs_cmp = {}
     who_aucs_15, elk_aucs_15, dir_aucs_15 = [], [], []
@@ -799,6 +826,63 @@ def verify_all(causamr_root: Path, n_boot: int = 20000) -> dict:
             "who_v3_ap": round(w_ap, 5),
             "elk_auroc": round(e_auc, 5),
             "direct_auroc": round(d_auc, 5),
+        }
+    # Exact paired cluster-bootstrap 95% CI for BDQ ELK minus WHO v3.0 AUROC (R12c.7)
+    if "BDQ" in zs_elk_by_d:
+        ob_bdq = tb_ev_arch["obs"]["BDQ"]
+        idxs_b = [int(i) for i in ob_bdq["idx"]]
+        y_b = np.array(ob_bdq["y"], dtype=np.float64)
+        w_b = np.array(ob_bdq["who_v3_exact"], dtype=np.float64)
+        e_b = np.array([zs_elk_by_d["BDQ"][i] for i in idxs_b], dtype=np.float64)
+        g_b = [tb_ev_arch["group_of_idx"][i] for i in idxs_b]
+        u_cl = sorted(set(g_b))
+        c_idx = {c: j for j, c in enumerate(u_cl)}
+        cl_arr = np.array([c_idx[c] for c in g_b], dtype=np.int32)
+        nc_b = len(u_cl)
+
+        def _score_tables(scores_arr: np.ndarray):
+            uvals, inv = np.unique(scores_arr, return_inverse=True)
+            k = len(uvals)
+            cp = np.zeros((nc_b, k), dtype=np.float64)
+            cn = np.zeros((nc_b, k), dtype=np.float64)
+            pos_m = y_b == 1.0
+            np.add.at(cp, (cl_arr[pos_m], inv[pos_m]), 1.0)
+            np.add.at(cn, (cl_arr[~pos_m], inv[~pos_m]), 1.0)
+            return cp, cn
+
+        def _batch_auroc(cp: np.ndarray, cn: np.ndarray, wmat: np.ndarray) -> np.ndarray:
+            p = wmat @ cp
+            n = wmat @ cn
+            cum_n = np.cumsum(n, axis=1) - n
+            num = np.sum(p * (cum_n + 0.5 * n), axis=1)
+            den = np.sum(p, axis=1) * np.sum(n, axis=1)
+            return num / den
+
+        cp_e, cn_e = _score_tables(e_b)
+        cp_w, cn_w = _score_tables(w_b)
+        ones = np.ones((1, nc_b), dtype=np.float64)
+        obs_e_auc = float(_batch_auroc(cp_e, cn_e, ones)[0])
+        obs_w_auc = float(_batch_auroc(cp_w, cn_w, ones)[0])
+        assert abs(obs_e_auc - float(roc_auc_score(y_b, e_b))) < 1e-12
+        assert abs(obs_w_auc - float(roc_auc_score(y_b, w_b))) < 1e-12
+        rng_bdq = np.random.default_rng(DEFAULT_BOOT_SEED)
+        diffs_bdq = np.empty(n_boot, dtype=np.float64)
+        chunk = 2000
+        for st in range(0, n_boot, chunk):
+            bs = min(chunk, n_boot - st)
+            draws = rng_bdq.integers(0, nc_b, size=(bs, nc_b), dtype=np.int32)
+            wmat = np.zeros((bs, nc_b), dtype=np.float64)
+            rows_idx = np.broadcast_to(np.arange(bs)[:, None], (bs, nc_b))
+            np.add.at(wmat, (rows_idx, draws), 1.0)
+            diffs_bdq[st:st + bs] = _batch_auroc(cp_e, cn_e, wmat) - _batch_auroc(cp_w, cn_w, wmat)
+        blo_b, bhi_b = np.percentile(diffs_bdq, [2.5, 97.5])
+        who_zs_cmp["BDQ"]["elk_minus_who_auroc"] = {
+            "diff": round(obs_e_auc - obs_w_auc, 5),
+            "ci_lo": round(float(blo_b), 5),
+            "ci_hi": round(float(bhi_b), 5),
+            "n_clusters": nc_b,
+            "n_boot": n_boot,
+            "seed": DEFAULT_BOOT_SEED,
         }
     who_zs_cmp["macro_15d"] = {
         "elk_auroc": round(float(np.mean(elk_aucs_15)), 5),

@@ -728,7 +728,7 @@ def main():
         print(f"[SA-GPU:sa_ldo_and_zs] Completed all {len(done)} tasks!", flush=True)
         return
     if args.stage == "sa_lc_mono_parallel":
-        base = (str(args.ck_dir), str(args.v6_dir), str(args.sa_kg), str(args.out_dir))
+        base = (_base_a, _base_b, str(args.sa_kg), str(args.out_dir))
         pts = []
         # Largest N first so parallel workers balance cleanly without long-tail idle GPU!
         for n_sub in (1750, 1000, 500, 250, 100, 50):
@@ -746,7 +746,7 @@ def main():
         return
 
     if args.stage in ("gpu", "gpu_part2", "sa_lc_only", "all"):
-        base = (str(args.ck_dir), str(args.v6_dir), str(args.sa_kg), str(args.out_dir))
+        base = (_base_a, _base_b, str(args.sa_kg), str(args.out_dir))
         lc_tasks = [
             ("sa_lc_neural", "audited_causamr_monotone", "mechanistic_full", True, True, False, *base),
             ("sa_lc_neural", "audited_graph_only", "mechanistic_full", False, False, False, *base),

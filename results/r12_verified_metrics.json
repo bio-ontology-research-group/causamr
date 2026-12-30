@@ -2,7 +2,7 @@
   "schema": "causamr-r12-verified-metrics-v2",
   "n_boot": 20000,
   "seed": 20260401,
-  "elapsed_s": 204.6,
+  "elapsed_s": 209.4,
   "bundled_data_files_verified": 10,
   "audited_kg_sizes": {
     "sa": {
@@ -21169,7 +21169,6 @@
     "zeroshot_16d_summary": {
       "RIF": {
         "n": 34373,
-        "n_R": 10397,
         "auroc_elk": 0.94578,
         "auroc_direct": 0.94578,
         "ap_elk": 0.84638,
@@ -21177,7 +21176,6 @@
       },
       "INH": {
         "n": 34356,
-        "n_R": 12884,
         "auroc_elk": 0.73459,
         "auroc_direct": 0.73459,
         "ap_elk": 0.53985,
@@ -21185,7 +21183,6 @@
       },
       "EMB": {
         "n": 31330,
-        "n_R": 4756,
         "auroc_elk": 0.67436,
         "auroc_direct": 0.67436,
         "ap_elk": 0.21553,
@@ -21193,7 +21190,6 @@
       },
       "PZA": {
         "n": 20097,
-        "n_R": 2879,
         "auroc_elk": 0.87035,
         "auroc_direct": 0.87035,
         "ap_elk": 0.63472,
@@ -21201,7 +21197,6 @@
       },
       "LEV": {
         "n": 11259,
-        "n_R": 2093,
         "auroc_elk": 0.48236,
         "auroc_direct": 0.48236,
         "ap_elk": 0.1816,
@@ -21209,7 +21204,6 @@
       },
       "MXF": {
         "n": 16849,
-        "n_R": 2629,
         "auroc_elk": 0.46612,
         "auroc_direct": 0.46612,
         "ap_elk": 0.15027,
@@ -21217,7 +21211,6 @@
       },
       "OFX": {
         "n": 11602,
-        "n_R": 2465,
         "auroc_elk": 0.44915,
         "auroc_direct": 0.44915,
         "ap_elk": 0.20315,
@@ -21225,7 +21218,6 @@
       },
       "AMI": {
         "n": 18762,
-        "n_R": 1424,
         "auroc_elk": 0.85513,
         "auroc_direct": 0.85513,
         "ap_elk": 0.33324,
@@ -21233,7 +21225,6 @@
       },
       "KAN": {
         "n": 18283,
-        "n_R": 1724,
         "auroc_elk": 0.76525,
         "auroc_direct": 0.76525,
         "ap_elk": 0.28061,
@@ -21241,7 +21232,6 @@
       },
       "CAP": {
         "n": 12472,
-        "n_R": 1056,
         "auroc_elk": 0.81455,
         "auroc_direct": 0.81455,
         "ap_elk": 0.3042,
@@ -21249,7 +21239,6 @@
       },
       "STM": {
         "n": 13689,
-        "n_R": 4377,
         "auroc_elk": 0.82453,
         "auroc_direct": 0.82453,
         "ap_elk": 0.63497,
@@ -21257,7 +21246,6 @@
       },
       "ETH": {
         "n": 14457,
-        "n_R": 2698,
         "auroc_elk": 0.72925,
         "auroc_direct": 0.72925,
         "ap_elk": 0.40053,
@@ -21265,7 +21253,6 @@
       },
       "BDQ": {
         "n": 12015,
-        "n_R": 855,
         "auroc_elk": 0.74509,
         "auroc_direct": 0.50482,
         "ap_elk": 0.41789,
@@ -21273,7 +21260,6 @@
       },
       "CFZ": {
         "n": 13323,
-        "n_R": 394,
         "auroc_elk": 0.55899,
         "auroc_direct": 0.5,
         "ap_elk": 0.05769,
@@ -21281,7 +21267,6 @@
       },
       "DLM": {
         "n": 10290,
-        "n_R": 130,
         "auroc_elk": 0.6323,
         "auroc_direct": 0.6323,
         "ap_elk": 0.09947,
@@ -21289,7 +21274,6 @@
       },
       "LZD": {
         "n": 15653,
-        "n_R": 259,
         "auroc_elk": 0.74959,
         "auroc_direct": 0.74959,
         "ap_elk": 0.08748,
@@ -21379,7 +21363,15 @@
         "who_v3_auroc": 0.73052,
         "who_v3_ap": 0.42161,
         "elk_auroc": 0.74509,
-        "direct_auroc": 0.50482
+        "direct_auroc": 0.50482,
+        "elk_minus_who_auroc": {
+          "diff": 0.01457,
+          "ci_lo": 0.00772,
+          "ci_hi": 0.02692,
+          "n_clusters": 7236,
+          "n_boot": 20000,
+          "seed": 20260401
+        }
       },
       "CFZ": {
         "n": 13323,
