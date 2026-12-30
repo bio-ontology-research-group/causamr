@@ -21,6 +21,7 @@ import gzip
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import time
@@ -33,9 +34,8 @@ try:
     from causamr.benchmark_v9_sio_do import PA_TAXON, _train_pa_fold, predict_fp64
     from causamr.kg_prior import compile_kg_prior, load_mechanistic_kg
 except ImportError:
-    # Upstream ORIX cluster layout fallback (documented in README.md)
-    CK = Path("/mnt/data/u/hohndor/project-nelly/cross-kingdom")
-    sys.path.insert(0, str(CK / "code"))
+    REPO_ROOT = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(REPO_ROOT))
     from causamr.benchmark_v9_sio_do import PA_TAXON, _train_pa_fold, predict_fp64
     from causamr.kg_prior import compile_kg_prior, load_mechanistic_kg
 

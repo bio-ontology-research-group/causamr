@@ -970,8 +970,8 @@
   "newly_inferred_subclass_pairs": 2037,
   "reasoned_subclass_pairs": 12923,
   "reasoners": {
-    "classification": "ELK (via ROBOT 1.9.10)",
-    "dl_consistency": "HermiT (via ROBOT 1.9.10)"
+    "classification": "ELK (via ROBOT 1.9.7)",
+    "dl_consistency": "HermiT (via ROBOT 1.9.7)"
   },
   "schema": "nelly-amr-sio-causal-circuit-spec-v1",
   "unsatisfiable_classes": 0,

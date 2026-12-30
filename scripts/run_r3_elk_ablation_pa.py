@@ -22,11 +22,12 @@ import subprocess
 import sys
 import tempfile
 import time
+import os
 from pathlib import Path
 
 import torch
 
-CK = Path("/mnt/data/u/hohndor/project-nelly/cross-kingdom")
+CK = Path(os.environ.get("CAUSAMR_CK_DIR", "."))
 OUT = CK / "ismb2027/audit/elk_ablation_pa"
 ARCHIVE_DIR = CK / "ismb2027/audit/eval_archive"
 sys.path.insert(0, str(CK / "code"))

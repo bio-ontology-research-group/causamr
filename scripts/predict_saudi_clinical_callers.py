@@ -18,11 +18,14 @@ import argparse
 from collections import defaultdict
 import csv
 import json
+import os
 from pathlib import Path
 import re
 import sys
 
-sys.path.insert(0, "/mnt/data/u/hohndor/project-nelly/mrsa-mechanistic-v6/code")
+_callers_dir = os.environ.get("CAUSAMR_SA_CALLERS_DIR", "")
+if _callers_dir:
+    sys.path.insert(0, _callers_dir)
 from saureus.catalogue.grade_catalogue import (
     EXCLUDED_INTRINSIC_OR_REGULATOR_PREFIXES,
     SPECIFIC_DRUG_SCOPING,

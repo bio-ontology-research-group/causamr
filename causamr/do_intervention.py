@@ -238,6 +238,7 @@ def extract_sample_do_state(events: list, spec: dict) -> np.ndarray:
     ent_to_idx = spec["entity_to_idx"]
     taxon = spec.get("taxon", "")
     act_set = set(spec.get("activator_entities", []))
+    benign_pao1 = set(spec.get("benign_pao1_variants", ()))
 
     for ev in events:
         feat = str(ev.get("feature") or ev.get("symbol") or ev.get("gene") or "")
@@ -283,7 +284,7 @@ def extract_sample_do_state(events: list, spec: dict) -> np.ndarray:
             if idx is not None:
                 if subtype == "POINT_DISRUPT" or _LOF_RE.search(mut):
                     state[idx, 0] = 1.0
-                else:
+                elif feat not in benign_pao1 and rest not in benign_pao1:
                     state[idx, 1] = 1.0
                     if gene in act_set or gene == "ampR":
                         state[idx, 3] = 1.0

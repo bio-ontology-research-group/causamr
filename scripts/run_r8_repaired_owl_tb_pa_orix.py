@@ -30,7 +30,7 @@ import time
 import numpy as np
 import torch
 
-CK = Path(os.environ.get("CAUSAMR_CK_DIR", "/mnt/data/u/hohndor/project-nelly/cross-kingdom"))
+CK = Path(os.environ.get("CAUSAMR_CK_DIR", "."))
 R8_CODE = Path(os.environ.get("CAUSAMR_R8_CODE", str(CK / "ismb2027/r8_causamr")))
 if str(R8_CODE) not in sys.path:
     sys.path.insert(0, str(R8_CODE))

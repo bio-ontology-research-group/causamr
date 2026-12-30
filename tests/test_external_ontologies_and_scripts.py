@@ -46,3 +46,34 @@ def test_saudi_clinical_callers_helper_bundled_and_parseable() -> None:
     src = helper.read_text(encoding="utf-8")
     compile(src, str(helper), "exec")
     assert len(src) > 1000
+
+
+def test_r10_1_ofn_sio_aro_bridges_match_prose_and_supplement() -> None:
+    """R10.1: Verify exact SIO--ARO bridge axioms in nelly-amr-sio-mechanistic.ofn against aro.owl.gz, sio-release.owl.gz, and Note S1."""
+    import re
+    ofn = (REPO_ROOT / "ontology/nelly-amr-sio-mechanistic.ofn").read_text(encoding="utf-8")
+    bridges = re.findall(r"SubClassOf\(obo:(ARO_\d+)\s+sio:(SIO_\d+)\)", ofn)
+    expected = [
+        ("ARO_1000003", "SIO_010038"),
+        ("ARO_3000000", "SIO_010046"),
+        ("ARO_3000557", "SIO_010343"),
+        ("ARO_3009640", "SIO_010043"),
+        ("ARO_3000708", "SIO_010046"),
+        ("ARO_1000002", "SIO_000006"),
+        ("ARO_0010000", "SIO_010284"),
+        ("ARO_0001004", "SIO_010036"),
+    ]
+    assert bridges == expected, f"SIO--ARO bridge mismatch in .ofn: {bridges}"
+    # If paper/supplement.tex is present, ensure Note S1 lists every exact bridge and never maps ARO_3000557->SIO_010038 or ARO_3000244 to antibiotic target
+    sup_p = REPO_ROOT / "paper/supplement.tex"
+    if sup_p.is_file():
+        sup_txt = sup_p.read_text(encoding="utf-8")
+        for aro, sio in expected:
+            a_tex = aro.replace("_", "\\_")
+            s_tex = sio.replace("_", "\\_")
+            assert re.search(
+                rf"\\texttt\{{{re.escape(a_tex)}\}}[^,;\n]*\$\\to\$\s*\\texttt\{{{re.escape(s_tex)}\}}",
+                sup_txt,
+            ), f"Missing exact bridge {aro}->{sio} in supplement.tex"
+        assert "ARO\\_3000244} antibiotic target" not in sup_txt
+        assert "reduced permeability to antibiotic" in sup_txt

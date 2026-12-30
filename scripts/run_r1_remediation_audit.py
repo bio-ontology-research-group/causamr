@@ -28,6 +28,7 @@ import csv
 import gzip
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import time
@@ -55,7 +56,7 @@ from causamr.kg_prior import SA_TAXON, compile_kg_prior, load_mechanistic_kg
 from run_faithfulness_interchange import eval_ensemble_decomposed
 from run_independent_audit_all5 import compute_ece
 
-BASE = Path("/mnt/data/u/hohndor/project-nelly")
+BASE = Path(os.environ.get("CAUSAMR_WORK_DIR", "."))
 CK = BASE / "cross-kingdom"
 V6 = BASE / "mrsa-mechanistic-v6"
 OUT = CK / "ismb2027" / "audit"

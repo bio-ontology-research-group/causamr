@@ -138,7 +138,7 @@ def write_owl_proof_table(r4_owl: dict, r5_owl: dict | None, out_tex: Path):
             5: "chromosomal AmpC-activator roles (\\textit{ampR})",
             6: "porin-repressor roles (\\textit{mexT}$\\to$\\textit{oprD})",
         }.get(idx, "compiled roles")
-        return f"{', '.join(parts)} {desc}"
+        return f"{', '.join(parts)} {desc}".strip()
 
     pa_alias_n = r5_owl["independent_compiler_bidirectional_diff"]["pa"]["n_aliased_roles_verified_by_aro_iri"] if r5_owl else 38
     tb_tot, pa_tot, sa_tot = led["tb"]["n_entries_total"], led["pa"]["n_entries_total"], led["sa"]["n_entries_total"]
@@ -158,7 +158,7 @@ def write_owl_proof_table(r4_owl: dict, r5_owl: dict | None, out_tex: Path):
         "\\label{tab:s1}",
         "\\scriptsize",
         "\\setlength{\\tabcolsep}{2.6pt}",
-        "\\begin{tabular}{@{}cp{4.6cm}rrp{6.2cm}@{}}",
+        "\\begin{tabular}{@{}c>{\\raggedright\\arraybackslash}p{4.9cm}rrp{5.9cm}@{}}",
         "\\toprule",
         "\\multicolumn{5}{@{}l}{\\textbf{a. Gene-prefixed local classes (" + str(eb["n_gene_prefixed_classes"]) + " total; zero direct SIO gene parents)}} \\\\",
         "\\midrule",
@@ -202,8 +202,18 @@ def write_owl_proof_table(r4_owl: dict, r5_owl: dict | None, out_tex: Path):
         "\\midrule",
         "Status & Bridged / local axioms & Audit rationale \\& entailment impact \\\\",
         "\\midrule",
-        "Retained (8) & \\texttt{ARO\\_1000003/3000000/3000557/3009640} \\texttt{/3000708/1000002/0010000/0001004} & Verified against SIO prose; \\texttt{ARO\\_0001004} revised to \\texttt{SIO\\_010036} (biochemical reaction). \\\\",
-        "Withdrawn (5) & \\texttt{ARO\\_3000159}$\\to$\\texttt{SIO\\_010497}; \\texttt{ARO\\_3000244}$\\to$\\texttt{SIO\\_000562}; \\texttt{ARO\\_0001001--1003}$\\to$\\texttt{SIO\\_010036} & Overbroad vs SIO prose (complex-or-subunit vs $\\ge 2$ chains; non-reaction mechanisms); 312/312 roles unchanged. \\\\",
+        "Retained (8) & "
+        + "; ".join(
+            f"\\texttt{{{tex_esc(a)}}}$\\to$\\texttt{{{tex_esc(s)}}}"
+            for a, s in re.findall(
+                r"SubClassOf\(obo:(ARO_\d+)\s+sio:(SIO_\d+)\)",
+                (BASE / "ontology/nelly-amr-sio-mechanistic.ofn").read_text(encoding="utf-8")
+                if (BASE / "ontology/nelly-amr-sio-mechanistic.ofn").is_file()
+                else (BASE.parent.parent / "causamr/ontology/nelly-amr-sio-mechanistic.ofn").read_text(encoding="utf-8"),
+            )
+        )
+        + " & Auto-extracted from \\texttt{.ofn} and verified against SIO/ARO prose (\\texttt{ARO\\_0001004} $\\to$ \\texttt{SIO\\_010036} biochemical reaction). \\\\",
+        "Withdrawn (5) & \\texttt{ARO\\_3000159}$\\to$\\texttt{SIO\\_010497}; \\texttt{ARO\\_3000244}$\\to$\\texttt{SIO\\_000562}; \\texttt{ARO\\_0001001--1003}$\\to$\\texttt{SIO\\_010036} & Overbroad vs SIO prose (complex-or-subunit vs $\\ge 2$ chains; reduced permeability vs passive transport; non-reaction mechanisms); 312/312 roles unchanged. \\\\",
         "Local reg. (2) & \\texttt{neg\\_reg\\_expr}, \\texttt{pos\\_reg\\_expr} $\\sqsubseteq$ \\texttt{SIO\\_000294} & Separates molecular regulators from process-domain \\texttt{SIO\\_001401/1402}; multi-chain pumps typed \\texttt{SIO\\_010497}, single-chain \\texttt{SIO\\_010043}. \\\\",
         "\\bottomrule",
         "\\end{tabular}",
@@ -317,6 +327,12 @@ def write_pa_evidence_table(av: dict, out_tex: Path):
                 row6("CausAMR (full, 312-role rep.)", "Y / Y / Y", "v9_sio_do_full_r8_repaired", f"vs locked graph(full): {fmt_signed(prc['v9_sio_do_full_r8_repaired_minus_v9_sio_kg_only_full_locked']['obs_diff'])} {fmt_signed_ci(prc['v9_sio_do_full_r8_repaired_minus_v9_sio_kg_only_full_locked']['ci95_low'], prc['v9_sio_do_full_r8_repaired_minus_v9_sio_kg_only_full_locked']['ci95_high'])}", prm),
                 row6("CausAMR (no cur., 312-role rep.)", "Y / N / Y", "v9_sio_do_no_curated_r8_repaired", f"vs locked graph(nc): {fmt_signed(prc['v9_sio_do_no_curated_r8_repaired_minus_v9_sio_kg_only_no_curated_locked']['obs_diff'])} {fmt_signed_ci(prc['v9_sio_do_no_curated_r8_repaired_minus_v9_sio_kg_only_no_curated_locked']['ci95_low'], prc['v9_sio_do_no_curated_r8_repaired_minus_v9_sio_kg_only_no_curated_locked']['ci95_high'])}", prm),
             ]
+            if "v9_sio_do_full_r10_polyfilt" in prm:
+                c_pf = prc["v9_sio_do_full_r10_polyfilt_minus_v9_sio_do_full_r8_repaired"]
+                tex.append(row6("CausAMR (full, 312-role poly-filt.)", "Y / Y / Y", "v9_sio_do_full_r10_polyfilt", f"vs 312-role unfilt.: {fmt_signed(c_pf['obs_diff'])} {fmt_signed_ci(c_pf['ci95_low'], c_pf['ci95_high'])}", prm))
+            if "v9_sio_do_no_curated_r10_polyfilt" in prm:
+                c_pnc = prc["v9_sio_do_no_curated_r10_polyfilt_minus_v9_sio_do_no_curated_r8_repaired"]
+                tex.append(row6("CausAMR (no cur., 312-role poly-filt.)", "Y / N / Y", "v9_sio_do_no_curated_r10_polyfilt", f"vs 312-role unfilt.: {fmt_signed(c_pnc['obs_diff'])} {fmt_signed_ci(c_pnc['ci95_low'], c_pnc['ci95_high'])}", prm))
         tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
 
         # Second readable float (Table S6b) for Holm family, interaction contrast, strata, and CORP/PAV (ZERO page overflow!)
@@ -738,7 +754,7 @@ def write_blinded_external_table(av: dict, out_tex: Path):
         "\\begin{table}[ht]",
         "\\centering",
         "\\caption{\\textbf{Unified six-study, four-continent external \\textit{S.~aureus} validation ($n=1{,}894$ QC genomes, 49 joint Mash clusters; Parts~a--b).}"
-        + " Frozen public-1,750 predictors only (zero external genomes or labels in training, tuning, or calibration; all intervals condition on fixed models and cohorts, seed 20261228 across both Table~2 and Table~S10). Sourced database dates [missing]: KAUST Saudi \\texttt{PRJEB59751} clinical MRSA 2017--2021 [325/582 blank, Zenodo \\texttt{C25164}]; China \\texttt{PRJNA633996} food/human 2010--2018 [0/667]; Saudi \\texttt{PRJNA1050907} clinical MRSA 2022--2023 [10 pre-2022]; Argentina \\texttt{PRJEB24782} clinical [188/188 blank, 1 cluster]; Denmark PMID 35756053 EUCAST MIC 2018 [0/54]; Kenya/Somalia \\texttt{PRJNA819273} dromedary 2000--2014 [3/33]. Joint single-linkage Mash clustering ($\\tau=0.005$) yields 49 clusters (31 multi-study covering 1,858/1,894 genomes); Saudi \\texttt{cotrimoxazole} and BV-BRC \\texttt{trimethoprim} stay distinct (14 native endpoints; 4 shared drugs CLI/ERY/GEN/TET). Equal-6-study omits single-cluster Argentina in 7,255/20,000 draws; conditional all-6-retained intervals use the 12,745 complete draws.}",
+        + " Frozen public-1,750 predictors only (zero external genomes or labels in training, tuning, or calibration; all intervals condition on fixed models and cohorts, seed 20261228 across both Table~2 and Table~\\ref{tab:s10}). Sourced database dates [missing]: KAUST Saudi \\texttt{PRJEB59751} clinical MRSA 2017--2021 [325/582 blank, Zenodo \\texttt{C25164}]; China \\texttt{PRJNA633996} food/human 2010--2018 [0/667]; Saudi \\texttt{PRJNA1050907} clinical MRSA 2022--2023 [10 pre-2022]; Argentina \\texttt{PRJEB24782} clinical [188/188 blank, 1 cluster]; Denmark PMID 35756053 EUCAST MIC 2018 [0/54]; Kenya/Somalia \\texttt{PRJNA819273} dromedary 2000--2014 [3/33]. Joint single-linkage Mash clustering ($\\tau=0.005$) yields 49 clusters (31 multi-study covering 1,858/1,894 genomes); Saudi \\texttt{cotrimoxazole} and BV-BRC \\texttt{trimethoprim} stay distinct (14 native endpoints; 4 shared drugs CLI/ERY/GEN/TET). Equal-6-study omits single-cluster Argentina in 7,255/20,000 draws; conditional all-6-retained intervals use the 12,745 complete draws.}",
         "\\label{tab:s10}",
         "\\scriptsize",
         "\\setlength{\\tabcolsep}{1.4pt}",
@@ -893,11 +909,23 @@ def write_blinded_external_table(av: dict, out_tex: Path):
                 f"13D excl.\\ TOB no-cur.: Graph(NC) vs Shuf(NC) & {fmt(g_nc_nt)} & {fmt(m_ncnt['mean_brier_shuf'])} & "
                 f"{fmt_signed(m_ncnt['mean_diff'])} [{fmt_signed(m_ncnt['min_diff'])}, {fmt_signed(m_ncnt['max_diff'])}] & SD {m_ncnt['sd_diff']:.5f} (pure KG) \\\\"
             )
-        if "graph_audited_vs_graph" in p14:
+        if "graph_vs_graph_audited" in p14:
+            ga = p14["graph_vs_graph_audited"]
+            tex.append(
+                f"14D pooled: Locked Graph vs Audited-SIO Graph & {fmt(ga['brier_1'])} & {fmt(ga['brier_2'])} & "
+                f"{fmt_signed(ga['obs_diff'])} {fmt_signed_ci(*ga['ci95'])} & Audited bridges \\\\"
+            )
+        elif "graph_audited_vs_graph" in p14:
             ga = p14["graph_audited_vs_graph"]
             tex.append(
-                f"14D pooled: Audited-SIO Graph vs Locked Graph & {fmt(ga['brier_2'])} & {fmt(ga['brier_1'])} & "
-                f"{fmt_signed(ga['obs_diff'])} {fmt_signed_ci(*ga['ci95'])} & Audited bridges \\\\"
+                f"14D pooled: Locked Graph vs Audited-SIO Graph & {fmt(ga['brier_2'])} & {fmt(ga['brier_1'])} & "
+                f"{fmt_signed(-ga['obs_diff'])} {fmt_signed_ci(-ga['ci95'][1], -ga['ci95'][0])} & Audited bridges \\\\"
+            )
+        if "circ_vs_circ_audited" in p14:
+            ca = p14["circ_vs_circ_audited"]
+            tex.append(
+                f"14D pooled: Locked CausAMR vs Audited-SIO CausAMR & {fmt(ca['brier_1'])} & {fmt(ca['brier_2'])} & "
+                f"{fmt_signed(ca['obs_diff'])} {fmt_signed_ci(*ca['ci95'])} & Audited + circ. \\\\"
             )
         for ck, lbl_t in (
             ("graph_vs_lr_sym", "14D pooled: Independent L2-LR (sym, val-cal.)"),
@@ -2033,8 +2061,13 @@ def main():
         "numTBCmVsWhoCI": fmt_signed_ci(tb15_c["v9_sio_do_full_minus_who_v2_official"]["ci95_low"], tb15_c["v9_sio_do_full_minus_who_v2_official"]["ci95_high"]),
         "numTBCmNCVsWhoDiff": fmt_signed(tb15_c["v9_sio_do_no_curated_minus_who_v2_official"]["obs_diff"]),
         "numTBCmNCVsWhoCI": fmt_signed_ci(tb15_c["v9_sio_do_no_curated_minus_who_v2_official"]["ci95_low"], tb15_c["v9_sio_do_no_curated_minus_who_v2_official"]["ci95_high"]),
-        "numTBLRTwoBrier": fmt(tb_v8["all_drugs"]["baseline_l2_logistic"]["macro_brier"]),
-        "numTBLRTwoAUROC": fmt(tb_v8["all_drugs"]["baseline_l2_logistic"]["macro_auroc"], 4),
+        "numTBLRTwoBrier": fmt(tb16_m["baseline_l2_logistic"]["macro_brier"]) if "baseline_l2_logistic" in tb16_m else fmt(tb_v8["all_drugs"]["baseline_l2_logistic"]["macro_brier"]),
+        "numTBLRTwoCI": fmt_ci(*tb16_m["baseline_l2_logistic"]["brier_ci95"]) if "baseline_l2_logistic" in tb16_m else "--",
+        "numTBLRTwoAUROC": fmt(tb16_m["baseline_l2_logistic"]["macro_auroc"], 4) if "baseline_l2_logistic" in tb16_m else fmt(tb_v8["all_drugs"]["baseline_l2_logistic"]["macro_auroc"], 4),
+        "numTBLRTwoFOne": fmt(tb16_m["baseline_l2_logistic"]["macro_f1"], 4) if "baseline_l2_logistic" in tb16_m else "--",
+        "numTBLRTwoECE": fmt(tb16_m["baseline_l2_logistic"]["macro_ece"]) if "baseline_l2_logistic" in tb16_m else "--",
+        "numTBVsLRDiff": fmt_signed(tb16_c["v9_sio_do_full_minus_baseline_l2_logistic"]["obs_diff"]) if "v9_sio_do_full_minus_baseline_l2_logistic" in tb16_c else "--",
+        "numTBVsLRCI": fmt_signed_ci(tb16_c["v9_sio_do_full_minus_baseline_l2_logistic"]["ci95_low"], tb16_c["v9_sio_do_full_minus_baseline_l2_logistic"]["ci95_high"]) if "v9_sio_do_full_minus_baseline_l2_logistic" in tb16_c else "--",
         "numTBGapCmObs": fmt_int(tb6_m["v9_sio_do_full"]["n_obs"]),
         "numTBGapWhoBrier": fmt(tb6_m["who_v2_official"]["macro_brier"]),
         "numTBGapFullBrier": fmt(tb6_m["v9_sio_do_full"]["macro_brier"]),
@@ -2672,10 +2705,11 @@ def main():
             macros["numSixDistCl"] = str(ds6["n_clusters"])
             macros["numSixDistDoBrier"] = fmt(ds6["pooled"]["circ_vs_graph"]["brier_1"])
             macros["numSixDistKgBrier"] = fmt(ds6["pooled"]["circ_vs_graph"]["brier_2"])
-            macros["numSixDistNoKGBrier"] = fmt(ds6["pooled"]["circ_vs_nokg"]["brier_2"])
+            ds6_nk_key = "circ_vs_nokg_sym" if "circ_vs_nokg_sym" in ds6["pooled"] else "circ_vs_nokg"
+            macros["numSixDistNoKGBrier"] = fmt(ds6["pooled"][ds6_nk_key]["brier_2"])
             macros["numSixDistCardBrier"] = fmt(ds6["pooled"]["circ_vs_card"]["brier_2"])
-            macros["numSixDistVsNoKGDiff"] = fmt_signed(ds6["pooled"]["circ_vs_nokg"]["obs_diff"])
-            macros["numSixDistVsNoKGCI"] = fmt_signed_ci(*ds6["pooled"]["circ_vs_nokg"]["ci95"])
+            macros["numSixDistVsNoKGDiff"] = fmt_signed(ds6["pooled"][ds6_nk_key]["obs_diff"])
+            macros["numSixDistVsNoKGCI"] = fmt_signed_ci(*ds6["pooled"][ds6_nk_key]["ci95"])
             macros["numSixDistVsCardDiff"] = fmt_signed(ds6["pooled"]["circ_vs_card"]["obs_diff"])
             macros["numSixDistVsCardCI"] = fmt_signed_ci(*ds6["pooled"]["circ_vs_card"]["ci95"])
         c6_05 = e6["clinical_multi_threshold_14d"]["thresholds"]["0.5"]["models"]
@@ -3095,6 +3129,45 @@ def main():
             macros["numSixGraphAuditedBrier"] = fmt(ga["brier_1"])
             macros["numSixGraphAuditedDiff"] = fmt_signed(ga["obs_diff"])
             macros["numSixGraphAuditedCI"] = fmt_signed_ci(*ga["ci95"])
+        if "circ_audited_vs_circ" in p6n:
+            ca = p6n["circ_audited_vs_circ"]
+            macros["numSixCircAuditedBrier"] = fmt(ca["brier_1"])
+            macros["numSixCircAuditedDiff"] = fmt_signed(ca["obs_diff"])
+            macros["numSixCircAuditedCI"] = fmt_signed_ci(*ca["ci95"])
+        if "sa_public_11d" in avc:
+            sp_m = avc["sa_public_11d"]["models"]
+            sp_c = avc["sa_public_11d"]["paired_contrasts"]
+            if "v8_no_kg_symnorm_cal" in sp_m:
+                macros["numSAPubNoKGSymBrier"] = fmt(sp_m["v8_no_kg_symnorm_cal"]["macro_brier"])
+                macros["numSAPubNoKGSymCI"] = fmt_ci(*sp_m["v8_no_kg_symnorm_cal"]["brier_ci95"])
+                macros["numSAPubNoKGSymAUROC"] = fmt(sp_m["v8_no_kg_symnorm_cal"]["macro_auroc"], 4)
+                macros["numSAPubNoKGSymFOne"] = fmt(sp_m["v8_no_kg_symnorm_cal"]["macro_f1"], 4)
+                macros["numSAPubNoKGSymECE"] = fmt(sp_m["v8_no_kg_symnorm_cal"]["macro_ece"])
+                c_sn = sp_c["v9_sio_do_full_cal_minus_v8_no_kg_symnorm_cal"]
+                macros["numSAPubVsNoKGSymDiff"] = fmt_signed(c_sn["obs_diff"])
+                macros["numSAPubVsNoKGSymCI"] = fmt_signed_ci(c_sn["ci95_low"], c_sn["ci95_high"])
+            if "baseline_lr_sym_cal" in sp_m:
+                macros["numSAPubLRBrier"] = fmt(sp_m["baseline_lr_sym_cal"]["macro_brier"])
+                macros["numSAPubLRCI"] = fmt_ci(*sp_m["baseline_lr_sym_cal"]["brier_ci95"])
+                macros["numSAPubLRAUROC"] = fmt(sp_m["baseline_lr_sym_cal"]["macro_auroc"], 4)
+                macros["numSAPubLRFOne"] = fmt(sp_m["baseline_lr_sym_cal"]["macro_f1"], 4)
+                macros["numSAPubLRECE"] = fmt(sp_m["baseline_lr_sym_cal"]["macro_ece"])
+                c_lr = sp_c["v9_sio_do_full_cal_minus_baseline_lr_sym_cal"]
+                macros["numSAPubVsLRDiff"] = fmt_signed(c_lr["obs_diff"])
+                macros["numSAPubVsLRCI"] = fmt_signed_ci(c_lr["ci95_low"], c_lr["ci95_high"])
+        if "pa_external_post_repair_sensitivity" in avc:
+            pr_m = avc["pa_external_post_repair_sensitivity"]["models"]
+            pr_c = avc["pa_external_post_repair_sensitivity"]["paired_contrasts"]
+            if "v9_sio_do_full_r10_polyfilt" in pr_m:
+                macros["numPAExtPolyFiltFullBrier"] = fmt(pr_m["v9_sio_do_full_r10_polyfilt"]["macro_brier"])
+                c_pf = pr_c["v9_sio_do_full_r10_polyfilt_minus_v9_sio_do_full_r8_repaired"]
+                macros["numPAExtPolyFiltFullVsRepDiff"] = fmt_signed(c_pf["obs_diff"])
+                macros["numPAExtPolyFiltFullVsRepCI"] = fmt_signed_ci(c_pf["ci95_low"], c_pf["ci95_high"])
+            if "v9_sio_do_no_curated_r10_polyfilt" in pr_m:
+                macros["numPAExtPolyFiltNCBrier"] = fmt(pr_m["v9_sio_do_no_curated_r10_polyfilt"]["macro_brier"])
+                c_pnc = pr_c["v9_sio_do_no_curated_r10_polyfilt_minus_v9_sio_do_no_curated_r8_repaired"]
+                macros["numPAExtPolyFiltNCVsRepDiff"] = fmt_signed(c_pnc["obs_diff"])
+                macros["numPAExtPolyFiltNCVsRepCI"] = fmt_signed_ci(c_pnc["ci95_low"], c_pnc["ci95_high"])
         for ck_t, pfx_t in (
             ("graph_vs_lr_sym", "numSixGraphVsLR"),
             ("graph_vs_rf_sym", "numSixGraphVsRF"),
@@ -3227,7 +3300,17 @@ def main():
     cohorts += ["SA\nPub", "TB\n15D", "PA\nCV", "HIV\n24D", "Yst\n10c"]
     mech_vals += [sa11_m["v9_sio_do_full_cal"]["macro_brier"], tb_w3_m["v9_sio_do_full"]["macro_brier"], pa13_m["v9_sio_do_full"]["macro_brier"], hiv_m["v8_mechanistic_full"]["macro_brier"], fun_m["v8_mechanistic_full_fold_internal"]["macro_brier"]]
     nokg_vals += [pub_nokg_b, tb_w3_m["v8_mechanistic_no_kg"]["macro_brier"] if "v8_mechanistic_no_kg" in tb_w3_m else tb16_m["v8_mechanistic_no_kg"]["macro_brier"], pa13_m["v8_mechanistic_no_kg"]["macro_brier"], hiv_m["v8_mechanistic_no_kg"]["macro_brier"], fun_m["v8_mechanistic_no_kg_fold_internal"]["macro_brier"]]
-    ml_vals += [sa11_m["fistarol_copynum_gbt"]["macro_brier"], np.nan, pa13_m["baseline_rf"]["macro_brier"], hiv_m["baseline_l2_logistic"]["macro_brier"], fun_m["baseline_rf_fold_internal"]["macro_brier"]]
+    pub_ml_b = (
+        sa11_m["baseline_lr_sym_cal"]["macro_brier"]
+        if "baseline_lr_sym_cal" in sa11_m
+        else sa11_m["fistarol_copynum_gbt"]["macro_brier"]
+    )
+    tb_ml_b = (
+        avc["tb_15d_all_obs"]["models"]["baseline_l2_logistic"]["macro_brier"]
+        if "tb_15d_all_obs" in avc and "baseline_l2_logistic" in avc["tb_15d_all_obs"]["models"]
+        else (tb16_m["baseline_l2_logistic"]["macro_brier"] if "baseline_l2_logistic" in tb16_m else np.nan)
+    )
+    ml_vals += [pub_ml_b, tb_ml_b, pa13_m["baseline_rf"]["macro_brier"], hiv_m["baseline_l2_logistic"]["macro_brier"], fun_m["baseline_rf_fold_internal"]["macro_brier"]]
     rule_vals += [sa11_m["card_rgi_6_0_8_filtered"]["macro_brier"], tb_rule_b, pa13_m["card_rgi_filtered"]["macro_brier"], hiv_m["hivdb_9_8_calibrated"]["macro_brier"], fun_m["fungamr_positive_only_lookup"]["macro_brier"]]
     yeast_i = len(cohorts) - 1
 

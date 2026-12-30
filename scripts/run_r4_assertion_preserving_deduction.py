@@ -27,13 +27,14 @@ import sys
 import tempfile
 import time
 from collections import defaultdict
+import os
 from pathlib import Path
 
 import numpy as np
 import torch
 
-CK = Path("/mnt/data/u/hohndor/project-nelly/cross-kingdom")
-V6 = Path("/mnt/data/u/hohndor/project-nelly/mrsa-mechanistic-v6")
+CK = Path(os.environ.get("CAUSAMR_CK_DIR", "."))
+V6 = Path(os.environ.get("CAUSAMR_V6_DIR", "."))
 OUT = CK / "ismb2027/audit/r4_assertion_preserving"
 ARCHIVE_DIR = CK / "ismb2027/audit/eval_archive"
 sys.path.insert(0, str(CK / "code"))

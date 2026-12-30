@@ -378,11 +378,15 @@ def variant_to_hgvs_candidates(
 
 def main():
     t0 = time.monotonic()
-    who_dir = Path("/ibex/user/hohndor/project-nelly/cross-kingdom-tb/who_v3_ref")
-    sqlite_p = Path("/ibex/scratch/hohndor/project-nelly/tb-source-cache-full/run-57815201/source-cache.sqlite")
-    pack_p = Path("/ibex/user/hohndor/project-nelly/cross-kingdom-tb/tb_cryptic_pack.json.gz")
-    genomes_pq = Path("/ibex/user/hohndor/project-nelly/cross-kingdom-tb/GENOMES.parquet")
-    tbp7_audit_p = Path("/ibex/scratch/projects/c2014/hohndor/tbprofiler_v7/r7_tbprofiler_v7_official_audit.json")
+    import os
+    tb_dir = Path(os.environ.get("CAUSAMR_TB_DIR", "."))
+    tb_cache_dir = Path(os.environ.get("CAUSAMR_TB_CACHE_DIR", str(tb_dir)))
+    tbp7_dir = Path(os.environ.get("CAUSAMR_TBP7_DIR", str(tb_dir / "tbprofiler_v7")))
+    who_dir = tb_dir / "who_v3_ref"
+    sqlite_p = tb_cache_dir / "source-cache.sqlite"
+    pack_p = tb_dir / "tb_cryptic_pack.json.gz"
+    genomes_pq = tb_dir / "GENOMES.parquet"
+    tbp7_audit_p = tbp7_dir / "r7_tbprofiler_v7_official_audit.json"
 
     genome = load_fasta(who_dir / "genome.fasta")
     mut_db = json.loads((who_dir / "mutations.json").read_text())
@@ -642,10 +646,10 @@ def main():
             "brier_01_3state_called": (fp + fn) / called if called else None,
         }
 
-    out_calls = Path("/ibex/scratch/projects/c2014/hohndor/tbprofiler_v7/tb_whov3_v7parity_calls.json.gz")
+    out_calls = tbp7_dir / "tb_whov3_v7parity_calls.json.gz"
     with gzip.open(out_calls, "wt", encoding="utf-8") as f:
         json.dump({"schema": "causamr-tb-whov3-v7parity-calls-v1", "n_isolates": n_iso, "calls": who_v3_calls}, f)
-    out_audit = Path("/ibex/scratch/projects/c2014/hohndor/tbprofiler_v7/r7_tb_whov3_v7parity_audit.json")
+    out_audit = tbp7_dir / "r7_tb_whov3_v7parity_audit.json"
     audit = {
         "schema": "causamr-r7-tb-whov3-v7parity-audit-v1",
         "elapsed_s": round(time.monotonic() - t0, 1),

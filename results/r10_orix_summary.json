@@ -1,0 +1,112 @@
+{
+  "pa_polyfilt": {
+    "v9_sio_do_full_r10_polyfilt": {
+      "arm_name": "v9_sio_do_full_r10_polyfilt",
+      "benign_pao1_variants_cv1387": [
+        "PAO1_VAR:amgS|I260V",
+        "PAO1_VAR:ampC|G391A",
+        "PAO1_VAR:ampC|T105A",
+        "PAO1_VAR:ampC|V205L",
+        "PAO1_VAR:ampDh3|A219T",
+        "PAO1_VAR:ampD|D183Y",
+        "PAO1_VAR:ampD|G148A",
+        "PAO1_VAR:ampR|G283E",
+        "PAO1_VAR:ampR|M288R",
+        "PAO1_VAR:mexR|V126E",
+        "PAO1_VAR:mexS|D249N",
+        "PAO1_VAR:mexT|F172I",
+        "PAO1_VAR:mexT|P60S",
+        "PAO1_VAR:nalC|G71E",
+        "PAO1_VAR:nalC|S209R",
+        "PAO1_VAR:parR|L153R",
+        "PAO1_VAR:parR|S170N",
+        "PAO1_VAR:parS|H398R",
+        "PAO1_VAR:pmrA|L71R",
+        "PAO1_VAR:pmrB|Y345H"
+      ],
+      "elapsed_s": 634.6,
+      "ext_epochs": 16,
+      "ext_lr": 0.008,
+      "mode": "mechanistic_full",
+      "n_benign_masked_cv1387": 20
+    },
+    "v9_sio_do_no_curated_r10_polyfilt": {
+      "arm_name": "v9_sio_do_no_curated_r10_polyfilt",
+      "benign_pao1_variants_cv1387": [
+        "PAO1_VAR:amgS|I260V",
+        "PAO1_VAR:ampC|G391A",
+        "PAO1_VAR:ampC|T105A",
+        "PAO1_VAR:ampC|V205L",
+        "PAO1_VAR:ampDh3|A219T",
+        "PAO1_VAR:ampD|D183Y",
+        "PAO1_VAR:ampD|G148A",
+        "PAO1_VAR:ampR|G283E",
+        "PAO1_VAR:ampR|M288R",
+        "PAO1_VAR:mexR|V126E",
+        "PAO1_VAR:mexS|D249N",
+        "PAO1_VAR:mexT|F172I",
+        "PAO1_VAR:mexT|P60S",
+        "PAO1_VAR:nalC|G71E",
+        "PAO1_VAR:nalC|S209R",
+        "PAO1_VAR:parR|L153R",
+        "PAO1_VAR:parR|S170N",
+        "PAO1_VAR:parS|H398R",
+        "PAO1_VAR:pmrA|L71R",
+        "PAO1_VAR:pmrB|Y345H"
+      ],
+      "elapsed_s": 539.4,
+      "ext_epochs": 13,
+      "ext_lr": 0.008,
+      "mode": "mechanistic_no_curated",
+      "n_benign_masked_cv1387": 20
+    }
+  },
+  "sa_do_audited": {
+    "arm_name": "v9_sio_do_audited_sio_cal",
+    "best_cv_brier": 0.035802,
+    "elapsed_s": 903.2,
+    "kg_sha256": "b95a0e4dea24b3f994531f6094e4fdb677680c4505f32839ecf92706d60df01a",
+    "selected_epochs": 14,
+    "selected_lr": 0.002,
+    "temperatures": {
+      "benzylpenicillin": 0.90125,
+      "cefoxitin": 1.035265,
+      "ciprofloxacin": 0.840896,
+      "clindamycin": 1.148698,
+      "erythromycin": 0.933033,
+      "fusidic_acid": 0.933033,
+      "gentamicin": 1.109569,
+      "levofloxacin": 0.25,
+      "moxifloxacin": 1.189207,
+      "oxacillin": 1.071773,
+      "rifampicin": 0.90125,
+      "tetracycline": 0.757858,
+      "tobramycin": 0.812252,
+      "trimethoprim": 1.231144
+    }
+  },
+  "schema": "causamr-r10-orix-summary-v1",
+  "tb_l2_lr": {
+    "macro_brier_16d": 0.042999,
+    "n_isolates": 38422,
+    "n_vocab": 4197,
+    "per_drug_brier": {
+      "AMI": 0.024417,
+      "BDQ": 0.037844,
+      "CAP": 0.04135,
+      "CFZ": 0.025869,
+      "DLM": 0.011334,
+      "EMB": 0.056213,
+      "ETH": 0.092677,
+      "INH": 0.044677,
+      "KAN": 0.037637,
+      "LEV": 0.050228,
+      "LZD": 0.012598,
+      "MXF": 0.057898,
+      "OFX": 0.047572,
+      "PZA": 0.054404,
+      "RIF": 0.023944,
+      "STM": 0.069328
+    }
+  }
+}

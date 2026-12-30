@@ -10,12 +10,18 @@ import argparse
 from collections import defaultdict
 import gzip
 import json
+import os
 from pathlib import Path
 import sqlite3
 import sys
 
-sys.path.insert(0, "/ibex/scratch/hohndor/project-nelly/cross-kingdom-pa")
-import pa_pack_and_benchmark as pab
+_pa_dir = os.environ.get("CAUSAMR_PA_DIR", "")
+if _pa_dir:
+    sys.path.insert(0, _pa_dir)
+try:
+    from causamr import pa_pack_and_benchmark as pab
+except ImportError:
+    import pa_pack_and_benchmark as pab
 
 
 def compute_assembly_qc(fa: Path) -> dict:

@@ -592,7 +592,8 @@
       "v9_sio_kg_only_shuffled_s1_cal",
       "v9_sio_kg_only_shuffled_s2_cal",
       "v9_sio_kg_only_shuffled_s3_cal",
-      "v9_sio_kg_only_shuffled_s4_cal"
+      "v9_sio_kg_only_shuffled_s4_cal",
+      "v9_sio_do_audited_sio_cal"
     ],
     "locked_and_archived": [
       "amrfinder_4_2_7_raw_rules",
@@ -628,8 +629,8 @@
     "max_abs_diff_locked_vs_archived": 0.0,
     "n_archived_arms_v1_2": 18,
     "n_archived_arms_v1_3": 18,
-    "n_archived_arms_v1_5": 20,
-    "n_archived_arms_v1_6": 35,
+    "n_archived_arms_v1_5": 35,
+    "n_archived_arms_v1_6": 36,
     "n_locked_arms": 24,
     "n_locked_vs_archived_probs_checked": 185488
   },

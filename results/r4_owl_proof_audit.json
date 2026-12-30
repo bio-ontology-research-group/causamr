@@ -131,13 +131,13 @@
       ],
       "counts_all_drugs": {
         "complex_or_regulator_category|direct_existential_assertion_classified_by_defined_class": 6,
-        "complex_or_regulator_category|elk_property_chain_entailment": 126,
-        "lookup_category|direct_existential_assertion_classified_by_defined_class": 49
+        "complex_or_regulator_category|elk_property_chain_entailment": 129,
+        "lookup_category|direct_existential_assertion_classified_by_defined_class": 44
       },
       "counts_model_output_drugs": {
         "complex_or_regulator_category|direct_existential_assertion_classified_by_defined_class": 6,
-        "complex_or_regulator_category|elk_property_chain_entailment": 126,
-        "lookup_category|direct_existential_assertion_classified_by_defined_class": 49
+        "complex_or_regulator_category|elk_property_chain_entailment": 129,
+        "lookup_category|direct_existential_assertion_classified_by_defined_class": 44
       },
       "n_direct_existential": 50,
       "n_elk_property_chain_entailed": 129,
@@ -179,18 +179,16 @@
         "Rv0676c->efflux_pump(CFZ)",
         "Rv0677c->efflux_pump(CFZ)",
         "Rv0678->efflux_repressor(BDQ)",
-        "Rv1979c->efflux_repressor(BDQ)",
-        "Rv0678->efflux_repressor(CFZ)",
-        "Rv1979c->efflux_repressor(CFZ)"
+        "Rv0678->efflux_repressor(CFZ)"
       ],
       "counts_all_drugs": {
         "complex_or_regulator_category|direct_existential_assertion_classified_by_defined_class": 1,
-        "complex_or_regulator_category|elk_property_chain_entailment": 8,
+        "complex_or_regulator_category|elk_property_chain_entailment": 6,
         "lookup_category|direct_existential_assertion_classified_by_defined_class": 36
       },
       "counts_model_output_drugs": {
         "complex_or_regulator_category|direct_existential_assertion_classified_by_defined_class": 1,
-        "complex_or_regulator_category|elk_property_chain_entailment": 8,
+        "complex_or_regulator_category|elk_property_chain_entailment": 6,
         "lookup_category|direct_existential_assertion_classified_by_defined_class": 36
       },
       "n_direct_existential": 37,
@@ -220,7 +218,7 @@
       {
         "detected": true,
         "expected": "All chain-deduced efflux_repressor drug roles vanish",
-        "n_lost_role_entries": 42,
+        "n_lost_role_entries": 39,
         "probe": "drop_repressor_property_chain_eq2"
       },
       {

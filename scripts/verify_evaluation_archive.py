@@ -1171,6 +1171,7 @@ def main():
         "v8_no_kg_symnorm_nodrop_cal",
         "v9_sio_kg_only_no_curated_cal",
         "v9_sio_kg_only_audited_sio_cal",
+        "v9_sio_do_audited_sio_cal",
         "baseline_lr_sym_cal",
         "baseline_rf_sym_cal",
         "baseline_hgb_sym_cal",
@@ -1255,6 +1256,7 @@ def main():
         "v8_no_kg_symnorm_nodrop_cal",
         "v9_sio_kg_only_no_curated_cal",
         "v9_sio_kg_only_audited_sio_cal",
+        "v9_sio_do_audited_sio_cal",
         "baseline_lr_sym_cal",
         "baseline_rf_sym_cal",
         "baseline_hgb_sym_cal",
@@ -1399,6 +1401,8 @@ def main():
         ("v9_sio_kg_only_full", "v8_mechanistic_no_kg"),
         ("v9_sio_do_full", "v9_sio_do_shuffled"),
     ]
+    if "baseline_l2_logistic" in p16:
+        tb16_contrasts.append(("v9_sio_do_full", "baseline_l2_logistic"))
     if "tb_owl_asserted_only_full" in p16:
         tb16_contrasts.append(("v9_sio_do_full", "tb_owl_asserted_only_full"))
     if "tb_owl_asserted_only_no_curated" in p16:
@@ -1411,9 +1415,15 @@ def main():
     # R5.8: Separate full 15-drug population (all 277,208 tests, 100% neural coverage) from WHO v2 called subset (259,742 tests, 17,466 WHO abstentions)!
     d15_list = list(tb["drugs_cm15"])
     y15_all = {d: y16[d] for d in d15_list}
-    p15_all = {m: {d: p16[m][d] for d in d15_list} for m in ("v9_sio_do_full", "v9_sio_kg_only_full", "v9_sio_do_no_curated")}
+    p15_keys = ["v9_sio_do_full", "v9_sio_kg_only_full", "v9_sio_do_no_curated"]
+    if "baseline_l2_logistic" in p16:
+        p15_keys.append("baseline_l2_logistic")
+    p15_all = {m: {d: p16[m][d] for d in d15_list} for m in p15_keys}
+    p15_c = [("v9_sio_do_full", "v9_sio_kg_only_full")]
+    if "baseline_l2_logistic" in p15_all:
+        p15_c.append(("v9_sio_do_full", "baseline_l2_logistic"))
     out["cohorts"]["tb_15d_all_obs"] = evaluate_strict_panel(
-        y15_all, p15_all, d15_list, cl16, [("v9_sio_do_full", "v9_sio_kg_only_full")],
+        y15_all, p15_all, d15_list, cl16, p15_c,
         n_boot=args.n_boot, denom_by_drug={d: denom16[d] for d in d15_list},
     )
 
@@ -1780,9 +1790,7 @@ def main():
     # =========================================================================
     pa = load_gz(ad / "pa_eval.json.gz")
     out["split_audits"]["paeruginosa"] = check_cv_group_overlap(pa["clusters"], pa["fold_of"], "paeruginosa", expected_folds=5)
-    out["cohorts"]["pa_13d"] = evaluate_strict_panel(
-        pa["labels"], pa["probs"], pa["drugs"], pa["clusters"],
-        [
+    pa13_contrasts = [
             ("v9_sio_do_full", "v9_sio_kg_only_full"),
             ("v9_sio_do_full", "v8_mechanistic_no_kg"),
             ("v9_sio_kg_only_full", "v8_mechanistic_no_kg"),
@@ -1796,7 +1804,20 @@ def main():
             ("v9_sio_do_no_curated", "baseline_l2_logistic"),
             ("v9_sio_do_no_curated", "baseline_rf"),
             ("v9_sio_do_no_curated", "card_rgi_filtered"),
-        ],
+        ]
+    if "v9_sio_do_full_r10_polyfilt" in pa["probs"]:
+        pa13_contrasts.extend([
+            ("v9_sio_do_full_r10_polyfilt", "v9_sio_do_full"),
+            ("v9_sio_do_full_r10_polyfilt", "v9_sio_kg_only_full"),
+        ])
+    if "v9_sio_do_no_curated_r10_polyfilt" in pa["probs"]:
+        pa13_contrasts.extend([
+            ("v9_sio_do_no_curated_r10_polyfilt", "v9_sio_do_no_curated"),
+            ("v9_sio_do_no_curated_r10_polyfilt", "v9_sio_kg_only_no_curated"),
+        ])
+    out["cohorts"]["pa_13d"] = evaluate_strict_panel(
+        pa["labels"], pa["probs"], pa["drugs"], pa["clusters"],
+        pa13_contrasts,
         n_boot=args.n_boot,
     )
     out["pa_zeroshot_vs_card_auroc"] = paired_auroc_bootstrap(
@@ -2024,6 +2045,7 @@ def main():
             "v8_no_kg_symnorm_nodrop_cal",
             "v9_sio_kg_only_no_curated_cal",
             "v9_sio_kg_only_audited_sio_cal",
+            "v9_sio_do_audited_sio_cal",
             "baseline_lr_sym_cal",
             "baseline_rf_sym_cal",
             "baseline_hgb_sym_cal",
@@ -2203,6 +2225,18 @@ def main():
                 ("v9_sio_do_no_curated_r8_repaired", "v9_sio_kg_only_no_curated_locked"),
                 ("v9_sio_do_no_curated_r8_repaired", "v8_mechanistic_no_kg_locked"),
             ]
+            if "v9_sio_do_full_r10_polyfilt" in pr_probs:
+                pr_contrasts.extend([
+                    ("v9_sio_do_full_r10_polyfilt", "v9_sio_do_full_r8_repaired"),
+                    ("v9_sio_do_full_r10_polyfilt", "v9_sio_kg_only_full_locked"),
+                    ("v9_sio_do_full_r10_polyfilt", "v8_mechanistic_no_kg_locked"),
+                ])
+            if "v9_sio_do_no_curated_r10_polyfilt" in pr_probs:
+                pr_contrasts.extend([
+                    ("v9_sio_do_no_curated_r10_polyfilt", "v9_sio_do_no_curated_r8_repaired"),
+                    ("v9_sio_do_no_curated_r10_polyfilt", "v9_sio_kg_only_no_curated_locked"),
+                    ("v9_sio_do_no_curated_r10_polyfilt", "v8_mechanistic_no_kg_locked"),
+                ])
             out["cohorts"]["pa_external_post_repair_sensitivity"] = evaluate_strict_panel(
                 pa_ext_y_prim, pr_probs, pa_ext_prim_drugs, pa_ext["clusters"],
                 pr_contrasts, n_boot=args.n_boot, require_all_drugs=True,
@@ -2525,6 +2559,14 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         ("tb_16d", "v9_sio_kg_only_full", "numTBVNineKgFull"),
         ("tb_16d", "v8_mechanistic_no_kg", "numTBVEightNoKG"),
         ("tb_16d", "v9_sio_do_shuffled", "numTBVNineShuf"),
+    ]
+    if "baseline_l2_logistic" in c["tb_16d"]["models"]:
+        table2_checks.append(("tb_16d", "baseline_l2_logistic", "numTBLRTwo"))
+    if "v8_no_kg_symnorm_cal" in c["sa_public_11d"]["models"]:
+        table2_checks.append(("sa_public_11d", "v8_no_kg_symnorm_cal", "numSAPubNoKGSym"))
+    if "baseline_lr_sym_cal" in c["sa_public_11d"]["models"]:
+        table2_checks.append(("sa_public_11d", "baseline_lr_sym_cal", "numSAPubLR"))
+    table2_checks += [
         ("tb_cm15", "v9_sio_do_full", "numTBCmFull"),
         ("tb_cm15", "who_v2_official", "numTBCmWho"),
         ("pa_13d", "v9_sio_do_full", "numPAVNineDoFull"),
@@ -2575,6 +2617,14 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         ("tb_16d", "v9_sio_do_full_minus_v9_sio_kg_only_full", "numTBMatched"),
         ("tb_16d", "v9_sio_do_full_minus_v8_mechanistic_no_kg", "numTBVsNoKG"),
         ("tb_16d", "v9_sio_do_full_minus_v9_sio_do_shuffled", "numTBVsShuf"),
+    ]
+    if "v9_sio_do_full_minus_baseline_l2_logistic" in c["tb_16d"]["paired_contrasts"]:
+        all_diff_checks.append(("tb_16d", "v9_sio_do_full_minus_baseline_l2_logistic", "numTBVsLR"))
+    if "v9_sio_do_full_cal_minus_v8_no_kg_symnorm_cal" in c["sa_public_11d"]["paired_contrasts"]:
+        all_diff_checks.append(("sa_public_11d", "v9_sio_do_full_cal_minus_v8_no_kg_symnorm_cal", "numSAPubVsNoKGSym"))
+    if "v9_sio_do_full_cal_minus_baseline_lr_sym_cal" in c["sa_public_11d"]["paired_contrasts"]:
+        all_diff_checks.append(("sa_public_11d", "v9_sio_do_full_cal_minus_baseline_lr_sym_cal", "numSAPubVsLR"))
+    all_diff_checks += [
         ("tb_cm15", "v9_sio_do_full_minus_who_v2_official", "numTBCmVsWho"),
         ("tb_cm15", "v9_sio_do_no_curated_minus_who_v2_official", "numTBCmNCVsWho"),
         ("tb_cm6_gap", "v9_sio_do_full_minus_who_v2_official", "numTBGapVsWho"),
@@ -2977,10 +3027,11 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
             chk("numSixDistCl", ds6["n_clusters"], "{:d}")
             chk("numSixDistDoBrier", ds6["pooled"]["circ_vs_graph"]["brier_1"])
             chk("numSixDistKgBrier", ds6["pooled"]["circ_vs_graph"]["brier_2"])
-            chk("numSixDistNoKGBrier", ds6["pooled"]["circ_vs_nokg"]["brier_2"])
+            ds6_nk_key = "circ_vs_nokg_sym" if "circ_vs_nokg_sym" in ds6["pooled"] else "circ_vs_nokg"
+            chk("numSixDistNoKGBrier", ds6["pooled"][ds6_nk_key]["brier_2"])
             chk("numSixDistCardBrier", ds6["pooled"]["circ_vs_card"]["brier_2"])
-            chk("numSixDistVsNoKGDiff", ds6["pooled"]["circ_vs_nokg"]["obs_diff"], "{:+.5f}")
-            chk_ci("numSixDistVsNoKGCI", *ds6["pooled"]["circ_vs_nokg"]["ci95"], signed=True, req=False)
+            chk("numSixDistVsNoKGDiff", ds6["pooled"][ds6_nk_key]["obs_diff"], "{:+.5f}")
+            chk_ci("numSixDistVsNoKGCI", *ds6["pooled"][ds6_nk_key]["ci95"], signed=True, req=False)
             chk("numSixDistVsCardDiff", ds6["pooled"]["circ_vs_card"]["obs_diff"], "{:+.5f}")
             chk_ci("numSixDistVsCardCI", *ds6["pooled"]["circ_vs_card"]["ci95"], signed=True, req=False)
         for ep_k, ep_p in (("native_14d", "Nat"), ("shared_4d", "ShFour")):
@@ -3344,6 +3395,24 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
             chk("numSixGraphAuditedBrier", ga["brier_1"])
             chk("numSixGraphAuditedDiff", ga["obs_diff"], "{:+.5f}")
             chk_ci("numSixGraphAuditedCI", *ga["ci95"], signed=True, req=False)
+        if "circ_audited_vs_circ" in p6n_r9:
+            ca = p6n_r9["circ_audited_vs_circ"]
+            chk("numSixCircAuditedBrier", ca["brier_1"])
+            chk("numSixCircAuditedDiff", ca["obs_diff"], "{:+.5f}")
+            chk_ci("numSixCircAuditedCI", *ca["ci95"], signed=True, req=False)
+        if "pa_external_post_repair_sensitivity" in c:
+            prm_c = c["pa_external_post_repair_sensitivity"]["models"]
+            prc_c = c["pa_external_post_repair_sensitivity"]["paired_contrasts"]
+            if "v9_sio_do_full_r10_polyfilt" in prm_c:
+                chk("numPAExtPolyFiltFullBrier", prm_c["v9_sio_do_full_r10_polyfilt"]["macro_brier"])
+                cpf = prc_c["v9_sio_do_full_r10_polyfilt_minus_v9_sio_do_full_r8_repaired"]
+                chk("numPAExtPolyFiltFullVsRepDiff", cpf["obs_diff"], "{:+.5f}")
+                chk_ci("numPAExtPolyFiltFullVsRepCI", cpf["ci95_low"], cpf["ci95_high"], signed=True, req=False)
+            if "v9_sio_do_no_curated_r10_polyfilt" in prm_c:
+                chk("numPAExtPolyFiltNCBrier", prm_c["v9_sio_do_no_curated_r10_polyfilt"]["macro_brier"])
+                cpnc = prc_c["v9_sio_do_no_curated_r10_polyfilt_minus_v9_sio_do_no_curated_r8_repaired"]
+                chk("numPAExtPolyFiltNCVsRepDiff", cpnc["obs_diff"], "{:+.5f}")
+                chk_ci("numPAExtPolyFiltNCVsRepCI", cpnc["ci95_low"], cpnc["ci95_high"], signed=True, req=False)
         for ck_t, pfx_t in (
             ("graph_vs_lr_sym", "numSixGraphVsLR"),
             ("graph_vs_rf_sym", "numSixGraphVsRF"),
@@ -3822,9 +3891,7 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         ],
         "numTBEpiUnseenLoDo": ("results/r8_repaired_tb_pa_summary.json", "tb.synthetic_interventions.v9_sio_do_no_curated.do(tlyA=unseen_fsTer).CAP"),
         "numTBEpiUnseenHiDo": ("results/r8_repaired_tb_pa_summary.json", "tb.synthetic_interventions.v9_sio_do_no_curated.do(ddn=unseen_fsTer).DLM"),
-        # tb-benchmark-results.json & r8_repaired_tb_pa_summary.json
-        "numTBLRTwoBrier": ("results/tb-benchmark-results.json", "all_drugs.baseline_l2_logistic.macro_brier"),
-        "numTBLRTwoAUROC": ("results/tb-benchmark-results.json", "all_drugs.baseline_l2_logistic.macro_auroc"),
+        # r8_repaired_tb_pa_summary.json (TB L2-LR is now verified directly from tb_cryptic_eval.json.gz!)
         "numAPTBZsElkMacro": ("results/r8_repaired_tb_pa_summary.json", "tb.zeroshot_16d_macro_auroc.elk_circ_full"),
         "numAPTBZsAssMacro": ("results/r8_repaired_tb_pa_summary.json", "tb.zeroshot_16d_macro_auroc.direct_circ_only"),
         # Sierra & Rhee 2010 PI cutoff audits (r4 vs r5 exact separation!)

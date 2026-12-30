@@ -665,6 +665,7 @@ def compute_6study_external_transportability_matrix(
         "v8_no_kg_symnorm_nodrop_cal",
         "v9_sio_kg_only_no_curated_cal",
         "v9_sio_kg_only_audited_sio_cal",
+        "v9_sio_do_audited_sio_cal",
         "baseline_lr_sym_cal",
         "baseline_rf_sym_cal",
         "baseline_hgb_sym_cal",
@@ -743,6 +744,12 @@ def compute_6study_external_transportability_matrix(
             contrast_pairs.append(("graph_nc_vs_nokg_sym", "v9_sio_kg_only_no_curated_cal", "v8_no_kg_symnorm_cal"))
     if "v9_sio_kg_only_audited_sio_cal" in probs_6:
         contrast_pairs.append(("graph_audited_vs_graph", "v9_sio_kg_only_audited_sio_cal", "v9_sio_kg_only_full_cal"))
+        contrast_pairs.append(("graph_vs_graph_audited", "v9_sio_kg_only_full_cal", "v9_sio_kg_only_audited_sio_cal"))
+    if "v9_sio_do_audited_sio_cal" in probs_6:
+        contrast_pairs.append(("circ_audited_vs_circ", "v9_sio_do_audited_sio_cal", "v9_sio_do_full_cal"))
+        contrast_pairs.append(("circ_vs_circ_audited", "v9_sio_do_full_cal", "v9_sio_do_audited_sio_cal"))
+        if "v9_sio_kg_only_audited_sio_cal" in probs_6:
+            contrast_pairs.append(("circ_audited_vs_graph_audited", "v9_sio_do_audited_sio_cal", "v9_sio_kg_only_audited_sio_cal"))
     # R9.13: Independent non-KG learned tabular comparators on pooled 6-study external S. aureus
     for tab_k, tab_tag in (
         ("baseline_lr_sym_cal", "lr_sym"),

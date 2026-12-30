@@ -15,6 +15,7 @@ from collections import Counter, defaultdict
 import csv
 import gzip
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -40,7 +41,7 @@ from causamr.do_intervention import (
 )
 from causamr.evaluate_sa_v8_public import AB_NORM, mash_clusters
 
-BASE = Path("/mnt/data/u/hohndor/project-nelly")
+BASE = Path(os.environ.get("CAUSAMR_WORK_DIR", "."))
 CK = BASE / "cross-kingdom"
 OUT = CK / "ismb2027" / "audit"
 

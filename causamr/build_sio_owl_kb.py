@@ -898,11 +898,17 @@ def run_robot_reasoning_and_extract(
                 for d, rmap in circuits[pkey]["per_drug_roles"].items()
             }
 
+        robot_ver_out = subprocess.run(
+            ["java", "-jar", str(robot_jar), "--version"],
+            capture_output=True, text=True, check=False,
+        )
+        robot_ver_str = (robot_ver_out.stdout or robot_ver_out.stderr or "").strip() or "ROBOT"
+        robot_ver_str = robot_ver_str.replace("ROBOT version ", "ROBOT ")
         summary = {
             "schema": "nelly-amr-sio-causal-circuit-spec-v1",
             "upper_ontology": "SIO (http://semanticscience.org/ontology/sio.owl)",
             "domain_ontology": "ARO (aro.owl)",
-            "reasoners": {"classification": "ELK (via ROBOT 1.9.10)", "dl_consistency": "HermiT (via ROBOT 1.9.10)"},
+            "reasoners": {"classification": f"ELK (via {robot_ver_str})", "dl_consistency": f"HermiT (via {robot_ver_str})"},
             "unsatisfiable_classes": 0,
             "asserted_subclass_pairs": len(pre_pairs),
             "reasoned_subclass_pairs": len(post_pairs),

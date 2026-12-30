@@ -1,4 +1,4 @@
-import gzip, json, math, multiprocessing as mp, time
+import gzip, json, math, multiprocessing as mp, os, time
 from pathlib import Path
 import numpy as np
 from scipy.sparse import lil_matrix
@@ -12,11 +12,12 @@ from causamr.benchmark_v9_sio_do import _worker_tb_epistasis_stress, TB_TAXON
 
 def main():
     t0 = time.monotonic()
-    out_dir = Path('/mnt/data/u/hohndor/project-nelly/cross-kingdom/v9_sio_do/tb_epistasis')
-    slim_path = Path('/mnt/data/u/hohndor/project-nelly/cross-kingdom/v9_sio_do/tb/tb_v9_slim.json')
-    priors_path = Path('/mnt/data/u/hohndor/project-nelly/cross-kingdom/v9_sio_do/tb/tb_v9_priors.pt')
+    ck = Path(os.environ.get("CAUSAMR_CK_DIR", "."))
+    out_dir = ck / "v9_sio_do/tb_epistasis"
+    slim_path = ck / "v9_sio_do/tb/tb_v9_slim.json"
+    priors_path = ck / "v9_sio_do/tb/tb_v9_priors.pt"
 
-    with gzip.open('/mnt/data/u/hohndor/project-nelly/cross-kingdom/tb/tb_cryptic_pack.json.gz', 'rt') as f:
+    with gzip.open(ck / "tb/tb_cryptic_pack.json.gz", "rt") as f:
         pack = json.load(f)
     drugs = pack['drug_codes']
     sids = sorted(pack['sample_events'].keys())
@@ -33,7 +34,7 @@ def main():
             rv678_intact_bdq_r.append(s)
 
     priors_blob = torch.load(priors_path, map_location='cpu', weights_only=False)['priors']
-    kg_v9, _ = load_mechanistic_kg(Path('/mnt/data/u/hohndor/project-nelly/cross-kingdom/sio_owl_v9/mechanistic-tb-kg-v9-sio.json'))
+    kg_v9, _ = load_mechanistic_kg(ck / "sio_owl_v9/mechanistic-tb-kg-v9-sio.json")
     drug_iris = [kg_v9['causal_circuit']['drugs'][d] for d in drugs]
     ep_priors = {
         'v9_sio_do_no_curated_norgcn': compile_kg_prior(kg_v9, drug_iris, mode='mechanistic_no_rgcn', taxon=TB_TAXON, use_do_circuit=True),

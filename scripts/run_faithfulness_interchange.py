@@ -19,6 +19,7 @@ import csv
 import gzip
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import time
@@ -51,7 +52,7 @@ from causamr.model import (
     encode_samples,
 )
 
-BASE = Path("/mnt/data/u/hohndor/project-nelly")
+BASE = Path(os.environ.get("CAUSAMR_WORK_DIR", "."))
 CK = BASE / "cross-kingdom"
 OUT = CK / "ismb2027" / "faithfulness"
 

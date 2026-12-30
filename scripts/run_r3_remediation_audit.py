@@ -35,6 +35,7 @@ import tempfile
 import time
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
+import os
 from pathlib import Path
 
 import numpy as np
@@ -42,8 +43,8 @@ import torch
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
-CK = Path("/mnt/data/u/hohndor/project-nelly/cross-kingdom")
-V6 = Path("/mnt/data/u/hohndor/project-nelly/mrsa-mechanistic-v6")
+CK = Path(os.environ.get("CAUSAMR_CK_DIR", "."))
+V6 = Path(os.environ.get("CAUSAMR_V6_DIR", "."))
 OUT = CK / "ismb2027/audit"
 ARCHIVE_DIR = OUT / "eval_archive"
 ROBOT_DIR = OUT / "owl_robot_reports"

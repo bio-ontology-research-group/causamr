@@ -28,6 +28,7 @@ import gzip
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import time
@@ -36,8 +37,8 @@ import numpy as np
 from sklearn.metrics import roc_auc_score
 import torch
 
-CK = Path("/mnt/data/u/hohndor/project-nelly/cross-kingdom")
-V6 = Path("/mnt/data/u/hohndor/project-nelly/mrsa-mechanistic-v6")
+CK = Path(os.environ.get("CAUSAMR_CK_DIR", "."))
+V6 = Path(os.environ.get("CAUSAMR_V6_DIR", "."))
 sys.path.insert(0, str(CK / "code"))
 sys.path.append(str(V6 / "code"))
 sys.path.append(str(V6 / "saudi-external/scripts"))

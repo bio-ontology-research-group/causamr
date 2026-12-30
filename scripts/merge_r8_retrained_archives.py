@@ -22,19 +22,19 @@ from __future__ import annotations
 import csv
 import gzip
 import json
+import os
 import re
 from collections import Counter
 from pathlib import Path
 import sys
 
-import os
-
-ISMB = Path(os.environ.get("CAUSAMR_ISMB_DIR", str(Path(__file__).resolve().parent.parent)))
-CAUSAMR = Path(os.environ.get("CAUSAMR_REPO_DIR", str(Path(__file__).resolve().parent.parent)))
+REPO_DEFAULT = Path(__file__).resolve().parent.parent
+ISMB = Path(os.environ.get("CAUSAMR_ISMB_DIR", str(REPO_DEFAULT)))
+CAUSAMR = Path(os.environ.get("CAUSAMR_REPO_DIR", str(REPO_DEFAULT)))
 ARCHIVE = ISMB / "eval_archive"
 RES = ISMB / "results"
-ROBOT_DIR = CAUSAMR / "ontology/robot_reports"
-OFN_PATH = CAUSAMR / "ontology/nelly-amr-sio-mechanistic.ofn"
+ROBOT_DIR = (CAUSAMR / "ontology/robot_reports") if (CAUSAMR / "ontology/robot_reports").is_dir() else (ISMB.parent.parent / "causamr/ontology/robot_reports")
+OFN_PATH = (CAUSAMR / "ontology/nelly-amr-sio-mechanistic.ofn") if (CAUSAMR / "ontology/nelly-amr-sio-mechanistic.ofn").is_file() else (ISMB.parent.parent / "causamr/ontology/nelly-amr-sio-mechanistic.ofn")
 
 
 def load_gz(p: Path) -> dict:
@@ -491,6 +491,82 @@ def merge_r9_sa_controls_and_tabular(tab_gz: Path, gpu_gz: Path) -> None:
     print(f"[MERGE R9 SA] Merged {len(arms)} new R9 arms ({arms}) into Public/Saudi/5-study archives!")
 
 
+def merge_r10_orix_outputs(tb_lr_gz: Path, gpu_gz: Path) -> None:
+    """R10.4, R10.5, R10.6: Merge TB baseline_l2_logistic (38,422 isolates x 16D), SA audited-SIO CausAMR+circuit
+    (v9_sio_do_audited_sio_cal), and exploratory polymorphism-filtered 312-role PA arms (CV + external sensitivity,
+    strictly keeping pa-ext-lock-v1 untouched)."""
+    r10_summary: dict = {"schema": "causamr-r10-orix-summary-v1"}
+    if tb_lr_gz.is_file():
+        lr = load_gz(tb_lr_gz)
+        tb_p = ARCHIVE / "tb_cryptic_eval.json.gz"
+        tb = load_gz(tb_p)
+        all_sids = sorted({s for d in lr["probs"] for s in lr["probs"][d]})
+        assert len(all_sids) == tb["n_samples"], f"TB sid count mismatch: {len(all_sids)} != {tb['n_samples']}"
+        for d in tb["drugs_16d"]:
+            idxs = tb["obs"][d]["idx"]
+            tb["obs"][d]["p"]["baseline_l2_logistic"] = [float(lr["probs"][d][all_sids[i]]) for i in idxs]
+        save_gz(tb_p, tb)
+        r10_summary["tb_l2_lr"] = {
+            "n_isolates": lr["n_isolates"],
+            "n_vocab": lr["n_vocab"],
+            "macro_brier_16d": lr["macro_brier_16d"],
+            "per_drug_brier": lr["per_drug_brier"],
+        }
+        print(f"[MERGE R10 TB] Merged baseline_l2_logistic into tb_cryptic_eval.json.gz (macro Brier={lr['macro_brier_16d']:.5f})")
+
+    if gpu_gz.is_file():
+        gd = load_gz(gpu_gz)
+        # 1. SA audited-SIO CausAMR+circuit
+        if "sa_do_audited" in gd:
+            sa_arm = gd["sa_do_audited"]
+            aname = sa_arm["arm_name"]
+            for fn, key_cal, dkey in (
+                ("sa_public_eval.json.gz", "public_cal", "drugs_12d"),
+                ("sa_saudi_eval.json.gz", "saudi_cal", "drugs_12d"),
+            ):
+                p = ARCHIVE / fn
+                obj = load_gz(p)
+                obj["probs"][aname] = {dr: {g: float(sa_arm[key_cal][dr][g]) for g in obj["labels"][dr]} for dr in obj[dkey] if dr in sa_arm[key_cal]}
+                save_gz(p, obj)
+            bl_p = ARCHIVE / "sa_blinded_external_eval.json.gz"
+            bl = load_gz(bl_p)
+            bl["probs"][aname] = {dr: {g: float(sa_arm["blinded_cal"][dr][g]) for g in bl["qc_ids"]} for dr in bl["drugs_all"] if dr in sa_arm["blinded_cal"]}
+            save_gz(bl_p, bl)
+            rec_p = RES / "r5_external_label_reconciliation.json"
+            rec = json.loads(rec_p.read_text())
+            post_list = list(rec["locked_predictions_crosswalk"]["added_post_lock_factorial_or_ap"])
+            if aname not in post_list:
+                post_list.append(aname)
+            rec["locked_predictions_crosswalk"]["added_post_lock_factorial_or_ap"] = post_list
+            rec["locked_predictions_crosswalk"]["n_archived_arms_v1_6"] = (
+                len(rec["locked_predictions_crosswalk"]["locked_and_archived"]) + len(post_list)
+            )
+            rec_p.write_text(json.dumps(rec, indent=2, sort_keys=True) + "\n")
+            r10_summary["sa_do_audited"] = {k: v for k, v in sa_arm.items() if not k.endswith("_cal")}
+            print(f"[MERGE R10 SA] Merged {aname} into Public/Saudi/5-study SA archives!")
+
+        # 2. PA polymorphism-filtered 312-role sensitivity (CV + SEPARATE external sensitivity file!)
+        pa_p = ARCHIVE / "pa_eval.json.gz"
+        pa = load_gz(pa_p)
+        pr_p = ARCHIVE / "pa_external_post_repair_sensitivity.json.gz"
+        pr = load_gz(pr_p)
+        r10_summary["pa_polyfilt"] = {}
+        for bk in ("pa_polyfilt_full", "pa_polyfilt_no_curated"):
+            if bk not in gd:
+                continue
+            item = gd[bk]
+            aname = item["arm_name"]
+            pa["probs"][aname] = {dr: {g: float(item["cv_oof_probs"][dr][g]) for g in pa["labels"][dr]} for dr in pa["drugs"]}
+            pr["probs"][aname] = item["ext_probs"]
+            r10_summary["pa_polyfilt"][aname] = {k: v for k, v in item.items() if k not in ("cv_oof_probs", "ext_probs")}
+        save_gz(pa_p, pa)
+        save_gz(pr_p, pr)
+        print(f"[MERGE R10 PA] Merged polymorphism-filtered PA arms into pa_eval.json.gz + pa_external_post_repair_sensitivity.json.gz!")
+
+    if len(r10_summary) > 1:
+        (RES / "r10_orix_summary.json").write_text(json.dumps(r10_summary, indent=2, sort_keys=True) + "\n")
+
+
 def main():
     sync_owl_metadata_from_single_live_run()
     stage = RES / "r8_orix_raw"
@@ -502,6 +578,11 @@ def main():
     merge_r9_sa_controls_and_tabular(
         stage9 / "r9_sa_tabular_baselines.json.gz",
         stage9 / "r9_sa_circuit_free_controls.json.gz",
+    )
+    stage10 = RES / "r10_orix"
+    merge_r10_orix_outputs(
+        stage10 / "r10_tb_l2_lr_preds.json.gz",
+        stage10 / "r10_gpu_results.json.gz",
     )
 
 

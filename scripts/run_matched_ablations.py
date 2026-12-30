@@ -10,6 +10,7 @@ import csv
 import gzip
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import time
@@ -45,7 +46,7 @@ from causamr.kg_prior import (
     load_mechanistic_kg,
 )
 
-BASE = Path("/mnt/data/u/hohndor/project-nelly")
+BASE = Path(os.environ.get("CAUSAMR_WORK_DIR", "."))
 CK = BASE / "cross-kingdom"
 OUT = CK / "ismb2027" / "matched_ablations"
 

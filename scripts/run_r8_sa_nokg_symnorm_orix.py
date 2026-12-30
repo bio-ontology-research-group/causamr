@@ -30,8 +30,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-CK = Path(os.environ.get("CAUSAMR_CK_DIR", "/mnt/data/u/hohndor/project-nelly/cross-kingdom"))
-V6 = Path(os.environ.get("CAUSAMR_V6_DIR", "/mnt/data/u/hohndor/project-nelly/mrsa-mechanistic-v6"))
+CK = Path(os.environ.get("CAUSAMR_CK_DIR", "."))
+V6 = Path(os.environ.get("CAUSAMR_V6_DIR", "."))
 sys.path.insert(0, str(CK / "code"))
 sys.path.append(str(V6 / "code"))
 sys.path.append(str(V6 / "saudi-external/scripts"))

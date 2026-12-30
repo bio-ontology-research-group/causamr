@@ -11,6 +11,7 @@ Also includes a matched v9_sio_do_no_curated check so we see circuit mediation w
 """
 import csv
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -31,7 +32,7 @@ from causamr.kg_prior import (
 )
 from run_faithfulness_interchange import eval_ensemble_decomposed
 
-BASE = Path("/mnt/data/u/hohndor/project-nelly")
+BASE = Path(os.environ.get("CAUSAMR_WORK_DIR", "."))
 CK = BASE / "cross-kingdom"
 OUT = CK / "ismb2027" / "faithfulness"
 

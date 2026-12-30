@@ -29,6 +29,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
+import os
 from pathlib import Path
 
 import numpy as np
@@ -37,8 +38,8 @@ import torch.nn.functional as F
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
 
-CK = Path("/mnt/data/u/hohndor/project-nelly/cross-kingdom")
-V6 = Path("/mnt/data/u/hohndor/project-nelly/mrsa-mechanistic-v6")
+CK = Path(os.environ.get("CAUSAMR_CK_DIR", "."))
+V6 = Path(os.environ.get("CAUSAMR_V6_DIR", "."))
 OUT = CK / "ismb2027/audit"
 CODE = CK / "code"
 sys.path.insert(0, str(CODE))

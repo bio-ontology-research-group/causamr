@@ -1,12 +1,11 @@
 #!/bin/bash
 #SBATCH --job-name=pa-ext-r6
-#SBATCH --account=pi-hohndor
 #SBATCH --partition=batch
 #SBATCH --array=0-19
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=12G
 #SBATCH --time=02:00:00
-#SBATCH --output=/ibex/scratch/projects/c2014/hohndor/causamr_pa_external_r6/logs/pa-ext-%A_%a.log
+#SBATCH --output=logs/pa-ext-%A_%a.log
 
 set -euo pipefail
 module load singularity/3.9.7
@@ -14,9 +13,9 @@ module load rgi/6.0.8
 module load abricate/1.0.1
 module load minimap2/2.31
 
-BASE=/ibex/scratch/hohndor/project-nelly
-PA_CV=$BASE/cross-kingdom-pa
-EXT=/ibex/scratch/projects/c2014/hohndor/causamr_pa_external_r6
+BASE="${CAUSAMR_WORK_DIR:?Set CAUSAMR_WORK_DIR}"
+PA_CV="$BASE/cross-kingdom-pa"
+EXT="${CAUSAMR_PA_EXT_DIR:-$BASE/causamr_pa_external_r6}"
 AMRF_SIF=$BASE/amrfinder-pilot-18765ca3a342c1e8/environment/amrfinderplus.sif
 AMRF_DB=$BASE/amrfinder-pilot-18765ca3a342c1e8/environment/2026-10-29.1
 PAO1=$PA_CV/ref/Pa_PAO1.fasta

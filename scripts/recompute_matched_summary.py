@@ -3,6 +3,7 @@
 import csv
 import gzip
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -13,7 +14,7 @@ from sklearn.metrics import roc_auc_score
 from run_independent_audit_all5 import compute_ece, evaluate_models_clustered
 from run_matched_ablations import paired_cluster_bootstrap
 
-BASE = Path("/mnt/data/u/hohndor/project-nelly")
+BASE = Path(os.environ.get("CAUSAMR_WORK_DIR", "."))
 CK = BASE / "cross-kingdom"
 OUT = CK / "ismb2027" / "matched_ablations"
 

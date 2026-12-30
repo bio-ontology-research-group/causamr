@@ -20,12 +20,13 @@ import multiprocessing as mp
 import sys
 import time
 from collections import defaultdict
+import os
 from pathlib import Path
 
 import torch
 
-CK = Path("/mnt/data/u/hohndor/project-nelly/cross-kingdom")
-V6 = Path("/mnt/data/u/hohndor/project-nelly/mrsa-mechanistic-v6")
+CK = Path(os.environ.get("CAUSAMR_CK_DIR", "."))
+V6 = Path(os.environ.get("CAUSAMR_V6_DIR", "."))
 OUT = CK / "ismb2027/audit/elk_ablation_sa"
 ARCHIVE_DIR = CK / "ismb2027/audit/eval_archive"
 sys.path.insert(0, str(CK / "code"))

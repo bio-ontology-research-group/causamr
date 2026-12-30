@@ -15,6 +15,7 @@ import multiprocessing as mp
 import random
 import sys
 import time
+import os
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +23,7 @@ import torch
 import torch.nn.functional as F
 from sklearn.ensemble import RandomForestClassifier
 
-CK = Path("/mnt/data/u/hohndor/project-nelly/cross-kingdom")
+CK = Path(os.environ.get("CAUSAMR_CK_DIR", "."))
 OUT = CK / "ismb2027/audit"
 sys.path.insert(0, str(CK / "code"))
 sys.path.insert(0, str(CK / "ismb2027/scripts"))

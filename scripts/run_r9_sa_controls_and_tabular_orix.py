@@ -60,8 +60,8 @@ from causamr.evaluate_saudi_v8_v9_locked import extract_saudi_events
 from causamr.kg_prior import compile_kg_prior, load_mechanistic_kg
 from causamr.model import MechanisticPairedModel, batch_to_device, encode_samples
 
-CK = Path(os.environ.get("CAUSAMR_CK_DIR", "/mnt/data/u/hohndor/project-nelly/cross-kingdom"))
-V6 = Path(os.environ.get("CAUSAMR_V6_DIR", "/mnt/data/u/hohndor/project-nelly/mrsa-mechanistic-v6"))
+CK = Path(os.environ.get("CAUSAMR_CK_DIR", "."))
+V6 = Path(os.environ.get("CAUSAMR_V6_DIR", "."))
 
 
 def norm_sa_symbol(feat: str) -> str:

@@ -236,3 +236,60 @@ def test_r9_6_reindexed_circuit_retains_exact_input_to_role_incidence():
         z0 = forward_do_circuit_numpy_fp64(extract_sample_do_state(evs, spec_orig), spec_orig, params_orig)
         z1 = forward_do_circuit_numpy_fp64(extract_sample_do_state(evs, spec_reidx), spec_reidx, params_reidx)
         assert float(np.max(np.abs(z0 - z1))) == 0.0
+
+
+def test_r10_5_benign_pao1_variants_guard():
+    """R10.5: Configured benign PAO1 lineage polymorphisms skip u_mis/u_prom while preserving LoF and unmasked variants."""
+    cc = {
+        "taxon": "NCBITaxon:287",
+        "drugs": {
+            "CAZ": "http://purl.obolibrary.org/obo/ARO_0000060",
+            "IPM": "http://purl.obolibrary.org/obo/ARO_3000170",
+            "CIP": "http://purl.obolibrary.org/obo/ARO_0000036",
+        },
+        "complexes": {
+            "PA_MexEF_OprN": {
+                "subunits": ["mexE", "mexF", "oprN"],
+                "repressors": ["mexS"],
+                "activators": ["mexT"],
+                "drugs": ["CIP"],
+            }
+        },
+        "chromosomal_inactivators": {
+            "ampC": {"repressors": ["ampD"], "activators": ["ampR"], "drugs": ["CAZ"]},
+        },
+        "porin_repressors": {"oprD": ["mexT"]},
+        "per_drug_roles": {
+            "CAZ": {"chr_inactivator": ["ampC"], "chr_inact_repressor": ["ampD"], "chr_inact_activator": ["ampR"]},
+            "IPM": {"porin": ["oprD"], "porin_repressor": ["mexT"]},
+            "CIP": {"efflux_pump": ["mexE", "mexF", "oprN"], "efflux_repressor": ["mexS"], "efflux_activator": ["mexT"]},
+        },
+    }
+    diris = [cc["drugs"]["CAZ"], cc["drugs"]["IPM"], cc["drugs"]["CIP"]]
+    spec = compile_do_circuit_spec(cc, diris)
+    spec["benign_pao1_variants"] = ["PAO1_VAR:mexT|F172I", "PAO1_VAR:ampR|G283E"]
+    idx = spec["entity_to_idx"]
+
+    # Masked ubiquitous lineage polymorphisms produce zero activator gain / missense signal
+    st_poly = extract_sample_do_state(
+        [
+            {"feature": "PAO1_VAR:mexT|F172I", "subtype": "POINT"},
+            {"feature": "PAO1_VAR:ampR|G283E", "subtype": "POINT"},
+        ],
+        spec,
+    )
+    assert float(st_poly[idx["mexT"]].sum()) == 0.0
+    assert float(st_poly[idx["ampR"]].sum()) == 0.0
+
+    # Unmasked putative activating missense and LoF disruptions still trigger as expected
+    st_real = extract_sample_do_state(
+        [
+            {"feature": "PAO1_VAR:mexT|G257S", "subtype": "POINT"},
+            {"feature": "PAO1_VAR:ampR|D135N", "subtype": "POINT"},
+            {"feature": "PAO1_VAR:mexT|F172I", "subtype": "POINT_DISRUPT"},
+        ],
+        spec,
+    )
+    assert st_real[idx["mexT"], 0] == 1.0  # LoF always preserved even on masked feature string
+    assert st_real[idx["mexT"], 1] == 1.0 and st_real[idx["mexT"], 3] == 1.0
+    assert st_real[idx["ampR"], 1] == 1.0 and st_real[idx["ampR"], 3] == 1.0

@@ -226,34 +226,30 @@ def test_tb_tbp7_offline_500_isolate_concordance_from_two_archives():
 
 
 def test_no_private_home_paths_in_shipped_scripts():
-    """R6c.8 & R7.14: Shipped scripts must never contain private home dirs, and offline/refactored scripts must stay fully portable."""
-    scripts_dir = REPO_ROOT / "scripts"
-    if not scripts_dir.is_dir():
-        pytest.skip("scripts/ directory not present")
+    """R6c.8, R7.14 & R10.7: Every shipped script and library module must stay free of private host paths and legacy imports."""
     offenders = []
-    for p in sorted(scripts_dir.rglob("*.py")):
-        txt = p.read_text(encoding="utf-8", errors="ignore")
-        if "/home/leechuck" in txt:
-            offenders.append(f"{p.relative_to(REPO_ROOT)}:/home/leechuck")
-        if "common.knowledge.neural.mechanistic" in txt:
-            offenders.append(f"{p.relative_to(REPO_ROOT)}:common.knowledge.neural.mechanistic")
-    portable_scripts = (
-        "scripts/verify_evaluation_archive.py",
-        "scripts/build_numbers_and_figures.py",
-        "scripts/build_fig1_architecture.py",
-        "scripts/r5_transportability_and_corp.py",
-        "scripts/run_r5_owl_proof_and_compiler_audit.py",
-        "scripts/run_r5_factorial_deduction_and_zeroshot.py",
-        "scripts/merge_r8_retrained_archives.py",
+    forbidden_tokens = (
+        "/home/",
+        "/mnt/data",
+        "/ibex/",
+        "hohndor",
+        "common.knowledge.neural.mechanistic",
+        "from common.knowledge",
     )
-    for rel in portable_scripts:
-        p = REPO_ROOT / rel
-        if p.is_file():
+    for subdir in ("scripts", "causamr"):
+        base = REPO_ROOT / subdir
+        if not base.is_dir():
+            continue
+        for p in sorted(base.rglob("*")):
+            if p.is_dir() or "__pycache__" in p.parts:
+                continue
+            if p.suffix not in (".py", ".sbatch", ".sh"):
+                continue
             txt = p.read_text(encoding="utf-8", errors="ignore")
-            for forbidden in ("/mnt/data/u/hohndor", "from common.knowledge"):
-                if forbidden in txt:
-                    offenders.append(f"{rel}:{forbidden}")
-    assert offenders == [], f"Private host paths or non-portable imports found in scripts: {offenders}"
+            for tok in forbidden_tokens:
+                if tok in txt:
+                    offenders.append(f"{p.relative_to(REPO_ROOT)}:{tok}")
+    assert offenders == [], f"Private host paths or non-portable imports found in shipped code: {offenders}"
 
 
 def test_r7_graph_vs_nokg_tb_net_errors_and_joint_sxt_tmp_metrics():
