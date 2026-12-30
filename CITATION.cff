@@ -9,5 +9,5 @@ authors:
     email: robert.hoehndorf@kaust.edu.sa
 repository-code: "https://github.com/bio-ontology-research-group/causamr"
 license: MIT
-version: "1.6.2"
+version: "1.6.3"
 date-released: "2026-12-30"
