@@ -147,6 +147,74 @@ def corp_panel_contrast(
     }
 
 
+def heldout_grouped_cv_isotonic_contrast(
+    y_by_drug: dict,
+    p1_by_drug: dict,
+    p2_by_drug: dict,
+    drugs: list[str],
+    cluster_of: dict,
+    n_folds: int = 5,
+    seed: int = 20261228,
+) -> dict:
+    """R9.12: Out-of-fold 5-fold grouped-by-cluster isotonic recalibration sensitivity.
+
+    Fits monotone PAV isotonic regression per drug strictly on training clusters (4/5 folds)
+    and evaluates clipped out-of-range recalibrated Brier on held-out clusters (1/5 fold).
+    Distinct from the exact in-sample CORP algebraic identity (`BS = UNC + MCB - DSC`).
+    """
+    all_cl = sorted({str(cluster_of[s]) for d in drugs for s in y_by_drug[d]})
+    # Deterministic cluster-balanced fold assignment (round-robin on size-sorted clusters)
+    cl_size = defaultdict(int)
+    for d in drugs:
+        for s in y_by_drug[d]:
+            cl_size[str(cluster_of[s])] += 1
+    cl_sorted = sorted(all_cl, key=lambda c: (-cl_size[c], c))
+    cl_fold = {c: i % n_folds for i, c in enumerate(cl_sorted)}
+
+    per_drug = {}
+    for d in drugs:
+        sids = sorted(y_by_drug[d].keys())
+        yv = np.array([y_by_drug[d][s] for s in sids], dtype=np.float64)
+        p1 = np.array([p1_by_drug[d][s] for s in sids], dtype=np.float64)
+        p2 = np.array([p2_by_drug[d][s] for s in sids], dtype=np.float64)
+        folds = np.array([cl_fold[str(cluster_of[s])] for s in sids], dtype=np.int64)
+        oof1 = np.empty_like(p1)
+        oof2 = np.empty_like(p2)
+        for fk in range(n_folds):
+            va = folds == fk
+            tr = ~va
+            if not np.any(va):
+                continue
+            if not np.any(tr):
+                oof1[va] = float(np.mean(yv))
+                oof2[va] = float(np.mean(yv))
+                continue
+            for arr, out_arr in ((p1, oof1), (p2, oof2)):
+                if np.all(arr[tr] == arr[tr][0]):
+                    out_arr[va] = float(np.mean(yv[tr]))
+                else:
+                    iso = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip")
+                    iso.fit(arr[tr], yv[tr])
+                    out_arr[va] = iso.predict(arr[va])
+        bs1_ho = float(np.mean((oof1 - yv) ** 2))
+        bs2_ho = float(np.mean((oof2 - yv) ** 2))
+        per_drug[d] = {
+            "n": len(sids),
+            "heldout_iso_bs_1": bs1_ho,
+            "heldout_iso_bs_2": bs2_ho,
+            "heldout_iso_delta": bs1_ho - bs2_ho,
+        }
+    return {
+        "n_drugs": len(drugs),
+        "n_folds": n_folds,
+        "n_clusters": len(all_cl),
+        "heldout_iso_bs_1": float(np.mean([per_drug[d]["heldout_iso_bs_1"] for d in drugs])),
+        "heldout_iso_bs_2": float(np.mean([per_drug[d]["heldout_iso_bs_2"] for d in drugs])),
+        "heldout_iso_delta": float(np.mean([per_drug[d]["heldout_iso_delta"] for d in drugs])),
+        "per_drug": per_drug,
+    }
+
+
 def compute_external_transportability_matrix(
     bl: dict,
     reconciliation: dict | None = None,
@@ -219,6 +287,31 @@ def compute_external_transportability_matrix(
             ("graph_vs_nokg_sym_nd", "v9_sio_kg_only_full_cal", "v8_no_kg_symnorm_nodrop_cal"),
             ("shuf_vs_nokg_sym_nd", "v9_sio_do_shuffled_cal", "v8_no_kg_symnorm_nodrop_cal"),
         ])
+    # R9.1: Architecture-matched circuit-free shuffled controls (5 seeds, ±curated) & R9.2 audited SIO sensitivity
+    for s_idx in range(5):
+        sk = f"v9_sio_kg_only_shuffled_s{s_idx}_cal"
+        if sk in bl["probs"]:
+            contrast_pairs.append((f"graph_vs_kgshuf_s{s_idx}", "v9_sio_kg_only_full_cal", sk))
+        sk_nc = f"v9_sio_kg_only_no_curated_shuffled_s{s_idx}_cal"
+        if sk_nc in bl["probs"] and "v9_sio_kg_only_no_curated_cal" in bl["probs"]:
+            contrast_pairs.append((f"graph_nc_vs_kgshuf_nc_s{s_idx}", "v9_sio_kg_only_no_curated_cal", sk_nc))
+    if "v9_sio_kg_only_no_curated_cal" in bl["probs"]:
+        contrast_pairs.append(("graph_vs_graph_nc", "v9_sio_kg_only_full_cal", "v9_sio_kg_only_no_curated_cal"))
+        if "v8_no_kg_symnorm_cal" in bl["probs"]:
+            contrast_pairs.append(("graph_nc_vs_nokg_sym", "v9_sio_kg_only_no_curated_cal", "v8_no_kg_symnorm_cal"))
+    if "v9_sio_kg_only_audited_sio_cal" in bl["probs"]:
+        contrast_pairs.append(("graph_audited_vs_graph", "v9_sio_kg_only_audited_sio_cal", "v9_sio_kg_only_full_cal"))
+    # R9.13: Independent non-KG learned tabular comparators on external S. aureus
+    for tab_k, tab_tag in (
+        ("baseline_lr_sym_cal", "lr_sym"),
+        ("baseline_rf_sym_cal", "rf_sym"),
+        ("baseline_hgb_sym_cal", "hgb_sym"),
+    ):
+        if tab_k in bl["probs"]:
+            contrast_pairs.extend([
+                (f"circ_vs_{tab_tag}", "v9_sio_do_full_cal", tab_k),
+                (f"graph_vs_{tab_tag}", "v9_sio_kg_only_full_cal", tab_k),
+            ])
 
     # Shared cluster bootstrap weight matrix (n_boot x n_cl) used identically across ALL cells!
     rng = np.random.default_rng(seed)
@@ -354,7 +447,14 @@ def compute_external_transportability_matrix(
 
     # Exact CORP/PAV calibration-discrimination decomposition on BOTH Native 13D and Shared 4D!
     corp_external = {"native_13d_pooled": {}, "shared_4d_pooled": {}}
+    corp_core_names = {
+        "circ_vs_graph", "circ_vs_nokg", "circ_vs_nokg_sym", "circ_vs_card",
+        "graph_vs_nokg", "graph_vs_nokg_sym", "graph_vs_card", "graph_vs_shuf",
+        "graph_vs_kgshuf_s0", "graph_vs_lr_sym", "graph_vs_hgb_sym",
+    }
     for cname, m1, m2 in contrast_pairs:
+        if cname not in corp_core_names:
+            continue
         corp_external["native_13d_pooled"][cname] = corp_panel_contrast(
             y_clean, bl["probs"][m1], bl["probs"][m2], drugs_clean, clusters, n_boot_corp=n_boot_corp, seed=seed
         )
@@ -559,7 +659,18 @@ def compute_6study_external_transportability_matrix(
         "card_rgi_6_0_8_filtered",
         "amrfinder_4_2_7_raw_rules",
     ]
-    for opt_m in ("v9_sio_do_shuffled_cal", "v8_no_kg_symnorm_cal", "v8_no_kg_symnorm_nodrop_cal"):
+    for opt_m in (
+        "v9_sio_do_shuffled_cal",
+        "v8_no_kg_symnorm_cal",
+        "v8_no_kg_symnorm_nodrop_cal",
+        "v9_sio_kg_only_no_curated_cal",
+        "v9_sio_kg_only_audited_sio_cal",
+        "baseline_lr_sym_cal",
+        "baseline_rf_sym_cal",
+        "baseline_hgb_sym_cal",
+        *(f"v9_sio_kg_only_shuffled_s{i}_cal" for i in range(5)),
+        *(f"v9_sio_kg_only_no_curated_shuffled_s{i}_cal" for i in range(5)),
+    ):
         if opt_m in sa_sau["probs"] and opt_m in bl["probs"]:
             models_common.append(opt_m)
     probs_6: dict[str, dict[str, dict[str, float]]] = {m: {d: {} for d in drugs_14} for m in models_common}
@@ -618,6 +729,31 @@ def compute_6study_external_transportability_matrix(
             ("graph_vs_nokg_sym_nd", "v9_sio_kg_only_full_cal", "v8_no_kg_symnorm_nodrop_cal"),
             ("shuf_vs_nokg_sym_nd", "v9_sio_do_shuffled_cal", "v8_no_kg_symnorm_nodrop_cal"),
         ])
+    # R9.1: Architecture-matched circuit-free shuffled controls (5 seeds, ±curated) & R9.2 audited SIO sensitivity
+    for s_idx in range(5):
+        sk = f"v9_sio_kg_only_shuffled_s{s_idx}_cal"
+        if sk in probs_6:
+            contrast_pairs.append((f"graph_vs_kgshuf_s{s_idx}", "v9_sio_kg_only_full_cal", sk))
+        sk_nc = f"v9_sio_kg_only_no_curated_shuffled_s{s_idx}_cal"
+        if sk_nc in probs_6 and "v9_sio_kg_only_no_curated_cal" in probs_6:
+            contrast_pairs.append((f"graph_nc_vs_kgshuf_nc_s{s_idx}", "v9_sio_kg_only_no_curated_cal", sk_nc))
+    if "v9_sio_kg_only_no_curated_cal" in probs_6:
+        contrast_pairs.append(("graph_vs_graph_nc", "v9_sio_kg_only_full_cal", "v9_sio_kg_only_no_curated_cal"))
+        if "v8_no_kg_symnorm_cal" in probs_6:
+            contrast_pairs.append(("graph_nc_vs_nokg_sym", "v9_sio_kg_only_no_curated_cal", "v8_no_kg_symnorm_cal"))
+    if "v9_sio_kg_only_audited_sio_cal" in probs_6:
+        contrast_pairs.append(("graph_audited_vs_graph", "v9_sio_kg_only_audited_sio_cal", "v9_sio_kg_only_full_cal"))
+    # R9.13: Independent non-KG learned tabular comparators on pooled 6-study external S. aureus
+    for tab_k, tab_tag in (
+        ("baseline_lr_sym_cal", "lr_sym"),
+        ("baseline_rf_sym_cal", "rf_sym"),
+        ("baseline_hgb_sym_cal", "hgb_sym"),
+    ):
+        if tab_k in probs_6:
+            contrast_pairs.extend([
+                (f"circ_vs_{tab_tag}", "v9_sio_do_full_cal", tab_k),
+                (f"graph_vs_{tab_tag}", "v9_sio_kg_only_full_cal", tab_k),
+            ])
 
     rng = np.random.default_rng(seed)
     W = rng.multinomial(n_cl, np.full(n_cl, 1.0 / n_cl), size=n_boot).astype(np.float64)
@@ -743,15 +879,107 @@ def compute_6study_external_transportability_matrix(
         },
     }
 
-    # Exact CORP/PAV calibration-discrimination decomposition on pooled 6-study Native 14D & Shared 4D
+    # Exact CORP/PAV calibration-discrimination decomposition + R9.12 held-out grouped-CV isotonic sensitivity
     corp_external = {"native_14d_pooled": {}, "shared_4d_pooled": {}}
+    heldout_iso_external = {"native_14d_pooled": {}, "shared_4d_pooled": {}}
+    corp_core_names = {
+        "circ_vs_graph", "circ_vs_nokg", "circ_vs_nokg_sym", "circ_vs_card",
+        "graph_vs_nokg", "graph_vs_nokg_sym", "graph_vs_card", "graph_vs_shuf",
+        "graph_vs_kgshuf_s0", "graph_vs_lr_sym", "graph_vs_hgb_sym",
+    }
     for cname, m1, m2 in contrast_pairs:
+        if cname not in corp_core_names:
+            continue
         corp_external["native_14d_pooled"][cname] = corp_panel_contrast(
             y_clean, probs_6[m1], probs_6[m2], drugs_14, clusters, n_boot_corp=n_boot_corp, seed=seed
         )
         corp_external["shared_4d_pooled"][cname] = corp_panel_contrast(
             y_shared4, probs_6[m1], probs_6[m2], shared_4d, clusters, n_boot_corp=n_boot_corp, seed=seed
         )
+        heldout_iso_external["native_14d_pooled"][cname] = heldout_grouped_cv_isotonic_contrast(
+            y_clean, probs_6[m1], probs_6[m2], drugs_14, clusters, n_folds=5, seed=seed
+        )
+        heldout_iso_external["shared_4d_pooled"][cname] = heldout_grouped_cv_isotonic_contrast(
+            y_shared4, probs_6[m1], probs_6[m2], shared_4d, clusters, n_folds=5, seed=seed
+        )
+
+    # R9.1 & R9.10: Multi-seed circuit-free shuffle summaries (mean, SD, range across 5 seeds) +
+    # per-drug Graph-minus-Shuffled contributions + exploratory 13-endpoint sensitivity excluding tobramycin!
+    drugs_13_notob = [d for d in drugs_14 if d != "tobramycin"]
+    y_13_notob = {d: y_clean[d] for d in drugs_13_notob}
+    excl_tobramycin_exploratory = {
+        "n_drugs": len(drugs_13_notob),
+        "drugs": drugs_13_notob,
+        "n_obs": int(sum(len(y_13_notob[d]) for d in drugs_13_notob)),
+        "pooled": _eval_weighted_cell(y_13_notob, drugs_13_notob, "pooled", sites),
+        "equal_6_study": _eval_weighted_cell(y_13_notob, drugs_13_notob, "equal_study", sites),
+    }
+
+    def _per_drug_diff_contrib(m1: str, m2: str) -> dict:
+        if m1 not in probs_6 or m2 not in probs_6:
+            return {}
+        per_d = {}
+        for d in drugs_14:
+            sids = sorted(y_clean[d].keys())
+            yv = np.array([y_clean[d][s] for s in sids], dtype=np.float64)
+            p1 = np.array([probs_6[m1][d][s] for s in sids], dtype=np.float64)
+            p2 = np.array([probs_6[m2][d][s] for s in sids], dtype=np.float64)
+            b1, b2 = float(np.mean((p1 - yv) ** 2)), float(np.mean((p2 - yv) ** 2))
+            per_d[d] = {
+                "n_obs": len(sids),
+                "n_studies": len({site_of[s] for s in sids}),
+                "brier_1": b1,
+                "brier_2": b2,
+                "diff": b1 - b2,
+            }
+        tot_diff = sum(v["diff"] for v in per_d.values())
+        for d in per_d:
+            per_d[d]["share_of_sum_pct"] = round(100.0 * per_d[d]["diff"] / tot_diff, 2) if abs(tot_diff) > 1e-12 else 0.0
+        return {"macro_diff": tot_diff / len(drugs_14), "per_drug": per_d}
+
+    per_drug_contributions = {}
+    for tag, m1, m2 in (
+        ("graph_vs_shuf_legacy", "v9_sio_kg_only_full_cal", "v9_sio_do_shuffled_cal"),
+        ("graph_vs_kgshuf_s0", "v9_sio_kg_only_full_cal", "v9_sio_kg_only_shuffled_s0_cal"),
+        ("graph_nc_vs_kgshuf_nc_s0", "v9_sio_kg_only_no_curated_cal", "v9_sio_kg_only_no_curated_shuffled_s0_cal"),
+        ("graph_vs_nokg_sym", "v9_sio_kg_only_full_cal", "v8_no_kg_symnorm_cal"),
+        ("graph_vs_lr_sym", "v9_sio_kg_only_full_cal", "baseline_lr_sym_cal"),
+        ("graph_vs_hgb_sym", "v9_sio_kg_only_full_cal", "baseline_hgb_sym_cal"),
+    ):
+        if m1 in probs_6 and m2 in probs_6:
+            per_drug_contributions[tag] = _per_drug_diff_contrib(m1, m2)
+
+    def _multiseed_summary(cell_dict: dict, prefix: str, n_seeds: int = 5) -> dict | None:
+        rows = [cell_dict[f"{prefix}{i}"] for i in range(n_seeds) if f"{prefix}{i}" in cell_dict]
+        if not rows:
+            return None
+        diffs = [r["obs_diff"] for r in rows]
+        b2s = [r["brier_2"] for r in rows if "brier_2" in r]
+        return {
+            "n_seeds": len(rows),
+            "per_seed_diffs": [round(x, 6) for x in diffs],
+            "mean_diff": float(np.mean(diffs)),
+            "sd_diff": float(np.std(diffs, ddof=1)) if len(diffs) > 1 else 0.0,
+            "min_diff": float(np.min(diffs)),
+            "max_diff": float(np.max(diffs)),
+            "mean_brier_shuf": float(np.mean(b2s)) if b2s else None,
+            "sd_brier_shuf": float(np.std(b2s, ddof=1)) if len(b2s) > 1 else None,
+            "min_brier_shuf": float(np.min(b2s)) if b2s else None,
+            "max_brier_shuf": float(np.max(b2s)) if b2s else None,
+            "ci95_lo_min": float(min(r["ci95"][0] for r in rows)),
+            "ci95_hi_max": float(max(r["ci95"][1] for r in rows)),
+        }
+
+    multiseed_shuffle_summary = {
+        "native_14d_pooled_full": _multiseed_summary(matrix["native_14d"]["pooled"], "graph_vs_kgshuf_s"),
+        "native_14d_equal6_full": _multiseed_summary(matrix["native_14d"]["equal_6_study"], "graph_vs_kgshuf_s"),
+        "native_13d_notob_pooled_full": _multiseed_summary(excl_tobramycin_exploratory["pooled"], "graph_vs_kgshuf_s"),
+        "shared_4d_pooled_full": _multiseed_summary(matrix["shared_4d"]["pooled"], "graph_vs_kgshuf_s"),
+        "native_14d_pooled_no_curated": _multiseed_summary(matrix["native_14d"]["pooled"], "graph_nc_vs_kgshuf_nc_s"),
+        "native_14d_equal6_no_curated": _multiseed_summary(matrix["native_14d"]["equal_6_study"], "graph_nc_vs_kgshuf_nc_s"),
+        "native_13d_notob_pooled_no_curated": _multiseed_summary(excl_tobramycin_exploratory["pooled"], "graph_nc_vs_kgshuf_nc_s"),
+        "shared_4d_pooled_no_curated": _multiseed_summary(matrix["shared_4d"]["pooled"], "graph_nc_vs_kgshuf_nc_s"),
+    }
 
     # Distant-genome stratum across all 6 external studies (min_mash_to_train >= 0.005)
     min_mash_6 = {}
@@ -925,6 +1153,10 @@ def compute_6study_external_transportability_matrix(
         },
         "transportability_matrix": matrix,
         "corp_decomposition_external": corp_external,
+        "heldout_grouped_cv_isotonic_external": heldout_iso_external,
+        "excl_tobramycin_exploratory": excl_tobramycin_exploratory,
+        "per_drug_contributions": per_drug_contributions,
+        "multiseed_shuffle_summary": multiseed_shuffle_summary,
         "distant_stratum": distant_stratum,
         "label_source_sensitivity": label_source_sens,
         "clinical_multi_threshold_14d": _multi_threshold_6(y_clean, drugs_14),

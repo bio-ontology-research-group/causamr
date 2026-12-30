@@ -232,8 +232,11 @@ def test_no_private_home_paths_in_shipped_scripts():
         pytest.skip("scripts/ directory not present")
     offenders = []
     for p in sorted(scripts_dir.rglob("*.py")):
-        if "/home/leechuck" in p.read_text(encoding="utf-8", errors="ignore"):
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        if "/home/leechuck" in txt:
             offenders.append(f"{p.relative_to(REPO_ROOT)}:/home/leechuck")
+        if "common.knowledge.neural.mechanistic" in txt:
+            offenders.append(f"{p.relative_to(REPO_ROOT)}:common.knowledge.neural.mechanistic")
     portable_scripts = (
         "scripts/verify_evaluation_archive.py",
         "scripts/build_numbers_and_figures.py",
@@ -241,6 +244,7 @@ def test_no_private_home_paths_in_shipped_scripts():
         "scripts/r5_transportability_and_corp.py",
         "scripts/run_r5_owl_proof_and_compiler_audit.py",
         "scripts/run_r5_factorial_deduction_and_zeroshot.py",
+        "scripts/merge_r8_retrained_archives.py",
     )
     for rel in portable_scripts:
         p = REPO_ROOT / rel

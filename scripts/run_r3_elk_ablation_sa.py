@@ -31,14 +31,14 @@ ARCHIVE_DIR = CK / "ismb2027/audit/eval_archive"
 sys.path.insert(0, str(CK / "code"))
 sys.path.insert(0, str(CK / "ismb2027/scripts"))
 
-from common.knowledge.neural.mechanistic.benchmark_v9_sio_do import SA_TAXON, _worker_sa_v9, predict_fp64
-from common.knowledge.neural.mechanistic.evaluate_sa_v8_public import AB_NORM
-from common.knowledge.neural.mechanistic.evaluate_saudi_v8_v9_locked import (
+from causamr.benchmark_v9_sio_do import SA_TAXON, _worker_sa_v9, predict_fp64
+from causamr.evaluate_sa_v8_public import AB_NORM
+from causamr.evaluate_saudi_v8_v9_locked import (
     DRUGS_PANEL_B11_CLEAN,
     DRUGS_PANEL_B12,
     extract_saudi_events,
 )
-from common.knowledge.neural.mechanistic.kg_prior import compile_kg_prior, load_mechanistic_kg
+from causamr.kg_prior import compile_kg_prior, load_mechanistic_kg
 from run_r1_remediation_audit import mash_clusters_fixed
 from run_r2_remediation_audit import evaluate_strict_panel
 from run_r3_elk_ablation_pa import build_asserted_only_kg

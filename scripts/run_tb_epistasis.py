@@ -5,9 +5,9 @@ from scipy.sparse import lil_matrix
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 import torch
-from common.knowledge.neural.mechanistic.do_intervention import MechanisticDoCircuit, extract_batch_do_state
-from common.knowledge.neural.mechanistic.kg_prior import compile_kg_prior, load_mechanistic_kg
-from common.knowledge.neural.mechanistic.benchmark_v9_sio_do import _worker_tb_epistasis_stress, TB_TAXON
+from causamr.do_intervention import MechanisticDoCircuit, extract_batch_do_state
+from causamr.kg_prior import compile_kg_prior, load_mechanistic_kg
+from causamr.benchmark_v9_sio_do import _worker_tb_epistasis_stress, TB_TAXON
 
 
 def main():

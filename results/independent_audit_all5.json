@@ -407,7 +407,7 @@
   },
   "owl": {
     "asserted_not_direct_in_reasoned": 39,
-    "asserted_subclass_pairs": 10923,
+    "asserted_subclass_pairs": 10925,
     "dropped_by_namespace": {
       "ARO->ARO": 34,
       "NELLY->SIO": 1,
@@ -664,8 +664,8 @@
       "SIO->OTHER": 3,
       "SIO->SIO": 20
     },
-    "newly_inferred_pairs": 2049,
-    "reasoned_elk_subclass_pairs": 12933
+    "newly_inferred_pairs": 2037,
+    "reasoned_elk_subclass_pairs": 12923
   },
   "pa": {
     "adapter_coverage": {

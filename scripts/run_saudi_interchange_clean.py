@@ -18,14 +18,14 @@ import time
 import numpy as np
 import torch
 
-from common.knowledge.neural.mechanistic.benchmark_v9_sio_do import SA_TAXON
-from common.knowledge.neural.mechanistic.evaluate_saudi_v8_v9_locked import (
+from causamr.benchmark_v9_sio_do import SA_TAXON
+from causamr.evaluate_saudi_v8_v9_locked import (
     DRUGS_PANEL_B11_CLEAN,
     DRUGS_PANEL_B12,
     SAUDI_TO_EXT14,
     extract_saudi_events,
 )
-from common.knowledge.neural.mechanistic.kg_prior import (
+from causamr.kg_prior import (
     compile_kg_prior,
     load_mechanistic_kg,
 )

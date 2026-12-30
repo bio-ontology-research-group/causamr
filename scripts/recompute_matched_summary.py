@@ -26,7 +26,7 @@ def main():
     saudi_root = BASE / "mrsa-mechanistic-v6/saudi-external"
     sys.path.insert(0, str(saudi_root / "scripts"))
     from evaluate_saudi_external_once import build_mash_clusters, parse_saudi_ast
-    from common.knowledge.neural.mechanistic.evaluate_saudi_v8_v9_locked import (
+    from causamr.evaluate_saudi_v8_v9_locked import (
         DRUGS_PANEL_B11_CLEAN,
         DRUGS_PANEL_B12,
     )
@@ -96,7 +96,7 @@ def main():
     )
 
     # 3. Also compute exact ECE for SA public v9_sio_kg_only_full_cal
-    from common.knowledge.neural.mechanistic.evaluate_sa_v8_public import AB_NORM, mash_clusters
+    from causamr.evaluate_sa_v8_public import AB_NORM, mash_clusters
     v6_work = BASE / "mrsa-mechanistic-v6"
     pb = v6_work / "public-benchmarks"
     qc_raw = json.loads((pb / "features/public_qc.json").read_text())

@@ -25,8 +25,8 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
-from common.knowledge.neural.mechanistic.benchmark_fungi import FUNGI_DRUGS, load_fungamr
-from common.knowledge.neural.mechanistic.benchmark_hiv1 import (
+from causamr.benchmark_fungi import FUNGI_DRUGS, load_fungamr
+from causamr.benchmark_hiv1 import (
     DRUG_ORDER as HIV_DRUG_ORDER,
     FC_CUTOFF as HIV_FC_CUTOFF,
     cluster_sequences_jaccard,
@@ -34,11 +34,11 @@ from common.knowledge.neural.mechanistic.benchmark_hiv1 import (
     parse_hivdb_xml,
     score_hivdb_isolate,
 )
-from common.knowledge.neural.mechanistic.do_intervention import (
+from causamr.do_intervention import (
     _PA_ACQ_FAMILY_RULES,
     _PA_INTRINSIC_PREFIXES,
 )
-from common.knowledge.neural.mechanistic.evaluate_sa_v8_public import AB_NORM, mash_clusters
+from causamr.evaluate_sa_v8_public import AB_NORM, mash_clusters
 
 BASE = Path("/mnt/data/u/hohndor/project-nelly")
 CK = BASE / "cross-kingdom"
@@ -641,7 +641,7 @@ def audit_saudi():
     saudi_root = BASE / "mrsa-mechanistic-v6/saudi-external"
     sys.path.insert(0, str(saudi_root / "scripts"))
     from evaluate_saudi_external_once import build_mash_clusters, parse_saudi_ast
-    from common.knowledge.neural.mechanistic.evaluate_saudi_v8_v9_locked import (
+    from causamr.evaluate_saudi_v8_v9_locked import (
         DRUGS_PANEL_B11_CLEAN,
         DRUGS_PANEL_B12,
         DRUGS_SPEC_ONLY,

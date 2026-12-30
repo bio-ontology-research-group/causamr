@@ -52,27 +52,27 @@ SCRIPTS = CK / "ismb2027/scripts"
 sys.path.insert(0, str(CODE))
 sys.path.insert(0, str(SCRIPTS))
 
-from common.knowledge.neural.mechanistic.benchmark_hiv1 import (
+from causamr.benchmark_hiv1 import (
     FC_CUTOFF as HIV_FC_CUTOFF,
     HIV_DRUGS,
     parse_hiv_datasets,
     parse_hivdb_xml,
     score_hivdb_isolate,
 )
-from common.knowledge.neural.mechanistic.benchmark_v9_sio_do import SA_TAXON, predict_fp64
-from common.knowledge.neural.mechanistic.do_intervention import (
+from causamr.benchmark_v9_sio_do import SA_TAXON, predict_fp64
+from causamr.do_intervention import (
     MechanisticDoCircuit,
     extract_batch_do_state,
 )
-from common.knowledge.neural.mechanistic.evaluate_sa_v8_public import AB_NORM
-from common.knowledge.neural.mechanistic.evaluate_saudi_v8_v9_locked import (
+from causamr.evaluate_sa_v8_public import AB_NORM
+from causamr.evaluate_saudi_v8_v9_locked import (
     DRUGS_PANEL_B11_CLEAN,
     DRUGS_PANEL_B12,
     DRUGS_SPEC_ONLY,
     SAUDI_TO_EXT14,
     extract_saudi_events,
 )
-from common.knowledge.neural.mechanistic.kg_prior import compile_kg_prior, load_mechanistic_kg
+from causamr.kg_prior import compile_kg_prior, load_mechanistic_kg
 from run_faithfulness_interchange import eval_ensemble_decomposed
 from run_independent_audit_all5 import cluster_sequences_jaccard
 from run_r1_remediation_audit import mash_clusters_fixed

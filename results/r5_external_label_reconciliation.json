@@ -577,7 +577,22 @@
       "sa_kg_asserted_circ_full_full_cal",
       "sa_kg_elk_circ_direct_full_cal",
       "v8_no_kg_symnorm_cal",
-      "v8_no_kg_symnorm_nodrop_cal"
+      "v8_no_kg_symnorm_nodrop_cal",
+      "baseline_hgb_sym_cal",
+      "baseline_lr_sym_cal",
+      "baseline_rf_sym_cal",
+      "v9_sio_kg_only_audited_sio_cal",
+      "v9_sio_kg_only_no_curated_cal",
+      "v9_sio_kg_only_no_curated_shuffled_s0_cal",
+      "v9_sio_kg_only_no_curated_shuffled_s1_cal",
+      "v9_sio_kg_only_no_curated_shuffled_s2_cal",
+      "v9_sio_kg_only_no_curated_shuffled_s3_cal",
+      "v9_sio_kg_only_no_curated_shuffled_s4_cal",
+      "v9_sio_kg_only_shuffled_s0_cal",
+      "v9_sio_kg_only_shuffled_s1_cal",
+      "v9_sio_kg_only_shuffled_s2_cal",
+      "v9_sio_kg_only_shuffled_s3_cal",
+      "v9_sio_kg_only_shuffled_s4_cal"
     ],
     "locked_and_archived": [
       "amrfinder_4_2_7_raw_rules",
@@ -614,6 +629,7 @@
     "n_archived_arms_v1_2": 18,
     "n_archived_arms_v1_3": 18,
     "n_archived_arms_v1_5": 20,
+    "n_archived_arms_v1_6": 35,
     "n_locked_arms": 24,
     "n_locked_vs_archived_probs_checked": 185488
   },

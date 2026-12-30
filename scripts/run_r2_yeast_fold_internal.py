@@ -29,7 +29,7 @@ sys.path.insert(0, str(CK / "ismb2027/scripts"))
 
 
 def pre_encode_sample(sample: dict, prior: dict, raw_vocab: dict):
-    from common.knowledge.neural.mechanistic.model import (
+    from causamr.model import (
         FEATURE_CHANNELS,
         PHI_DIM,
         SUBTYPES,
@@ -122,7 +122,7 @@ def collate_pre(pre_list: list, feat_chan_names: tuple, num_drugs: int, phi_dim:
 
 
 def train_fold_fast(prior, tr_s, va_s, lr, epochs, seed, select_best_epoch: bool = False):
-    from common.knowledge.neural.mechanistic.model import FEATURE_CHANNELS, PHI_DIM, MechanisticPairedModel
+    from causamr.model import FEATURE_CHANNELS, PHI_DIM, MechanisticPairedModel
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -222,7 +222,7 @@ def fold_worker(args):
 
 
 def main():
-    from common.knowledge.neural.mechanistic.benchmark_fungi import FUNGI_DRUGS, load_fungamr
+    from causamr.benchmark_fungi import FUNGI_DRUGS, load_fungamr
     from run_r2_remediation_audit import evaluate_strict_panel
 
     t0 = time.monotonic()

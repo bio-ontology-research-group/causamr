@@ -21,7 +21,7 @@
       "n_lost_subclass_pairs": 98
     },
     {
-      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
       "chain_index": 2,
       "lost_by_pathogen_role": {
         "pa:efflux_repressor": 33,
@@ -32,7 +32,7 @@
       "n_lost_subclass_pairs": 61
     },
     {
-      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
       "chain_index": 3,
       "lost_by_pathogen_role": {
         "pa:efflux_activator": 14,
@@ -42,7 +42,7 @@
       "n_lost_subclass_pairs": 36
     },
     {
-      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
       "chain_index": 4,
       "lost_by_pathogen_role": {
         "pa:chr_inact_repressor": 24
@@ -51,7 +51,7 @@
       "n_lost_subclass_pairs": 24
     },
     {
-      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :inactivates_drug) :activates_inactivation_of)",
       "chain_index": 5,
       "lost_by_pathogen_role": {
         "pa:chr_inact_activator": 6
@@ -60,7 +60,7 @@
       "n_lost_subclass_pairs": 6
     },
     {
-      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_influx_of) :represses_influx_of)",
+      "axiom": "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_influx_of) :represses_influx_of)",
       "chain_index": 6,
       "lost_by_pathogen_role": {
         "pa:porin_repressor": 2
@@ -96,8 +96,8 @@
     },
     "local_ofn": {
       "filename": "nelly-amr-sio-mechanistic.ofn",
-      "sha256": "ee890b098d47995f21537595c7d7d2cb26c1a09456ba8477a875690f66d5bf19",
-      "size_bytes": 191105
+      "sha256": "c01597bc30bd17c614ae8ad7104c5f2f22b05874c8ecf51a8faeca1aa4137c5f",
+      "size_bytes": 192802
     },
     "sio_owl": {
       "filename": "sio-release.owl",
@@ -239,13 +239,13 @@
     "n_probes_total": 5
   },
   "separated_timings_s": {
-    "elk_reason_merged": 7.38,
-    "hermit_block_total": 119.73,
-    "hermit_reason_star_local": 116.52,
-    "merge_sio_aro_local": 3.87,
-    "merge_star_local": 1.35,
-    "sio_star_extract": 1.86,
-    "sio_star_seed_terms_count": 24
+    "elk_reason_merged": 7.63,
+    "hermit_block_total": 43.47,
+    "hermit_reason_star_local": 40.66,
+    "merge_sio_aro_local": 4.34,
+    "merge_star_local": 1.25,
+    "sio_star_extract": 1.56,
+    "sio_star_seed_terms_count": 19
   },
   "sparql_unsatisfiable_classes": {
     "elk_count": 0,
@@ -254,12 +254,12 @@
     "hermit_star_local": []
   },
   "subclass_counts": {
-    "newly_inferred": 2049,
-    "post_elk": 12933,
-    "pre_elk": 10923
+    "newly_inferred": 2037,
+    "post_elk": 12923,
+    "pre_elk": 10925
   },
   "tool_versions": {
-    "java": "openjdk version \"21.0.13.1\" 2026-11-17",
-    "robot": "ROBOT version 1.9.10"
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18",
+    "robot": "ROBOT version 1.9.7"
   }
 }

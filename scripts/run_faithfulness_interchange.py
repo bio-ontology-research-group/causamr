@@ -27,26 +27,26 @@ import numpy as np
 from sklearn.metrics import r2_score, roc_auc_score
 import torch
 
-from common.knowledge.neural.mechanistic.benchmark_v9_sio_do import (
+from causamr.benchmark_v9_sio_do import (
     PA_TAXON,
     SA_TAXON,
     _train_pa_fold,
 )
-from common.knowledge.neural.mechanistic.do_intervention import (
+from causamr.do_intervention import (
     DO_STATE_DIM,
     extract_batch_do_state,
 )
-from common.knowledge.neural.mechanistic.evaluate_saudi_v8_v9_locked import (
+from causamr.evaluate_saudi_v8_v9_locked import (
     DRUGS_PANEL_B11_CLEAN,
     DRUGS_PANEL_B12,
     SAUDI_TO_EXT14,
     extract_saudi_events,
 )
-from common.knowledge.neural.mechanistic.kg_prior import (
+from causamr.kg_prior import (
     compile_kg_prior,
     load_mechanistic_kg,
 )
-from common.knowledge.neural.mechanistic.model import (
+from causamr.model import (
     MechanisticPairedModel,
     encode_samples,
 )

@@ -25,9 +25,9 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 Ontology(<https://example.org/inert#kb>
 SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 :mediates_efflux_of) :mediates_efflux_of)
-SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)
-SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)
-SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)
+SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)
+SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)
+SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)
 
 EquivalentClasses(:EffluxPumpOf_xx_D1 ObjectSomeValuesFrom(:mediates_efflux_of :Drug_1))
 EquivalentClasses(:EffluxRepressorOf_xx_D1 ObjectSomeValuesFrom(:represses_efflux_of :Drug_1))
@@ -46,10 +46,10 @@ AnnotationAssertion(rdfs:label :Gene_xx_G_sub2 "xx:G_sub2"@en)
 SubClassOf(:Gene_xx_G_sub2 ObjectSomeValuesFrom(sio:SIO_000068 :Complex_xx_C_pump))
 
 AnnotationAssertion(rdfs:label :Gene_xx_G_rep "xx:G_rep"@en)
-SubClassOf(:Gene_xx_G_rep ObjectSomeValuesFrom(sio:SIO_001402 :Complex_xx_C_pump))
+SubClassOf(:Gene_xx_G_rep ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_xx_C_pump))
 
 AnnotationAssertion(rdfs:label :Gene_xx_G_act "xx:G_act"@en)
-SubClassOf(:Gene_xx_G_act ObjectSomeValuesFrom(sio:SIO_001401 :Complex_xx_C_pump))
+SubClassOf(:Gene_xx_G_act ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_xx_C_pump))
 
 AnnotationAssertion(rdfs:label :Gene_xx_G_porin "xx:G_porin"@en)
 SubClassOf(:Gene_xx_G_porin ObjectSomeValuesFrom(:mediates_influx_of :Drug_2))
@@ -58,7 +58,7 @@ AnnotationAssertion(rdfs:label :Gene_xx_G_enz "xx:G_enz"@en)
 SubClassOf(:Gene_xx_G_enz ObjectSomeValuesFrom(:inactivates_drug :Drug_2))
 
 AnnotationAssertion(rdfs:label :Gene_xx_G_enz_rep "xx:G_enz_rep"@en)
-SubClassOf(:Gene_xx_G_enz_rep ObjectSomeValuesFrom(sio:SIO_001402 :Gene_xx_G_enz))
+SubClassOf(:Gene_xx_G_enz_rep ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_xx_G_enz))
 
 AnnotationAssertion(rdfs:label :Gene_xx_G_unrel "xx:G_unrel"@en)
 )
@@ -135,9 +135,9 @@ def test_independent_compilation_and_proof_ledger_on_inert_fixture(tmp_path):
 def test_complete_compiler_invariance_under_individual_bridge_rewrites(tmp_path):
     """R5.2: Individual equivalent bridge rewrites preserve FULL compiled circuit (complexes + chr_inact + roles)."""
     rewrites = [
-        ("G_rep_bridge", ":Gene_xx_G_rep", "ObjectSomeValuesFrom(sio:SIO_001402 :Complex_xx_C_pump)"),
+        ("G_rep_bridge", ":Gene_xx_G_rep", "ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_xx_C_pump)"),
         ("G_sub1_bridge", ":Gene_xx_G_sub1", "ObjectSomeValuesFrom(sio:SIO_000068 :Complex_xx_C_pump)"),
-        ("G_enz_rep_bridge", ":Gene_xx_G_enz_rep", "ObjectSomeValuesFrom(sio:SIO_001402 :Gene_xx_G_enz)"),
+        ("G_enz_rep_bridge", ":Gene_xx_G_enz_rep", "ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_xx_G_enz)"),
         ("C_pump_drug_bridge", ":Complex_xx_C_pump", "ObjectSomeValuesFrom(:mediates_efflux_of :Drug_1)"),
     ]
     expected = _expected_inert_circuit()
@@ -302,6 +302,60 @@ def test_label_only_edit_invariance_on_inert_fixture(tmp_path):
     c4, l4 = compile_circuits_from_owl(p4, _inert_elk_pairs(), include_chain_roles=True)
     assert c4["xx"] == expected
     assert len(l4) == 7
+
+
+def test_r9_3_label_fallback_collision_dda_and_label_swap_bac_counterexamples(tmp_path):
+    """R9.3: Explicit DDA (fallback collision onto a third unique label) and BAC (label swap) counterexamples.
+
+    Distinct declared IRIs A, B, C must retain exact 1-to-1 IRI identity under ANY rdfs:label edits,
+    never merging roles (DDA) or swapping entity identities (BAC), while still restoring punctuation
+    when sanitize_id(label) matches the declared IRI suffix.
+    """
+    template = """Prefix(:=<https://example.org/inert#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(<https://example.org/inert#kb>
+Declaration(Class(:Drug_1))
+Declaration(Class(:TargetOf_xx_D1))
+EquivalentClasses(:TargetOf_xx_D1 ObjectSomeValuesFrom(:is_molecular_target_of :Drug_1))
+Declaration(Class(:Gene_xx_A))
+AnnotationAssertion(rdfs:label :Gene_xx_A "xx:{la}"@en)
+SubClassOf(:Gene_xx_A ObjectSomeValuesFrom(:is_molecular_target_of :Drug_1))
+Declaration(Class(:Gene_xx_B))
+AnnotationAssertion(rdfs:label :Gene_xx_B "xx:{lb}"@en)
+SubClassOf(:Gene_xx_B ObjectSomeValuesFrom(:is_molecular_target_of :Drug_1))
+Declaration(Class(:Gene_xx_C))
+AnnotationAssertion(rdfs:label :Gene_xx_C "xx:{lc}"@en)
+SubClassOf(:Gene_xx_C ObjectSomeValuesFrom(:is_molecular_target_of :Drug_1))
+Declaration(Class(:Gene_xx_erm_A_))
+AnnotationAssertion(rdfs:label :Gene_xx_erm_A_ "xx:erm(A)"@en)
+SubClassOf(:Gene_xx_erm_A_ ObjectSomeValuesFrom(:is_molecular_target_of :Drug_1))
+)
+"""
+    pairs = {
+        (INERT + "Gene_xx_A", INERT + "TargetOf_xx_D1"),
+        (INERT + "Gene_xx_B", INERT + "TargetOf_xx_D1"),
+        (INERT + "Gene_xx_C", INERT + "TargetOf_xx_D1"),
+        (INERT + "Gene_xx_erm_A_", INERT + "TargetOf_xx_D1"),
+    }
+    for tag, (la, lb, lc) in (
+        ("ABC", ("A", "B", "C")),
+        ("DDA", ("D", "D", "A")),
+        ("BAC", ("B", "A", "C")),
+        ("DDD", ("D", "D", "D")),
+    ):
+        ofn_p = tmp_path / f"case_{tag}.ofn"
+        ofn_p.write_text(template.format(la=la, lb=lb, lc=lc), encoding="utf-8")
+        compiled, ledger = compile_circuits_from_owl(ofn_p, pairs, include_chain_roles=True)
+        # All 4 distinct IRIs preserved with exact identity (no DDA merge, no BAC swap, erm(A) punctuation restored!)
+        assert compiled["xx"]["per_drug_roles"]["D1"]["target"] == ["A", "B", "C", "erm(A)"], f"Failed on {tag}"
+        by_iri = {row["entity_iri"]: row["entity"] for row in ledger}
+        assert by_iri == {
+            INERT + "Gene_xx_A": "A",
+            INERT + "Gene_xx_B": "B",
+            INERT + "Gene_xx_C": "C",
+            INERT + "Gene_xx_erm_A_": "erm(A)",
+        }, f"Identity swap/merge on {tag}: {by_iri}"
 
 
 def test_inferred_vs_materialized_chain_parity_and_offline_closure_audit(tmp_path):

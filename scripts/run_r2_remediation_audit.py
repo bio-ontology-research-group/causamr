@@ -218,7 +218,7 @@ def evaluate_strict_panel(
 def audit_r2_2_yeast_true_fold_internal():
     """R2.2: Retrain ALL yeast models (v8_mechanistic_full, v8_mechanistic_no_kg, RF) strictly on fold-internal cutoffs."""
     t0 = time.monotonic()
-    from common.knowledge.neural.mechanistic.benchmark_fungi import (
+    from causamr.benchmark_fungi import (
         FUNGI_DRUGS,
         load_fungamr,
         train_fold,
@@ -405,7 +405,7 @@ def audit_r2_4_sa_reconciliation():
     saudi_root = V6 / "saudi-external"
     sys.path.insert(0, str(saudi_root / "scripts"))
     from evaluate_saudi_external_once import build_mash_clusters, parse_saudi_ast
-    from common.knowledge.neural.mechanistic.evaluate_saudi_v8_v9_locked import (
+    from causamr.evaluate_saudi_v8_v9_locked import (
         DRUGS_PANEL_B11_CLEAN,
         DRUGS_PANEL_B12,
         DRUGS_SPEC_ONLY,
@@ -762,11 +762,11 @@ def audit_r2_5_tb_epistasis_and_who():
 def audit_r2_10_11_pa_and_hiv():
     """R2.10 & R2.11: 20,000-rep PA zero-shot AUROC bootstrap + HIV-1 exact membership & empty-draw check."""
     t0 = time.monotonic()
-    from common.knowledge.neural.mechanistic.do_intervention import (
+    from causamr.do_intervention import (
         MechanisticDoCircuit,
         extract_batch_do_state,
     )
-    from common.knowledge.neural.mechanistic.kg_prior import compile_kg_prior, load_mechanistic_kg
+    from causamr.kg_prior import compile_kg_prior, load_mechanistic_kg
     PA_TAXON = "NCBITaxon:287"
 
     # 1. PA zero-shot AUROC vs CARD filtered with 20,000 reps!
@@ -855,7 +855,7 @@ def audit_r2_10_11_pa_and_hiv():
     }
 
     # 2. HIV-1 exact membership audit (input == assigned == scored) + 20,000-rep empty-draw check!
-    from common.knowledge.neural.mechanistic.benchmark_hiv1 import parse_hiv_datasets
+    from causamr.benchmark_hiv1 import parse_hiv_datasets
     from run_independent_audit_all5 import cluster_sequences_jaccard
 
     hiv_pack = json.loads((CK / "hiv1/output/hiv1_pack.json").read_text())

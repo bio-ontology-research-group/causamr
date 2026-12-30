@@ -56,8 +56,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 Ontology(<https://example.org/inert#kb>
 Declaration(ObjectProperty(sio:SIO_000068))
-Declaration(ObjectProperty(sio:SIO_001402))
-Declaration(ObjectProperty(sio:SIO_001401))
+Declaration(ObjectProperty(:negatively_regulates_expression_of))
+Declaration(ObjectProperty(:positively_regulates_expression_of))
 Declaration(ObjectProperty(:mediates_efflux_of))
 Declaration(ObjectProperty(:represses_efflux_of))
 Declaration(ObjectProperty(:activates_efflux_of))
@@ -66,9 +66,9 @@ Declaration(ObjectProperty(:inactivates_drug))
 Declaration(ObjectProperty(:represses_inactivation_of))
 
 SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 :mediates_efflux_of) :mediates_efflux_of)
-SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)
-SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)
-SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)
+SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)
+SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)
+SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)
 
 Declaration(Class(:Drug_1))
 Declaration(Class(:Drug_2))
@@ -99,11 +99,11 @@ SubClassOf(:Gene_xx_G_sub2 ObjectSomeValuesFrom(sio:SIO_000068 :Complex_xx_C_pum
 
 Declaration(Class(:Gene_xx_G_rep))
 AnnotationAssertion(rdfs:label :Gene_xx_G_rep "xx:G_rep"@en)
-SubClassOf(:Gene_xx_G_rep ObjectSomeValuesFrom(sio:SIO_001402 :Complex_xx_C_pump))
+SubClassOf(:Gene_xx_G_rep ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_xx_C_pump))
 
 Declaration(Class(:Gene_xx_G_act))
 AnnotationAssertion(rdfs:label :Gene_xx_G_act "xx:G_act"@en)
-SubClassOf(:Gene_xx_G_act ObjectSomeValuesFrom(sio:SIO_001401 :Complex_xx_C_pump))
+SubClassOf(:Gene_xx_G_act ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_xx_C_pump))
 
 Declaration(Class(:Gene_xx_G_porin))
 AnnotationAssertion(rdfs:label :Gene_xx_G_porin "xx:G_porin"@en)
@@ -115,7 +115,7 @@ SubClassOf(:Gene_xx_G_enz ObjectSomeValuesFrom(:inactivates_drug :Drug_2))
 
 Declaration(Class(:Gene_xx_G_enz_rep))
 AnnotationAssertion(rdfs:label :Gene_xx_G_enz_rep "xx:G_enz_rep"@en)
-SubClassOf(:Gene_xx_G_enz_rep ObjectSomeValuesFrom(sio:SIO_001402 :Gene_xx_G_enz))
+SubClassOf(:Gene_xx_G_enz_rep ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_xx_G_enz))
 
 Declaration(Class(:Gene_xx_G_unrel))
 AnnotationAssertion(rdfs:label :Gene_xx_G_unrel "xx:G_unrel"@en)
@@ -493,10 +493,10 @@ def main():
 
         # 4. INDIVIDUAL equivalent OWL rewrites tested through the COMPLETE compiler (complexes + chr_inact + roles!)
         rewrite_specs = [
-            ("rewrite_1_tb_Rv0678_repressor", ":Gene_tb_Rv0678", "ObjectSomeValuesFrom(sio:SIO_001402 :Complex_tb_TB_MmpSL5)"),
+            ("rewrite_1_tb_Rv0678_repressor", ":Gene_tb_Rv0678", "ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_tb_TB_MmpSL5)"),
             ("rewrite_2_tb_Rv0676c_subunit", ":Gene_tb_Rv0676c", "ObjectSomeValuesFrom(sio:SIO_000068 :Complex_tb_TB_MmpSL5)"),
-            ("rewrite_3_pa_mexR_repressor", ":Gene_pa_mexR", "ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM)"),
-            ("rewrite_4_pa_ampD_inact_rep", ":Gene_pa_ampD", "ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC)"),
+            ("rewrite_3_pa_mexR_repressor", ":Gene_pa_mexR", "ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM)"),
+            ("rewrite_4_pa_ampD_inact_rep", ":Gene_pa_ampD", "ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC)"),
         ]
 
         def _apply_rewrites(txt: str, specs: list[tuple[str, str, str]]) -> str:
@@ -577,7 +577,7 @@ def main():
         # Also test bridge rewrite on the inert ontology through ROBOT + ELK + complete compiler!
         inert_rw_txt = _apply_rewrites(
             INERT_OFN,
-            [("inert_rep_bridge", ":Gene_xx_G_rep", "ObjectSomeValuesFrom(sio:SIO_001402 :Complex_xx_C_pump)")],
+            [("inert_rep_bridge", ":Gene_xx_G_rep", "ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_xx_C_pump)")],
         )
         inert_rw_ofn = td_p / "inert_rw.ofn"
         inert_rw_elk = td_p / "inert_rw_elk.owl"
@@ -708,6 +708,29 @@ def main():
             else:
                 dp_counts["local_or_other"] += 1
 
+    # R9.5: Exact occurrence & distinct undeclared external IRI breakdown from profile_el_local_ofn.txt
+    prof_loc_lines = (args.out_dir / "profile_el_local_ofn.txt").read_text(encoding="utf-8").splitlines()
+    prof_ids = [ln.split(": ", 1)[1].split(" ")[0] for ln in prof_loc_lines[1:] if ": " in ln]
+    prof_uniq = sorted(set(prof_ids))
+    prof_by_ont = Counter()
+    for uid in prof_uniq:
+        if "/obo/ARO_" in uid:
+            prof_by_ont["ARO"] += 1
+        elif "/resource/SIO_" in uid:
+            prof_by_ont["SIO"] += 1
+        elif "/obo/RO_" in uid:
+            prof_by_ont["RO"] += 1
+        elif "/obo/BFO_" in uid:
+            prof_by_ont["BFO"] += 1
+        else:
+            prof_by_ont["OTHER"] += 1
+    profile_el_local_audit = {
+        "n_occurrence_lines": len(prof_ids),
+        "n_distinct_undeclared_iris": len(prof_uniq),
+        "n_ontologies": len(prof_by_ont),
+        "distinct_by_ontology": dict(sorted(prof_by_ont.items())),
+    }
+
     # Save complete 312-entry checkable proof ledger + R5 audit summary
     ledger_out = {
         "schema": "causamr-r5-owl-proof-ledger-v1",
@@ -724,6 +747,7 @@ def main():
         "elapsed_s": round(time.monotonic() - t0, 1),
         "tool_versions": {"java": java_ver, "robot": robot_ver},
         "robot_returncodes": returncodes,
+        "profile_el_local_audit": profile_el_local_audit,
         "entity_class_breakdown": {
             "n_gene_prefixed_classes": len(gene_classes),
             "direct_parent_counts": dp_counts,

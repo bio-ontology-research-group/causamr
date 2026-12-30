@@ -36,8 +36,8 @@ except ImportError:
     # Upstream ORIX cluster layout fallback (documented in README.md)
     CK = Path("/mnt/data/u/hohndor/project-nelly/cross-kingdom")
     sys.path.insert(0, str(CK / "code"))
-    from common.knowledge.neural.mechanistic.benchmark_v9_sio_do import PA_TAXON, _train_pa_fold, predict_fp64
-    from common.knowledge.neural.mechanistic.kg_prior import compile_kg_prior, load_mechanistic_kg
+    from causamr.benchmark_v9_sio_do import PA_TAXON, _train_pa_fold, predict_fp64
+    from causamr.kg_prior import compile_kg_prior, load_mechanistic_kg
 
 
 def sha256_file(p: Path) -> str:

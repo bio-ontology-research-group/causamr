@@ -52,7 +52,7 @@ VERIFIED_SIO_CLASSES = {
     "SIO_000112": "capability",
     "SIO_000354": "dysfunction",
     "SIO_000562": "passive transport",
-    "SIO_000592": "chemical destruction",
+    "SIO_000593": "interacting",
     "SIO_010004": "chemical entity",
     "SIO_010035": "gene",
     "SIO_010036": "biochemical reaction",
@@ -63,8 +63,6 @@ VERIFIED_SIO_CLASSES = {
     "SIO_010084": "operon",
     "SIO_010283": "chemical transport",
     "SIO_010284": "active transport",
-    "SIO_010288": "biochemical activation",
-    "SIO_010289": "biochemical inhibition",
     "SIO_010343": "enzyme",
     "SIO_010497": "protein complex",
     "SIO_010525": "biochemical pathway",
@@ -85,11 +83,7 @@ VERIFIED_SIO_PROPS = {
     "SIO_000294": "is causally related to",
     "SIO_000313": "is component part of",
     "SIO_000355": "realizes",
-    "SIO_001154": "regulates",
-    "SIO_001158": "affects",
     "SIO_001279": "has phenotype",
-    "SIO_001401": "positively regulates",
-    "SIO_001402": "negatively regulates",
     "SIO_010078": "encodes",
 }
 
@@ -432,37 +426,36 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
         'Annotation(rdfs:label "Project Nelly SIO-Grounded Mechanistic AMR Knowledge Base (OWL 2 EL)"@en)',
         "",
         "# =============================================================================",
-        "# 1. SIO Upper-Level Class Alignments for ARO & Mechanistic AMR Processes",
+        "# 1. Audited SIO Upper-Level Class Alignments for ARO & Mechanistic AMR Processes",
+        "#    Every bridge audited against bundled SIO and ARO textual definitions (R9.2):",
+        "#    - Overbroad ARO_3000159 -> SIO_010497 (complex-or-subunit vs >=2 chains) withdrawn;",
+        "#    - Overbroad ARO_3000244 -> SIO_000562 and ARO_0001001..1003 -> SIO_010036 withdrawn;",
+        "#    - ARO_0001004 aligned to SIO_010036 (biochemical reaction, covering hydrolysis & modification).",
         "# =============================================================================",
         "SubClassOf(obo:ARO_1000003 sio:SIO_010038)",  # antibiotic molecule <= drug
         "SubClassOf(obo:ARO_3000000 sio:SIO_010046)",  # determinant of AMR <= biological entity
         "SubClassOf(obo:ARO_3000557 sio:SIO_010343)",  # antibiotic inactivation enzyme <= enzyme
-        "SubClassOf(obo:ARO_3000159 sio:SIO_010497)",  # efflux pump complex <= protein complex
         "SubClassOf(obo:ARO_3009640 sio:SIO_010043)",  # efflux regulatory protein <= protein
         "SubClassOf(obo:ARO_3000708 sio:SIO_010046)",  # antibiotic target <= biological entity
         "SubClassOf(obo:ARO_1000002 sio:SIO_000006)",  # mechanism of AMR <= process
         "SubClassOf(obo:ARO_0010000 sio:SIO_010284)",  # antibiotic efflux <= active transport
-        "SubClassOf(obo:ARO_3000244 sio:SIO_000562)",  # reduced permeability <= passive transport
-        "SubClassOf(obo:ARO_0001004 sio:SIO_000592)",  # antibiotic inactivation <= chemical destruction
-        "SubClassOf(obo:ARO_0001001 sio:SIO_010036)",  # target alteration <= biochemical reaction
-        "SubClassOf(obo:ARO_0001002 sio:SIO_010036)",  # target replacement <= biochemical reaction
-        "SubClassOf(obo:ARO_0001003 sio:SIO_010036)",  # target protection <= biochemical reaction
+        "SubClassOf(obo:ARO_0001004 sio:SIO_010036)",  # antibiotic inactivation <= biochemical reaction
         "",
-        "# Mechanistic AMR process taxonomy under SIO:process",
+        "# Mechanistic AMR process taxonomy under audited SIO:process subclasses",
         "Declaration(Class(:DrugInfluxProcess))",
-        "SubClassOf(:DrugInfluxProcess sio:SIO_000562)",
+        "SubClassOf(:DrugInfluxProcess sio:SIO_000562)",  # passive transport
         "Declaration(Class(:DrugEffluxProcess))",
-        "SubClassOf(:DrugEffluxProcess sio:SIO_010284)",
+        "SubClassOf(:DrugEffluxProcess sio:SIO_010284)",  # active transport
         "Declaration(Class(:ProdrugBioactivationProcess))",
-        "SubClassOf(:ProdrugBioactivationProcess sio:SIO_010288)",
+        "SubClassOf(:ProdrugBioactivationProcess sio:SIO_010036)",  # biochemical reaction (enzymatic activation)
         "Declaration(Class(:TargetSensitivityActivationProcess))",
-        "SubClassOf(:TargetSensitivityActivationProcess sio:SIO_010288)",
+        "SubClassOf(:TargetSensitivityActivationProcess sio:SIO_010036)",  # biochemical reaction (rRNA methylation)
         "Declaration(Class(:DrugInactivationProcess))",
-        "SubClassOf(:DrugInactivationProcess sio:SIO_000592)",
+        "SubClassOf(:DrugInactivationProcess sio:SIO_010036)",  # biochemical reaction (hydrolysis / covalent mod)
         "Declaration(Class(:DrugTargetInhibitionProcess))",
-        "SubClassOf(:DrugTargetInhibitionProcess sio:SIO_010289)",
+        "SubClassOf(:DrugTargetInhibitionProcess sio:SIO_000593)",  # interacting (drug-target binding/inhibition)
         "Declaration(Class(:TargetBypassProcess))",
-        "SubClassOf(:TargetBypassProcess sio:SIO_010036)",
+        "SubClassOf(:TargetBypassProcess sio:SIO_000006)",  # process (target replacement / protection)
         "Declaration(Class(:LossOfFunctionDysfunction))",
         "SubClassOf(:LossOfFunctionDysfunction sio:SIO_000354)",
         "Declaration(Class(:ChromosomalDrugInactivator))",
@@ -476,7 +469,10 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
         "SubClassOf(:ChromosomalAminoglycosideAcetyltransferase obo:ARO_3000121)",
         "",
         "# =============================================================================",
-        "# 2. SIO Upper-Level ObjectProperty Alignments & Deductive OWL 2 EL Property Chains",
+        "# 2. Audited SIO ObjectProperty Alignments & Deductive OWL 2 EL Property Chains",
+        "#    SIO_001401/SIO_001402/SIO_001154 require process subjects and are NOT used",
+        "#    for molecular regulators; local molecular-expression regulation relations",
+        "#    and ARO molecular-regulation relations are grounded under SIO_000294.",
         "# =============================================================================",
         "SubObjectPropertyOf(obo:BFO_0000050 sio:SIO_000068)",  # part_of <= is_part_of (transitive!)
         "SubObjectPropertyOf(obo:BFO_0000051 sio:SIO_000028)",  # has_part <= has_part (transitive!)
@@ -484,18 +480,20 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
         "SubObjectPropertyOf(obo:ARO_2000003 sio:SIO_000313)",  # outer_membrane_protein_of <= is_component_part_of
         "SubObjectPropertyOf(obo:ARO_2000004 sio:SIO_000313)",  # periplasmic_adaptor_protein_of <= is_component_part_of
         "SubObjectPropertyOf(obo:RO_0000056 sio:SIO_000062)",   # participates_in <= is_participant_in
-        "SubObjectPropertyOf(obo:RO_0002211 sio:SIO_001154)",   # regulates <= regulates
-        "SubObjectPropertyOf(obo:RO_0002213 sio:SIO_001401)",   # positively_regulates <= positively_regulates
-        "SubObjectPropertyOf(obo:RO_0002212 sio:SIO_001402)",   # negatively_regulates <= negatively_regulates
-        "SubObjectPropertyOf(obo:ARO_3009331 sio:SIO_001401)",  # derepresses <= positively_regulates
-        "SubObjectPropertyOf(obo:RO_0012006 sio:SIO_001402)",   # is_small_molecule_inhibitor_of <= negatively_regulates
+        "SubObjectPropertyOf(obo:RO_0002211 sio:SIO_000294)",   # ARO molecular regulates <= is_causally_related_to
+        "SubObjectPropertyOf(obo:RO_0002213 sio:SIO_000294)",   # ARO molecular positively_regulates <= is_causally_related_to
+        "SubObjectPropertyOf(obo:RO_0002212 sio:SIO_000294)",   # ARO molecular negatively_regulates <= is_causally_related_to
+        "SubObjectPropertyOf(obo:ARO_3009331 sio:SIO_000294)",  # derepresses <= is_causally_related_to
+        "SubObjectPropertyOf(obo:RO_0012006 sio:SIO_000294)",   # is_small_molecule_inhibitor_of <= is_causally_related_to
         "SubObjectPropertyOf(obo:ARO_2000000 sio:SIO_000294)",  # confers_resistance_to_antibiotic <= is_causally_related_to
         "SubObjectPropertyOf(obo:ARO_2000001 sio:SIO_000294)",  # confers_resistance_to_drug_class <= is_causally_related_to
         "",
-        "# Causal mechanism properties under SIO_000294 (is causally related to)",
+        "# Causal mechanism & molecular expression-regulation properties under SIO_000294 (is causally related to)",
     ]
 
     mech_props = [
+        "negatively_regulates_expression_of",
+        "positively_regulates_expression_of",
         "mediates_efflux_of",
         "represses_efflux_of",
         "activates_efflux_of",
@@ -521,16 +519,16 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
         "# OWL 2 EL DEDUCTIVE PROPERTY CHAINS (ELK infers indirect causal pathways automatically!)",
         # 1. Subunit is_part_of complex AND complex mediates_efflux_of D => subunit mediates_efflux_of D
         "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 :mediates_efflux_of) :mediates_efflux_of)",
-        # 2. Repressor negatively_regulates complex AND complex mediates_efflux_of D => repressor represses_efflux_of D
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
-        # 3. Activator positively_regulates complex AND complex mediates_efflux_of D => activator activates_efflux_of D
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
-        # 4. Repressor negatively_regulates enzyme AND enzyme inactivates_drug D => repressor represses_inactivation_of D
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
-        # 5. Activator positively_regulates enzyme AND enzyme inactivates_drug D => activator activates_inactivation_of D
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
-        # 6. Repressor negatively_regulates porin AND porin mediates_influx_of D => repressor represses_influx_of D
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_influx_of) :represses_influx_of)",
+        # 2. Repressor negatively_regulates_expression_of complex AND complex mediates_efflux_of D => repressor represses_efflux_of D
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
+        # 3. Activator positively_regulates_expression_of complex AND complex mediates_efflux_of D => activator activates_efflux_of D
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
+        # 4. Repressor negatively_regulates_expression_of enzyme AND enzyme inactivates_drug D => repressor represses_inactivation_of D
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
+        # 5. Activator positively_regulates_expression_of enzyme AND enzyme inactivates_drug D => activator activates_inactivation_of D
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :inactivates_drug) :activates_inactivation_of)",
+        # 6. Repressor negatively_regulates_expression_of porin AND porin mediates_influx_of D => repressor represses_influx_of D
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_influx_of) :represses_influx_of)",
         # 7. Subunit is_part_of ARO determinant conferring resistance => confers_resistance_via_complex
         "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_000068 obo:ARO_2000000) :confers_resistance_via_complex)",
         # 8. Process agent + process target -> direct mechanistic causal edge!
@@ -540,13 +538,13 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
         "Declaration(Class(:EffluxPumpSubunit))",
         "EquivalentClasses(:EffluxPumpSubunit ObjectSomeValuesFrom(sio:SIO_000068 obo:ARO_3000159))",
         "Declaration(Class(:EffluxRepressor))",
-        "EquivalentClasses(:EffluxRepressor ObjectSomeValuesFrom(sio:SIO_001402 obo:ARO_3000159))",
+        "EquivalentClasses(:EffluxRepressor ObjectSomeValuesFrom(:negatively_regulates_expression_of obo:ARO_3000159))",
         "Declaration(Class(:EffluxActivator))",
-        "EquivalentClasses(:EffluxActivator ObjectSomeValuesFrom(sio:SIO_001401 obo:ARO_3000159))",
+        "EquivalentClasses(:EffluxActivator ObjectSomeValuesFrom(:positively_regulates_expression_of obo:ARO_3000159))",
         "Declaration(Class(:ChromosomalInactivatorRepressor))",
-        "EquivalentClasses(:ChromosomalInactivatorRepressor ObjectSomeValuesFrom(sio:SIO_001402 :ChromosomalDrugInactivator))",
+        "EquivalentClasses(:ChromosomalInactivatorRepressor ObjectSomeValuesFrom(:negatively_regulates_expression_of :ChromosomalDrugInactivator))",
         "Declaration(Class(:ChromosomalInactivatorActivator))",
-        "EquivalentClasses(:ChromosomalInactivatorActivator ObjectSomeValuesFrom(sio:SIO_001401 :ChromosomalDrugInactivator))",
+        "EquivalentClasses(:ChromosomalInactivatorActivator ObjectSomeValuesFrom(:positively_regulates_expression_of :ChromosomalDrugInactivator))",
         "Declaration(Class(:ProdrugActivator))",
         "EquivalentClasses(:ProdrugActivator ObjectSomeValuesFrom(sio:SIO_000063 :ProdrugBioactivationProcess))",
         "Declaration(Class(:DrugInfluxPorin))",
@@ -615,6 +613,8 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
             ci = c_iri(pkey, cname)
             lines.append(f"Declaration(Class({ci}))")
             lines.append(f"SubClassOf({ci} obo:ARO_3000159)")
+            # Only true multi-subunit complexes (>=2 chains) belong under SIO_010497 (protein complex); single-chain pumps belong under SIO_010043 (protein)
+            lines.append(f"SubClassOf({ci} {'sio:SIO_010497' if len(cspec['subunits']) >= 2 else 'sio:SIO_010043'})")
             lines.append(f"SubClassOf({ci} ObjectSomeValuesFrom(sio:SIO_000063 :DrugEffluxProcess))")
             lines.append(f'AnnotationAssertion(rdfs:label {ci} "{pkey}:{cname}"@en)')
             for dname in cspec["drugs"]:
@@ -624,10 +624,10 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
                 lines.append(f"SubClassOf({gi} ObjectSomeValuesFrom(sio:SIO_000068 {ci}))")
             for rep in cspec["repressors"]:
                 gi = declare_gene(pkey, rep, "sio:SIO_010043")
-                lines.append(f"SubClassOf({gi} ObjectSomeValuesFrom(sio:SIO_001402 {ci}))")
+                lines.append(f"SubClassOf({gi} ObjectSomeValuesFrom(:negatively_regulates_expression_of {ci}))")
             for act in cspec["activators"]:
                 gi = declare_gene(pkey, act, "sio:SIO_010043")
-                lines.append(f"SubClassOf({gi} ObjectSomeValuesFrom(sio:SIO_001401 {ci}))")
+                lines.append(f"SubClassOf({gi} ObjectSomeValuesFrom(:positively_regulates_expression_of {ci}))")
 
         # Chromosomal inactivators (e.g. AmpC, eis) + their repressors (ampD/dacB) and activators (ampR)
         for enz, espec in pspec["chromosomal_inactivators"].items():
@@ -638,10 +638,10 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
                 lines.append(f"SubClassOf({ei} ObjectSomeValuesFrom(:inactivates_drug <{drugs[dname]}>))")
             for rep in espec.get("repressors", []):
                 ri = declare_gene(pkey, rep, "sio:SIO_010043")
-                lines.append(f"SubClassOf({ri} ObjectSomeValuesFrom(sio:SIO_001402 {ei}))")
+                lines.append(f"SubClassOf({ri} ObjectSomeValuesFrom(:negatively_regulates_expression_of {ei}))")
             for act in espec.get("activators", []):
                 ai = declare_gene(pkey, act, "sio:SIO_010043")
-                lines.append(f"SubClassOf({ai} ObjectSomeValuesFrom(sio:SIO_001401 {ei}))")
+                lines.append(f"SubClassOf({ai} ObjectSomeValuesFrom(:positively_regulates_expression_of {ei}))")
 
         # Prodrug bioactivators
         for gene, dlist in pspec["prodrug_activators"].items():
@@ -658,7 +658,7 @@ def emit_sio_mechanistic_owl(out_ofn: Path):
                 lines.append(f"SubClassOf({gi} ObjectSomeValuesFrom(:mediates_influx_of <{drugs[dname]}>))")
             for rep in pspec.get("porin_repressors", {}).get(gene, []):
                 ri = declare_gene(pkey, rep, "sio:SIO_010043")
-                lines.append(f"SubClassOf({ri} ObjectSomeValuesFrom(sio:SIO_001402 {gi}))")
+                lines.append(f"SubClassOf({ri} ObjectSomeValuesFrom(:negatively_regulates_expression_of {gi}))")
 
         # Target-sensitivity activators (tlyA, gid)
         for gene, dlist in pspec["sensitivity_activators"].items():
@@ -902,7 +902,7 @@ def run_robot_reasoning_and_extract(
             "schema": "nelly-amr-sio-causal-circuit-spec-v1",
             "upper_ontology": "SIO (http://semanticscience.org/ontology/sio.owl)",
             "domain_ontology": "ARO (aro.owl)",
-            "reasoners": {"classification": "ELK (via ROBOT 1.9.7)", "dl_consistency": "HermiT (via ROBOT 1.9.7)"},
+            "reasoners": {"classification": "ELK (via ROBOT 1.9.10)", "dl_consistency": "HermiT (via ROBOT 1.9.10)"},
             "unsatisfiable_classes": 0,
             "asserted_subclass_pairs": len(pre_pairs),
             "reasoned_subclass_pairs": len(post_pairs),
@@ -939,9 +939,7 @@ def run_robot_reasoning_and_extract(
             SIO + "SIO_010038",  # drug
             SIO + "SIO_010284",  # active transport
             SIO + "SIO_000562",  # passive transport
-            SIO + "SIO_000592",  # chemical destruction
-            SIO + "SIO_010288",  # biochemical activation
-            SIO + "SIO_010289",  # biochemical inhibition
+            SIO + "SIO_000593",  # interacting
             SIO + "SIO_010036",  # biochemical reaction
             SIO + "SIO_010343",  # enzyme
             SIO + "SIO_010497",  # protein complex
@@ -1037,16 +1035,16 @@ def materialize_kg_v9(
                 if sio_p in nodes:
                     add_edge(nid, "is_a", sio_p, source="ELK_inferred_SIO_alignment")
 
-    # 3. Also ground pathogen-specific drug/mechanism terms (TBMECH:*, PAMECH:*) into SIO processes
+    # 3. Also ground pathogen-specific drug/mechanism terms (TBMECH:*, PAMECH:*) into audited SIO processes
     mech_to_sio = {
         "efflux": SIO + "SIO_010284",          # active transport
-        "permeability": SIO + "SIO_000562",    # passive transport
+        "permeability": SIO + "SIO_000006",    # process (reduced permeability)
         "porin": SIO + "SIO_000562",           # passive transport
-        "prodrug": SIO + "SIO_010288",         # biochemical activation
-        "methylation": SIO + "SIO_010288",     # biochemical activation
-        "inactivation": SIO + "SIO_000592",    # chemical destruction
-        "ampc": SIO + "SIO_000592",            # chemical destruction
-        "target": SIO + "SIO_010036",          # biochemical reaction
+        "prodrug": SIO + "SIO_010036",         # biochemical reaction
+        "methylation": SIO + "SIO_010036",     # biochemical reaction
+        "inactivation": SIO + "SIO_010036",    # biochemical reaction
+        "ampc": SIO + "SIO_010036",            # biochemical reaction
+        "target": SIO + "SIO_000593",          # interacting
     }
     for nid, n in list(nodes.items()):
         if n.get("kind") == "term" and n.get("category") == "resistance_mechanism" and not nid.startswith(OBO + "ARO_"):

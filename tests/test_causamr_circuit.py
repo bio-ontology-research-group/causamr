@@ -187,3 +187,52 @@ def test_pa_intrinsic_fosa_exclusion_case_insensitive():
     assert '"fosa"' in txt
     from causamr.do_intervention import _PA_INTRINSIC_PREFIXES
     assert any("fosA".lower().startswith(p) for p in _PA_INTRINSIC_PREFIXES)
+
+
+def test_r9_6_reindexed_circuit_retains_exact_input_to_role_incidence():
+    """R9.6: Quantify exact input-to-role incidence before and after `compile_do_circuit_spec(..., shuffle_seed=0)`.
+
+    Because `ent_to_idx` is shared by both role topology and `extract_sample_do_state`, permuting
+    `ent_to_idx` is a basis reindexing that retains 100% of exact entity-to-role assignments
+    (whereas `compile_kg_prior` independently permutes graph bundles across features).
+    """
+    cc = _demo_circuit()
+    diris = [cc["drugs"]["BDQ"], cc["drugs"]["MEM"], cc["drugs"]["INH"]]
+    spec_orig = compile_do_circuit_spec(cc, diris, shuffle_seed=None)
+    spec_reidx = compile_do_circuit_spec(cc, diris, shuffle_seed=0)
+
+    # Permutation actually moves slot indices
+    assert spec_reidx["entity_to_idx"] != spec_orig["entity_to_idx"]
+
+    def _incidence_edges(spec: dict) -> set[tuple[str, str, int]]:
+        idx_to_ent = {idx: ent for ent, idx in spec["entity_to_idx"].items()}
+        edges: set[tuple[str, str, int]] = set()
+        for comp in spec["complexes"]:
+            for d_idx in comp["drug_indices"]:
+                for g_idx in comp["subunits"]:
+                    edges.add((idx_to_ent[g_idx], "efflux_subunit", d_idx))
+                for g_idx in comp["repressors"]:
+                    edges.add((idx_to_ent[g_idx], "efflux_repressor", d_idx))
+                for g_idx in comp["activators"]:
+                    edges.add((idx_to_ent[g_idx], "efflux_activator", d_idx))
+        for d_idx, dspec in enumerate(spec["per_drug"]):
+            for rk in ("porin", "prodrug_activator", "sensitivity_activator", "target", "acq_inactivator", "acq_efflux", "target_bypass"):
+                for g_idx in dspec[rk]:
+                    edges.add((idx_to_ent[g_idx], rk, d_idx))
+        return edges
+
+    orig_edges = _incidence_edges(spec_orig)
+    reidx_edges = _incidence_edges(spec_reidx)
+    assert orig_edges == reidx_edges and len(orig_edges) > 0
+
+    # Forward biophysical output with uniform entity parameters is bit-for-bit invariant under reindexing
+    params_orig = _init_params(spec_orig)
+    params_reidx = _init_params(spec_reidx)
+    for evs in (
+        [{"feature": "TBGENE:Rv0678|LOF", "subtype": "POINT_DISRUPT"}],
+        [{"feature": "PAO1_LOF:oprD", "subtype": "POINT_DISRUPT"}, {"feature": "PAO1_LOF:mexR", "subtype": "POINT_DISRUPT"}],
+        [{"feature": "TBVAR:katG|W999fsTer", "subtype": "POINT_DISRUPT"}],
+    ):
+        z0 = forward_do_circuit_numpy_fp64(extract_sample_do_state(evs, spec_orig), spec_orig, params_orig)
+        z1 = forward_do_circuit_numpy_fp64(extract_sample_do_state(evs, spec_reidx), spec_reidx, params_reidx)
+        assert float(np.max(np.abs(z0 - z1))) == 0.0

@@ -32,8 +32,8 @@ ARCHIVE_DIR = CK / "ismb2027/audit/eval_archive"
 sys.path.insert(0, str(CK / "code"))
 sys.path.insert(0, str(CK / "ismb2027/scripts"))
 
-from common.knowledge.neural.mechanistic.benchmark_v9_sio_do import PA_TAXON, _worker_pa_v9
-from common.knowledge.neural.mechanistic.kg_prior import compile_kg_prior, load_mechanistic_kg
+from causamr.benchmark_v9_sio_do import PA_TAXON, _worker_pa_v9
+from causamr.kg_prior import compile_kg_prior, load_mechanistic_kg
 from run_r2_remediation_audit import evaluate_strict_panel
 
 

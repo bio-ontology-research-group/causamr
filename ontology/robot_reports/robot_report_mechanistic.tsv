@@ -1,7 +1,4 @@
 Level	Rule Name	Subject	Property	Value
-ERROR	missing_label	ARO:0001001	rdfs:label	
-ERROR	missing_label	ARO:0001002	rdfs:label	
-ERROR	missing_label	ARO:0001003	rdfs:label	
 ERROR	missing_label	ARO:0001004	rdfs:label	
 ERROR	missing_label	ARO:0010000	rdfs:label	
 ERROR	missing_label	ARO:1000002	rdfs:label	
@@ -12,8 +9,6 @@ ERROR	missing_label	ARO:2000002	rdfs:label
 ERROR	missing_label	ARO:2000003	rdfs:label	
 ERROR	missing_label	ARO:2000004	rdfs:label	
 ERROR	missing_label	ARO:3000000	rdfs:label	
-ERROR	missing_label	ARO:3000159	rdfs:label	
-ERROR	missing_label	ARO:3000244	rdfs:label	
 ERROR	missing_label	ARO:3000557	rdfs:label	
 ERROR	missing_label	ARO:3000708	rdfs:label	
 ERROR	missing_label	ARO:3009331	rdfs:label	
@@ -49,6 +44,8 @@ ERROR	missing_label	https://w3id.org/nelly/amr#inactivates_drug	rdfs:label
 ERROR	missing_label	https://w3id.org/nelly/amr#is_molecular_target_of	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#mediates_efflux_of	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#mediates_influx_of	rdfs:label	
+ERROR	missing_label	https://w3id.org/nelly/amr#negatively_regulates_expression_of	rdfs:label	
+ERROR	missing_label	https://w3id.org/nelly/amr#positively_regulates_expression_of	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#represses_efflux_of	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#represses_inactivation_of	rdfs:label	
 ERROR	missing_label	https://w3id.org/nelly/amr#represses_influx_of	rdfs:label	
@@ -300,11 +297,11 @@ WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactivatorOf
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactivatorOf_tb_PZA	https://w3id.org/nelly/amr#inactivates_drug	ARO:3003413
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactivatorOf_tb_RIF	https://w3id.org/nelly/amr#inactivates_drug	ARO:3000169
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChrInactivatorOf_tb_STM	https://w3id.org/nelly/amr#inactivates_drug	ARO:0000040
-WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChromosomalInactivatorActivator	http://semanticscience.org/resource/SIO_001401	https://w3id.org/nelly/amr#ChromosomalDrugInactivator
-WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChromosomalInactivatorRepressor	http://semanticscience.org/resource/SIO_001402	https://w3id.org/nelly/amr#ChromosomalDrugInactivator
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChromosomalInactivatorActivator	https://w3id.org/nelly/amr#positively_regulates_expression_of	https://w3id.org/nelly/amr#ChromosomalDrugInactivator
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#ChromosomalInactivatorRepressor	https://w3id.org/nelly/amr#negatively_regulates_expression_of	https://w3id.org/nelly/amr#ChromosomalDrugInactivator
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#DrugInactivatingEnzyme	http://semanticscience.org/resource/SIO_000063	https://w3id.org/nelly/amr#DrugInactivationProcess
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#DrugInfluxPorin	http://semanticscience.org/resource/SIO_000063	https://w3id.org/nelly/amr#DrugInfluxProcess
-WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxActivator	http://semanticscience.org/resource/SIO_001401	ARO:3000159
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxActivator	https://w3id.org/nelly/amr#positively_regulates_expression_of	ARO:3000159
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxActivatorOf_pa_amikacin	https://w3id.org/nelly/amr#activates_efflux_of	ARO:0000013
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxActivatorOf_pa_aztreonam	https://w3id.org/nelly/amr#activates_efflux_of	ARO:3000550
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxActivatorOf_pa_cefepime	https://w3id.org/nelly/amr#activates_efflux_of	ARO:0000059
@@ -404,7 +401,7 @@ WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxPumpOf_tb_
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxPumpOf_tb_RIF	https://w3id.org/nelly/amr#mediates_efflux_of	ARO:3000169
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxPumpOf_tb_STM	https://w3id.org/nelly/amr#mediates_efflux_of	ARO:0000040
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxPumpSubunit	http://semanticscience.org/resource/SIO_000068	ARO:3000159
-WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxRepressor	http://semanticscience.org/resource/SIO_001402	ARO:3000159
+WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxRepressor	https://w3id.org/nelly/amr#negatively_regulates_expression_of	ARO:3000159
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxRepressorOf_pa_amikacin	https://w3id.org/nelly/amr#represses_efflux_of	ARO:0000013
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxRepressorOf_pa_aztreonam	https://w3id.org/nelly/amr#represses_efflux_of	ARO:3000550
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#EffluxRepressorOf_pa_cefepime	https://w3id.org/nelly/amr#represses_efflux_of	ARO:0000059
@@ -749,9 +746,6 @@ WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#TargetOf_tb_OFX	
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#TargetOf_tb_PZA	https://w3id.org/nelly/amr#is_molecular_target_of	ARO:3003413
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#TargetOf_tb_RIF	https://w3id.org/nelly/amr#is_molecular_target_of	ARO:3000169
 WARN	equivalent_class_axiom_no_genus	https://w3id.org/nelly/amr#TargetOf_tb_STM	https://w3id.org/nelly/amr#is_molecular_target_of	ARO:0000040
-WARN	missing_definition	ARO:0001001	IAO:0000115	
-WARN	missing_definition	ARO:0001002	IAO:0000115	
-WARN	missing_definition	ARO:0001003	IAO:0000115	
 WARN	missing_definition	ARO:0001004	IAO:0000115	
 WARN	missing_definition	ARO:0010000	IAO:0000115	
 WARN	missing_definition	ARO:1000002	IAO:0000115	
@@ -762,8 +756,6 @@ WARN	missing_definition	ARO:2000002	IAO:0000115
 WARN	missing_definition	ARO:2000003	IAO:0000115	
 WARN	missing_definition	ARO:2000004	IAO:0000115	
 WARN	missing_definition	ARO:3000000	IAO:0000115	
-WARN	missing_definition	ARO:3000159	IAO:0000115	
-WARN	missing_definition	ARO:3000244	IAO:0000115	
 WARN	missing_definition	ARO:3000557	IAO:0000115	
 WARN	missing_definition	ARO:3000708	IAO:0000115	
 WARN	missing_definition	ARO:3009331	IAO:0000115	
@@ -933,6 +925,8 @@ WARN	missing_definition	https://w3id.org/nelly/amr#inactivates_drug	IAO:0000115
 WARN	missing_definition	https://w3id.org/nelly/amr#is_molecular_target_of	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#mediates_efflux_of	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#mediates_influx_of	IAO:0000115	
+WARN	missing_definition	https://w3id.org/nelly/amr#negatively_regulates_expression_of	IAO:0000115	
+WARN	missing_definition	https://w3id.org/nelly/amr#positively_regulates_expression_of	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#represses_efflux_of	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#represses_inactivation_of	IAO:0000115	
 WARN	missing_definition	https://w3id.org/nelly/amr#represses_influx_of	IAO:0000115	

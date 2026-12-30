@@ -57,14 +57,18 @@ PROP_TO_ROLE_TYPE: dict[str, str] = {
     "bypasses_target_of": "target_bypass",
 }
 
-CHAIN_ROLES: dict[str, tuple[str, str, str]] = {
-    "efflux_pump": ("property_chain_1", SIO + "SIO_000068", "mediates_efflux_of"),
-    "efflux_repressor": ("property_chain_2", SIO + "SIO_001402", "mediates_efflux_of"),
-    "efflux_activator": ("property_chain_3", SIO + "SIO_001401", "mediates_efflux_of"),
-    "chr_inact_repressor": ("property_chain_4", SIO + "SIO_001402", "inactivates_drug"),
-    "chr_inact_activator": ("property_chain_5", SIO + "SIO_001401", "inactivates_drug"),
-    "porin_repressor": ("property_chain_6", SIO + "SIO_001402", "mediates_influx_of"),
+CHAIN_ROLES: dict[str, tuple[str, tuple[str, ...], str]] = {
+    "efflux_pump": ("property_chain_1", (SIO + "SIO_000068",), "mediates_efflux_of"),
+    "efflux_repressor": ("property_chain_2", ("negatively_regulates_expression_of", SIO + "SIO_001402"), "mediates_efflux_of"),
+    "efflux_activator": ("property_chain_3", ("positively_regulates_expression_of", SIO + "SIO_001401"), "mediates_efflux_of"),
+    "chr_inact_repressor": ("property_chain_4", ("negatively_regulates_expression_of", SIO + "SIO_001402"), "inactivates_drug"),
+    "chr_inact_activator": ("property_chain_5", ("positively_regulates_expression_of", SIO + "SIO_001401"), "inactivates_drug"),
+    "porin_repressor": ("property_chain_6", ("negatively_regulates_expression_of", SIO + "SIO_001402"), "mediates_influx_of"),
 }
+
+
+def _sanitize_entity_id(s: str) -> str:
+    return "".join(ch if (ch.isalnum() or ch == "_") else "_" for ch in s)
 
 
 def parse_prefixes(ofn_text: str) -> dict[str, str]:
@@ -179,26 +183,49 @@ def parse_ofn_axioms(ofn_text: str) -> dict:
             gene_iris.add(c_iri)
             entity_iri_info[c_iri] = ("Gene", pk, suf)
 
-    # R7.4 & R7c.1: Build collision-free IRI -> symbol map per (kind, pk).
-    # Distinct declared IRIs can never be merged by duplicate, unprefixed, or missing rdfs:label edits.
+    # R9.3: Strict IRI-keyed bijection between declared IRIs and output entity symbols.
+    # An rdfs:label `<pk>:<sym>` is accepted ONLY as a punctuation-restoring spelling for `<iri_suf>`
+    # when `_sanitize_entity_id(sym) == iri_suf`. Any arbitrary label edit, swap (BAC), duplicate (DDA),
+    # or omission can NEVER merge distinct declared IRIs or reassign one entity's identity to another.
     resolved_entity_symbols: dict[str, str] = {}
+    display_labels: dict[str, str] = {}
     by_scope: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
     for c_iri, (kind, pk, iri_suf) in entity_iri_info.items():
         lbl = labels.get(c_iri, "")
-        cand = lbl.split(":", 1)[1] if lbl.startswith(f"{pk}:") else iri_suf
+        display_labels[c_iri] = lbl
+        cand = iri_suf
+        if lbl.startswith(f"{pk}:"):
+            lbl_sym = lbl.split(":", 1)[1]
+            if _sanitize_entity_id(lbl_sym) == iri_suf:
+                cand = lbl_sym
         by_scope[(kind, pk)].append((c_iri, cand))
-    for (_, _), entries in by_scope.items():
-        cand_counts: dict[str, int] = defaultdict(int)
-        for _, cand in entries:
-            cand_counts[cand] += 1
-        for c_iri, cand in entries:
-            _, _, iri_suf = entity_iri_info[c_iri]
-            resolved_entity_symbols[c_iri] = iri_suf if cand_counts[cand] > 1 else cand
+    for (kind, pk), entries in by_scope.items():
+        current = {c_iri: cand for c_iri, cand in entries}
+        while True:
+            counts: dict[str, int] = defaultdict(int)
+            for val in current.values():
+                counts[val] += 1
+            colliding = {v for v, cnt in counts.items() if cnt > 1}
+            if not colliding:
+                break
+            changed = False
+            for c_iri in list(current):
+                if current[c_iri] in colliding:
+                    _, _, iri_suf = entity_iri_info[c_iri]
+                    if current[c_iri] != iri_suf:
+                        current[c_iri] = iri_suf
+                        changed = True
+            if not changed:
+                raise ValueError(f"Irresolvable entity symbol collision in scope ({kind}, {pk}): {sorted(colliding)}")
+        if len(set(current.values())) != len(current):
+            raise AssertionError(f"Entity IRI-to-symbol bijection violated in scope ({kind}, {pk})")
+        resolved_entity_symbols.update(current)
 
     return {
         "prefixes": prefixes,
         "default_ns": default_ns,
         "labels": labels,
+        "display_labels": display_labels,
         "declared_classes": declared_classes,
         "subclass_existentials": subclass_existentials,
         "equiv_existentials": equiv_existentials,
@@ -308,8 +335,8 @@ def compile_circuits_from_owl(
     prop_efflux = default_ns + "mediates_efflux_of"
     prop_inact = default_ns + "inactivates_drug"
     prop_part_of = SIO + "SIO_000068"
-    prop_neg_reg = SIO + "SIO_001402"
-    prop_pos_reg = SIO + "SIO_001401"
+    neg_reg_props = (default_ns + "negatively_regulates_expression_of", SIO + "SIO_001402")
+    pos_reg_props = (default_ns + "positively_regulates_expression_of", SIO + "SIO_001401")
 
     # 1. Discover pathogens & drug maps strictly from defined role classes in the OWL file
     drugs_by_pk: dict[str, dict[str, str]] = defaultdict(dict)
@@ -349,13 +376,13 @@ def compile_circuits_from_owl(
     porin_repressors_iri: dict[str, set[str]] = defaultdict(set)
     for c_iri in parsed["complex_iris"]:
         complex_subunits[c_iri] = holders.get((prop_part_of, c_iri), set()) & parsed["gene_iris"]
-        complex_repressors[c_iri] = holders.get((prop_neg_reg, c_iri), set()) & parsed["gene_iris"]
-        complex_activators[c_iri] = holders.get((prop_pos_reg, c_iri), set()) & parsed["gene_iris"]
+        complex_repressors[c_iri] = set().union(*(holders.get((pr, c_iri), set()) for pr in neg_reg_props)) & parsed["gene_iris"]
+        complex_activators[c_iri] = set().union(*(holders.get((pr, c_iri), set()) for pr in pos_reg_props)) & parsed["gene_iris"]
     for e_iri in enz_drugs:
-        enz_repressors[e_iri] = holders.get((prop_neg_reg, e_iri), set()) & parsed["gene_iris"]
-        enz_activators[e_iri] = holders.get((prop_pos_reg, e_iri), set()) & parsed["gene_iris"]
+        enz_repressors[e_iri] = set().union(*(holders.get((pr, e_iri), set()) for pr in neg_reg_props)) & parsed["gene_iris"]
+        enz_activators[e_iri] = set().union(*(holders.get((pr, e_iri), set()) for pr in pos_reg_props)) & parsed["gene_iris"]
     for p_iri in porin_drugs:
-        porin_repressors_iri[p_iri] = holders.get((prop_neg_reg, p_iri), set()) & parsed["gene_iris"]
+        porin_repressors_iri[p_iri] = set().union(*(holders.get((pr, p_iri), set()) for pr in neg_reg_props)) & parsed["gene_iris"]
 
     # Map direct existential axioms literally present in .ofn (or equivalent bridge) for provenance
     direct_sub_map: dict[tuple[str, str, str], str] = {
@@ -365,7 +392,7 @@ def compile_circuits_from_owl(
     for rc_iri, (pk, dname, rtype, p_iri, d_iri, role_ax) in sorted(parsed["role_defs"].items()):
         if not include_chain_roles and rtype in CHAIN_ROLES:
             continue
-        ents: list[str] = []
+        ent_iris_seen: list[str] = []
         for s_iri in sorted(descendants_of.get(rc_iri, set())):
             if s_iri == rc_iri:
                 continue
@@ -376,18 +403,19 @@ def compile_circuits_from_owl(
             ent = _resolve_entity_symbol(s_iri, pk, parsed)
             if ent is None:
                 continue
-            if ent not in ents:
-                ents.append(ent)
+            if s_iri not in ent_iris_seen:
+                ent_iris_seen.append(s_iri)
 
             # Construct checkable derivation proof record for this (pk, dname, rtype, ent) entry
             if (s_iri, p_iri, d_iri) in direct_sub_map:
                 derivation_rule = "direct_existential_axiom"
                 premises = [direct_sub_map[(s_iri, p_iri, d_iri)], role_ax]
             elif rtype in CHAIN_ROLES:
-                chain_name, rel1_iri, rel2_local = CHAIN_ROLES[rtype]
+                chain_name, rel1_cands, rel2_local = CHAIN_ROLES[rtype]
+                rel1_iris = [r if r.startswith("http") else default_ns + r for r in rel1_cands]
                 rel2_iri = default_ns + rel2_local
                 # Find the intermediate complex, enzyme, or porin witnessing the 2-hop chain
-                intermediates = []
+                intermediates: list[tuple[str, str]] = []
                 if rel2_local == "mediates_efflux_of":
                     cand_mids = parsed["complex_iris"]
                 elif rel2_local == "mediates_influx_of":
@@ -395,11 +423,14 @@ def compile_circuits_from_owl(
                 else:
                     cand_mids = set(enz_drugs.keys())
                 for mid in sorted(cand_mids):
-                    if s_iri in holders.get((rel1_iri, mid), set()) and mid in holders.get((rel2_iri, d_iri), set()):
-                        intermediates.append(mid)
+                    if mid in holders.get((rel2_iri, d_iri), set()):
+                        for r1 in rel1_iris:
+                            if s_iri in holders.get((r1, mid), set()):
+                                intermediates.append((r1, mid))
+                                break
                 if intermediates:
                     derivation_rule = chain_name
-                    mid = intermediates[0]
+                    rel1_iri, mid = intermediates[0]
                     p1 = witnesses.get((s_iri, rel1_iri, mid), [f"unresolved({s_iri}, {rel1_iri}, {mid})"])
                     p2 = witnesses.get((mid, rel2_iri, d_iri), [f"unresolved({mid}, {rel2_iri}, {d_iri})"])
                     chain_ax = next((raw for lhs, rhs, raw in parsed["chains"] if lhs == [rel1_iri, rel2_iri]), "")
@@ -426,7 +457,10 @@ def compile_circuits_from_owl(
                 "premises": premises,
             })
 
-        if ents:
+        if ent_iris_seen:
+            # Map distinct declared IRIs to guaranteed-unique symbols (R9.3)
+            ents = [_resolve_entity_symbol(i, pk, parsed) for i in ent_iris_seen]
+            assert len(set(ents)) == len(ent_iris_seen), f"Distinct IRIs collapsed in {pk}:{dname}:{rtype}"
             per_drug_roles[pk][dname][rtype] = sorted(ents)
 
     # 3. Compile complexes and chromosomal_inactivators strictly from ELK-resolved OWL relations

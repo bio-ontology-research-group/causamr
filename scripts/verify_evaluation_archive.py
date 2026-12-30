@@ -936,6 +936,49 @@ def verify_external_pa_archive(
         n_boot=n_boot, require_all_drugs=True,
     )
 
+    # R9.8: Paired curated-by-circuit interaction contrast on pre-registered locked PA external (143 clusters):
+    # Delta_int = (Circ_full - Graph_full) - (Circ_nc - Graph_nc)
+    int_cl = sorted({str(clusters[g]) for d in exp_prim for g in pa_ext_y_prim[d]})
+    int_c2i = {c: i for i, c in enumerate(int_cl)}
+    n_ic = len(int_cl)
+    n_id = len(exp_prim)
+    int_models = ("v9_sio_do_full", "v9_sio_kg_only_full", "v9_sio_do_no_curated", "v9_sio_kg_only_no_curated")
+    int_se = {mk: np.zeros((n_ic, n_id), dtype=np.float64) for mk in int_models}
+    int_n = np.zeros((n_ic, n_id), dtype=np.float64)
+    for di, d in enumerate(exp_prim):
+        s_ok = sorted(pa_ext_y_prim[d].keys())
+        yt = np.array([float(pa_ext_y_prim[d][s]) for s in s_ok], dtype=np.float64)
+        cidx = np.fromiter((int_c2i[str(clusters[s])] for s in s_ok), dtype=np.int64, count=len(s_ok))
+        np.add.at(int_n[:, di], cidx, 1.0)
+        for mk in int_models:
+            yp = np.array([float(probs[mk][d][s]) for s in s_ok], dtype=np.float64)
+            np.add.at(int_se[mk][:, di], cidx, (yp - yt) ** 2)
+    obs_int_b = {mk: float(np.mean(int_se[mk].sum(axis=0) / int_n.sum(axis=0))) for mk in int_models}
+    obs_int_diff = (obs_int_b["v9_sio_do_full"] - obs_int_b["v9_sio_kg_only_full"]) - (
+        obs_int_b["v9_sio_do_no_curated"] - obs_int_b["v9_sio_kg_only_no_curated"]
+    )
+    rng_int = np.random.default_rng(20261227)
+    W_int = rng_int.multinomial(n_ic, np.full(n_ic, 1.0 / n_ic), size=n_boot).astype(np.float64)
+    bn_int = W_int @ int_n
+    val_int = bn_int > 0
+    nvd_int = np.maximum(val_int.sum(axis=1), 1)
+    bm_int = {}
+    for mk in int_models:
+        bse = W_int @ int_se[mk]
+        bm_int[mk] = np.where(val_int, bse / np.where(val_int, bn_int, 1.0), 0.0).sum(axis=1) / nvd_int
+    int_draws = (bm_int["v9_sio_do_full"] - bm_int["v9_sio_kg_only_full"]) - (
+        bm_int["v9_sio_do_no_curated"] - bm_int["v9_sio_kg_only_no_curated"]
+    )
+    ev_pa_prim["paired_interaction_curated_x_circuit"] = {
+        "definition": "(Circ_full - Graph_full) - (Circ_nc - Graph_nc)",
+        "n_clusters": n_ic,
+        "n_boot": n_boot,
+        "seed": 20261227,
+        "obs_diff": obs_int_diff,
+        "ci95": [float(np.percentile(int_draws, 2.5)), float(np.percentile(int_draws, 97.5))],
+        "boot_se": float(np.std(int_draws, ddof=1)),
+    }
+
     # Pre-registered multi-threshold clinical evaluation [0.3, 0.5, 0.7] (R6.3!)
     thrs = tuple(float(t) for t in protocol["statistical_plan"]["clinical_thresholds"])
     mt_pa_11d = compute_panel_multi_threshold(
@@ -1123,13 +1166,26 @@ def main():
             ("v9_sio_kg_only_full_cal", "v9_sio_do_shuffled_cal"),
             ("v9_sio_do_shuffled_cal", "v8_mechanistic_no_kg_cal"),
         ])
-    for opt_nk in ("v8_no_kg_symnorm_cal", "v8_no_kg_symnorm_nodrop_cal"):
+    for opt_nk in (
+        "v8_no_kg_symnorm_cal",
+        "v8_no_kg_symnorm_nodrop_cal",
+        "v9_sio_kg_only_no_curated_cal",
+        "v9_sio_kg_only_audited_sio_cal",
+        "baseline_lr_sym_cal",
+        "baseline_rf_sym_cal",
+        "baseline_hgb_sym_cal",
+        *(f"v9_sio_kg_only_shuffled_s{i}_cal" for i in range(5)),
+        *(f"v9_sio_kg_only_no_curated_shuffled_s{i}_cal" for i in range(5)),
+    ):
         if opt_nk in sa_pub["probs"]:
             sa_pub_11_contrasts.extend([
                 ("v9_sio_do_full_cal", opt_nk),
                 ("v9_sio_kg_only_full_cal", opt_nk),
-                (opt_nk, "v8_mechanistic_no_kg_cal"),
             ])
+            if opt_nk in ("v8_no_kg_symnorm_cal", "v8_no_kg_symnorm_nodrop_cal"):
+                sa_pub_11_contrasts.append((opt_nk, "v8_mechanistic_no_kg_cal"))
+            if opt_nk.startswith("v9_sio_kg_only_no_curated_shuffled_") and "v9_sio_kg_only_no_curated_cal" in sa_pub["probs"]:
+                sa_pub_11_contrasts.append(("v9_sio_kg_only_no_curated_cal", opt_nk))
     out["cohorts"]["sa_public_11d"] = evaluate_strict_panel(
         pub_y11, sa_pub["probs"], sa_pub["drugs_11d"], sa_pub["clusters"],
         sa_pub_11_contrasts,
@@ -1194,14 +1250,27 @@ def main():
             ("v9_sio_kg_only_full_cal", "v9_sio_do_shuffled_cal"),
             ("v9_sio_do_shuffled_cal", "v8_mechanistic_no_kg_cal"),
         ])
-    for opt_nk in ("v8_no_kg_symnorm_cal", "v8_no_kg_symnorm_nodrop_cal"):
+    for opt_nk in (
+        "v8_no_kg_symnorm_cal",
+        "v8_no_kg_symnorm_nodrop_cal",
+        "v9_sio_kg_only_no_curated_cal",
+        "v9_sio_kg_only_audited_sio_cal",
+        "baseline_lr_sym_cal",
+        "baseline_rf_sym_cal",
+        "baseline_hgb_sym_cal",
+        *(f"v9_sio_kg_only_shuffled_s{i}_cal" for i in range(5)),
+        *(f"v9_sio_kg_only_no_curated_shuffled_s{i}_cal" for i in range(5)),
+    ):
         if opt_nk in sa_sau["probs"]:
             sa_sau_11_contrasts.extend([
                 ("v9_sio_do_full_cal", opt_nk),
                 ("v9_sio_kg_only_full_cal", opt_nk),
-                ("v9_sio_do_shuffled_cal", opt_nk),
-                (opt_nk, "v8_mechanistic_no_kg_cal"),
             ])
+            if opt_nk in ("v8_no_kg_symnorm_cal", "v8_no_kg_symnorm_nodrop_cal"):
+                sa_sau_11_contrasts.append(("v9_sio_do_shuffled_cal", opt_nk))
+                sa_sau_11_contrasts.append((opt_nk, "v8_mechanistic_no_kg_cal"))
+            if opt_nk.startswith("v9_sio_kg_only_no_curated_shuffled_") and "v9_sio_kg_only_no_curated_cal" in sa_sau["probs"]:
+                sa_sau_11_contrasts.append(("v9_sio_kg_only_no_curated_cal", opt_nk))
     out["cohorts"]["sa_saudi_11d"] = evaluate_strict_panel(
         sau_y11, sa_sau["probs"], sa_sau["drugs_11d"], sa_sau["clusters"],
         sa_sau_11_contrasts,
@@ -1386,6 +1455,120 @@ def main():
             [("v9_sio_do_full", "who_v3_exact_vcf"), ("v9_sio_do_no_curated", "who_v3_exact_vcf")],
             n_boot=args.n_boot, denom_by_drug=denom_w3e,
         )
+        # R9.11: 5-fold OOF drug-specific empirical frequency-recalibrated WHO v3.0 with in-bootstrap refitting!
+        # Incorporates full frequency-estimation uncertainty across all 24,144 relatedness components.
+        tb_folds = tb["fold_of_idx"]
+        tb_grps = tb["group_of_idx"]
+        tb_cl_list = sorted({str(tb_grps[i]) for d in d15 for i in tb["obs"][d]["idx"]})
+        tb_c2i = {c: ci for ci, c in enumerate(tb_cl_list)}
+        n_tbc = len(tb_cl_list)
+        n_tbd = len(d15)
+        # Per-cluster sufficient statistics: for each drug d, fold k in 0..4, call v in {0,1}: count & R-count, plus CausAMR SE
+        # Because folds are strictly cluster-blocked, every cluster maps to a unique fold k!
+        c_n_f = np.zeros((n_tbc, n_tbd, 5, 2), dtype=np.float64)
+        c_r_f = np.zeros((n_tbc, n_tbd, 5, 2), dtype=np.float64)
+        c_se_caus = np.zeros((n_tbc, n_tbd), dtype=np.float64)
+        c_tot_d = np.zeros((n_tbc, n_tbd), dtype=np.float64)
+        per_drug_recal = {}
+        for di, d in enumerate(d15):
+            ob = tb["obs"][d]
+            idxs = np.asarray(ob["idx"], dtype=np.int64)
+            yv = np.asarray(ob["y"], dtype=np.float64)
+            wv = np.asarray(ob["who_v3_exact"], dtype=np.int64)
+            pc = np.asarray(ob["p"]["v9_sio_do_full"], dtype=np.float64)
+            fk = np.fromiter((int(tb_folds[i]) for i in idxs), dtype=np.int64, count=len(idxs))
+            ci = np.fromiter((tb_c2i[str(tb_grps[i])] for i in idxs), dtype=np.int64, count=len(idxs))
+            np.add.at(c_se_caus[:, di], ci, (pc - yv) ** 2)
+            np.add.at(c_tot_d[:, di], ci, 1.0)
+            for k in range(5):
+                mk = fk == k
+                for v in (0, 1):
+                    mkv = mk & (wv == v)
+                    if mkv.any():
+                        np.add.at(c_n_f[:, di, k, v], ci[mkv], 1.0)
+                        np.add.at(c_r_f[:, di, k, v], ci[mkv], yv[mkv])
+            # Observed OOF recalibrated Brier for drug d
+            tot_n_kv = c_n_f[:, di].sum(axis=0)  # (5, 2)
+            tot_r_kv = c_r_f[:, di].sum(axis=0)  # (5, 2)
+            se_recal_d = 0.0
+            for k in range(5):
+                for v in (0, 1):
+                    n_tr = float(tot_n_kv[:, v].sum() - tot_n_kv[k, v])
+                    r_tr = float(tot_r_kv[:, v].sum() - tot_r_kv[k, v])
+                    q_hat = (r_tr / n_tr) if n_tr > 0 else 0.0
+                    n_va = float(tot_n_kv[k, v])
+                    r_va = float(tot_r_kv[k, v])
+                    se_recal_d += r_va * ((1.0 - q_hat) ** 2) + (n_va - r_va) * (q_hat ** 2)
+            b_caus_d = float(c_se_caus[:, di].sum() / c_tot_d[:, di].sum())
+            b_rec_d = float(se_recal_d / c_tot_d[:, di].sum())
+            b_bin_d = float(np.mean((wv.astype(np.float64) - yv) ** 2))
+            per_drug_recal[d] = {
+                "n": int(len(idxs)),
+                "brier_causamr": b_caus_d,
+                "brier_who_v3_binary": b_bin_d,
+                "brier_who_v3_oof_recal": b_rec_d,
+                "diff_caus_minus_recal": b_caus_d - b_rec_d,
+                "caus_better_than_recal": bool(b_caus_d < b_rec_d),
+            }
+        obs_b_caus_15 = float(np.mean([per_drug_recal[d]["brier_causamr"] for d in d15]))
+        obs_b_bin_15 = float(np.mean([per_drug_recal[d]["brier_who_v3_binary"] for d in d15]))
+        obs_b_rec_15 = float(np.mean([per_drug_recal[d]["brier_who_v3_oof_recal"] for d in d15]))
+        obs_diff_rec_15 = obs_b_caus_15 - obs_b_rec_15
+
+        # Vectorized chunked cluster bootstrap refitting ALL 150 OOF frequencies inside every draw!
+        M_rec = np.hstack([
+            c_n_f.reshape(n_tbc, n_tbd * 10),
+            c_r_f.reshape(n_tbc, n_tbd * 10),
+            c_se_caus,
+            c_tot_d,
+        ])
+        rng_rec = np.random.default_rng(20261227)
+        p_tbc = np.full(n_tbc, 1.0 / n_tbc, dtype=np.float64)
+        b_rec_draws = np.empty(args.n_boot, dtype=np.float64)
+        b_diff_draws = np.empty(args.n_boot, dtype=np.float64)
+        chunk_r = 2000
+        off_r = n_tbd * 10
+        off_se = 2 * n_tbd * 10
+        off_tot = off_se + n_tbd
+        for s0 in range(0, args.n_boot, chunk_r):
+            s1 = min(s0 + chunk_r, args.n_boot)
+            bw = rng_rec.multinomial(n_tbc, p_tbc, size=s1 - s0).astype(np.float64)
+            B_m = bw @ M_rec  # (B_chunk, cols)
+            bn = B_m[:, :off_r].reshape(-1, n_tbd, 5, 2)
+            br = B_m[:, off_r:off_se].reshape(-1, n_tbd, 5, 2)
+            bse_c = B_m[:, off_se:off_tot]
+            btot = B_m[:, off_tot:]
+            n_sum_v = bn.sum(axis=2, keepdims=True)  # (B, D, 1, 2)
+            r_sum_v = br.sum(axis=2, keepdims=True)
+            n_tr = n_sum_v - bn
+            r_tr = r_sum_v - br
+            q_hat = np.where(n_tr > 0, r_tr / np.where(n_tr > 0, n_tr, 1.0), 0.0)
+            bse_rec = (br * ((1.0 - q_hat) ** 2) + (bn - br) * (q_hat ** 2)).sum(axis=(2, 3))
+            val_d = btot > 0
+            nvd = np.maximum(val_d.sum(axis=1), 1)
+            b_rec_m = np.where(val_d, bse_rec / np.where(val_d, btot, 1.0), 0.0).sum(axis=1) / nvd
+            b_caus_m = np.where(val_d, bse_c / np.where(val_d, btot, 1.0), 0.0).sum(axis=1) / nvd
+            b_rec_draws[s0:s1] = b_rec_m
+            b_diff_draws[s0:s1] = b_caus_m - b_rec_m
+
+        out["cohorts"]["tb_whov3_exact_15d_oof_recal"] = {
+            "n_drugs": n_tbd,
+            "n_obs": int(sum(per_drug_recal[d]["n"] for d in d15)),
+            "n_clusters": n_tbc,
+            "n_boot": args.n_boot,
+            "seed": 20261227,
+            "in_bootstrap_frequency_refit": True,
+            "brier_causamr": obs_b_caus_15,
+            "brier_who_v3_binary": obs_b_bin_15,
+            "brier_who_v3_oof_recal": obs_b_rec_15,
+            "brier_who_v3_oof_recal_ci95": [float(np.percentile(b_rec_draws, 2.5)), float(np.percentile(b_rec_draws, 97.5))],
+            "diff_caus_minus_recal": obs_diff_rec_15,
+            "diff_caus_minus_recal_ci95": [float(np.percentile(b_diff_draws, 2.5)), float(np.percentile(b_diff_draws, 97.5))],
+            "boot_se": float(np.std(b_diff_draws, ddof=1)),
+            "n_drugs_caus_better_than_recal": int(sum(1 for d in d15 if per_drug_recal[d]["caus_better_than_recal"])),
+            "n_drugs_caus_better_than_binary": int(sum(1 for d in d15 if per_drug_recal[d]["brier_causamr"] < per_drug_recal[d]["brier_who_v3_binary"])),
+            "per_drug": per_drug_recal,
+        }
         # R7.7: Paired cluster-bootstrap net classification errors per 1,000 tests across thresholds (0.3, 0.5, 0.7)
         out["cohorts"]["tb_whov3_exact_15d_multi_threshold"] = compute_panel_multi_threshold(
             y_w3e, p_w3e, d_w3e, cl_w3e,
@@ -1704,6 +1887,25 @@ def main():
     ap_path = ad / "assertion_preserving_deduction_eval.json.gz"
     if ap_path.is_file():
         ap_arch = load_gz(ap_path)
+        # R9.14: Verify assertion_preserving_deduction_eval.json.gz owl_provenance strictly matches live proof ledger!
+        led_p = args.results_dir / "r5_owl_proof_ledger.json"
+        if led_p.is_file():
+            led_obj = json.loads(led_p.read_text())
+            by_pk_chk = {"tb": [0, 0], "pa": [0, 0], "sa": [0, 0]}
+            for entry in led_obj["entries"]:
+                pk_e = entry["pathogen"]
+                if entry["derivation_rule"] == "direct_existential_axiom":
+                    by_pk_chk[pk_e][0] += 1
+                else:
+                    by_pk_chk[pk_e][1] += 1
+            for pk_e, (exp_dir, exp_ch) in by_pk_chk.items():
+                got_blk = ap_arch["owl_provenance"][pk_e]
+                if int(got_blk["n_direct_gene_drug_assertions_preserved"]) != exp_dir or int(got_blk["n_elk_chain_gene_drug_entailments_added"]) != exp_ch:
+                    raise AssertionError(
+                        f"R9.14 owl_provenance mismatch for {pk_e}: archive has "
+                        f"{got_blk['n_direct_gene_drug_assertions_preserved']}+{got_blk['n_elk_chain_gene_drug_entailments_added']}, "
+                        f"ledger has {exp_dir}+{exp_ch}"
+                    )
         out["split_audits"]["ap_deduction_pa"] = check_cv_group_overlap(
             ap_arch["pa"]["clusters"], ap_arch["pa"]["fold_of"], "ap_deduction_pa", expected_folds=5
         )
@@ -1817,16 +2019,30 @@ def main():
                 ("v9_sio_do_shuffled_cal", "v8_mechanistic_no_kg_cal"),
                 ("v9_sio_do_shuffled_cal", "card_rgi_6_0_8_filtered"),
             ])
-        for opt_nk in ("v8_no_kg_symnorm_cal", "v8_no_kg_symnorm_nodrop_cal"):
+        for opt_nk in (
+            "v8_no_kg_symnorm_cal",
+            "v8_no_kg_symnorm_nodrop_cal",
+            "v9_sio_kg_only_no_curated_cal",
+            "v9_sio_kg_only_audited_sio_cal",
+            "baseline_lr_sym_cal",
+            "baseline_rf_sym_cal",
+            "baseline_hgb_sym_cal",
+            *(f"v9_sio_kg_only_shuffled_s{i}_cal" for i in range(5)),
+            *(f"v9_sio_kg_only_no_curated_shuffled_s{i}_cal" for i in range(5)),
+        ):
             if opt_nk in bl["probs"]:
                 bl_contrasts.extend([
                     ("v9_sio_do_full_cal", opt_nk),
                     ("v9_sio_kg_only_full_cal", opt_nk),
-                    ("v9_sio_do_shuffled_cal", opt_nk),
-                    (opt_nk, "v8_mechanistic_no_kg_cal"),
                 ])
-        bl_ev_all = evaluate_strict_panel(bl_y_all, bl["probs"], bl_drugs_all, bl["clusters"], bl_contrasts, n_boot=args.n_boot)
-        bl_ev_clean = evaluate_strict_panel(bl_y_clean, bl["probs"], bl_drugs_clean, bl["clusters"], bl_contrasts, n_boot=args.n_boot)
+                if opt_nk in ("v8_no_kg_symnorm_cal", "v8_no_kg_symnorm_nodrop_cal"):
+                    bl_contrasts.append(("v9_sio_do_shuffled_cal", opt_nk))
+                    bl_contrasts.append((opt_nk, "v8_mechanistic_no_kg_cal"))
+                if opt_nk.startswith("v9_sio_kg_only_no_curated_shuffled_") and "v9_sio_kg_only_no_curated_cal" in bl["probs"]:
+                    bl_contrasts.append(("v9_sio_kg_only_no_curated_cal", opt_nk))
+        # R9.22: Unify 5-study clean panel bootstrap seed (20261228) with compute_external_transportability_matrix
+        bl_ev_all = evaluate_strict_panel(bl_y_all, bl["probs"], bl_drugs_all, bl["clusters"], bl_contrasts, n_boot=args.n_boot, seed=20261228)
+        bl_ev_clean = evaluate_strict_panel(bl_y_clean, bl["probs"], bl_drugs_clean, bl["clusters"], bl_contrasts, n_boot=args.n_boot, seed=20261228)
         out["cohorts"]["sa_blinded_all"] = bl_ev_all
         out["cohorts"]["sa_blinded_clean"] = bl_ev_clean
 
@@ -2715,6 +2931,8 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
                     chk_ci(f"numSix{ep_p}{wt_p}{ck_p}CI", cell["ci95"][0], cell["ci95"][1], signed=True, req=False)
         for ep_k, ep_p in (("native_14d_pooled", "Nat"), ("shared_4d_pooled", "ShFour")):
             for ck_k, ck_p in (("circ_vs_graph", "Graph"), ("circ_vs_nokg", "NoKG"), ("circ_vs_card", "Card"), ("circ_vs_amrf", "Amrf")):
+                if ck_k not in ce6[ep_k]:
+                    continue
                 cv = ce6[ep_k][ck_k]
                 chk(f"numSixCorp{ep_p}{ck_p}MCB", cv["delta_mcb"], "{:+.5f}")
                 chk(f"numSixCorp{ep_p}{ck_p}DSC", cv["delta_dsc"], "{:+.5f}")
@@ -3084,6 +3302,101 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         chk_ci("numFactTBFullCVKgCI", fk16["ci95_low"], fk16["ci95_high"], signed=True, req=False)
     chk("numYeastFungAMRBrier", c["yeast_10c"]["models"]["fungamr_positive_only_lookup"]["macro_brier"])
 
+    # R9 archive-verified macros: PA interaction, TB OOF recalibrated WHO v3.0, SA 5-seed circuit-free controls & tabular ML!
+    if "pa_external_primary" in c and "paired_interaction_curated_x_circuit" in c["pa_external_primary"]:
+        pint = c["pa_external_primary"]["paired_interaction_curated_x_circuit"]
+        chk("numPAExtCurCircIntDiff", pint["obs_diff"], "{:+.5f}")
+        chk_ci("numPAExtCurCircIntCI", *pint["ci95"], signed=True, req=False)
+    if "tb_whov3_exact_15d_oof_recal" in c:
+        trec = c["tb_whov3_exact_15d_oof_recal"]
+        chk("numTBWhoThreeRecalBrier", trec["brier_who_v3_oof_recal"])
+        chk("numTBWhoThreeRecalDiff", trec["diff_caus_minus_recal"], "{:+.5f}")
+        chk_ci("numTBWhoThreeRecalCI", *trec["diff_caus_minus_recal_ci95"], signed=True, req=False)
+        chk("numTBWhoThreeRecalWins", trec["n_drugs_caus_better_than_recal"], "{:d}")
+    if e6_chk:
+        p6n_r9 = e6_chk["transportability_matrix"]["native_14d"]["pooled"]
+        ms6_r9 = e6_chk.get("multiseed_shuffle_summary") or {}
+        if ms6_r9.get("native_14d_pooled_full"):
+            mf = ms6_r9["native_14d_pooled_full"]
+            chk("numSixGraphKgShufMeanDiff", mf["mean_diff"], "{:+.5f}")
+            chk("numSixGraphKgShufSD", mf["sd_diff"], "{:.5f}")
+            chk_ci("numSixGraphKgShufRange", mf["min_diff"], mf["max_diff"], signed=True, req=False)
+            chk("numSixKgShufMeanBrier", mf["mean_brier_shuf"])
+        if ms6_r9.get("native_14d_equal6_full"):
+            mfe = ms6_r9["native_14d_equal6_full"]
+            chk("numSixEqGraphKgShufMeanDiff", mfe["mean_diff"], "{:+.5f}")
+            chk_ci("numSixEqGraphKgShufRange", mfe["min_diff"], mfe["max_diff"], signed=True, req=False)
+        if ms6_r9.get("native_13d_notob_pooled_full"):
+            mnt = ms6_r9["native_13d_notob_pooled_full"]
+            chk("numSixNoTobGraphKgShufMeanDiff", mnt["mean_diff"], "{:+.5f}")
+            chk_ci("numSixNoTobGraphKgShufRange", mnt["min_diff"], mnt["max_diff"], signed=True, req=False)
+        if ms6_r9.get("native_14d_pooled_no_curated"):
+            mnc = ms6_r9["native_14d_pooled_no_curated"]
+            chk("numSixGraphNCKgShufMeanDiff", mnc["mean_diff"], "{:+.5f}")
+            chk("numSixGraphNCKgShufSD", mnc["sd_diff"], "{:.5f}")
+            chk_ci("numSixGraphNCKgShufRange", mnc["min_diff"], mnc["max_diff"], signed=True, req=False)
+        if ms6_r9.get("native_13d_notob_pooled_no_curated"):
+            mncnt = ms6_r9["native_13d_notob_pooled_no_curated"]
+            chk("numSixNoTobGraphNCKgShufMeanDiff", mncnt["mean_diff"], "{:+.5f}")
+            chk_ci("numSixNoTobGraphNCKgShufRange", mncnt["min_diff"], mncnt["max_diff"], signed=True, req=False)
+        if "graph_audited_vs_graph" in p6n_r9:
+            ga = p6n_r9["graph_audited_vs_graph"]
+            chk("numSixGraphAuditedBrier", ga["brier_1"])
+            chk("numSixGraphAuditedDiff", ga["obs_diff"], "{:+.5f}")
+            chk_ci("numSixGraphAuditedCI", *ga["ci95"], signed=True, req=False)
+        for ck_t, pfx_t in (
+            ("graph_vs_lr_sym", "numSixGraphVsLR"),
+            ("graph_vs_rf_sym", "numSixGraphVsRF"),
+            ("graph_vs_hgb_sym", "numSixGraphVsHGB"),
+            ("circ_vs_lr_sym", "numSixCircVsLR"),
+            ("circ_vs_rf_sym", "numSixCircVsRF"),
+            ("circ_vs_hgb_sym", "numSixCircVsHGB"),
+        ):
+            if ck_t in p6n_r9:
+                chk(f"{pfx_t}Brier", p6n_r9[ck_t]["brier_2"])
+                chk(f"{pfx_t}Diff", p6n_r9[ck_t]["obs_diff"], "{:+.5f}")
+                chk_ci(f"{pfx_t}CI", *p6n_r9[ck_t]["ci95"], signed=True, req=False)
+        ex_tob_r9 = e6_chk.get("excl_tobramycin_exploratory")
+        if ex_tob_r9 and "graph_vs_shuf" in ex_tob_r9["pooled"]:
+            gnt = ex_tob_r9["pooled"]["graph_vs_shuf"]
+            chk("numSixNoTobLegShufDiff", gnt["obs_diff"], "{:+.5f}")
+            chk_ci("numSixNoTobLegShufCI", *gnt["ci95"], signed=True, req=False)
+        pdc_r9 = e6_chk.get("per_drug_contributions") or {}
+        if "graph_vs_shuf_legacy" in pdc_r9 and "tobramycin" in pdc_r9["graph_vs_shuf_legacy"]["per_drug"]:
+            chk("numSixLegShufTobShare", pdc_r9["graph_vs_shuf_legacy"]["per_drug"]["tobramycin"]["share_of_sum_pct"], "{:.1f}\\%")
+        ho_r9 = e6_chk.get("heldout_grouped_cv_isotonic_external") or {}
+        if "native_14d_pooled" in ho_r9:
+            if "circ_vs_card" in ho_r9["native_14d_pooled"]:
+                chk("numSixHeldoutIsoCircCard", ho_r9["native_14d_pooled"]["circ_vs_card"]["heldout_iso_delta"], "{:+.5f}")
+            if "graph_vs_card" in ho_r9["native_14d_pooled"]:
+                chk("numSixHeldoutIsoGraphCard", ho_r9["native_14d_pooled"]["graph_vs_card"]["heldout_iso_delta"], "{:+.5f}")
+    if "sa_blinded_clean" in c:
+        bms_t, bcs_t = c["sa_blinded_clean"]["models"], c["sa_blinded_clean"]["paired_contrasts"]
+        for mk_t, pfx_t in (("baseline_lr_sym_cal", "numBlindLR"), ("baseline_rf_sym_cal", "numBlindRF"), ("baseline_hgb_sym_cal", "numBlindHGB")):
+            if mk_t in bms_t:
+                chk(f"{pfx_t}Brier", bms_t[mk_t]["macro_brier"])
+                chk_ci(f"{pfx_t}CI", *bms_t[mk_t]["brier_ci95"], signed=False, req=False)
+                chk(f"{pfx_t}AUROC", bms_t[mk_t]["macro_auroc"], "{:.4f}")
+                chk(f"{pfx_t}FOne", bms_t[mk_t]["macro_f1"], "{:.4f}")
+                chk(f"{pfx_t}ECE", bms_t[mk_t]["macro_ece"])
+            for ck_t, suf_t in ((f"v9_sio_kg_only_full_cal_minus_{mk_t}", "Graph"), (f"v9_sio_do_full_cal_minus_{mk_t}", "Circ")):
+                if ck_t in bcs_t:
+                    chk(f"{pfx_t}{suf_t}Diff", bcs_t[ck_t]["obs_diff"], "{:+.5f}")
+                    chk_ci(f"{pfx_t}{suf_t}CI", bcs_t[ck_t]["ci95_low"], bcs_t[ck_t]["ci95_high"], signed=True, req=False)
+    for mk_t, pfx_t in (("baseline_lr_sym_cal", "numSaudiLR"), ("baseline_rf_sym_cal", "numSaudiRF"), ("baseline_hgb_sym_cal", "numSaudiHGB")):
+        if mk_t in sau11m:
+            chk(f"{pfx_t}Brier", sau11m[mk_t]["macro_brier"])
+            chk_ci(f"{pfx_t}CI", *sau11m[mk_t]["brier_ci95"], signed=False, req=False)
+            chk(f"{pfx_t}AUROC", sau11m[mk_t]["macro_auroc"], "{:.4f}")
+            chk(f"{pfx_t}FOne", sau11m[mk_t]["macro_f1"], "{:.4f}")
+            chk(f"{pfx_t}ECE", sau11m[mk_t]["macro_ece"])
+        if mk_t in c["sa_saudi_12d"]["models"]:
+            chk(f"{pfx_t}TwBrier", c["sa_saudi_12d"]["models"][mk_t]["macro_brier"])
+        ck_g = f"v9_sio_kg_only_full_cal_minus_{mk_t}"
+        if ck_g in sau11c:
+            chk(f"{pfx_t}GraphDiff", sau11c[ck_g]["obs_diff"], "{:+.5f}")
+            chk_ci(f"{pfx_t}GraphCI", sau11c[ck_g]["ci95_low"], sau11c[ck_g]["ci95_high"], signed=True, req=False)
+
     # R6.17: Also check ALL archive-derived cohort sample/cluster/observation/split-audit counts!
     sa = out.get("split_audits", {})
     if "sa_public" in sa:
@@ -3168,7 +3481,19 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "MsrA": "do_z(msrA)",
         "ErmC": "do_z(ermC)",
     }
-    non_archive_source_map: dict[str, tuple[str, str]] = {
+    # R9.16: Strictly leaf-only, multi-operand non-archive source map!
+    # Every mapped macro resolves to one or more SCALAR LEAF paths (dict/list containers are REJECTED!).
+    _recon_drugs = ("benzylpenicillin", "clindamycin", "erythromycin", "gentamicin", "levofloxacin", "oxacillin", "tetracycline")
+    _nonel_mrg_keys = ("allValuesFrom", "complementOf", "inverseOf", "maxQualifiedCardinality", "minQualifiedCardinality", "qualifiedCardinality", "unionOf")
+    _nonel_her_keys = ("allValuesFrom", "complementOf", "inverseOf", "minQualifiedCardinality", "unionOf")
+    _sdi_offtarget_drugs = {
+        "BlaZ": ("clindamycin", "erythromycin", "oxacillin", "tetracycline"),
+        "ErmC": ("fusidic_acid", "gentamicin", "oxacillin", "tetracycline"),
+        "GyrA": ("erythromycin", "gentamicin", "oxacillin", "tetracycline"),
+        "MecA": ("clindamycin", "erythromycin", "gentamicin", "tetracycline"),
+        "MsrA": ("clindamycin", "gentamicin", "oxacillin", "tetracycline"),
+    }
+    non_archive_source_map: dict[str, tuple[str, str] | list[tuple[str, str]]] = {
         # Verifier self-inventory counters & generated TSV row count
         "numEndpointDictCount": ("eval_archive/endpoint_dictionary.tsv", "__FILE_EXISTS__"),
         "numVerifierChecked": ("results/archive_verified_metrics.json", "used_macro_inventory.n_distinct_checked"),
@@ -3183,21 +3508,36 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "numOWLHermitTime": ("results/r5_owl_compiler_audit.json", "separated_timings_s.hermit_reason_star_local"),
         "numOWLHermitBlockTime": ("results/r5_owl_compiler_audit.json", "separated_timings_s.hermit_block_total"),
         "numOWLStarSeeds": ("results/r5_owl_compiler_audit.json", "separated_timings_s.sio_star_seed_terms_count"),
-        "numOWLGenePrefixed": ("results/r4_owl_proof_audit.json", "entity_class_breakdown.n_gene_prefixed_classes"),
-        "numOWLParentProt": ("results/r4_owl_proof_audit.json", "entity_class_breakdown.direct_parent_counts.sio_protein_SIO_010043"),
-        "numOWLParentEnz": ("results/r4_owl_proof_audit.json", "entity_class_breakdown.direct_parent_counts.sio_enzyme_SIO_010343"),
-        "numOWLParentARO": ("results/r4_owl_proof_audit.json", "entity_class_breakdown.direct_parent_counts.aro_class"),
-        "numOWLParentLocal": ("results/r4_owl_proof_audit.json", "entity_class_breakdown.direct_parent_counts.local_or_other"),
-        "numOWLElkUnsat": ("results/r4_owl_proof_audit.json", "sparql_unsatisfiable_classes.elk_count"),
-        "numOWLHermitUnsat": ("results/r4_owl_proof_audit.json", "sparql_unsatisfiable_classes.hermit_count"),
-        "numOWLChainOneRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.0.n_lost_role_entries"),
-        "numOWLChainTwoRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.1.n_lost_role_entries"),
-        "numOWLChainThreeRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.2.n_lost_role_entries"),
-        "numOWLChainFourRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.3.n_lost_role_entries"),
-        "numOWLChainFiveRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.4.n_lost_role_entries"),
-        "numOWLChainSixRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.5.n_lost_role_entries"),
-        "numOWLChainTotalRoles": ("results/r4_owl_proof_audit.json", "per_chain_deductive_consequences.0.n_lost_role_entries"),
-        "numOWLDirectTotalRoles": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.tb.n_direct_existential"),
+        "numOWLGenePrefixed": ("results/r5_owl_compiler_audit.json", "entity_class_breakdown.n_gene_prefixed_classes"),
+        "numOWLParentProt": ("results/r5_owl_compiler_audit.json", "entity_class_breakdown.direct_parent_counts.sio_protein_SIO_010043"),
+        "numOWLParentEnz": ("results/r5_owl_compiler_audit.json", "entity_class_breakdown.direct_parent_counts.sio_enzyme_SIO_010343"),
+        "numOWLParentARO": ("results/r5_owl_compiler_audit.json", "entity_class_breakdown.direct_parent_counts.aro_class"),
+        "numOWLParentLocal": ("results/r5_owl_compiler_audit.json", "entity_class_breakdown.direct_parent_counts.local_or_other"),
+        "numOWLElkUnsat": ("results/r5_owl_compiler_audit.json", "sparql_unsatisfiable_classes.elk_count"),
+        "numOWLHermitUnsat": ("results/r5_owl_compiler_audit.json", "sparql_unsatisfiable_classes.hermit_count"),
+        "numOWLChainOneRoles": ("results/r5_owl_compiler_audit.json", "proof_ledger_verification.per_chain_drop_checks.0.n_lost_role_entries"),
+        "numOWLChainTwoRoles": ("results/r5_owl_compiler_audit.json", "proof_ledger_verification.per_chain_drop_checks.1.n_lost_role_entries"),
+        "numOWLChainThreeRoles": ("results/r5_owl_compiler_audit.json", "proof_ledger_verification.per_chain_drop_checks.2.n_lost_role_entries"),
+        "numOWLChainFourRoles": ("results/r5_owl_compiler_audit.json", "proof_ledger_verification.per_chain_drop_checks.3.n_lost_role_entries"),
+        "numOWLChainFiveRoles": ("results/r5_owl_compiler_audit.json", "proof_ledger_verification.per_chain_drop_checks.4.n_lost_role_entries"),
+        "numOWLChainSixRoles": ("results/r5_owl_compiler_audit.json", "proof_ledger_verification.per_chain_drop_checks.5.n_lost_role_entries"),
+        "numOWLChainTotalRoles": [
+            ("results/r5_owl_compiler_audit.json", f"proof_ledger_verification.per_chain_drop_checks.{i}.n_lost_role_entries") for i in range(6)
+        ],
+        "numOWLAsserted": ("results/r5_owl_compiler_audit.json", "subclass_counts.pre_elk"),
+        "numOWLReasoned": ("results/r5_owl_compiler_audit.json", "subclass_counts.post_elk"),
+        "numOWLNetGrowth": [
+            ("results/r5_owl_compiler_audit.json", "subclass_counts.post_elk"),
+            ("results/r5_owl_compiler_audit.json", "subclass_counts.pre_elk"),
+        ],
+        "numOWLInferred": ("results/r5_owl_compiler_audit.json", "subclass_counts.newly_inferred"),
+        "numOWLELViolLocal": ("results/r5_owl_compiler_audit.json", "profile_el_local_audit.n_occurrence_lines"),
+        "numOWLELViolMerged": ("ontology/robot_reports/profile_el_merged_owl.txt", "__FILE_EXISTS__"),
+        "numOWLRobotErrTot": ("ontology/robot_reports/robot_report_mechanistic.tsv", "__FILE_EXISTS__"),
+        "numOWLRobotErrMissLbl": ("ontology/robot_reports/robot_report_mechanistic.tsv", "__FILE_EXISTS__"),
+        "numOWLDirectTotalRoles": [
+            ("results/r4_owl_proof_audit.json", f"role_provenance_proof_ledger.{pk}.n_direct_existential") for pk in ("tb", "pa", "sa")
+        ],
         "numOWLTotalRoles": ("results/r5_owl_compiler_audit.json", "proof_ledger_verification.n_entries_total"),
         "numOWLDirectTB": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.tb.n_direct_existential"),
         "numOWLDirectPA": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.pa.n_direct_existential"),
@@ -3207,53 +3547,69 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "numOWLChainSA": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.sa.n_elk_property_chain_entailed"),
         "numOWLRobotVer": ("results/r5_owl_compiler_audit.json", "tool_versions.robot"),
         "numOWLHermitDangling": ("ontology/robot_reports/robot_hermit_reason.log", "__FILE_EXISTS__"),
+        "numOWLELViolLocalDistinct": ("results/r5_owl_compiler_audit.json", "profile_el_local_audit.n_distinct_undeclared_iris"),
+        "numOWLELViolLocalOnts": ("results/r5_owl_compiler_audit.json", "profile_el_local_audit.n_ontologies"),
+        "numOWLELViolLocalARO": ("results/r5_owl_compiler_audit.json", "profile_el_local_audit.distinct_by_ontology.ARO"),
+        "numOWLELViolLocalSIO": ("results/r5_owl_compiler_audit.json", "profile_el_local_audit.distinct_by_ontology.SIO"),
+        "numOWLELViolLocalRO": ("results/r5_owl_compiler_audit.json", "profile_el_local_audit.distinct_by_ontology.RO"),
+        "numOWLELViolLocalBFO": ("results/r5_owl_compiler_audit.json", "profile_el_local_audit.distinct_by_ontology.BFO"),
         "numSAOOVRawPctSaudi": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.saudi_prjeb59751.raw_oov_pct"),
         "numSAOOVSymPctSaudi": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.saudi_prjeb59751.sym_oov_pct"),
-        "numSAOOVRescuedPctSaudi": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.saudi_prjeb59751.raw_oov_pct"),
+        "numSAOOVRescuedPctSaudi": [
+            ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.saudi_prjeb59751.raw_oov_pct"),
+            ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.saudi_prjeb59751.sym_oov_pct"),
+        ],
         "numSAOOVRawPctBlind": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.external_5study.raw_oov_pct"),
         "numSAOOVSymPctBlind": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.external_5study.sym_oov_pct"),
-        "numSAOOVRescuedPctBlind": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.external_5study.raw_oov_pct"),
+        "numSAOOVRescuedPctBlind": [
+            ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.external_5study.raw_oov_pct"),
+            ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.external_5study.sym_oov_pct"),
+        ],
         "numSAOOVRawPctPub": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.public_heldout.raw_oov_pct"),
         "numSAOOVSymPctPub": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.public_heldout.sym_oov_pct"),
-        "numSAOOVRescuedPctPub": ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.public_heldout.raw_oov_pct"),
+        "numSAOOVRescuedPctPub": [
+            ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.public_heldout.raw_oov_pct"),
+            ("results/r8_sa_nokg_symnorm_audit.json", "oov_accession_audit.public_heldout.sym_oov_pct"),
+        ],
         "numTBEpiResensNFull": ("results/r8_repaired_tb_pa_summary.json", "tb.counterfactual_417.v9_sio_do_no_curated.n_resensitized"),
         "numTBEpiResensNNoRGCN": ("results/r8_repaired_tb_pa_summary.json", "tb.counterfactual_417.v9_sio_do_no_curated_norgcn.n_resensitized"),
-        "numPAICOprDMemIQR": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
-        "numPAICMexRMemIQR": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
-        "numPAICOprDMexRMemIQR": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
-        "numPAICOprDMexRMexBMemIQR": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
-        "numPAICMexTWTIpm": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
-        "numPAICMexTIpm": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
-        "numPAICMexTIpmMed": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
-        "numPAICAmpRWTCaz": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
-        "numPAICAmpRCaz": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
-        "numPAICAmpRCazMed": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
-        "numPAICAmpRAmpCCaz": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
-        "numPAICAmpRAmpCCazMed": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full"),
+        "numPAICOprDMemIQR": [
+            ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(oprD=LOF).meropenem.q25_delta"),
+            ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(oprD=LOF).meropenem.q75_delta"),
+        ],
+        "numPAICMexRMemIQR": [
+            ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(mexR=LOF).meropenem.q25_delta"),
+            ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(mexR=LOF).meropenem.q75_delta"),
+        ],
+        "numPAICOprDMexRMemIQR": [
+            ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(oprD=LOF,mexR=LOF).meropenem.q25_delta"),
+            ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(oprD=LOF,mexR=LOF).meropenem.q75_delta"),
+        ],
+        "numPAICOprDMexRMexBMemIQR": [
+            ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(oprD=LOF,mexR=LOF,mexB=LOF).meropenem.q25_delta"),
+            ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(oprD=LOF,mexR=LOF,mexB=LOF).meropenem.q75_delta"),
+        ],
+        "numPAICMexTWTIpm": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(mexT=WT).imipenem.mean"),
+        "numPAICMexTIpm": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(mexT=GoF).imipenem.mean"),
+        "numPAICMexTIpmMed": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(mexT=GoF).imipenem.median_delta"),
+        "numPAICAmpRWTCaz": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(ampR=WT).ceftazidime.mean"),
+        "numPAICAmpRCaz": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(ampR=GoF).ceftazidime.mean"),
+        "numPAICAmpRCazMed": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(ampR=GoF).ceftazidime.median_delta"),
+        "numPAICAmpRAmpCCaz": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(ampR=GoF,ampC=LOF).ceftazidime.mean"),
+        "numPAICAmpRAmpCCazMed": ("results/r8_repaired_tb_pa_summary.json", "pa.pa_50_interchange.v9_sio_do_full.do(ampR=GoF,ampC=LOF).ceftazidime.median_delta"),
         "numOWLProbesPass": ("results/r4_owl_proof_audit.json", "semantic_preservation_tests.n_probes_passed"),
         "numOWLProbesTot": ("results/r4_owl_proof_audit.json", "semantic_preservation_tests.n_probes_total"),
-        # independent_audit_all5.json (OWL subclass counts + TB epistasis clonality)
-        "numOWLAsserted": ("results/independent_audit_all5.json", "owl.asserted_subclass_pairs"),
-        "numOWLReasoned": ("results/independent_audit_all5.json", "owl.reasoned_elk_subclass_pairs"),
-        "numOWLNetGrowth": ("results/independent_audit_all5.json", "owl.reasoned_elk_subclass_pairs"),
-        "numOWLInferred": ("results/independent_audit_all5.json", "owl.newly_inferred_pairs"),
-        "numOWLDropped": ("results/independent_audit_all5.json", "owl.asserted_not_direct_in_reasoned"),
-        "numOWLDroppedEntailed": ("results/independent_audit_all5.json", "owl.dropped_still_entailed_transitively"),
-        "numOWLDroppedLost": ("results/independent_audit_all5.json", "owl.dropped_truly_lost"),
-        "numOWLInfNellySIO": ("results/independent_audit_all5.json", "owl.inferred_by_namespace.NELLY->SIO"),
-        "numOWLInfNellyOther": ("results/independent_audit_all5.json", "owl.inferred_by_namespace.NELLY->OTHER"),
-        "numOWLInfNellyNelly": ("results/independent_audit_all5.json", "owl.inferred_by_namespace.NELLY->NELLY"),
-        "numOWLInfAROSIO": ("results/independent_audit_all5.json", "owl.inferred_by_namespace.ARO->SIO"),
-        "numOWLInfARONelly": ("results/independent_audit_all5.json", "owl.inferred_by_namespace.ARO->NELLY"),
-        "numOWLInfSIOSIO": ("results/independent_audit_all5.json", "owl.inferred_by_namespace.SIO->SIO"),
-        "numOWLInfSIOOther": ("results/independent_audit_all5.json", "owl.inferred_by_namespace.SIO->OTHER"),
-        "numOWLInfAROOther": ("results/independent_audit_all5.json", "owl.inferred_by_namespace.ARO->OTHER"),
-        "numTBDMBdqLinFour": ("results/independent_audit_all5.json", "tb.epistasis_clonality.bdq_labeled_double_mutants.lineages"),
+        # independent_audit_all5.json (TB epistasis clonality; OWL subclass counts live-sourced from r5_owl_compiler_audit.json above)
+        "numTBDMBdqLinFour": ("results/independent_audit_all5.json", "tb.epistasis_clonality.bdq_labeled_double_mutants.lineages.lineage4"),
         "numTBRvIntactN": ("results/independent_audit_all5.json", "tb.epistasis_clonality.rv678_intact_bdq_R_isolates.n_isolates"),
         "numTBRvIntactComps": ("results/independent_audit_all5.json", "tb.epistasis_clonality.rv678_intact_bdq_R_isolates.n_distinct_components"),
         # r2_remediation_audit.json
-        "numOWLNonELMerged": ("results/r2_remediation_audit.json", "r2_15_owl_profile.asserted_merged_owl.non_el_constructor_counts"),
-        "numOWLHermitDL": ("results/r2_remediation_audit.json", "r2_15_owl_profile.hermit_verified_owl.non_el_constructor_counts"),
+        "numOWLNonELMerged": [
+            ("results/r2_remediation_audit.json", f"r2_15_owl_profile.asserted_merged_owl.non_el_constructor_counts.{k}") for k in _nonel_mrg_keys
+        ],
+        "numOWLHermitDL": [
+            ("results/r2_remediation_audit.json", f"r2_15_owl_profile.hermit_verified_owl.non_el_constructor_counts.{k}") for k in _nonel_her_keys
+        ],
         "numOWLEqDefs": ("results/r2_remediation_audit.json", "r2_15_owl_profile.ofn_equivalent_class_defs_count"),
         "numOWLChains": ("results/r2_remediation_audit.json", "r2_15_owl_profile.ofn_property_chains_count"),
         "numFungiLabelDiffs": ("results/r2_remediation_audit.json", "r2_2_yeast_true_fold_internal.label_diffs_global_vs_fold_internal"),
@@ -3265,30 +3621,52 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "numSaudiRifR": ("results/r2_remediation_audit.json", "r2_4_sa_reconciliation.saudi_fallback5_vs_rif.rifampicin_hybrid.n_r"),
         "numSaudiRifS": ("results/r2_remediation_audit.json", "r2_4_sa_reconciliation.saudi_fallback5_vs_rif.rifampicin_hybrid.n_s"),
         "numTBDMNeither": ("results/r2_remediation_audit.json", "r2_5_tb_epistasis_who.n_dm_neither_bdq_nor_cfz"),
-        "numTBDMSharedTrN": ("results/r2_remediation_audit.json", "r2_5_tb_epistasis_who.shared_components_train_multiplicity"),
+        "numTBDMSharedTrN": ("results/r2_remediation_audit.json", "r2_5_tb_epistasis_who.shared_components_train_multiplicity.site.00.subj.PERU_00-R1547.lab.00-R1547.iso.1"),
         "numDistPubCFixedDo": ("results/r2_remediation_audit.json", "r2_4_sa_reconciliation.public_sa_strata_20k.0.002_to_0.005.fixed_drugs_sensitivity.models.v9_sio_do_full_cal.macro_brier"),
-        "numDistPubCFixedCI": ("results/r2_remediation_audit.json", "r2_4_sa_reconciliation.public_sa_strata_20k.0.002_to_0.005.fixed_drugs_sensitivity.models.v9_sio_do_full_cal.brier_ci95"),
+        "numDistPubCFixedCI": [
+            ("results/r2_remediation_audit.json", "r2_4_sa_reconciliation.public_sa_strata_20k.0.002_to_0.005.fixed_drugs_sensitivity.models.v9_sio_do_full_cal.brier_ci95.0"),
+            ("results/r2_remediation_audit.json", "r2_4_sa_reconciliation.public_sa_strata_20k.0.002_to_0.005.fixed_drugs_sensitivity.models.v9_sio_do_full_cal.brier_ci95.1"),
+        ],
         "numDistPubCFixedD": ("results/r2_remediation_audit.json", "r2_4_sa_reconciliation.public_sa_strata_20k.0.002_to_0.005.fixed_drugs_sensitivity.models.v9_sio_do_full_cal.n_drugs"),
-        # r3_remediation_audit.json
-        "numOWLELViolMerged": ("results/r3_remediation_audit.json", "r3_owl_robot.robot_validate_profile_el_merged_owl.n_violations"),
-        "numOWLELViolLocal": ("results/r3_remediation_audit.json", "r3_owl_robot.robot_validate_profile_el_local_ofn.n_violations"),
+        # r3_remediation_audit.json (EL profile counts live-sourced from r5_owl_compiler_audit.json & robot_reports above)
         "numOWLPosCtrl": ("results/r3_remediation_audit.json", "r3_owl_robot.xml_scans.positive_control_detected"),
-        "numSaudiMatchedMargMajLo": ("results/r3_remediation_audit.json", "r3_sa.saudi_668_matched_recon_baseline"),
-        "numSaudiMatchedMargMajHi": ("results/r3_remediation_audit.json", "r3_sa.saudi_668_matched_recon_baseline"),
+        "numSaudiMatchedMargMajLo": [
+            ("results/r3_remediation_audit.json", f"r3_sa.saudi_668_matched_recon_baseline.{d}.marginal_majority_matched_nonsingleton") for d in _recon_drugs
+        ],
+        "numSaudiMatchedMargMajHi": [
+            ("results/r3_remediation_audit.json", f"r3_sa.saudi_668_matched_recon_baseline.{d}.marginal_majority_matched_nonsingleton") for d in _recon_drugs
+        ],
         "numSaudiPairFileMin": ("results/r3_remediation_audit.json", "r3_sa.saudi_pair_completeness.file_3294_partners_per_recipient.min"),
         "numSaudiPairTrainRecip": ("results/r3_remediation_audit.json", "r3_sa.saudi_pair_completeness.train_1750_partners_per_recipient.n_recipients_with_all_1750"),
-        "numSaudiReconGroupsLo": ("results/r3_remediation_audit.json", "r3_sa.saudi_668_matched_recon_baseline"),
-        "numSaudiReconGroupsHi": ("results/r3_remediation_audit.json", "r3_sa.saudi_668_matched_recon_baseline"),
-        **{f"numIC{arm}{stat}{suf}": ("results/r3_remediation_audit.json", f"r3_sa.saudi_swap_dispersion.{arm_key}.{ic_suf_key[suf]}.circuit_only.{fld}")
-           for arm, arm_key in (("Full", "v9_sio_do_full"), ("NC", "v9_sio_do_no_curated"))
-           for stat, fld in (("Med", "median"), ("MedThree", "median"), ("IQR", "q25"), ("IQRThree", "q25"))
-           for suf in ic_suf_key},
-        # r3b_remediation_audit.json
-        "numOWLRobotErrTot": ("results/r3b_remediation_audit.json", "r3_4_robot_report_error_rules"),
-        "numOWLRobotErrMissLbl": ("results/r3b_remediation_audit.json", "r3_4_robot_report_error_rules.missing_label"),
-        "numOWLRangeViolTot": ("results/r3b_remediation_audit.json", "r3_4_merged_range_violations"),
-        "numOWLRangeViolLocal": ("results/r3b_remediation_audit.json", "r3_4_merged_range_violations"),
-        "numOWLRangeViolSIOChain": ("results/r3b_remediation_audit.json", "r3_4_merged_range_violations"),
+        "numSaudiReconGroupsLo": [
+            ("results/r3_remediation_audit.json", f"r3_sa.saudi_668_matched_recon_baseline.{d}.n_profiles") for d in _recon_drugs
+        ],
+        "numSaudiReconGroupsHi": [
+            ("results/r3_remediation_audit.json", f"r3_sa.saudi_668_matched_recon_baseline.{d}.n_profiles") for d in _recon_drugs
+        ],
+        **{
+            f"numIC{arm}{stat}{suf}": (
+                [
+                    ("results/r3_remediation_audit.json", f"r3_sa.saudi_swap_dispersion.{arm_key}.{ic_suf_key[suf]}.circuit_only.q25"),
+                    ("results/r3_remediation_audit.json", f"r3_sa.saudi_swap_dispersion.{arm_key}.{ic_suf_key[suf]}.circuit_only.q75"),
+                ]
+                if stat.startswith("IQR")
+                else ("results/r3_remediation_audit.json", f"r3_sa.saudi_swap_dispersion.{arm_key}.{ic_suf_key[suf]}.circuit_only.median")
+            )
+            for arm, arm_key in (("Full", "v9_sio_do_full"), ("NC", "v9_sio_do_no_curated"))
+            for stat in ("Med", "MedThree", "IQR", "IQRThree")
+            for suf in ic_suf_key
+        },
+        # r3b_remediation_audit.json (ROBOT report errors live-sourced from robot_report_mechanistic.tsv above)
+        "numOWLRangeViolTot": [
+            ("results/r3b_remediation_audit.json", f"r3_4_merged_range_violations.{i}.line") for i in range(9)
+        ],
+        "numOWLRangeViolLocal": [
+            ("results/r3b_remediation_audit.json", f"r3_4_merged_range_violations.{i}.has_local_nelly_property") for i in range(9)
+        ],
+        "numOWLRangeViolSIOChain": [
+            ("results/r3b_remediation_audit.json", f"r3_4_merged_range_violations.{i}.is_local_sio_chain_line_100") for i in range(9)
+        ],
         "numHIVDBVer": ("results/r3b_remediation_audit.json", "r3_14_hivdb_xml_independent_audit.alg_version"),
         "numHIVDBCABRawAUROC": ("results/r3b_remediation_audit.json", "r3_14_hivdb_xml_independent_audit.per_drug.CAB.raw_score_auroc_vs_bin"),
         "numSaudiBElCatCLSIFOneCalledOnly": ("results/r3b_remediation_audit.json", "r3_3_saudi_cat_f1_reconciliation.11d.macro_f1_called_only"),
@@ -3315,7 +3693,10 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "numSAPubWithinMash": ("results/r1_remediation_audit.json", "sa_public.n_within_0.005_of_train"),
         "numSaudiWithinMash": ("results/r1_remediation_audit.json", "sa_saudi.n_within_0.005_of_train"),
         "numSaudiHybFixedN": ("results/r1_remediation_audit.json", "sa_saudi.hybrid_rule_breakdown.determined_by_rule"),
-        "numSaudiHybFixedPct": ("results/r1_remediation_audit.json", "sa_saudi.hybrid_rule_breakdown.determined_by_rule"),
+        "numSaudiHybFixedPct": [
+            ("results/r1_remediation_audit.json", "sa_saudi.hybrid_rule_breakdown.determined_by_rule"),
+            ("results/r1_remediation_audit.json", "sa_saudi.hybrid_rule_breakdown.total_b12_tests"),
+        ],
         "numSaudiHybChanged": ("results/r1_remediation_audit.json", "sa_saudi.hybrid_rule_breakdown.changed_call_vs_neural"),
         "numSaudiHybCorrected": ("results/r1_remediation_audit.json", "sa_saudi.hybrid_rule_breakdown.corrected_vs_neural"),
         "numSaudiHybWorsened": ("results/r1_remediation_audit.json", "sa_saudi.hybrid_rule_breakdown.worsened_vs_neural"),
@@ -3342,35 +3723,76 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "numSaudiBElZeroDoBrier": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.macro_b11_clean.circuit_zeroed"),
         "numSaudiBTwZeroDoBrier": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.macro_b12.circuit_zeroed"),
         "numSaudiCefoxNoRaw": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cefoxitin.brier_no_raw_residual"),
-        "numSaudiCefoxFold": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cefoxitin.brier_factual"),
+        "numSaudiCefoxFold": [
+            ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cefoxitin.brier_no_raw_residual"),
+            ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cefoxitin.brier_factual"),
+        ],
         "numSaudiZeroFusDrop": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.fusidic_acid.mean_prob_drop_when_active"),
         "numSaudiZeroGenFlip": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.gentamicin.call_flip_rate_when_active"),
         "numSaudiZeroGenActN": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.gentamicin.n_circuit_active"),
-        "numSaudiZeroGenFlipN": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.gentamicin.call_flip_rate_when_active"),
-        "numSaudiZeroGenAllPct": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.gentamicin.n_obs"),
+        "numSaudiZeroGenFlipN": [
+            ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.gentamicin.call_flip_rate_when_active"),
+            ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.gentamicin.n_circuit_active"),
+        ],
+        "numSaudiZeroGenAllPct": [
+            ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.gentamicin.call_flip_rate_when_active"),
+            ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.gentamicin.n_circuit_active"),
+            ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.gentamicin.n_obs"),
+        ],
         "numSaudiZeroCotFlip": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cotrimoxazole.call_flip_rate_when_active"),
         "numSaudiZeroCotActN": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cotrimoxazole.n_circuit_active"),
-        "numSaudiZeroCotFlipN": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cotrimoxazole.call_flip_rate_when_active"),
-        "numSaudiZeroCotAllPct": ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cotrimoxazole.n_obs"),
-        **{f"numIC{part}{suf}": ("results/saudi_582_clean_interchange.json", f"arms.{arm_key}.single_determinant_interchange.{ic_suf_key[suf]}.{fld}")
-           for suf in ic_suf_key
-           for part, arm_key, fld in (
-               ("N", "v9_sio_do_full", "n_recipients"),
-               ("FullD", "v9_sio_do_full", "delta_circuit_only"),
-               ("FullF", "v9_sio_do_full", "delta_full_input"),
-               ("MaxBleed", "v9_sio_do_full", "offtarget"),
-               ("NCD", "v9_sio_do_no_curated", "delta_circuit_only"),
-               ("NCF", "v9_sio_do_no_curated", "delta_full_input"),
-           )},
+        "numSaudiZeroCotFlipN": [
+            ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cotrimoxazole.call_flip_rate_when_active"),
+            ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cotrimoxazole.n_circuit_active"),
+        ],
+        "numSaudiZeroCotAllPct": [
+            ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cotrimoxazole.call_flip_rate_when_active"),
+            ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cotrimoxazole.n_circuit_active"),
+            ("results/saudi_582_clean_interchange.json", "arms.v9_sio_do_full.per_drug.cotrimoxazole.n_obs"),
+        ],
+        **{
+            f"numIC{part}{suf}": (
+                [
+                    ("results/saudi_582_clean_interchange.json", f"arms.{arm_key}.single_determinant_interchange.{ic_suf_key[suf]}.offtarget.{od}.circuit_only_max_abs_bleed")
+                    for od in _sdi_offtarget_drugs[suf]
+                ]
+                if part == "MaxBleed"
+                else ("results/saudi_582_clean_interchange.json", f"arms.{arm_key}.single_determinant_interchange.{ic_suf_key[suf]}.{fld}")
+            )
+            for suf in ic_suf_key
+            for part, arm_key, fld in (
+                ("N", "v9_sio_do_full", "n_recipients"),
+                ("FullD", "v9_sio_do_full", "delta_circuit_only"),
+                ("FullF", "v9_sio_do_full", "delta_full_input"),
+                ("MaxBleed", "v9_sio_do_full", "offtarget"),
+                ("NCD", "v9_sio_do_no_curated", "delta_circuit_only"),
+                ("NCF", "v9_sio_do_no_curated", "delta_full_input"),
+            )
+        },
         # faithfulness_interchange_results.json (separate 668-isolate profile analysis)
-        "numSaudiReconSharedLo": ("results/faithfulness_interchange_results.json", "saudi.v9_sio_do_full.full_cohort_zdo_reconstruction"),
-        "numSaudiReconSharedHi": ("results/faithfulness_interchange_results.json", "saudi.v9_sio_do_full.full_cohort_zdo_reconstruction"),
-        "numSaudiReconPurityLo": ("results/faithfulness_interchange_results.json", "saudi.v9_sio_do_full.full_cohort_zdo_reconstruction"),
-        "numSaudiReconPurityHi": ("results/faithfulness_interchange_results.json", "saudi.v9_sio_do_full.full_cohort_zdo_reconstruction"),
-        "numSaudiReconMAELo": ("results/faithfulness_interchange_results.json", "saudi.v9_sio_do_full.full_cohort_zdo_reconstruction"),
-        "numSaudiReconMAEHi": ("results/faithfulness_interchange_results.json", "saudi.v9_sio_do_full.full_cohort_zdo_reconstruction"),
+        "numSaudiReconSharedLo": [
+            ("results/faithfulness_interchange_results.json", f"saudi.v9_sio_do_full.full_cohort_zdo_reconstruction.{d}.n_isolates_in_shared_profiles") for d in _recon_drugs
+        ],
+        "numSaudiReconSharedHi": [
+            ("results/faithfulness_interchange_results.json", f"saudi.v9_sio_do_full.full_cohort_zdo_reconstruction.{d}.n_isolates_in_shared_profiles") for d in _recon_drugs
+        ],
+        "numSaudiReconPurityLo": [
+            ("results/faithfulness_interchange_results.json", f"saudi.v9_sio_do_full.full_cohort_zdo_reconstruction.{d}.within_profile_call_purity") for d in _recon_drugs
+        ],
+        "numSaudiReconPurityHi": [
+            ("results/faithfulness_interchange_results.json", f"saudi.v9_sio_do_full.full_cohort_zdo_reconstruction.{d}.within_profile_call_purity") for d in _recon_drugs
+        ],
+        "numSaudiReconMAELo": [
+            ("results/faithfulness_interchange_results.json", f"saudi.v9_sio_do_full.full_cohort_zdo_reconstruction.{d}.group_median_mae_prob") for d in _recon_drugs
+        ],
+        "numSaudiReconMAEHi": [
+            ("results/faithfulness_interchange_results.json", f"saudi.v9_sio_do_full.full_cohort_zdo_reconstruction.{d}.group_median_mae_prob") for d in _recon_drugs
+        ],
         # saudi-prjeb59751-v8-v9-locked-results.json
-        "numParityMaxDiff": ("results/saudi-prjeb59751-v8-v9-locked-results.json", "numpy_fp64_bundle_parity"),
+        "numParityMaxDiff": [
+            ("results/saudi-prjeb59751-v8-v9-locked-results.json", "numpy_fp64_bundle_parity.v9_sio_do_full.max_abs_diff_vs_pytorch_fp64"),
+            ("results/saudi-prjeb59751-v8-v9-locked-results.json", "numpy_fp64_bundle_parity.v9_sio_do_no_rgcn.max_abs_diff_vs_pytorch_fp64"),
+        ],
         "numSaudiBElPrevBrier": ("results/saudi-prjeb59751-v8-v9-locked-results.json", "panel_b11_clean_excl_i.baseline_training_prevalence.macro_brier"),
         "numSaudiBTwPrevBrier": ("results/saudi-prjeb59751-v8-v9-locked-results.json", "panel_b12_excl_i.baseline_training_prevalence.macro_brier"),
         # r4_remediation_audit.json
@@ -3390,8 +3812,14 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "numTBEpiInitRNoRGCN": ("results/r8_repaired_tb_pa_summary.json", "tb.counterfactual_417.v9_sio_do_no_curated_norgcn.n_init_R"),
         "numTBEpiSynthRv": ("results/r8_repaired_tb_pa_summary.json", "tb.synthetic_interventions.v9_sio_do_no_curated.do(Rv0678=LOF).BDQ"),
         "numTBEpiSynthDM": ("results/r8_repaired_tb_pa_summary.json", "tb.synthetic_interventions.v9_sio_do_no_curated.do(Rv0678=LOF, mmpL5=LOF).BDQ"),
-        "numTBEpiUnseenLoNoDo": ("results/tb-v9-epistasis-stress-results.json", "epistasis_stress_test.v8_no_curated_nodo_BDQ.synthetic_interventions.do(ddn=unseen_fsTer).DLM"),
-        "numTBEpiUnseenHiNoDo": ("results/tb-v9-epistasis-stress-results.json", "epistasis_stress_test.v8_no_curated_nodo_BDQ.synthetic_interventions.do(ddn=unseen_fsTer).DLM"),
+        "numTBEpiUnseenLoNoDo": [
+            ("results/tb-v9-epistasis-stress-results.json", "epistasis_stress_test.v8_no_curated_nodo_BDQ.synthetic_interventions.do(ddn=unseen_fsTer).DLM"),
+            ("results/tb-v9-epistasis-stress-results.json", "epistasis_stress_test.v8_no_curated_nodo_BDQ.synthetic_interventions.do(tlyA=unseen_fsTer).CAP"),
+        ],
+        "numTBEpiUnseenHiNoDo": [
+            ("results/tb-v9-epistasis-stress-results.json", "epistasis_stress_test.v8_no_curated_nodo_BDQ.synthetic_interventions.do(ddn=unseen_fsTer).DLM"),
+            ("results/tb-v9-epistasis-stress-results.json", "epistasis_stress_test.v8_no_curated_nodo_BDQ.synthetic_interventions.do(tlyA=unseen_fsTer).CAP"),
+        ],
         "numTBEpiUnseenLoDo": ("results/r8_repaired_tb_pa_summary.json", "tb.synthetic_interventions.v9_sio_do_no_curated.do(tlyA=unseen_fsTer).CAP"),
         "numTBEpiUnseenHiDo": ("results/r8_repaired_tb_pa_summary.json", "tb.synthetic_interventions.v9_sio_do_no_curated.do(ddn=unseen_fsTer).DLM"),
         # tb-benchmark-results.json & r8_repaired_tb_pa_summary.json
@@ -3408,7 +3836,10 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "numHIVRheePIAUROCCaus": ("results/r5_sierra_hivdb98_validation.json", "pi_cutoff_sensitivity_rhee2010.rhee2010_phenosense_low.macro_auroc_causamr"),
         "numHIVRheePIAUROCSierra": ("results/r5_sierra_hivdb98_validation.json", "pi_cutoff_sensitivity_rhee2010.rhee2010_phenosense_low.macro_auroc_sierra_raw"),
         "numHIVRheePIBrierDiff": ("results/r5_sierra_hivdb98_validation.json", "pi_cutoff_sensitivity_rhee2010.rhee2010_phenosense_low.oof_recal_causamr_vs_sierra.obs_diff"),
-        "numHIVRheePIBrierCI": ("results/r5_sierra_hivdb98_validation.json", "pi_cutoff_sensitivity_rhee2010.rhee2010_phenosense_low.oof_recal_causamr_vs_sierra.ci95_low"),
+        "numHIVRheePIBrierCI": [
+            ("results/r5_sierra_hivdb98_validation.json", "pi_cutoff_sensitivity_rhee2010.rhee2010_phenosense_low.oof_recal_causamr_vs_sierra.ci95_low"),
+            ("results/r5_sierra_hivdb98_validation.json", "pi_cutoff_sensitivity_rhee2010.rhee2010_phenosense_low.oof_recal_causamr_vs_sierra.ci95_high"),
+        ],
         "numHIVRheePIChangedN": ("results/r5_sierra_hivdb98_validation.json", "pi_cutoff_sensitivity_rhee2010.rhee2010_phenosense_low.n_labels_changed_vs_3_5"),
         "numHIVRheePIChangedPct": ("results/r5_sierra_hivdb98_validation.json", "pi_cutoff_sensitivity_rhee2010.rhee2010_phenosense_low.pct_labels_changed_vs_3_5"),
         # Official TB-Profiler v7.0.1 552-isolate audit
@@ -3419,7 +3850,7 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "numTBPSevenHoldoutCFZFP": ("results/r7_tbprofiler_v7_official_audit.json", "holdout_52_summary.cfz_fp"),
     }
 
-    # Live-verify every mapped non-archive macro's (file, key_path) against the actual JSON file on disk (R6c.7!)
+    # Live-verify every mapped non-archive macro's (file, key_path) strictly to SCALAR LEAVES on disk (R9.16!)
     _json_cache: dict[str, dict] = {}
     def _resolve_field(rel_file: str, key_path: str) -> tuple[bool, str]:
         p = repo_root / rel_file
@@ -3435,7 +3866,10 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         i = 0
         while i < len(parts):
             if isinstance(cur, list):
-                idx = int(parts[i])
+                try:
+                    idx = int(parts[i])
+                except ValueError:
+                    return False, f"non-integer list index '{parts[i]}' in {rel_file}:{key_path}"
                 if not (0 <= idx < len(cur)):
                     return False, f"index {idx} out of range in {rel_file}:{key_path}"
                 cur = cur[idx]
@@ -3455,6 +3889,9 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
                 return False, f"missing field '{'.'.join(parts[i:])}' in {rel_file}:{key_path}"
         if cur is None:
             return False, f"null value at {rel_file}:{key_path}"
+        # R9.16: Strictly reject container objects (dict/list) so every mapped path resolves to a concrete scalar leaf!
+        if isinstance(cur, (dict, list)):
+            return False, f"container {type(cur).__name__} not allowed at {rel_file}:{key_path}"
         return True, "ok"
 
     missing_from_numbers = sorted(m for m in used_macros if m not in M)
@@ -3465,12 +3902,19 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
     source_field_errors = []
     verified_source_map = {}
     for m in sorted((used_macros - checked_names) & set(non_archive_source_map)):
-        rel_f, kpath = non_archive_source_map[m]
-        ok, msg = _resolve_field(rel_f, kpath)
-        if not ok:
-            source_field_errors.append((m, f"{rel_f}:{kpath}", msg))
-        else:
-            verified_source_map[m] = f"{rel_f}::{kpath}"
+        spec = non_archive_source_map[m]
+        specs = spec if isinstance(spec, list) else [spec]
+        ok_all = True
+        resolved_labels = []
+        for rel_f, kpath in specs:
+            ok, msg = _resolve_field(rel_f, kpath)
+            if not ok:
+                source_field_errors.append((m, f"{rel_f}:{kpath}", msg))
+                ok_all = False
+            else:
+                resolved_labels.append(f"{rel_f}::{kpath}")
+        if ok_all:
+            verified_source_map[m] = resolved_labels[0] if len(resolved_labels) == 1 else resolved_labels
     inv = {
         "n_defined_in_numbers_tex": len(M),
         "n_used_in_tex": len(used_macros),

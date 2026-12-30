@@ -409,10 +409,16 @@ def test_live_source_field_verifier_passes_and_rejects_missing_field(tmp_path):
     fake_paper.mkdir()
     fake_results.mkdir()
     (fake_paper / "numbers.tex").write_text(numbers_src.read_text())
-    (fake_paper / "probe.tex").write_text("Used macro: \\numOWLGenePrefixed{}.\n")
+    (fake_paper / "probe.tex").write_text("Used macro: \\numOWLGenePrefixed{} and \\numPAICOprDMemIQR{}.\n")
     (fake_results / "r4_owl_proof_audit.json").write_text(json.dumps({"entity_class_breakdown": {}}))
+    # R9.16 regression test: emptying a nested leaf under a previously container-mapped path MUST fail!
+    (fake_results / "r8_repaired_tb_pa_summary.json").write_text(
+        json.dumps({"pa": {"pa_50_interchange": {"v9_sio_do_full": {}}}})
+    )
     _, bad_mismatches, bad_inv = vea.verify_numbers_tex(
         fake_paper / "numbers.tex", res, tex_files=[fake_paper / "probe.tex"]
     )
     assert any(e[0] == "numOWLGenePrefixed" for e in bad_inv["source_field_errors"])
+    assert any(e[0] == "numPAICOprDMemIQR" for e in bad_inv["source_field_errors"])
     assert any(m[0] == "numOWLGenePrefixed" for m in bad_mismatches)
+    assert any(m[0] == "numPAICOprDMemIQR" for m in bad_mismatches)

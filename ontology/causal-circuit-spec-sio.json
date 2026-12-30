@@ -2,7 +2,7 @@
   "aro_classes_inferred_under_sio_bio_entity": 7943,
   "aro_classes_inferred_under_sio_drug": 720,
   "aro_classes_inferred_under_sio_process": 34,
-  "asserted_subclass_pairs": 10923,
+  "asserted_subclass_pairs": 10925,
   "circuits": {
     "pa": {
       "chromosomal_inactivators": {
@@ -940,7 +940,7 @@
   },
   "domain_ontology": "ARO (aro.owl)",
   "elk_inferred_efflux_pump_subunits": 432,
-  "elk_inferred_efflux_repressors": 12,
+  "elk_inferred_efflux_repressors": 9,
   "inferred_role_counts": {
     "pa:acq_inactivator": 23,
     "pa:chr_inact_activator": 6,
@@ -967,8 +967,8 @@
     "tb:sensitivity_activator": 2,
     "tb:target": 25
   },
-  "newly_inferred_subclass_pairs": 2049,
-  "reasoned_subclass_pairs": 12933,
+  "newly_inferred_subclass_pairs": 2037,
+  "reasoned_subclass_pairs": 12923,
   "reasoners": {
     "classification": "ELK (via ROBOT 1.9.10)",
     "dl_consistency": "HermiT (via ROBOT 1.9.10)"

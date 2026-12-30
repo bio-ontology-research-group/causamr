@@ -109,11 +109,11 @@ def write_owl_proof_table(r4_owl: dict, r5_owl: dict | None, out_tex: Path):
 
     chain_labels = {
         1: r"$\texttt{SIO\_000068} \circ \texttt{mediates\_efflux\_of} \sqsubseteq \texttt{mediates\_efflux\_of}$",
-        2: r"$\texttt{SIO\_001402} \circ \texttt{mediates\_efflux\_of} \sqsubseteq \texttt{represses\_efflux\_of}$",
-        3: r"$\texttt{SIO\_001401} \circ \texttt{mediates\_efflux\_of} \sqsubseteq \texttt{activates\_efflux\_of}$",
-        4: r"$\texttt{SIO\_001402} \circ \texttt{inactivates\_drug} \sqsubseteq \texttt{represses\_inactivation\_of}$",
-        5: r"$\texttt{SIO\_001401} \circ \texttt{inactivates\_drug} \sqsubseteq \texttt{activates\_inactivation\_of}$",
-        6: r"$\texttt{SIO\_001402} \circ \texttt{mediates\_influx\_of} \sqsubseteq \texttt{represses\_influx\_of}$",
+        2: r"$\texttt{neg\_reg\_expr} \circ \texttt{mediates\_efflux\_of} \sqsubseteq \texttt{represses\_efflux\_of}$",
+        3: r"$\texttt{pos\_reg\_expr} \circ \texttt{mediates\_efflux\_of} \sqsubseteq \texttt{activates\_efflux\_of}$",
+        4: r"$\texttt{neg\_reg\_expr} \circ \texttt{inactivates\_drug} \sqsubseteq \texttt{represses\_inactivation\_of}$",
+        5: r"$\texttt{pos\_reg\_expr} \circ \texttt{inactivates\_drug} \sqsubseteq \texttt{activates\_inactivation\_of}$",
+        6: r"$\texttt{neg\_reg\_expr} \circ \texttt{mediates\_influx\_of} \sqsubseteq \texttt{represses\_influx\_of}$",
         7: r"$\texttt{SIO\_000068} \circ \texttt{ARO\_2000000} \sqsubseteq \texttt{confers\_resistance\_via\_complex}$",
         8: r"$\texttt{SIO\_000063} \circ \texttt{SIO\_000291} \sqsubseteq \texttt{SIO\_000294}$",
     }
@@ -157,12 +157,12 @@ def write_owl_proof_table(r4_owl: dict, r5_owl: dict | None, out_tex: Path):
         + f"{tm['merge_sio_aro_local']:.2f}\\,s; ELK reason {tm['elk_reason_merged']:.2f}\\,s; SIO STAR extract ({tm['sio_star_seed_terms_count']} seed terms) {tm['sio_star_extract']:.2f}\\,s; merge STAR+local {tm['merge_star_local']:.2f}\\,s; HermiT reason {tm['hermit_reason_star_local']:.2f}\\,s; block total {tm['hermit_block_total']:.2f}\\,s; SPARQL \\texttt{{owl:Nothing}} unsatisfiable classes: 0 ELK, 0 HermiT). Every compiled role entry in \\texttt{{results/r5\\_owl\\_proof\\_ledger.json}} ({n_ver_roles}/{n_tot_roles} verified) records its literal OWL premise axioms and chain-drop sensitivity. Canonical ARO-IRI comparison against shipped circuit JSON confirms all {n_tot_roles}/{n_tot_roles} roles agree by ARO IRI (including {pa_alias_n} roles under 3 PA slash-vs-underscore aliases), while raw-name diff exposes syntactic metadata only (\\texttt{{taxon}} wrapper key, 1 empty SA placeholder \\texttt{{oxacillin:acq\\_inactivator}}, and the 3 PA aliases).}}",
         "\\label{tab:s1}",
         "\\scriptsize",
-        "\\resizebox{\\textwidth}{!}{%",
-        "\\begin{tabular}{@{}clrrl@{}}",
+        "\\setlength{\\tabcolsep}{2.6pt}",
+        "\\begin{tabular}{@{}cp{4.6cm}rrp{6.2cm}@{}}",
         "\\toprule",
         "\\multicolumn{5}{@{}l}{\\textbf{a. Gene-prefixed local classes (" + str(eb["n_gene_prefixed_classes"]) + " total; zero direct SIO gene parents)}} \\\\",
         "\\midrule",
-        "\\multicolumn{5}{@{}l}{Direct parents: "
+        "\\multicolumn{5}{@{}p{16.5cm}}{Direct parents: "
         + f"{dp['sio_protein_SIO_010043']} SIO protein (\\texttt{{SIO\\_010043}}), "
         + f"{dp['sio_enzyme_SIO_010343']} SIO enzyme (\\texttt{{SIO\\_010343}}), "
         + f"{dp['aro_class']} ARO resistance classes, "
@@ -179,16 +179,34 @@ def write_owl_proof_table(r4_owl: dict, r5_owl: dict | None, out_tex: Path):
             f"{idx} & {chain_labels[idx]} & {c['n_lost_subclass_pairs']:,} & {c['n_lost_role_entries']:,} & {_chain_note(c)} \\\\"
         )
     tex += [
-        "\\midrule",
+        "\\bottomrule",
+        "\\end{tabular}",
+        "\\vspace{4pt}",
+        "",
+        "\\begin{tabular}{@{}p{2.3cm}p{2.9cm}p{2.3cm}p{4.3cm}p{4.1cm}@{}}",
+        "\\toprule",
         f"\\multicolumn{{5}}{{@{{}}l}}{{\\textbf{{c. Independent pure-OWL compiler verification, {n_tot_roles}-entry proof ledger, and semantic-preservation checks}}}} \\\\",
         "\\midrule",
-        "Pathogen & Direct 1-step existential assertions & ELK chain entailments & Bidirectional diff vs shipped spec & Complete-compiler invariance \\& probes \\\\",
+        "Pathogen & Direct 1-step assertions & ELK chain roles & Bidirectional diff vs shipped spec & Invariance \\& probes \\\\",
         "\\midrule",
-        f"\\textit{{M.~tuberculosis}} & {tb_dir} (36 lookup + 1 direct enz.) & {tb_ch} (Chains 1--2) & {tb_tot}/{tb_tot} ARO-IRI roles exact (\\texttt{{taxon}} wrapper only) & 4/4 individual + combined rewrites exact \\\\",
-        f"\\textit{{P.~aeruginosa}} & {pa_dir} (44 lookup + 6 direct enz.) & {pa_ch} (Chains 1--6) & {pa_tot}/{pa_tot} ARO-IRI roles exact ({pa_alias_n} via 3 \\texttt{{/}} vs \\texttt{{\\_}} aliases) & Inert synthetic OWL + bridge rewrite exact \\\\",
-        f"\\textit{{S.~aureus}} & {sa_dir} (61 model-output + 17 other) & {sa_ch} (Chains 1--3) & {sa_tot}/{sa_tot} ARO-IRI roles exact (1 empty key + \\texttt{{taxon}}) & HermiT Probe~E witness: \\texttt{{ProbeUnsatClass}} \\\\",
+        f"\\textit{{M.~tuberculosis}} & {tb_dir} (36 lookup + 1 enz.) & {tb_ch} (Chains 1--2) & {tb_tot}/{tb_tot} ARO-IRI exact (\\texttt{{taxon}} wrapper only) & 4/4 individual + combined rewrites exact \\\\",
+        f"\\textit{{P.~aeruginosa}} & {pa_dir} (44 lookup + 6 enz.) & {pa_ch} (Chains 1--6) & {pa_tot}/{pa_tot} ARO-IRI exact ({pa_alias_n} via 3 \\texttt{{/}} vs \\texttt{{\\_}} aliases) & Inert synthetic OWL + bridge rewrite exact \\\\",
+        f"\\textit{{S.~aureus}} & {sa_dir} (61 model + 17 other) & {sa_ch} (Chains 1--3) & {sa_tot}/{sa_tot} ARO-IRI exact (1 empty key + \\texttt{{taxon}}) & HermiT Probe~E witness: \\texttt{{ProbeUnsatClass}} \\\\",
         "\\bottomrule",
-        "\\end{tabular}}",
+        "\\end{tabular}",
+        "\\vspace{4pt}",
+        "",
+        "\\begin{tabular}{@{}p{2.0cm}p{5.8cm}p{8.2cm}@{}}",
+        "\\toprule",
+        "\\multicolumn{3}{@{}l}{\\textbf{d. Prose-definition bridge audit against bundled SIO v1.64 and ARO (2026-08-12) definitions}} \\\\",
+        "\\midrule",
+        "Status & Bridged / local axioms & Audit rationale \\& entailment impact \\\\",
+        "\\midrule",
+        "Retained (8) & \\texttt{ARO\\_1000003/3000000/3000557/3009640} \\texttt{/3000708/1000002/0010000/0001004} & Verified against SIO prose; \\texttt{ARO\\_0001004} revised to \\texttt{SIO\\_010036} (biochemical reaction). \\\\",
+        "Withdrawn (5) & \\texttt{ARO\\_3000159}$\\to$\\texttt{SIO\\_010497}; \\texttt{ARO\\_3000244}$\\to$\\texttt{SIO\\_000562}; \\texttt{ARO\\_0001001--1003}$\\to$\\texttt{SIO\\_010036} & Overbroad vs SIO prose (complex-or-subunit vs $\\ge 2$ chains; non-reaction mechanisms); 312/312 roles unchanged. \\\\",
+        "Local reg. (2) & \\texttt{neg\\_reg\\_expr}, \\texttt{pos\\_reg\\_expr} $\\sqsubseteq$ \\texttt{SIO\\_000294} & Separates molecular regulators from process-domain \\texttt{SIO\\_001401/1402}; multi-chain pumps typed \\texttt{SIO\\_010497}, single-chain \\texttt{SIO\\_010043}. \\\\",
+        "\\bottomrule",
+        "\\end{tabular}",
         "\\end{table}",
     ]
     out_tex.write_text("\n".join(tex) + "\n")
@@ -196,22 +214,23 @@ def write_owl_proof_table(r4_owl: dict, r5_owl: dict | None, out_tex: Path):
 
 
 def write_pa_evidence_table(av: dict, out_tex: Path):
-    """Table S6 (R4.7, R5c.11, R5c.9): P. aeruginosa CV (fixed full primary + exploratory no-curated)
-    PLUS GitHub-pre-registered external P. aeruginosa validation cohort (zero CV overlap, zero MIC conversions)."""
+    """Table S6 (R4.7, R5c.11, R9.6, R9.7, R9.8, R9.18): Readable stacked sub-tables (no 9-column crushing!)
+    for P. aeruginosa CV and pre-registered external validation (distinguishing locked 316-role vs post-repair 312-role)."""
     pm = av["cohorts"]["pa_13d"]["models"]
     pc = av["cohorts"]["pa_13d"]["paired_contrasts"]
 
-    def row(grp, name, inp, kg_links, cur_sig, circ, mkey, diff_str, mdict=pm):
+    def row6(arm_lbl, cfg_code, mkey, diff_str, mdict=pm):
         mv = mdict[mkey]
         return (
-            f"{grp} & {name} & {inp} & {kg_links} & {cur_sig} & {circ} & "
-            f"{fmt(mv['macro_brier'])} & {fmt(mv['macro_auroc'], 4)} & {diff_str} \\\\"
+            f"{arm_lbl} & {cfg_code} & {fmt(mv['macro_brier'])} & "
+            f"{fmt(mv['macro_auroc'], 4)} & {diff_str} \\\\"
         )
 
     c_fl = pc["v9_sio_do_full_minus_v9_sio_kg_only_full"]
     c_nc = pc["v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated"]
     c_sf = pc.get("v9_sio_do_full_minus_v9_sio_do_shuffled")
     c_nkf = pc.get("v9_sio_do_full_minus_v8_mechanistic_no_kg", pc["v9_sio_do_no_curated_minus_v8_mechanistic_no_kg"])
+    c_gnk = pc.get("v9_sio_kg_only_full_minus_v8_mechanistic_no_kg")
     c_lrf = pc.get("v9_sio_do_full_minus_baseline_l2_logistic", pc["v9_sio_do_no_curated_minus_baseline_l2_logistic"])
     c_rff = pc.get("v9_sio_do_full_minus_baseline_rf", pc["v9_sio_do_no_curated_minus_baseline_rf"])
     c_cdf = pc.get("v9_sio_do_full_minus_card_rgi_filtered", pc["v9_sio_do_no_curated_minus_card_rgi_filtered"])
@@ -222,207 +241,205 @@ def write_pa_evidence_table(av: dict, out_tex: Path):
         px = av["cohorts"]["pa_external_primary"]
         pf = pa_ext_info["preregistration_proof"]
         ext_cap = (
-            f" Part~b reports the pre-registered external \\textit{{P.~aeruginosa}} "
-            f"validation cohort ($n={pa_ext_info['n_qc_genomes']:,}$ disjoint QC genomes, {px['n_eval_samples']:,} scored on "
-            f"{len(pa_ext_info['primary_drugs'])} core drugs [3,659 tests] and 13 all-evaluated drugs [4,457 tests], "
-            f"{pa_ext_info['n_clusters']} Mash clusters, 0 CV ID overlap; "
-            f"{pa_ext_info.get('n_le_0_005_to_cv1387', 321)}/405 within $\\text{{Mash}} \\le 0.005$ of the 1,387 CV genomes, "
-            f"{pa_ext_info.get('n_gt_0_005_to_cv1387', 84)}/405 $>0.005$, 0 exact-zero duplicates; "
-            f"retrieval script checked GitHub tag \\texttt{{{tex_esc(pf['github_tag'])}}} [commit date "
-            f"{tex_esc(pf['github_commit_utc'])}] before submitting its BV-BRC request at local UTC "
-            f"{tex_esc(pf['labels_retrieved_utc'])}, zero MIC conversions). Local binary rule combinations are "
-            f"CARD RGI 6.0.8 filtered, ResFinder 90\\% via ABRicate, AMRFinderPlus 4.2.7 raw, and "
-            f"AMRFinderPlus + 27 PAO1 LoF rules (the local ARDaP SQLite query failed silently on a missing "
-            f"\\texttt{{Var\\_type}} column in \\texttt{{Variants\\_SNP\\_indel}}, so zero ARDaP SNP/indel rules were applied). "
-            f"Part~c reports the four pre-registered Holm--Bonferroni secondary contrasts ($\\alpha=0.05$; two-sided paired "
-            f"cluster-bootstrap $p = \\min(1,(2\\min(\\#\\{{\\Delta^*\\ge 0\\}},\\#\\{{\\Delta^*\\le 0\\}})+1)/(B+1))$ over 20,000 draws), "
-            f"secondary 13-drug panel, relatedness strata ($\\le 0.005$ vs $>0.005$), exploratory 9-drug sparse-endpoint sensitivity "
-            f"(excluding 1-positive GEN and TZP), and CORP/PAV decomposition."
+            f" Part~b reports the pre-registered external \\textit{{P.~aeruginosa}} cohort "
+            f"($n={pa_ext_info['n_qc_genomes']:,}$ QC genomes, 11 core drugs [3,659 tests], 13 all-evaluated [4,457 tests], "
+            f"{pa_ext_info['n_clusters']} Mash clusters, 0 CV overlap; {pa_ext_info.get('n_le_0_005_to_cv1387', 321)}/405 "
+            f"$\\le 0.005$ Mash to CV-1387, {pa_ext_info.get('n_gt_0_005_to_cv1387', 84)}/405 $>0.005$, 0 exact duplicates; "
+            f"locked at earlier 316-role ontology tag \\texttt{{{tex_esc(pf['github_tag'])}}} [commit "
+            f"{tex_esc(pf['github_commit_utc'])}], retrieved {tex_esc(pf['labels_retrieved_utc'])}, 0 MIC conversions). "
+            f"Curated-input ablation (\\texttt{{no cur.}}) zeroes signed curated channels $\\phi_8, \\phi_9, s_{{\\mathrm{{cur}}}}$, "
+            f"the pooled curated feature channel (\\texttt{{curated\\_confers\\_resistance\\_to}}), and R-GCN curated edges while retaining "
+            f"ordinary KG links $\\phi_{{0..7}}$. Shuffled+reindexed permutes KG feature bundles while reindexing the circuit "
+            f"(retaining 100\\% of exact input-to-role incidence). Local binary rule callers (CARD RGI 6.0.8, AMRFinderPlus 4.2.7, "
+            f"ResFinder 90\\%, AMRF+PAO1 LoF where ARDaP SNP SQLite failed silently on missing \\texttt{{Var\\_type}}) use binary $\\{{0,1\\}}$ coding. "
+            f"Part~c lists the four pre-registered Holm--Bonferroni contrasts ($\\alpha=0.05$, 20,000 draws), the exploratory paired "
+            f"curated-by-circuit interaction $(\\text{{Circ}}_{{\\mathrm{{full}}}}-\\text{{Graph}}_{{\\mathrm{{full}}}})-(\\text{{Circ}}_{{\\mathrm{{nc}}}}-\\text{{Graph}}_{{\\mathrm{{nc}}}})$, "
+            f"strata, CORP/PAV decomposition, and exploratory post-repair 312-role sensitivity."
         )
 
     tex = [
         "% Auto-generated by scripts/build_numbers_and_figures.py -- DO NOT HAND-EDIT",
         "\\begin{table}[ht]",
         "\\centering",
-        "\\caption{\\textbf{\\textit{Pseudomonas aeruginosa} per-arm evidence matrix on 5-fold CV ($n=1{,}387$, 13 drugs, 259 clusters) and pre-registered external validation.}"
-        + " Part~a separates matched feature-table comparisons (AMRFinderPlus plus 27 PAO1 loci) from local binary rule implementations; fixed full CausAMR is the primary CV arm while \\texttt{no curated} is clearly marked exploratory CV-selected (retaining ordinary KG links $\\phi_{0..7}$ while zeroing signed curated channels $\\phi_8, \\phi_9, s_{\\mathrm{cur}}$)."
+        "\\caption{\\textbf{\\textit{Pseudomonas aeruginosa} evidence matrix on 5-fold CV ($n=1{,}387$, 13 drugs, 259 clusters; repaired 312-role ontology) and pre-registered external validation (locked 316-role \\texttt{pa-ext-lock-v1}).}"
+        + " Column \\textit{KG/Cur/Circ} codes ordinary KG links, all curated inputs, and compiled circuit (Y=on, N=off, Perm=permuted KG, Reidx=reindexed circuit retaining exact links, Rule=binary rule caller); all matched ML arms share identical AMRFinderPlus + 27 PAO1 inputs."
         + ext_cap + "}",
         "\\label{tab:s6}",
         "\\scriptsize",
-        "\\resizebox{\\textwidth}{!}{%",
-        "\\begin{tabular}{@{}llllllccc@{}}",
+        "\\setlength{\\tabcolsep}{2.4pt}",
+        "\\begin{tabular}{@{}p{4.3cm}cccp{6.4cm}@{}}",
         "\\toprule",
-        "\\multicolumn{9}{@{}l}{\\textbf{a. Five-fold relatedness-blocked CV ($n=1{,}387$, 13 drugs, 259 Mash clusters; fixed full arm primary)}} \\\\",
+        "\\multicolumn{5}{@{}l}{\\textbf{a. Five-fold CV ($n=1{,}387$, 13D, 259 clusters; repaired 312-role ontology; full primary)}} \\\\",
         "\\midrule",
-        "Comparison class & Arm / caller & Feature inputs & Ordinary KG links & Signed curated & Circuit & Brier & AUROC & Key paired $\\Delta$ Brier [95\\% CI] \\\\",
+        "Arm / caller & KG/Cur/Circ & Brier & AUROC & Key paired $\\Delta$ Brier [95\\% CI] \\\\",
         "\\midrule",
-        row("Matched primary", "CausAMR (full)", "AMRF + 27 PAO1", "Yes ($\\phi_{0..7}$, R-GCN)", "On", "On", "v9_sio_do_full", "ref (full primary)"),
-        row("Matched primary", "Graph-only (full)", "AMRF + 27 PAO1", "Yes ($\\phi_{0..7}$, R-GCN)", "On", "Off", "v9_sio_kg_only_full", f"{fmt_signed(c_fl['obs_diff'])} {fmt_signed_ci(c_fl['ci95_low'], c_fl['ci95_high'])} ({c_fl['error_diff_1_minus_2']:+d} err)"),
-        row("Exploratory CV-sel.", "CausAMR (no cur.)", "AMRF + 27 PAO1", "Yes ($\\phi_{0..7}$, R-GCN)", "Off", "On", "v9_sio_do_no_curated", "ref (exploratory)"),
-        row("Exploratory CV-sel.", "Graph-only (no cur.)", "AMRF + 27 PAO1", "Yes ($\\phi_{0..7}$, R-GCN)", "Off", "Off", "v9_sio_kg_only_no_curated", f"{fmt_signed(c_nc['obs_diff'])} {fmt_signed_ci(c_nc['ci95_low'], c_nc['ci95_high'])} ({c_nc['error_diff_1_minus_2']:+d} err)"),
-        row("Matched ablation", "Shuffled+reindexed", "AMRF + 27 PAO1", "Permuted", "On (perm.)", "Permuted", "v9_sio_do_shuffled",
-            (f"full$-$shuf: {fmt_signed(c_sf['obs_diff'])} {fmt_signed_ci(c_sf['ci95_low'], c_sf['ci95_high'])}" if c_sf else "--")),
-        row("Matched feature ML", "Null KG (no KG)", "AMRF + 27 PAO1", "Off", "Off", "Off", "v8_mechanistic_no_kg", f"full$-$noKG: {fmt_signed(c_nkf['obs_diff'])} {fmt_signed_ci(c_nkf['ci95_low'], c_nkf['ci95_high'])}" + (f"; graph$-$noKG: {fmt_signed(pc['v9_sio_kg_only_full_minus_v8_mechanistic_no_kg']['obs_diff'])} {fmt_signed_ci(pc['v9_sio_kg_only_full_minus_v8_mechanistic_no_kg']['ci95_low'], pc['v9_sio_kg_only_full_minus_v8_mechanistic_no_kg']['ci95_high'])}" if 'v9_sio_kg_only_full_minus_v8_mechanistic_no_kg' in pc else "")),
-        row("Matched feature ML", "L2 logistic ($C=0.5$)", "AMRF + 27 PAO1", "Off", "Off", "Off", "baseline_l2_logistic", f"full$-$LR: {fmt_signed(c_lrf['obs_diff'])} {fmt_signed_ci(c_lrf['ci95_low'], c_lrf['ci95_high'])}"),
-        row("Matched feature ML", "Random forest (200)", "AMRF + 27 PAO1", "Off", "Off", "Off", "baseline_rf", f"full$-$RF: {fmt_signed(c_rff['obs_diff'])} {fmt_signed_ci(c_rff['ci95_low'], c_rff['ci95_high'])}"),
-        "\\midrule",
-        row("Local rule impl.", "CARD RGI filt.\\ (\\{0,1\\})", "RGI 6.0.8 TXT", "Caller DB", "--", "--", "card_rgi_filtered", f"full$-$CARD: {fmt_signed(c_cdf['obs_diff'])} {fmt_signed_ci(c_cdf['ci95_low'], c_cdf['ci95_high'])}"),
-        row("Local rule impl.", "AMRFinderPlus (\\{0,1\\})", "AMRF 4.2.7 TSV", "Caller DB", "--", "--", "amrfinder_4_2_7_raw", "binary rule comparator"),
-        row("Local rule impl.", "AMRF+PAO1 LoF (\\{0,1\\})", "AMRF + 27 PAO1", "Local LoF", "--", "--", "ardap_rules", "ARDaP SNP DB unread (see caption)"),
-        row("Local rule impl.", "ResFinder 90\\% (\\{0,1\\})", "ABRicate TSV", "Caller DB", "--", "--", "resfinder_90", "binary rule comparator"),
+        row6("CausAMR (full, primary)", "Y / Y / Y", "v9_sio_do_full", "ref (primary)"),
+        row6("Graph-only (full)", "Y / Y / N", "v9_sio_kg_only_full", f"full$-$graph: {fmt_signed(c_fl['obs_diff'])} {fmt_signed_ci(c_fl['ci95_low'], c_fl['ci95_high'])}"),
+        row6("CausAMR (no cur., expl.)", "Y / N / Y", "v9_sio_do_no_curated", "ref (exploratory)"),
+        row6("Graph-only (no cur., expl.)", "Y / N / N", "v9_sio_kg_only_no_curated", f"nc$-$graph(nc): {fmt_signed(c_nc['obs_diff'])} {fmt_signed_ci(c_nc['ci95_low'], c_nc['ci95_high'])}"),
+        row6("Shuffled+reindexed", "Perm/Perm/Reidx", "v9_sio_do_shuffled", (f"full$-$shuf: {fmt_signed(c_sf['obs_diff'])} {fmt_signed_ci(c_sf['ci95_low'], c_sf['ci95_high'])}" if c_sf else "--")),
+        row6("Null KG (no KG)", "N / N / N", "v8_mechanistic_no_kg", f"full$-$noKG: {fmt_signed(c_nkf['obs_diff'])} {fmt_signed_ci(c_nkf['ci95_low'], c_nkf['ci95_high'])}"),
+        row6("L2 logistic ($C=0.5$)", "N / N / N", "baseline_l2_logistic", f"full$-$LR: {fmt_signed(c_lrf['obs_diff'])} {fmt_signed_ci(c_lrf['ci95_low'], c_lrf['ci95_high'])}"),
+        row6("Random forest (200)", "N / N / N", "baseline_rf", f"full$-$RF: {fmt_signed(c_rff['obs_diff'])} {fmt_signed_ci(c_rff['ci95_low'], c_rff['ci95_high'])}"),
+        row6("CARD RGI filt.\\ (\\{0,1\\})", "Rule", "card_rgi_filtered", f"full$-$CARD: {fmt_signed(c_cdf['obs_diff'])} {fmt_signed_ci(c_cdf['ci95_low'], c_cdf['ci95_high'])}"),
+        row6("AMRFinderPlus / AMRF+PAO1 / ResF", "Rule", "amrfinder_4_2_7_raw", f"AMRF {fmt(pm['amrfinder_4_2_7_raw']['macro_brier'])}; LoF {fmt(pm['ardap_rules']['macro_brier'])}; ResF {fmt(pm['resfinder_90']['macro_brier'])}"),
     ]
+    if c_gnk:
+        tex.insert(-4, f"\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{CV Graph-only$-$Null KG: {fmt_signed(c_gnk['obs_diff'])} {fmt_signed_ci(c_gnk['ci95_low'], c_gnk['ci95_high'])}}}}} \\\\")
+
     if pa_ext_info and "pa_external_primary" in av["cohorts"]:
         px = av["cohorts"]["pa_external_primary"]
         pxm = px["models"]
         pxc = px["paired_contrasts"]
         tex += [
             "\\midrule",
-            f"\\multicolumn{{9}}{{@{{}}l}}{{\\textbf{{b. Pre-registered external \\textit{{P.~aeruginosa}} cohort ($n={px['n_eval_samples']:,}$/{pa_ext_info['n_qc_genomes']:,} QC, {len(pa_ext_info['primary_drugs'])} core drugs [3,659 tests], {px['n_clusters']} clusters; tag \\texttt{{{tex_esc(pa_ext_info['preregistration_proof']['github_tag'])}}})}}}} \\\\",
+            f"\\multicolumn{{5}}{{@{{}}l}}{{\\textbf{{b. Pre-registered external PA ($n=405$, 11 core drugs, 143 cl.; locked 316-role \\texttt{{{tex_esc(pa_ext_info['preregistration_proof']['github_tag'])}}})}}}} \\\\",
             "\\midrule",
-            row("Pre-reg.\\ primary", "CausAMR (full)", "AMRF + 27 PAO1", "Yes ($\\phi_{0..7}$, R-GCN)", "On", "On", "v9_sio_do_full", "ref (pre-reg. primary)", pxm),
-            row("Pre-reg.\\ secondary", "Graph-only (full)", "AMRF + 27 PAO1", "Yes ($\\phi_{0..7}$, R-GCN)", "On", "Off", "v9_sio_kg_only_full",
-                f"full$-$graph: {fmt_signed(pxc['v9_sio_do_full_minus_v9_sio_kg_only_full']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_v9_sio_kg_only_full']['ci95_low'], pxc['v9_sio_do_full_minus_v9_sio_kg_only_full']['ci95_high'])}", pxm),
-            row("Pre-reg.\\ secondary", "CausAMR (no cur.)", "AMRF + 27 PAO1", "Yes ($\\phi_{0..7}$, R-GCN)", "Off", "On", "v9_sio_do_no_curated",
-                f"nc$-$full: {fmt_signed(pxc['v9_sio_do_no_curated_minus_v9_sio_do_full']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_no_curated_minus_v9_sio_do_full']['ci95_low'], pxc['v9_sio_do_no_curated_minus_v9_sio_do_full']['ci95_high'])}", pxm),
-            row("Exploratory", "Graph-only (no cur.)", "AMRF + 27 PAO1", "Yes ($\\phi_{0..7}$, R-GCN)", "Off", "Off", "v9_sio_kg_only_no_curated",
-                f"nc$-$graph(nc): {fmt_signed(pxc['v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated']['ci95_low'], pxc['v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated']['ci95_high'])}"
-                + (f"; graph(full)$-$graph(nc): {fmt_signed(pxc['v9_sio_kg_only_full_minus_v9_sio_kg_only_no_curated']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_kg_only_full_minus_v9_sio_kg_only_no_curated']['ci95_low'], pxc['v9_sio_kg_only_full_minus_v9_sio_kg_only_no_curated']['ci95_high'])}" if 'v9_sio_kg_only_full_minus_v9_sio_kg_only_no_curated' in pxc else ""), pxm),
-            row("Exploratory", "Shuffled+reindexed", "AMRF + 27 PAO1", "Permuted", "On (perm.)", "Permuted", "v9_sio_do_shuffled",
-                f"full$-$shuf: {fmt_signed(pxc['v9_sio_do_full_minus_v9_sio_do_shuffled']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_v9_sio_do_shuffled']['ci95_low'], pxc['v9_sio_do_full_minus_v9_sio_do_shuffled']['ci95_high'])}", pxm),
-            row("Pre-reg.\\ primary", "Null KG (no KG)", "AMRF + 27 PAO1", "Off", "Off", "Off", "v8_mechanistic_no_kg",
-                f"full$-$noKG: {fmt_signed(pxc['v9_sio_do_full_minus_v8_mechanistic_no_kg']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_v8_mechanistic_no_kg']['ci95_low'], pxc['v9_sio_do_full_minus_v8_mechanistic_no_kg']['ci95_high'])}" + (f"; graph$-$noKG: {fmt_signed(pxc['v9_sio_kg_only_full_minus_v8_mechanistic_no_kg']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_kg_only_full_minus_v8_mechanistic_no_kg']['ci95_low'], pxc['v9_sio_kg_only_full_minus_v8_mechanistic_no_kg']['ci95_high'])}" if 'v9_sio_kg_only_full_minus_v8_mechanistic_no_kg' in pxc else ""), pxm),
-            row("Pre-reg.\\ secondary", "Random forest (200)", "AMRF + 27 PAO1", "Off", "Off", "Off", "baseline_rf",
-                f"full$-$RF: {fmt_signed(pxc['v9_sio_do_full_minus_baseline_rf']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_baseline_rf']['ci95_low'], pxc['v9_sio_do_full_minus_baseline_rf']['ci95_high'])}", pxm),
-            row("Exploratory", "L2 logistic ($C=0.5$)", "AMRF + 27 PAO1", "Off", "Off", "Off", "baseline_l2_logistic",
-                f"full$-$LR: {fmt_signed(pxc['v9_sio_do_full_minus_baseline_l2_logistic']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_baseline_l2_logistic']['ci95_low'], pxc['v9_sio_do_full_minus_baseline_l2_logistic']['ci95_high'])}", pxm),
-            row("Pre-reg.\\ secondary", "CARD RGI filt.\\ (\\{0,1\\})", "RGI 6.0.8 TXT", "Caller DB", "--", "--", "card_rgi_filtered",
-                f"full$-$CARD: {fmt_signed(pxc['v9_sio_do_full_minus_card_rgi_filtered']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_card_rgi_filtered']['ci95_low'], pxc['v9_sio_do_full_minus_card_rgi_filtered']['ci95_high'])}", pxm),
-            row("Local rule impl.", "ResFinder 90\\% (\\{0,1\\})", "ABRicate TSV", "Caller DB", "--", "--", "resfinder_90", "binary rule comparator", pxm),
-            row("Local rule impl.", "AMRFinderPlus (\\{0,1\\})", "AMRF 4.2.7 TSV", "Caller DB", "--", "--", "amrfinder_4_2_7_raw",
-                f"full$-$AMRF: {fmt_signed(pxc['v9_sio_do_full_minus_amrfinder_4_2_7_raw']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_amrfinder_4_2_7_raw']['ci95_low'], pxc['v9_sio_do_full_minus_amrfinder_4_2_7_raw']['ci95_high'])}", pxm),
-            row("Local rule impl.", "AMRF+PAO1 LoF (\\{0,1\\})", "AMRF + 27 PAO1", "Local LoF", "--", "--", "ardap_rules", "ARDaP SNP DB unread (see caption)", pxm),
+            row6("CausAMR (full, locked primary)", "Y / Y / Y", "v9_sio_do_full", "ref (pre-reg. primary)", pxm),
+            row6("Graph-only (full, locked)", "Y / Y / N", "v9_sio_kg_only_full", f"full$-$graph: {fmt_signed(pxc['v9_sio_do_full_minus_v9_sio_kg_only_full']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_v9_sio_kg_only_full']['ci95_low'], pxc['v9_sio_do_full_minus_v9_sio_kg_only_full']['ci95_high'])}", pxm),
+            row6("CausAMR (no cur., locked sec.)", "Y / N / Y", "v9_sio_do_no_curated", f"nc$-$full: {fmt_signed(pxc['v9_sio_do_no_curated_minus_v9_sio_do_full']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_no_curated_minus_v9_sio_do_full']['ci95_low'], pxc['v9_sio_do_no_curated_minus_v9_sio_do_full']['ci95_high'])}", pxm),
+            row6("Graph-only (no cur., expl.)", "Y / N / N", "v9_sio_kg_only_no_curated", f"nc$-$graph(nc): {fmt_signed(pxc['v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated']['ci95_low'], pxc['v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated']['ci95_high'])}", pxm),
+            row6("Shuffled+reindexed (expl.)", "Perm/Perm/Reidx", "v9_sio_do_shuffled", f"full$-$shuf: {fmt_signed(pxc['v9_sio_do_full_minus_v9_sio_do_shuffled']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_v9_sio_do_shuffled']['ci95_low'], pxc['v9_sio_do_full_minus_v9_sio_do_shuffled']['ci95_high'])}", pxm),
+            row6("Null KG (locked primary ctrl)", "N / N / N", "v8_mechanistic_no_kg", f"full$-$noKG: {fmt_signed(pxc['v9_sio_do_full_minus_v8_mechanistic_no_kg']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_v8_mechanistic_no_kg']['ci95_low'], pxc['v9_sio_do_full_minus_v8_mechanistic_no_kg']['ci95_high'])}", pxm),
+            row6("Random forest (locked sec.)", "N / N / N", "baseline_rf", f"full$-$RF: {fmt_signed(pxc['v9_sio_do_full_minus_baseline_rf']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_baseline_rf']['ci95_low'], pxc['v9_sio_do_full_minus_baseline_rf']['ci95_high'])}", pxm),
+            row6("L2 logistic ($C=0.5$, expl.)", "N / N / N", "baseline_l2_logistic", f"full$-$LR: {fmt_signed(pxc['v9_sio_do_full_minus_baseline_l2_logistic']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_baseline_l2_logistic']['ci95_low'], pxc['v9_sio_do_full_minus_baseline_l2_logistic']['ci95_high'])}", pxm),
+            row6("CARD RGI filt.\\ (locked sec.)", "Rule", "card_rgi_filtered", f"full$-$CARD: {fmt_signed(pxc['v9_sio_do_full_minus_card_rgi_filtered']['obs_diff'])} {fmt_signed_ci(pxc['v9_sio_do_full_minus_card_rgi_filtered']['ci95_low'], pxc['v9_sio_do_full_minus_card_rgi_filtered']['ci95_high'])}", pxm),
+            row6("ResFinder / AMRF / AMRF+PAO1", "Rule", "resfinder_90", f"ResF {fmt(pxm['resfinder_90']['macro_brier'])}; AMRF {fmt(pxm['amrfinder_4_2_7_raw']['macro_brier'])}; LoF {fmt(pxm['ardap_rules']['macro_brier'])}", pxm),
         ]
-        # Part c: 4-way Holm-Bonferroni secondary family + secondary 13D panel + relatedness strata + exploratory 9D + CORP/PAV!
-        holm = pa_ext_info.get("secondary_holm_family", {})
-        if holm:
-            tex += [
-                "\\midrule",
-                "\\multicolumn{9}{@{}l}{\\textbf{c. Pre-registered 4-way Holm--Bonferroni secondary family ($\\alpha=0.05$), secondary 13D panel, relatedness strata, and 9D sensitivity}} \\\\",
-                "\\midrule",
-                "\\multicolumn{3}{@{}l}{Secondary contrast / panel} & $\\Delta$ Brier & Pointwise 95\\% CI & Bonf.\\ ($K=4$) CI & $p_{\\mathrm{raw}}$ & $p_{\\mathrm{Holm}}$ & Decision / detail \\\\",
-                "\\midrule",
-            ]
-            name_map = {
-                "fixed_full_vs_graph_only": "CausAMR (full) $-$ Graph-only (margin $-0.002$)",
-                "fixed_full_vs_rf": "CausAMR (full) $-$ Random forest (200)",
-                "fixed_full_vs_card_filtered": "CausAMR (full) $-$ CARD RGI filt.\\ (\\{0,1\\})",
-                "cv_selected_nocure_vs_fixed_full": "CausAMR (no cur.) $-$ CausAMR (full)",
-            }
-            for hc in holm.get("contrasts", []):
-                dec = "Reject ($\\alpha=0.05$)" if hc["reject_holm_0_05"] else "Fail to reject"
-                if "margin" in hc:
-                    dec += f"; $<$margin: {'Yes' if hc['ci95_below_margin'] else 'No'} ({hc['n_drugs_lower']}/11 $<$0, {hc['n_drugs_below_margin']}/11 $< -0.002$)"
-                tex.append(
-                    f"\\multicolumn{{3}}{{@{{}}l}}{{{name_map.get(hc['name'], tex_esc(hc['name']))}}} & "
-                    f"{fmt_signed(hc['obs_diff'])} & {fmt_signed_ci(hc['ci95_low'], hc['ci95_high'])} & "
-                    f"{fmt_signed_ci(hc['bonf_k_ci95_low'], hc['bonf_k_ci95_high'])} & "
-                    f"{hc['p_raw_two_sided']:.4f} & {hc['p_holm']:.4f} & {dec} \\\\"
-                )
-        # Secondary 13D, relatedness strata (<=0.005 vs >0.005), and exploratory 9D sparse-endpoint sensitivity!
-        px_all = av["cohorts"].get("pa_external_all")
-        px_9d = av["cohorts"].get("pa_external_9d_exploratory")
-        rel_st = pa_ext_info.get("relatedness_strata_11d", {})
-        if px_all or px_9d or rel_st:
-            tex.append("\\midrule")
-            if px_all:
-                c13_nk = px_all["paired_contrasts"]["v9_sio_do_full_minus_v8_mechanistic_no_kg"]
-                c13_gr = px_all["paired_contrasts"]["v9_sio_do_full_minus_v9_sio_kg_only_full"]
-                tex.append(
-                    f"\\multicolumn{{3}}{{@{{}}l}}{{Secondary all-13-drug panel (4,457 tests; 143 cl.)}} & "
-                    f"{fmt_signed(c13_nk['obs_diff'])} & {fmt_signed_ci(c13_nk['ci95_low'], c13_nk['ci95_high'])} & "
-                    f"-- & -- & -- & Full {fmt(px_all['models']['v9_sio_do_full']['macro_brier'])} vs No-KG {fmt(px_all['models']['v8_mechanistic_no_kg']['macro_brier'])}; vs Graph {fmt_signed(c13_gr['obs_diff'])} \\\\"
-                )
-            for rkey, rlbl in (
-                ("le_0.005", "Relatedness $\\text{Mash} \\le 0.005$ to CV-1387 ($n=321$, 11D)"),
-                ("gt_0.005", "Relatedness $\\text{Mash} > 0.005$ to CV-1387 ($n=84$, distant)"),
-            ):
-                if rkey in rel_st:
-                    rs = rel_st[rkey]
-                    rnk = rs["paired_contrasts"]["v9_sio_do_full_minus_v8_mechanistic_no_kg"]
-                    rgr = rs["paired_contrasts"]["v9_sio_do_full_minus_v9_sio_kg_only_full"]
-                    tex.append(
-                        f"\\multicolumn{{3}}{{@{{}}l}}{{{rlbl} ({rs['n_clusters']} cl., {rs['n_drugs']} dr.)}} & "
-                        f"{fmt_signed(rnk['obs_diff'])} & {fmt_signed_ci(rnk['ci95_low'], rnk['ci95_high'])} & "
-                        f"-- & -- & -- & Full {fmt(rs['models']['v9_sio_do_full']['macro_brier'])} vs No-KG {fmt(rs['models']['v8_mechanistic_no_kg']['macro_brier'])}; vs Graph {fmt_signed(rgr['obs_diff'])} {fmt_signed_ci(rgr['ci95_low'], rgr['ci95_high'])} \\\\"
-                    )
-            if px_9d:
-                c9_nk = px_9d["paired_contrasts"]["v9_sio_do_full_minus_v8_mechanistic_no_kg"]
-                c9_gr = px_9d["paired_contrasts"]["v9_sio_do_full_minus_v9_sio_kg_only_full"]
-                tex.append(
-                    f"\\multicolumn{{3}}{{@{{}}l}}{{Exploratory 9-drug panel (excl.\\ 1-pos GEN/TZP; 3,601 tests)}} & "
-                    f"{fmt_signed(c9_nk['obs_diff'])} & {fmt_signed_ci(c9_nk['ci95_low'], c9_nk['ci95_high'])} & "
-                    f"-- & -- & -- & Full {fmt(px_9d['models']['v9_sio_do_full']['macro_brier'])} vs No-KG {fmt(px_9d['models']['v8_mechanistic_no_kg']['macro_brier'])}; vs Graph {fmt_signed(c9_gr['obs_diff'])} {fmt_signed_ci(c9_gr['ci95_low'], c9_gr['ci95_high'])} \\\\"
-                )
-        pcorp = pa_ext_info.get("corp_decomposition_primary", {})
-        if pcorp:
-            tex += [
-                "\\midrule",
-                "\\multicolumn{9}{@{}l}{\\textbf{d. Pre-registered external \\textit{P.~aeruginosa} exact CORP/PAV decomposition ($\\Delta\\mathrm{BS} = \\Delta\\mathrm{MCB} - \\Delta\\mathrm{DSC}$; 1,000 cluster draws, 11 core drugs)}} \\\\",
-                "\\midrule",
-                "\\multicolumn{3}{@{}l}{Paired contrast} & \\multicolumn{2}{c}{$\\Delta\\mathrm{BS}$} & \\multicolumn{2}{c}{$\\Delta\\mathrm{MCB}$ (miscalib.\\ [95\\% CI])} & \\multicolumn{2}{c}{$\\Delta\\mathrm{DSC}$ (discrim.\\ [95\\% CI])} \\\\",
-                "\\midrule",
-            ]
-            for ck_p, clbl_p in (
-                ("full_vs_nokg", "CausAMR (full) $-$ Null KG (pre-reg.\\ primary)"),
-                ("full_vs_graph", "CausAMR (full) $-$ Graph-only (full)"),
-                ("full_vs_rf", "CausAMR (full) $-$ Random forest (200)"),
-                ("full_vs_card", "CausAMR (full) $-$ CARD RGI filt."),
-            ):
-                if ck_p in pcorp:
-                    cv = pcorp[ck_p]
-                    tex.append(
-                        f"\\multicolumn{{3}}{{@{{}}l}}{{{clbl_p}}} & "
-                        f"\\multicolumn{{2}}{{c}}{{{fmt_signed(cv['delta_bs'])}}} & "
-                        f"\\multicolumn{{2}}{{c}}{{{fmt_signed(cv['delta_mcb'])} {fmt_signed_ci(*cv['delta_mcb_ci95'])}}} & "
-                        f"\\multicolumn{{2}}{{c}}{{{fmt_signed(cv['delta_dsc'])} {fmt_signed_ci(*cv['delta_dsc_ci95'])}}} \\\\"
-                    )
+        # Post-repair 312-role sensitivity immediately visible right under locked Part b!
         if "pa_external_post_repair_sensitivity" in av["cohorts"]:
             pr_co = av["cohorts"]["pa_external_post_repair_sensitivity"]
             prm, prc = pr_co["models"], pr_co["paired_contrasts"]
             tex += [
                 "\\midrule",
-                "\\multicolumn{9}{@{}l}{\\textbf{e. Post-OWL-repair external \\textit{P.~aeruginosa} sensitivity (unregistered; separate from frozen \\texttt{pa-ext-lock-v1} above)}} \\\\",
+                "\\multicolumn{5}{@{}l}{\\textbf{c. Exploratory post-OWL-repair external sensitivity (312-role ontology; unregistered)}} \\\\",
                 "\\midrule",
-                row("Post-repair sens.", "CausAMR (full, rep.)", "AMRF + 27 PAO1", "Yes (repaired OWL)", "On", "On (rep.)", "v9_sio_do_full_r8_repaired",
-                    f"vs locked graph(full): {fmt_signed(prc['v9_sio_do_full_r8_repaired_minus_v9_sio_kg_only_full_locked']['obs_diff'])} {fmt_signed_ci(prc['v9_sio_do_full_r8_repaired_minus_v9_sio_kg_only_full_locked']['ci95_low'], prc['v9_sio_do_full_r8_repaired_minus_v9_sio_kg_only_full_locked']['ci95_high'])}; vs No-KG: {fmt_signed(prc['v9_sio_do_full_r8_repaired_minus_v8_mechanistic_no_kg_locked']['obs_diff'])}", prm),
-                row("Post-repair sens.", "CausAMR (no cur., rep.)", "AMRF + 27 PAO1", "Yes (repaired OWL)", "Off", "On (rep.)", "v9_sio_do_no_curated_r8_repaired",
-                    f"vs locked graph(nc): {fmt_signed(prc['v9_sio_do_no_curated_r8_repaired_minus_v9_sio_kg_only_no_curated_locked']['obs_diff'])} {fmt_signed_ci(prc['v9_sio_do_no_curated_r8_repaired_minus_v9_sio_kg_only_no_curated_locked']['ci95_low'], prc['v9_sio_do_no_curated_r8_repaired_minus_v9_sio_kg_only_no_curated_locked']['ci95_high'])}; vs No-KG: {fmt_signed(prc['v9_sio_do_no_curated_r8_repaired_minus_v8_mechanistic_no_kg_locked']['obs_diff'])}", prm),
+                row6("CausAMR (full, 312-role rep.)", "Y / Y / Y", "v9_sio_do_full_r8_repaired", f"vs locked graph(full): {fmt_signed(prc['v9_sio_do_full_r8_repaired_minus_v9_sio_kg_only_full_locked']['obs_diff'])} {fmt_signed_ci(prc['v9_sio_do_full_r8_repaired_minus_v9_sio_kg_only_full_locked']['ci95_low'], prc['v9_sio_do_full_r8_repaired_minus_v9_sio_kg_only_full_locked']['ci95_high'])}", prm),
+                row6("CausAMR (no cur., 312-role rep.)", "Y / N / Y", "v9_sio_do_no_curated_r8_repaired", f"vs locked graph(nc): {fmt_signed(prc['v9_sio_do_no_curated_r8_repaired_minus_v9_sio_kg_only_no_curated_locked']['obs_diff'])} {fmt_signed_ci(prc['v9_sio_do_no_curated_r8_repaired_minus_v9_sio_kg_only_no_curated_locked']['ci95_low'], prc['v9_sio_do_no_curated_r8_repaired_minus_v9_sio_kg_only_no_curated_locked']['ci95_high'])}", prm),
             ]
-    tex += [
-        "\\bottomrule",
-        "\\end{tabular}}",
-        "\\end{table}",
-    ]
+        tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
+
+        # Second readable float (Table S6b) for Holm family, interaction contrast, strata, and CORP/PAV (ZERO page overflow!)
+        tex += [
+            "\\begin{table}[ht]",
+            "\\addtocounter{table}{-1}",
+            "\\renewcommand{\\thetable}{S\\arabic{table}b}",
+            "\\centering",
+            "\\caption{\\textbf{Locked external \\textit{P.~aeruginosa} Holm--Bonferroni family ($K=4$), curated-by-circuit interaction, strata, and CORP/PAV (Table~\\ref{tab:s6}, Part~d; $n=405$, 143 clusters, \\texttt{pa-ext-lock-v1}).}}",
+            "\\label{tab:s6b}",
+            "\\scriptsize",
+            "\\setlength{\\tabcolsep}{2.4pt}",
+            "\\begin{tabular}{@{}p{4.7cm}cccp{3.3cm}@{}}",
+            "\\toprule",
+            "\\multicolumn{5}{@{}l}{\\textbf{d. Locked external PA Holm family ($K=4$), interaction, strata, and CORP/PAV ($n=405$, 143 cl.)}} \\\\",
+            "\\midrule",
+            "Contrast / panel & $\\Delta$ Brier & 95\\% CI (or Bonf.\\ CI) & $p_{\\mathrm{Holm}}$ / $\\Delta$MCB & Detail / $\\Delta$DSC \\\\",
+            "\\midrule",
+        ]
+        holm = pa_ext_info.get("secondary_holm_family", {})
+        name_map = {
+            "fixed_full_vs_graph_only": "Locked full $-$ Graph-only (margin $-0.002$)",
+            "fixed_full_vs_rf": "Locked full $-$ Random forest (200)",
+            "fixed_full_vs_card_filtered": "Locked full $-$ CARD RGI filt.",
+            "cv_selected_nocure_vs_fixed_full": "Locked no-cur. $-$ Locked full",
+        }
+        for hc in holm.get("contrasts", []):
+            dec = "Reject" if hc["reject_holm_0_05"] else "Fail"
+            if "margin" in hc:
+                dec += f" ({hc['n_drugs_lower']}/11 $<$0)"
+            tex.append(
+                f"{name_map.get(hc['name'], tex_esc(hc['name']))} & {fmt_signed(hc['obs_diff'])} & "
+                f"{fmt_signed_ci(hc['bonf_k_ci95_low'], hc['bonf_k_ci95_high'])} & {hc['p_holm']:.4f} & {dec} \\\\"
+            )
+        # R9.8: Paired curated-by-circuit interaction contrast
+        pint = px.get("paired_interaction_curated_x_circuit")
+        if pint:
+            tex.append(
+                f"Curated$\\times$Circuit interaction (expl.) & {fmt_signed(pint['obs_diff'])} & "
+                f"{fmt_signed_ci(*pint['ci95'])} & -- & $(\\text{{C}}_\\text{{f}}-\\text{{G}}_\\text{{f}})-(\\text{{C}}_\\text{{nc}}-\\text{{G}}_\\text{{nc}})$ \\\\"
+            )
+        tex.append(
+            f"Graph-only (full) $-$ Null KG (expl.) & {fmt_signed(pxc['v9_sio_kg_only_full_minus_v8_mechanistic_no_kg']['obs_diff'])} & "
+            f"{fmt_signed_ci(pxc['v9_sio_kg_only_full_minus_v8_mechanistic_no_kg']['ci95_low'], pxc['v9_sio_kg_only_full_minus_v8_mechanistic_no_kg']['ci95_high'])} & -- & Graph(full)$-$Graph(nc) {fmt_signed(pxc['v9_sio_kg_only_full_minus_v9_sio_kg_only_no_curated']['obs_diff'])} \\\\"
+        )
+        px_all = av["cohorts"].get("pa_external_all")
+        px_9d = av["cohorts"].get("pa_external_9d_exploratory")
+        rel_st = pa_ext_info.get("relatedness_strata_11d", {})
+        tex.append("\\midrule")
+        if px_all:
+            c13 = px_all["paired_contrasts"]["v9_sio_do_full_minus_v8_mechanistic_no_kg"]
+            c13g = px_all["paired_contrasts"]["v9_sio_do_full_minus_v9_sio_kg_only_full"]
+            tex.append(f"All-13D panel (4,457 tests; full$-$NoKG) & {fmt_signed(c13['obs_diff'])} & {fmt_signed_ci(c13['ci95_low'], c13['ci95_high'])} & -- & full$-$Graph {fmt_signed(c13g['obs_diff'])} \\\\")
+        for rkey, rlbl in (("le_0.005", "Mash $\\le 0.005$ ($n=321$, 85 cl.)"), ("gt_0.005", "Mash $> 0.005$ ($n=84$, 60 cl.)")):
+            if rkey in rel_st:
+                rs = rel_st[rkey]
+                rnk = rs["paired_contrasts"]["v9_sio_do_full_minus_v8_mechanistic_no_kg"]
+                rgr = rs["paired_contrasts"]["v9_sio_do_full_minus_v9_sio_kg_only_full"]
+                tex.append(f"{rlbl}: full$-$NoKG & {fmt_signed(rnk['obs_diff'])} & {fmt_signed_ci(rnk['ci95_low'], rnk['ci95_high'])} & -- & full$-$Graph {fmt_signed(rgr['obs_diff'])} \\\\")
+        if px_9d:
+            c9 = px_9d["paired_contrasts"]["v9_sio_do_full_minus_v8_mechanistic_no_kg"]
+            c9g = px_9d["paired_contrasts"]["v9_sio_do_full_minus_v9_sio_kg_only_full"]
+            tex.append(f"9D excl.\\ 1-pos GEN/TZP (3,601 tests) & {fmt_signed(c9['obs_diff'])} & {fmt_signed_ci(c9['ci95_low'], c9['ci95_high'])} & -- & full$-$Graph {fmt_signed(c9g['obs_diff'])} \\\\")
+        pcorp = pa_ext_info.get("corp_decomposition_primary", {})
+        if pcorp:
+            tex.append("\\midrule")
+            for ck_p, clbl_p in (
+                ("full_vs_nokg", "CORP: Locked full $-$ Null KG"),
+                ("full_vs_graph", "CORP: Locked full $-$ Graph-only"),
+                ("full_vs_rf", "CORP: Locked full $-$ RF (200)"),
+                ("full_vs_card", "CORP: Locked full $-$ CARD filt."),
+            ):
+                if ck_p in pcorp:
+                    cv = pcorp[ck_p]
+                    tex.append(
+                        f"{clbl_p} & {fmt_signed(cv['delta_bs'])} & -- & "
+                        f"{fmt_signed(cv['delta_mcb'])} {fmt_signed_ci(*cv['delta_mcb_ci95'])} & "
+                        f"{fmt_signed(cv['delta_dsc'])} {fmt_signed_ci(*cv['delta_dsc_ci95'])} \\\\"
+                    )
+        tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}"]
+    else:
+        tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}", "\\renewcommand{\\thetable}{S\\arabic{table}}"]
     out_tex.write_text("\n".join(tex) + "\n")
-    print(f"Wrote Table S6 to {out_tex}")
+    print(f"Wrote Table S6 + S6b (stacked readable panels) to {out_tex}")
 
 
 def write_unified_clinical_table(av: dict, out_tex: Path):
-    """Table S7 (R5.8, R5.12, R6.3, R6.8): Unified clinical evaluation across all eight cohorts with separate
-    Model Coverage vs Paired Eligibility columns, plus 6-study SA, 5-study SA, and pre-registered PA external
-    multi-threshold (0.3, 0.5, 0.7) blocks."""
+    """Table S7 (R5.8, R5.12, R6.3, R9.18): Split into TWO crisp stacked sub-tables (7 compact columns each,
+    ZERO crushing resizebox!) so every printed cell stays >= 6.5 pt."""
     rows = av["unified_clinical_eval"]
+    short_lbl = lambda s: (
+        s.replace("SA External 5-study (clean 13D):", "SA 5-St 13D:")
+         .replace("TB 16D (all tests, incl. 11,602 OFX):", "TB 16D:")
+         .replace("TB 15 WHO-graded drugs (100% cov.):", "TB 15D (all):")
+         .replace("TB 15D (WHO v2 called subset):", "TB 15D (v2):")
+         .replace("TB 6 WHO-gap drugs (exploratory):", "TB 6-gap (v2):")
+         .replace("TB 9 non-gap drugs (exploratory):", "TB 9-non (v2):")
+         .replace("TB 15D (WHO v3.0 exact called subset):", "TB 15D (v3):")
+         .replace("TB 6 WHO-gap (WHO v3.0 exact called):", "TB 6-gap (v3):")
+         .replace("TB 9 non-gap (WHO v3.0 exact called):", "TB 9-non (v3):")
+         .replace("PA 13D CV: CausAMR+circ (full, primary)", "PA CV: CausAMR (full)")
+         .replace("PA 13D CV: CausAMR+circ (no cur., expl.)", "PA CV: CausAMR (NC)")
+         .replace("PA External (pre-reg. primary):", "PA Ext 11D:")
+         .replace("HIV-1 23D (excl. CAB):", "HIV 23D (-CAB):")
+         .replace("FungAMR pos.-only lookup", "FungAMR lookup")
+         .replace("CausAMR+circ (full)", "CausAMR")
+         .replace("CausAMR+circ", "CausAMR")
+         .replace("Graph-only (full)", "Graph")
+         .replace("CARD RGI filt.", "CARD")
+    )
     tex = [
         "% Auto-generated by scripts/build_numbers_and_figures.py -- DO NOT HAND-EDIT",
         "\\begin{table}[ht]",
         "\\centering",
-        "\\caption{\\textbf{Unified clinical and calibration evaluation of fixed scores across all eight cohorts at $p \\ge 0.5$, plus unified 6-study \\textit{S.~aureus}, 5-study \\textit{S.~aureus}, \\textit{M.~tuberculosis} WHO~v3.0, and pre-registered external \\textit{P.~aeruginosa} multi-threshold ($0.3, 0.5, 0.7$) sensitivity (20,000-replicate paired cluster bootstrap).} Two separate columns distinguish each model's own coverage (\\textit{Model cov.}) from shared-call eligibility on paired subsets (\\textit{Paired elig. (excl.)}): on the 15 WHO-graded \\textit{M.~tuberculosis} drugs, CausAMR supplied all 277,208 scores (100.0\\% model coverage, plus 11,602 ungraded OFX scores in 16D), while historical WHO~v2.0 supplied 259,742 paired calls (93.7\\% paired eligibility; 17,466 excluded: 6,452 gap, 11,014 non-gap). Bottom blocks report all three thresholds on unified 6-study external \\textit{S.~aureus} ($n=1{,}894$, 14 source-defined endpoints, 49 joint clusters), 5-study BV-BRC \\textit{S.~aureus} (13D and 12D excl.\\ tobramycin), \\textit{M.~tuberculosis} 15D vs binary WHO~v3.0 (paired net errors per 1,000 tests across 24,144 components), and pre-registered external \\textit{P.~aeruginosa} (11 core drugs, 143 clusters). The \\textit{S.~cerevisiae} high-growth control is separated from antimicrobial resistance panels.}",
+        "\\caption{\\textbf{Unified clinical and calibration evaluation across all eight cohorts at $p \\ge 0.5$ (Part~a) and multi-threshold sensitivity at $p \\ge 0.3, 0.5, 0.7$ (Part~b; 20,000-replicate paired cluster bootstrap).} Part~a distinguishes model coverage (\\textit{Cov.}) from paired eligibility (\\textit{Elig.}): on the 15 WHO-graded TB drugs, CausAMR achieved 100.0\\% coverage across all 277,208 tests (plus 11,602 OFX tests in 16D), while historical WHO~v2.0 covered 259,742 paired calls (93.7\\%, excluding 17,466 abstentions: 6,452 gap, 11,014 non-gap). Full 95\\% sensitivity/specificity CIs and LODO top-drug names are preserved in \\texttt{results/archive\\_verified\\_metrics.json}. Part~b reports multi-threshold operating points across unified 6-study \\textit{S.~aureus} (14D vs CARD), 5-study \\textit{S.~aureus} (13D \\& 12D excl.\\ TOB vs Graph), locked external \\textit{P.~aeruginosa} (11D vs Null KG), and \\textit{M.~tuberculosis} (15D vs binary WHO~v3.0).}",
         "\\label{tab:s7}",
         "\\scriptsize",
-        "\\resizebox{\\textwidth}{!}{%",
-        "\\begin{tabular}{@{}lcccccccc@{}}",
+        "\\setlength{\\tabcolsep}{3.5pt}",
+        "\\begin{tabular}{@{}lcccccc@{}}",
         "\\toprule",
-        "Cohort / model (outcome) & Model cov. & Paired elig.\\ (excl.) & Brier & ECE & Sensitivity [95\\% CI] & Specificity [95\\% CI] & FN / FP & LODO Brier (top drug) \\\\",
+        "\\multicolumn{7}{@{}l}{\\textbf{a. Fixed-score clinical operating points at $p \\ge 0.5$ (all eight cohorts)}} \\\\",
+        "\\midrule",
+        "Cohort: model & Cov./Elig. & Brier & ECE & Sens / Spec & FN / FP & LODO Brier \\\\",
         "\\midrule",
     ]
     prev_p = None
@@ -430,108 +447,106 @@ def write_unified_clinical_table(av: dict, out_tex: Path):
         ptype = r["phenotype_type"]
         if prev_p is not None and ptype != prev_p:
             tex.append("\\midrule")
-            tex.append("\\multicolumn{9}{@{}l}{\\textit{Non-AMR control phenotype: high liquid growth ($\\ge$75th training-fold percentile)}} \\\\")
+            tex.append("\\multicolumn{7}{@{}l}{\\textit{Non-AMR high-growth control ($\\ge$75th training-fold percentile)}} \\\\")
             tex.append("\\midrule")
         prev_p = ptype
-        mcov_s = f"{r.get('model_coverage', r['coverage'])*100:.1f}\\%"
-        pelig_s = f"{r.get('paired_eligibility', r['coverage'])*100:.1f}\\% ({r.get('n_paired_excluded', r['n_abstentions']):,})"
-        sens_ci = r["sensitivity_ci95"]
-        spec_ci = r["specificity_ci95"]
-        sens_s = f"{r['macro_sensitivity']*100:.1f}\\% [{sens_ci[0]*100:.1f}, {sens_ci[1]*100:.1f}]" if (r["macro_sensitivity"] is not None and sens_ci) else "--"
-        spec_s = f"{r['macro_specificity']*100:.1f}\\% [{spec_ci[0]*100:.1f}, {spec_ci[1]*100:.1f}]" if (r["macro_specificity"] is not None and spec_ci) else "--"
-        fn_fp = f"{r['total_fn']:,} / {r['total_fp']:,}"
-        lodo = f"{r['lodo_brier_min']:.4f}--{r['lodo_brier_max']:.4f} ({tex_esc(r['lodo_most_influential_drug'])})" if r["lodo_brier_min"] is not None else "--"
+        mcov = f"{r.get('model_coverage', r['coverage'])*100:.0f}"
+        pelig = f"{r.get('paired_eligibility', r['coverage'])*100:.0f}"
+        cov_s = f"{mcov}\\%/{pelig}\\%" if mcov != pelig else f"{mcov}\\%"
+        sens_s = f"{r['macro_sensitivity']*100:.1f}\\%" if r["macro_sensitivity"] is not None else "--"
+        spec_s = f"{r['macro_specificity']*100:.1f}\\%" if r["macro_specificity"] is not None else "--"
+        fn_fp = f"{r['total_fn']:,}/{r['total_fp']:,}"
+        lodo = f"{r['lodo_brier_min']:.3f}--{r['lodo_brier_max']:.3f}" if r["lodo_brier_min"] is not None else "--"
         tex.append(
-            f"{tex_esc(r['label'])} & {mcov_s} & {pelig_s} & {fmt(r['macro_brier'])} & {fmt(r['macro_ece'])} & "
-            f"{sens_s} & {spec_s} & {fn_fp} & {lodo} \\\\"
+            f"{tex_esc(short_lbl(r['label']))} & {cov_s} & {fmt(r['macro_brier'])} & {fmt(r['macro_ece'])} & "
+            f"{sens_s} / {spec_s} & {fn_fp} & {lodo} \\\\"
         )
-    # R5.12 & R6 bottom sub-block: Unified 6-study (14D, n=1,894) & 5-study (13D / 12D excl. TOB) & PA external 11D multi-threshold clinical sensitivity
+    tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
+
+    # Separate float for Part b so BOTH Table S7 and S7b fit cleanly on their pages at full readable font size
+    # without incrementing the S8..S15 table counter!
+    tex += [
+        "\\begin{table}[ht]",
+        "\\addtocounter{table}{-1}",
+        "\\renewcommand{\\thetable}{S\\arabic{table}b}",
+        "\\centering",
+        "\\caption{\\textbf{Multi-threshold ($p \\ge 0.3, 0.5, 0.7$) clinical operating-point sensitivity across external \\textit{S.~aureus}, locked external \\textit{P.~aeruginosa}, and \\textit{M.~tuberculosis} (Table~\\ref{tab:s7}, Part~b).} Reports positive/negative totals, micro sensitivity, paired macro sensitivity and specificity differences with 95\\% cluster-bootstrap CIs (20,000 draws), and total FN / FP counts for CausAMR (C) vs comparator (R=CARD, G=Graph-only, N=Null KG, W=binary WHO~v3.0).}",
+        "\\label{tab:s7b}",
+        "\\scriptsize",
+        "\\setlength{\\tabcolsep}{3.5pt}",
+        "\\begin{tabular}{@{}lccccc@{}}",
+        "\\toprule",
+        "Panel, thr.\\ (Pos/Neg) & Micro Sens & $\\Delta$ Macro Sens [95\\% CI] & $\\Delta$ Macro Spec [95\\% CI] & FN (C/Comp) & FP (C/Comp) \\\\",
+        "\\midrule",
+    ]
     e6 = av.get("external_6study")
     if e6 and "clinical_multi_threshold_14d" in e6:
         blk6 = e6["clinical_multi_threshold_14d"]
-        tex.append("\\midrule")
-        tex.append("\\multicolumn{9}{@{}l}{\\textbf{Unified 6-study external \\textit{S.~aureus} multi-threshold evaluation ($n=1{,}894$, 14 source-defined endpoints, 49 joint clusters; CausAMR vs CARD filt.)}} \\\\")
-        tex.append("\\midrule")
-        tex.append("Panel / threshold & Pos / Neg & Miss-pos & Micro Sens (C/R) & \\multicolumn{2}{c}{Macro Sens C / R ($\\Delta$ [95\\% CI])} & Macro Spec C / R ($\\Delta$ [95\\% CI]) & FN (C/R) & FP (C/R) \\\\")
-        tex.append("\\midrule")
+        tex.append("\\multicolumn{6}{@{}l}{\\textit{Unified 6-study external S.~aureus (14D, 49 cl.; CausAMR vs CARD filt.)}} \\\\")
         for thr in ("0.3", "0.5", "0.7"):
             tm = blk6["thresholds"][thr]["models"]
             tp = blk6["thresholds"][thr]["paired"]["circ_minus_card"]
             cm, rm = tm["v9_sio_do_full_cal"], tm["card_rgi_6_0_8_filtered"]
             tex.append(
-                f"6-study 14D, $p \\ge {thr}$ & {blk6['n_pos']:,} / {blk6['n_neg']:,} & {cm['boot_draws_missing_any_pos_drug']:,} & "
-                f"{cm['micro_sens']*100:.1f}\\% / {rm['micro_sens']*100:.1f}\\% & "
-                f"\\multicolumn{{2}}{{c}}{{{cm['macro_sens']*100:.1f}\\% / {rm['macro_sens']*100:.1f}\\% ({tp['macro_sens_diff']*100:+.1f} [{tp['macro_sens_diff_ci95'][0]*100:+.1f}, {tp['macro_sens_diff_ci95'][1]*100:+.1f}])}} & "
-                f"{cm['macro_spec']*100:.1f}\\% / {rm['macro_spec']*100:.1f}\\% ({tp['macro_spec_diff']*100:+.1f} [{tp['macro_spec_diff_ci95'][0]*100:+.1f}, {tp['macro_spec_diff_ci95'][1]*100:+.1f}]) & "
-                f"{cm['fn']:,} / {rm['fn']:,} & {cm['fp']:,} / {rm['fp']:,} \\\\"
+                f"6-St 14D, $\\ge {thr}$ ({blk6['n_pos']:,}/{blk6['n_neg']:,}) & {cm['micro_sens']*100:.1f}/{rm['micro_sens']*100:.1f}\\% & "
+                f"{tp['macro_sens_diff']*100:+.1f} [{tp['macro_sens_diff_ci95'][0]*100:+.1f}, {tp['macro_sens_diff_ci95'][1]*100:+.1f}] & "
+                f"{tp['macro_spec_diff']*100:+.1f} [{tp['macro_spec_diff_ci95'][0]*100:+.1f}, {tp['macro_spec_diff_ci95'][1]*100:+.1f}] & "
+                f"{cm['fn']:,}/{rm['fn']:,} & {cm['fp']:,}/{rm['fp']:,} \\\\"
             )
     rt = (av.get("blinded_external") or {}).get("r5_transportability")
     if rt:
         tex.append("\\midrule")
-        tex.append("\\multicolumn{9}{@{}l}{\\textbf{External 5-study \\textit{S.~aureus} multi-threshold and sparse-endpoint sensitivity (CausAMR vs Graph-only; 20k shared-cluster draws)}} \\\\")
-        tex.append("\\midrule")
-        tex.append("Panel / threshold & Pos / Neg & Miss-pos & Micro Sens (C/G) & \\multicolumn{2}{c}{Macro Sens C / G ($\\Delta$ [95\\% CI])} & Macro Spec C / G ($\\Delta$ [95\\% CI]) & FN (C/G) & FP (C/G) \\\\")
-        tex.append("\\midrule")
-        for bkey, blbl in (
-            ("clinical_multi_threshold_13d", "13D clean"),
-            ("clinical_multi_threshold_12d_excl_tobramycin", "12D excl.\\ TOB"),
-        ):
+        tex.append("\\multicolumn{6}{@{}l}{\\textit{5-study BV-BRC S.~aureus (13D \\& 12D excl.\\ TOB; CausAMR vs Graph-only)}} \\\\")
+        for bkey, blbl in (("clinical_multi_threshold_13d", "5-St 13D"), ("clinical_multi_threshold_12d_excl_tobramycin", "5-St 12D")):
             blk = rt[bkey]
             for thr in ("0.3", "0.5", "0.7"):
                 tm = blk["thresholds"][thr]["models"]
                 tp = blk["thresholds"][thr]["paired"]["circ_minus_graph"]
                 cm, gm = tm["v9_sio_do_full_cal"], tm["v9_sio_kg_only_full_cal"]
                 tex.append(
-                    f"{blbl}, $p \\ge {thr}$ & {blk['n_pos']:,} / {blk['n_neg']:,} & {cm['boot_draws_missing_any_pos_drug']:,} & "
-                    f"{cm['micro_sens']*100:.1f}\\% / {gm['micro_sens']*100:.1f}\\% & "
-                    f"\\multicolumn{{2}}{{c}}{{{cm['macro_sens']*100:.1f}\\% / {gm['macro_sens']*100:.1f}\\% ({tp['macro_sens_diff']*100:+.1f} [{tp['macro_sens_diff_ci95'][0]*100:+.1f}, {tp['macro_sens_diff_ci95'][1]*100:+.1f}])}} & "
-                    f"{cm['macro_spec']*100:.1f}\\% / {gm['macro_spec']*100:.1f}\\% ({tp['macro_spec_diff']*100:+.1f} [{tp['macro_spec_diff_ci95'][0]*100:+.1f}, {tp['macro_spec_diff_ci95'][1]*100:+.1f}]) & "
-                    f"{cm['fn']:,} / {gm['fn']:,} & {cm['fp']:,} / {gm['fp']:,} \\\\"
+                    f"{blbl}, $\\ge {thr}$ ({blk['n_pos']:,}/{blk['n_neg']:,}) & {cm['micro_sens']*100:.1f}/{gm['micro_sens']*100:.1f}\\% & "
+                    f"{tp['macro_sens_diff']*100:+.1f} [{tp['macro_sens_diff_ci95'][0]*100:+.1f}, {tp['macro_sens_diff_ci95'][1]*100:+.1f}] & "
+                    f"{tp['macro_spec_diff']*100:+.1f} [{tp['macro_spec_diff_ci95'][0]*100:+.1f}, {tp['macro_spec_diff_ci95'][1]*100:+.1f}] & "
+                    f"{cm['fn']:,}/{gm['fn']:,} & {cm['fp']:,}/{gm['fp']:,} \\\\"
                 )
     pa_mt = (av.get("pa_external") or {}).get("clinical_multi_threshold_11d")
     if pa_mt:
         tex.append("\\midrule")
-        tex.append("\\multicolumn{9}{@{}l}{\\textbf{Pre-registered external \\textit{P.~aeruginosa} multi-threshold evaluation ($n=405$, 11 core drugs, 143 clusters; CausAMR full vs Null KG)}} \\\\")
-        tex.append("\\midrule")
-        tex.append("Panel / threshold & Pos / Neg & Miss-pos & Micro Sens (C/N) & \\multicolumn{2}{c}{Macro Sens C / N ($\\Delta$ [95\\% CI])} & Macro Spec C / N ($\\Delta$ [95\\% CI]) & FN (C/N) & FP (C/N) \\\\")
-        tex.append("\\midrule")
+        tex.append("\\multicolumn{6}{@{}l}{\\textit{Locked external P.~aeruginosa (11D, 143 cl.; CausAMR full vs Null KG)}} \\\\")
         for thr in ("0.3", "0.5", "0.7"):
             tm = pa_mt["thresholds"][thr]["models"]
             tp = pa_mt["thresholds"][thr]["paired"]["full_minus_nokg"]
             cm, nm = tm["v9_sio_do_full"], tm["v8_mechanistic_no_kg"]
             tex.append(
-                f"PA Ext 11D, $p \\ge {thr}$ & {pa_mt['n_pos']:,} / {pa_mt['n_neg']:,} & {cm['boot_draws_missing_any_pos_drug']:,} & "
-                f"{cm['micro_sens']*100:.1f}\\% / {nm['micro_sens']*100:.1f}\\% & "
-                f"\\multicolumn{{2}}{{c}}{{{cm['macro_sens']*100:.1f}\\% / {nm['macro_sens']*100:.1f}\\% ({tp['macro_sens_diff']*100:+.1f} [{tp['macro_sens_diff_ci95'][0]*100:+.1f}, {tp['macro_sens_diff_ci95'][1]*100:+.1f}])}} & "
-                f"{cm['macro_spec']*100:.1f}\\% / {nm['macro_spec']*100:.1f}\\% ({tp['macro_spec_diff']*100:+.1f} [{tp['macro_spec_diff_ci95'][0]*100:+.1f}, {tp['macro_spec_diff_ci95'][1]*100:+.1f}]) & "
-                f"{cm['fn']:,} / {nm['fn']:,} & {cm['fp']:,} / {nm['fp']:,} \\\\"
+                f"PA Ext 11D, $\\ge {thr}$ ({pa_mt['n_pos']:,}/{pa_mt['n_neg']:,}) & {cm['micro_sens']*100:.1f}/{nm['micro_sens']*100:.1f}\\% & "
+                f"{tp['macro_sens_diff']*100:+.1f} [{tp['macro_sens_diff_ci95'][0]*100:+.1f}, {tp['macro_sens_diff_ci95'][1]*100:+.1f}] & "
+                f"{tp['macro_spec_diff']*100:+.1f} [{tp['macro_spec_diff_ci95'][0]*100:+.1f}, {tp['macro_spec_diff_ci95'][1]*100:+.1f}] & "
+                f"{cm['fn']:,}/{nm['fn']:,} & {cm['fp']:,}/{nm['fp']:,} \\\\"
             )
     tb_mt = av["cohorts"].get("tb_whov3_exact_15d_multi_threshold")
     if tb_mt:
         tex.append("\\midrule")
-        tex.append("\\multicolumn{9}{@{}l}{\\textbf{\\textit{M.~tuberculosis} 15-drug multi-threshold evaluation ($n=38{,}421$, 277,208 tests, 24,144 components; CausAMR vs binary WHO~v3.0)}} \\\\")
-        tex.append("\\midrule")
-        tex.append("Panel / threshold & Pos / Neg & Net $\\Delta$ Err & Net $\\Delta$/1,000 [95\\% CI] & \\multicolumn{2}{c}{Macro Sens C / W ($\\Delta$ [95\\% CI])} & Macro Spec C / W ($\\Delta$ [95\\% CI]) & FN (C/W; $\\Delta$/1k) & FP (C/W; $\\Delta$/1k) \\\\")
-        tex.append("\\midrule")
+        tex.append("\\multicolumn{6}{@{}l}{\\textit{M.~tuberculosis 15D (277,208 tests, 24,144 comp.; CausAMR vs binary WHO~v3.0; net $\\Delta$/1k in FN/FP col.)}} \\\\")
         for thr in ("0.3", "0.5", "0.7"):
             tm = tb_mt["thresholds"][thr]["models"]
             tp = tb_mt["thresholds"][thr]["paired"]["caus_minus_whov3"]
             cm, wm = tm["v9_sio_do_full"], tm["who_v3_exact_vcf"]
             tex.append(
-                f"TB 15D, $p \\ge {thr}$ & {tb_mt['n_pos']:,} / {tb_mt['n_neg']:,} & {tp['net_err_diff']:+,d} & "
-                f"{tp['net_err_per_1000']:+.2f} [{tp['net_err_per_1000_ci95'][0]:+.2f}, {tp['net_err_per_1000_ci95'][1]:+.2f}] & "
-                f"\\multicolumn{{2}}{{c}}{{{cm['macro_sens']*100:.1f}\\% / {wm['macro_sens']*100:.1f}\\% ({tp['macro_sens_diff']*100:+.1f} [{tp['macro_sens_diff_ci95'][0]*100:+.1f}, {tp['macro_sens_diff_ci95'][1]*100:+.1f}])}} & "
-                f"{cm['macro_spec']*100:.1f}\\% / {wm['macro_spec']*100:.1f}\\% ({tp['macro_spec_diff']*100:+.1f} [{tp['macro_spec_diff_ci95'][0]*100:+.1f}, {tp['macro_spec_diff_ci95'][1]*100:+.1f}]) & "
-                f"{cm['fn']:,} / {wm['fn']:,} ({tp['fn_diff_per_1000']:+.2f}) & {cm['fp']:,} / {wm['fp']:,} ({tp['fp_diff_per_1000']:+.2f}) \\\\"
+                f"TB 15D, $\\ge {thr}$ ($\\Delta$/1k {tp['net_err_per_1000']:+.2f}) & {cm['micro_sens']*100:.1f}/{wm['micro_sens']*100:.1f}\\% & "
+                f"{tp['macro_sens_diff']*100:+.1f} [{tp['macro_sens_diff_ci95'][0]*100:+.1f}, {tp['macro_sens_diff_ci95'][1]*100:+.1f}] & "
+                f"{tp['macro_spec_diff']*100:+.1f} [{tp['macro_spec_diff_ci95'][0]*100:+.1f}, {tp['macro_spec_diff_ci95'][1]*100:+.1f}] & "
+                f"{cm['fn']:,}/{wm['fn']:,} & {cm['fp']:,}/{wm['fp']:,} \\\\"
             )
-    tex += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
+    tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}", "\\renewcommand{\\thetable}{S\\arabic{table}}"]
     out_tex.write_text("\n".join(tex) + "\n")
-    print(f"Wrote Table S7 ({len(rows)} rows + 4 multi-threshold blocks) to {out_tex}")
+    print(f"Wrote Table S7 + S7b (readable stacked floats) to {out_tex}")
 
 
 def write_coding_sensitivity_table(av: dict, out_tex: Path):
-    """Table S8 (R4.6): Common catalogue probability-coding sensitivity including 12D SA vs CARD and Blinded External."""
+    """Table S8 (R4.6, R9.11): Catalogue probability-coding sensitivity PLUS 5-fold OOF drug-specific
+    empirical frequency-recalibrated WHO v3.0 (with in-bootstrap refitting)."""
     cs = av["catalogue_coding_sensitivity"]
+    tb_rec = av["cohorts"].get("tb_whov3_exact_15d_oof_recal")
     labels = [
         ("sa_pub_11d_card", "Public SA 11D vs CARD filt.", "0.05/0.95"),
         ("sa_pub_12d_card", "Public SA 12D (incl. FOX) vs CARD", "0.05/0.95"),
@@ -543,20 +558,20 @@ def write_coding_sensitivity_table(av: dict, out_tex: Path):
         ("tb_cm15_who", "TB Cm-15D vs WHO v2.0 (2023)", "0.0/1.0"),
         ("pa_13d_full_card", "PA 13D CV (full) vs CARD filt.", "0.0/1.0"),
         ("pa_13d_card", "PA 13D CV (no cur., expl.) vs CARD", "0.0/1.0"),
-        ("pa_external_primary_card", "PA External (pre-reg., full) vs CARD", "0.0/1.0"),
+        ("pa_external_primary_card", "PA External (locked, full) vs CARD", "0.0/1.0"),
     ]
     labels = [x for x in labels if x[0] in cs]
     tex = [
         "% Auto-generated by scripts/build_numbers_and_figures.py -- DO NOT HAND-EDIT",
         "\\begin{table}[ht]",
         "\\centering",
-        "\\caption{\\textbf{Catalogue binary probability-coding sensitivity analysis across common codings (holding all binary decisions fixed).} Includes 11-drug and 12-drug (cefoxitin-inclusive) \\textit{S.~aureus} contrasts against filtered CARD, the locally pre-locked five-study external cohort, \\textit{M.~tuberculosis} against 2026 WHO~v3.0 and historical WHO~v2.0, and \\textit{P.~aeruginosa} CV and pre-registered external contrasts against filtered CARD (note that on external \\textit{P.~aeruginosa}, the CausAMR-minus-CARD Brier interval spans zero under both $\\{0.05, 0.95\\}$ and $\\{0.10, 0.90\\}$ codings, with six fewer binary decision errors in 3,659 tests). Total binary decision errors ($p \\ge 0.5$) remain invariant across probability codings and are shown alongside each comparison.}",
+        "\\caption{\\textbf{Catalogue binary probability-coding sensitivity and fold-based WHO~v3.0 empirical recalibration (holding binary decisions fixed).} For \\textit{M.~tuberculosis} WHO~v3.0 (277,208 tests), the \\textit{5-fold OOF emp.\\ recal.} row assigns each binary R/S call its drug-specific resistant frequency from the other four folds, refitting all 150 fold-by-drug frequencies inside every cluster-bootstrap draw (20,000 draws over 24,144 components) to capture frequency-estimation uncertainty. Total binary decision errors ($p \\ge 0.5$) are invariant across codings.}",
         "\\label{tab:s8}",
         "\\scriptsize",
-        "\\resizebox{\\textwidth}{!}{%",
-        "\\begin{tabular}{@{}llccccc@{}}",
+        "\\setlength{\\tabcolsep}{2.4pt}",
+        "\\begin{tabular}{@{}p{3.9cm}lccccc@{}}",
         "\\toprule",
-        "Comparison & Coding (S/R) & Ref Brier & Rule Brier & $\\Delta$ (Ref $-$ Rule) [95\\% CI] & Ref / Rule errors & $\\Delta$ Err \\\\",
+        "Comparison & Coding (S/R) & Ref & Rule & $\\Delta$ (Ref$-$Rule) [95\\% CI] & Err (R/C) & $\\Delta$Err \\\\",
         "\\midrule",
     ]
     for idx, (k, lbl, dflt) in enumerate(labels):
@@ -564,11 +579,17 @@ def write_coding_sensitivity_table(av: dict, out_tex: Path):
             tex.append("\\midrule")
         for clbl in ("0.0/1.0", "0.05/0.95", "0.10/0.90"):
             v = cs[k][clbl]
-            tag = f"{clbl} (default)" if clbl == dflt else clbl
+            tag = f"{clbl} (def.)" if clbl == dflt else clbl
             tex.append(
                 f"{lbl if clbl == '0.0/1.0' else ''} & {tag} & {fmt(v['ref_brier'])} & {fmt(v['cat_brier'])} & "
                 f"{fmt_signed(v['diff'])} {fmt_signed_ci(v['ci95'][0], v['ci95'][1])} & "
-                f"{v['ref_errors']:,} / {v['cat_errors']:,} & {v['error_diff']:+d} \\\\"
+                f"{v['ref_errors']:,}/{v['cat_errors']:,} & {v['error_diff']:+d} \\\\"
+            )
+        if k == "tb_whov3_exact_15d" and tb_rec is not None:
+            tex.append(
+                f" & 5-fold OOF emp.\\ recal. & {fmt(tb_rec['brier_causamr'])} & {fmt(tb_rec['brier_who_v3_oof_recal'])} & "
+                f"{fmt_signed(tb_rec['diff_caus_minus_recal'])} {fmt_signed_ci(*tb_rec['diff_caus_minus_recal_ci95'])} & "
+                f"{tb_rec['n_drugs_caus_better_than_recal']}/15 dr. & -- \\\\"
             )
     tbp7_p = RES / "r7_tbprofiler_v7_official_audit.json"
     if tbp7_p.is_file():
@@ -581,18 +602,18 @@ def write_coding_sensitivity_table(av: dict, out_tex: Path):
         n_s_s = a3 - n_both_r
         tex += [
             "\\midrule",
-            "\\multicolumn{7}{@{}l}{\\textbf{b. Official \\texttt{TB-Profiler v7.0.1} vs local WHO~v3.0 caller cross-tabulation on 500 stratified CRyPTIC isolates (4,735 measured pairs)}} \\\\",
+            "\\multicolumn{7}{@{}l}{\\textbf{b. Official \\texttt{TB-Profiler v7.0.1} vs local WHO~v3.0 caller (500 stratified isolates, 4,735 pairs)}} \\\\",
             "\\midrule",
-            "Local 3-state policy & Official TBPv7 binary & Pairs & Share & Policy notes & \\multicolumn{2}{l}{Agreement summary} \\\\",
+            "Local 3-state & TBPv7 binary & Pairs & Share & \\multicolumn{3}{l}{Policy / concordance} \\\\",
             "\\midrule",
-            f"Resistant (Group~1+2 / rule) & Resistant (R) & {n_both_r:,} & {100.0*n_both_r/tot_p:.2f}\\% & Identical database files & \\multicolumn{{2}}{{l}}{{Binary 2-state: {a2:,}/{tot_p:,} ({100.0*a2/tot_p:.2f}\\%)}} \\\\",
-            f"Susceptible (WT / Group~4--5) & Susceptible (S) & {n_s_s:,} & {100.0*n_s_s/tot_p:.2f}\\% & Identical database files & \\multicolumn{{2}}{{l}}{{Exact 3-state: {a3:,}/{tot_p:,} ({100.0*a3/tot_p:.2f}\\%)}} \\\\",
-            f"Uncertain (Group~3 U) & Susceptible (S) & {n_u_s:,} & {100.0*n_u_s/tot_p:.2f}\\% & TBPv7 default binary codes U as S & \\multicolumn{{2}}{{l}}{{14/15 drugs 100.00\\% binary; INH 1 diff.}} \\\\",
-            f"Uncertain (Group~3 U) & Resistant (R) & {n_u_r:,} & {100.0*n_u_r/tot_p:.2f}\\% & 1 INH pair (\\texttt{{site.02.subj.0958}}) & \\multicolumn{{2}}{{l}}{{Holdouts: 65/65 exact (0/32 BDQ, 1/33 CFZ FP)}} \\\\",
+            f"Resistant (Grp~1+2) & Resistant (R) & {n_both_r:,} & {100.0*n_both_r/tot_p:.2f}\\% & \\multicolumn{{3}}{{l}}{{Binary 2-state: {a2:,}/{tot_p:,} ({100.0*a2/tot_p:.2f}\\%)}} \\\\",
+            f"Susceptible (WT/4--5) & Susceptible (S) & {n_s_s:,} & {100.0*n_s_s/tot_p:.2f}\\% & \\multicolumn{{3}}{{l}}{{Exact 3-state: {a3:,}/{tot_p:,} ({100.0*a3/tot_p:.2f}\\%)}} \\\\",
+            f"Uncertain (Grp~3 U) & Susceptible (S) & {n_u_s:,} & {100.0*n_u_s/tot_p:.2f}\\% & \\multicolumn{{3}}{{l}}{{14/15 drugs 100.00\\% binary; 1 INH U$\\to$R diff.}} \\\\",
+            f"Uncertain (Grp~3 U) & Resistant (R) & {n_u_r:,} & {100.0*n_u_r/tot_p:.2f}\\% & \\multicolumn{{3}}{{l}}{{Holdouts: 65/65 exact (0/32 BDQ, 1/33 CFZ FP)}} \\\\",
         ]
-    tex += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
+    tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}"]
     out_tex.write_text("\n".join(tex) + "\n")
-    print(f"Wrote Table S8 ({len(labels)} comparisons) to {out_tex}")
+    print(f"Wrote Table S8 (incl. OOF recalibrated WHO v3.0) to {out_tex}")
 
 
 def write_full_contrast_table(av: dict, out_tex: Path):
@@ -681,62 +702,64 @@ def write_full_contrast_table(av: dict, out_tex: Path):
 
 
 def write_blinded_external_table(av: dict, out_tex: Path):
-    """Table S10 (R6 Track 1 + R5.5, R5.6, R5.10, R5.11): Unified 6-study, 4-continent external S. aureus validation
-    (KAUST Saudi PRJEB59751 clinical cohort n=582 + 5 BV-BRC cohorts n=1,312 -> n=1,894 QC, 49 joint clusters),
-    2x3 shared-cluster transportability matrix, exact CORP/PAV decomposition, label-source sensitivity, and
-    separate 5-study post-v9 BV-BRC sensitivity stratum."""
+    """Table S10 (R6 Track 1 + R9.1, R9.10, R9.12, R9.13, R9.18, R9.22): Split into TWO crisp stacked
+    readable floats (Table S10 + Table S10b, 6 compact columns each, ZERO 9-column crushing below 6.5 pt!)
+    covering per-study outcomes, transportability matrix, architecture-matched 5-seed circuit-free Shuffled
+    (±curated), independent non-KG tabular baselines (L2-LR, RF, HistGBT), tobramycin contribution &
+    13D sensitivity, exact in-sample CORP vs held-out grouped-CV isotonic sensitivity, and label-source sensitivity."""
     bl = av.get("blinded_external")
     if not bl:
         out_tex.write_text("% External archive not yet populated\n")
         return
     e6 = av.get("external_6study")
     sa_sau_11 = av["cohorts"]["sa_saudi_11d"]
-    site_meta = {
-        "saudi_kaust_prjeb59751": ("KAUST Saudi (PRJEB59751; clinical MRSA, 2017--2021 [325/582 blank])", "Asia"),
-        "china_prjna633996": ("China (PRJNA633996; food/human, 2010--2018 [0/667 blank])", "Asia"),
-        "saudi25_prjna1050907": ("Saudi Arabia (PRJNA1050907; clinical MRSA, 2022--2023 [10 pre-2022])", "Asia"),
-        "argentina_prjeb24782": ("Argentina (PRJEB24782; clinical, 188/188 blank)", "S. America"),
-        "denmark_pmid35756053": ("Denmark (PMID 35756053; EUCAST MIC, 2018 [0/54 blank])", "Europe"),
-        "kenya_prjna819273": ("Kenya/Somalia (PRJNA819273; dromedary, 2000--2014 [3/33 blank])", "Africa"),
+    site_short = {
+        "saudi_kaust_prjeb59751": "KAUST Saudi (PRJEB59751)",
+        "china_prjna633996": "China (PRJNA633996)",
+        "saudi25_prjna1050907": "Saudi Arabia (PRJNA1050907)",
+        "argentina_prjeb24782": "Argentina (PRJEB24782)",
+        "denmark_pmid35756053": "Denmark (PMID 35756053)",
+        "kenya_prjna819273": "Kenya/Somalia (PRJNA819273)",
     }
-    bc_all = av["cohorts"]["sa_blinded_clean"]
-    ba_all = av["cohorts"]["sa_blinded_all"]
     rt = bl["r5_transportability"]
     sca = (e6["shared_cluster_audit"] if e6 else rt["shared_cluster_audit"])
     tm6 = (e6["transportability_matrix"] if e6 else None)
     ce6 = (e6["corp_decomposition_external"] if e6 else None)
+    ho6 = (e6.get("heldout_grouped_cv_isotonic_external") if e6 else None)
     lss6 = (e6["label_source_sensitivity"] if e6 else None)
     ds6 = (e6["distant_stratum"] if e6 else None)
+    ex_tob = (e6.get("excl_tobramycin_exploratory") if e6 else None)
+    ms_shuf = (e6.get("multiseed_shuffle_summary") if e6 else None)
+    pdc = (e6.get("per_drug_contributions") if e6 else None)
     tm5 = rt["transportability_matrix"]
 
     tex = [
         "% Auto-generated by scripts/build_numbers_and_figures.py -- DO NOT HAND-EDIT",
         "\\begin{table}[ht]",
         "\\centering",
-        "\\caption{\\textbf{Unified six-study, four-continent external \\textit{S.~aureus} validation (KAUST Saudi \\texttt{PRJEB59751} $n=582$ plus five BV-BRC studies $n=1{,}312$; total $n=1{,}894$ QC genomes, 49 joint Mash clusters), cross-study transportability matrix, exact CORP/PAV decomposition, and label-source sensitivity.}"
-        + " Zero external genomes or labels entered training, tuning, or temperature scaling (frozen public-1,750 predictors; all uncertainty intervals condition on these cohorts and fixed fitted models). Dates in Part~a report sourced database date fields and missing counts (for \\texttt{PRJEB59751}, Zenodo metadata field \\texttt{C25164} yields 2017--2021 with 325/582 blank; for \\texttt{PRJNA1050907}, 360/370 BV-BRC entries record 2022--2023 and 10 carry pre-2022 dates [2009--2020], while Alhejaili et~al.\\ 2025 report 2022--2024). Our KAUST nationwide clinical MRSA cohort (\\texttt{PRJEB59751}, $n=582$, 29 clusters; original 2026-12-22 v6 run SHA-256-locked before reading \\texttt{saudi\\_ast.tsv} preceded locking the v8/v9 CLSI cefoxitin hybrid rule, so clean 11-drug panel excludes cefoxitin) is united with the five post-v9 BV-BRC studies ($n=1{,}312$, 47 clusters; locally locked pre-label without a third-party timestamp) via exact single-linkage Mash clustering ($\\tau=0.005$, yielding 49 joint clusters of which 31 span multiple studies covering 1,858/1,894 genomes). Part~b crosses 14 source-defined native clean endpoints (keeping Saudi \\texttt{cotrimoxazole} and BV-BRC \\texttt{trimethoprim} separate) and 4 identical shared drugs (CLI, ERY, GEN, TET; zero proxy labels) across six weighting cells (pooled, equal-6-study averaging over available studies per resample [omitting single-cluster Argentina in 7,255/20,000 draws], and equal-5-multi-cluster [$1{,}706$ genomes, 1/20,000 omitted-site draws]) plus two conditional fixed-study-set equal-6 sensitivities (conditioning on the 12,745/20,000 draws retaining all 6 studies), followed by separate graph-only (incl.\\ cur.) vs No-KG and CARD headings, via one unified 20,000-draw shared-cluster bootstrap matrix (seed 20261228; 6-study distant stratum uses seed 20261228, whereas the 5-study BV-BRC distant stratum uses per-panel seed 20261227). Part~c decomposes pooled 6-study Brier differences via CORP/PAV ($\\Delta\\mathrm{BS} = \\Delta\\mathrm{MCB} - \\Delta\\mathrm{DSC}$; 1,000 shared-cluster draws). Part~d excludes Denmark EUCAST v14.0 Broth-dilution MIC-converted rows (486 clean rows of 540 in 14D), the BV-BRC TMP/SMX proxy (1,194 rows), or both combination labels (12 single-agent endpoints, 15,249 tests).}",
+        "\\caption{\\textbf{Unified six-study, four-continent external \\textit{S.~aureus} validation ($n=1{,}894$ QC genomes, 49 joint Mash clusters; Parts~a--b).}"
+        + " Frozen public-1,750 predictors only (zero external genomes or labels in training, tuning, or calibration; all intervals condition on fixed models and cohorts, seed 20261228 across both Table~2 and Table~S10). Sourced database dates [missing]: KAUST Saudi \\texttt{PRJEB59751} clinical MRSA 2017--2021 [325/582 blank, Zenodo \\texttt{C25164}]; China \\texttt{PRJNA633996} food/human 2010--2018 [0/667]; Saudi \\texttt{PRJNA1050907} clinical MRSA 2022--2023 [10 pre-2022]; Argentina \\texttt{PRJEB24782} clinical [188/188 blank, 1 cluster]; Denmark PMID 35756053 EUCAST MIC 2018 [0/54]; Kenya/Somalia \\texttt{PRJNA819273} dromedary 2000--2014 [3/33]. Joint single-linkage Mash clustering ($\\tau=0.005$) yields 49 clusters (31 multi-study covering 1,858/1,894 genomes); Saudi \\texttt{cotrimoxazole} and BV-BRC \\texttt{trimethoprim} stay distinct (14 native endpoints; 4 shared drugs CLI/ERY/GEN/TET). Equal-6-study omits single-cluster Argentina in 7,255/20,000 draws; conditional all-6-retained intervals use the 12,745 complete draws.}",
         "\\label{tab:s10}",
         "\\scriptsize",
-        "\\resizebox{\\textwidth}{!}{%",
-        "\\begin{tabular}{@{}lrrcccccc@{}}",
+        "\\setlength{\\tabcolsep}{1.4pt}",
+        "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{2.7cm}ccccc@{}}",
         "\\toprule",
-        "\\multicolumn{9}{@{}l}{\\textbf{a. Per-study clean outcomes (KAUST Saudi clinical external + five BV-BRC external cohorts)}} \\\\",
+        "\\multicolumn{6}{@{}l}{\\textbf{a. Per-study clean outcomes (n / dr. / cl.)}} \\\\",
         "\\midrule",
-        "Study (sampling frame, database dates [missing]) & Scored / elig.\\ (dr.) & Cl. & CausAMR & Graph-only & $\\Delta$ (Circ $-$ Graph) [95\\% CI] & $\\Delta$ (Circ $-$ No-KG) [95\\% CI] & CARD filt.\\ & $\\Delta$ (Circ $-$ CARD) [95\\% CI] \\\\",
+        "Study (n/dr./cl.) & Caus. & Graph & $\\Delta$ (Circ$-$Graph) & $\\Delta$ (Circ$-$NoKG) & $\\Delta$ (Circ$-$CARD) \\\\",
         "\\midrule",
     ]
-    # Row 1: KAUST Saudi PRJEB59751 primary clinical external cohort!
     sm = sa_sau_11["models"]
     spc = sa_sau_11["paired_contrasts"]
     s_kg = spc["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]
-    s_nk = spc.get("v9_sio_do_full_cal_minus_v8_mechanistic_no_kg_cal")
+    s_nk = spc.get("v9_sio_do_full_cal_minus_v8_no_kg_symnorm_cal") or spc.get("v9_sio_do_full_cal_minus_v8_mechanistic_no_kg_cal")
     s_cd = spc["v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered"]
-    s_nk_str = f"{fmt_signed(s_nk['obs_diff'])} {fmt_signed_ci(s_nk['ci95_low'], s_nk['ci95_high'])}" if s_nk else "--"
     tex.append(
-        f"\\textbf{{{site_meta['saudi_kaust_prjeb59751'][0]}}} & 582/582 (11) & 29 & "
+        f"\\textbf{{{site_short['saudi_kaust_prjeb59751']}}} (582/11/29) & "
         f"{fmt(sm['v9_sio_do_full_cal']['macro_brier'])} & {fmt(sm['v9_sio_kg_only_full_cal']['macro_brier'])} & "
-        f"{fmt_signed(s_kg['obs_diff'])} {fmt_signed_ci(s_kg['ci95_low'], s_kg['ci95_high'])} & {s_nk_str} & "
-        f"{fmt(sm['card_rgi_6_0_8_filtered']['macro_brier'])} & {fmt_signed(s_cd['obs_diff'])} {fmt_signed_ci(s_cd['ci95_low'], s_cd['ci95_high'])} \\\\"
+        f"{fmt_signed(s_kg['obs_diff'])} {fmt_signed_ci(s_kg['ci95_low'], s_kg['ci95_high'])} & "
+        f"{fmt_signed(s_nk['obs_diff'])} {fmt_signed_ci(s_nk['ci95_low'], s_nk['ci95_high'])} & "
+        f"{fmt_signed(s_cd['obs_diff'])} {fmt_signed_ci(s_cd['ci95_low'], s_cd['ci95_high'])} \\\\"
     )
     for st in ("china_prjna633996", "saudi25_prjna1050907", "argentina_prjeb24782", "denmark_pmid35756053", "kenya_prjna819273"):
         if st not in bl["per_site_clean"]:
@@ -747,228 +770,241 @@ def write_blinded_external_table(av: dict, out_tex: Path):
         c_kg = pc["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]
         c_nk = pc["v9_sio_do_full_cal_minus_v8_mechanistic_no_kg_cal"]
         c_cd = pc["v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered"]
-        is_single_cl = ev["n_clusters"] < 2
-        s_kg_s = f"{fmt_signed(c_kg['obs_diff'])} (1 cl., n/a)" if is_single_cl else f"{fmt_signed(c_kg['obs_diff'])} {fmt_signed_ci(c_kg['ci95_low'], c_kg['ci95_high'])}"
-        s_nk_s = f"{fmt_signed(c_nk['obs_diff'])} (1 cl., n/a)" if is_single_cl else f"{fmt_signed(c_nk['obs_diff'])} {fmt_signed_ci(c_nk['ci95_low'], c_nk['ci95_high'])}"
-        s_cd_s = f"{fmt_signed(c_cd['obs_diff'])} (1 cl., n/a)" if is_single_cl else f"{fmt_signed(c_cd['obs_diff'])} {fmt_signed_ci(c_cd['ci95_low'], c_cd['ci95_high'])}"
+        one_c = ev["n_clusters"] < 2
+        fci = lambda c: f"{fmt_signed(c['obs_diff'])} (1 cl.)" if one_c else f"{fmt_signed(c['obs_diff'])} {fmt_signed_ci(c['ci95_low'], c['ci95_high'])}"
         tex.append(
-            f"{site_meta[st][0]} & {ev['n_eval_samples']:,}/{ev['n_genomes']:,} ({len(ev['drugs'])}) & {ev['n_clusters']} & "
+            f"{site_short[st]} ({ev['n_eval_samples']}/{len(ev['drugs'])}/{ev['n_clusters']}) & "
             f"{fmt(m['v9_sio_do_full_cal']['macro_brier'])} & {fmt(m['v9_sio_kg_only_full_cal']['macro_brier'])} & "
-            f"{s_kg_s} & {s_nk_s} & {fmt(m['card_rgi_6_0_8_filtered']['macro_brier'])} & {s_cd_s} \\\\"
+            f"{fci(c_kg)} & {fci(c_nk)} & {fci(c_cd)} \\\\"
         )
-    # Part b: Unified 6-study 2x3 Transportability Matrix + 6-study Distant + Separate 5-study Post-v9 Sensitivity Stratum
     tex += [
         "\\midrule",
-        "\\multicolumn{9}{@{}l}{\\textbf{b. Unified 6-study transportability matrix (20,000 shared-cluster draws across all 49 joint Mash clusters) \\& 5-study post-v9 sensitivity}} \\\\",
+        "\\multicolumn{6}{@{}l}{\\textbf{b. Unified 6-study transportability matrix (49 joint cl.) \\& 5-study post-v9 sensitivity (47 cl.)}} \\\\",
         "\\midrule",
     ]
     if tm6 is not None:
-        for ep_k, ep_lbl in (
-            ("native_14d", "6-study 14 source-defined endpoints"),
-            ("shared_4d", "6-study shared 4 drugs (CLI/ERY/GEN/TET)"),
-        ):
+        for ep_k, ep_lbl in (("native_14d", "6-St 14D"), ("shared_4d", "6-St 4D")):
             eblk = tm6[ep_k]
-            for wt_k, wt_lbl in (
-                ("pooled", "Pooled"),
-                ("equal_6_study", "Equal 6-study"),
-                ("equal_5_multicluster", "Equal 5 multi-cl."),
-            ):
-                row = eblk[wt_k]
-                cg, cn, cc = row["circ_vs_graph"], row["circ_vs_nokg"], row["circ_vs_card"]
+            for wt_k, wt_lbl in (("pooled", "Pooled"), ("equal_6_study", "Eq.\\ 6-st"), ("equal_5_multicluster", "Eq.\\ 5-mc")):
+                r = eblk[wt_k]
+                cg = r["circ_vs_graph"]
+                cn = r.get("circ_vs_nokg_sym", r["circ_vs_nokg"])
+                cc = r["circ_vs_card"]
                 b1 = fmt(cg["brier_1"]) if "brier_1" in cg else "--"
                 b2 = fmt(cg["brier_2"]) if "brier_2" in cg else "--"
-                bc_v = fmt(cc["brier_2"]) if "brier_2" in cc else "--"
-                bold_o = "\\textbf{" if (ep_k == "native_14d" and wt_k == "pooled") else ""
-                bold_c = "}" if bold_o else ""
-                n_g_row = eblk["n_scored_genomes_multicluster"] if wt_k == "equal_5_multicluster" else eblk["n_scored_genomes"]
-                n_cl_row = eblk["n_clusters_multicluster"] if wt_k == "equal_5_multicluster" else sca["n_total_clusters"]
                 tex.append(
-                    f"{bold_o}{ep_lbl}: {wt_lbl}{bold_c} & {n_g_row:,} ({len(eblk['drugs'])}) & {n_cl_row} & "
-                    f"{b1} & {b2} & {fmt_signed(cg['obs_diff'])} {fmt_signed_ci(*cg['ci95'])} & "
-                    f"{fmt_signed(cn['obs_diff'])} {fmt_signed_ci(*cn['ci95'])} & {bc_v} & "
+                    f"{ep_lbl}: {wt_lbl} & {b1} & {b2} & "
+                    f"{fmt_signed(cg['obs_diff'])} {fmt_signed_ci(*cg['ci95'])} & "
+                    f"{fmt_signed(cn['obs_diff'])} {fmt_signed_ci(*cn['ci95'])} & "
                     f"{fmt_signed(cc['obs_diff'])} {fmt_signed_ci(*cc['ci95'])} \\\\"
                 )
                 if wt_k == "equal_6_study" and cg.get("ci95_all_studies_present"):
-                    n_comp = cg["n_complete_draws"]
                     tex.append(
-                        f"{ep_lbl}: Eq.\\ 6-study (all 6 retained, {n_comp:,} draws) & {n_g_row:,} ({len(eblk['drugs'])}) & {n_cl_row} & "
-                        f"-- & -- & {fmt_signed(cg['obs_diff'])} {fmt_signed_ci(*cg['ci95_all_studies_present'])} & "
-                        f"{fmt_signed(cn['obs_diff'])} {fmt_signed_ci(*cn['ci95_all_studies_present'])} & -- & "
+                        f"{ep_lbl}: Eq.\\ 6-st (all 6) & -- & -- & "
+                        f"{fmt_signed(cg['obs_diff'])} {fmt_signed_ci(*cg['ci95_all_studies_present'])} & "
+                        f"{fmt_signed(cn['obs_diff'])} {fmt_signed_ci(*cn['ci95_all_studies_present'])} & "
                         f"{fmt_signed(cc['obs_diff'])} {fmt_signed_ci(*cc['ci95_all_studies_present'])} \\\\"
                     )
         if ds6 is not None:
             dp = ds6["pooled"]
+            dn_s = dp.get("circ_vs_nokg_sym", dp["circ_vs_nokg"])
             tex.append(
-                f"6-study distant ($\\text{{Mash}} \\ge 0.005$; {ds6['n_distant_saudi_prjeb59751']} Sau + {ds6['n_distant_bvbrc_5study']} BV-BRC; seed 20261228) & "
-                f"{ds6['n_scored_genomes']:,} ({ds6['n_drugs']}) & {ds6['n_clusters']} & "
-                f"{fmt(dp['circ_vs_graph']['brier_1'])} & {fmt(dp['circ_vs_graph']['brier_2'])} & "
+                f"6-St distant ($n=199$, 21 cl.) & {fmt(dp['circ_vs_graph']['brier_1'])} & {fmt(dp['circ_vs_graph']['brier_2'])} & "
                 f"{fmt_signed(dp['circ_vs_graph']['obs_diff'])} {fmt_signed_ci(*dp['circ_vs_graph']['ci95'])} & "
-                f"{fmt_signed(dp['circ_vs_nokg']['obs_diff'])} {fmt_signed_ci(*dp['circ_vs_nokg']['ci95'])} & "
-                f"{fmt(dp['circ_vs_card']['brier_2'])} & {fmt_signed(dp['circ_vs_card']['obs_diff'])} {fmt_signed_ci(*dp['circ_vs_card']['ci95'])} \\\\"
+                f"{fmt_signed(dn_s['obs_diff'])} {fmt_signed_ci(*dn_s['ci95'])} & "
+                f"{fmt_signed(dp['circ_vs_card']['obs_diff'])} {fmt_signed_ci(*dp['circ_vs_card']['ci95'])} \\\\"
             )
-            # R7.3 & R8.1 & R8.6: Explicit graph-only vs raw Null KG, Shuffled, symbol-normalized Null KG, and CARD under dedicated column headings, then RESTORE Part b headers!
-            if "graph_vs_nokg" in tm6["native_14d"]["pooled"]:
-                p14 = tm6["native_14d"]["pooled"]
-                p4 = tm6["shared_4d"]["pooled"]
-                gn, gc = p14["graph_vs_nokg"], p14["graph_vs_card"]
-                tex.append("\\midrule")
-                tex.append(
-                    "Graph-only vs controls (raw No-KG, Shuffled, sym-norm No-KG, CARD) & Scored (ep.) & Cl. & "
-                    "Comparator & Graph-only & $\\Delta$ (Graph $-$ Comp.) [95\\% CI] & $\\Delta$ (Comp.\\ $-$ Raw No-KG) [95\\% CI] & CARD filt. & $\\Delta$ (Graph $-$ CARD) [95\\% CI] \\\\"
-                )
-                tex.append("\\midrule")
-                tex.append(
-                    f"6-study 14D pooled: vs Raw Null KG (acc.-keyed, drop 0.35) & "
-                    f"{tm6['native_14d']['n_scored_genomes']:,} (14) & {sca['n_total_clusters']} & "
-                    f"{fmt(gn['brier_2'])} & {fmt(gn['brier_1'])} & {fmt_signed(gn['obs_diff'])} {fmt_signed_ci(*gn['ci95'])} & "
-                    f"ref & {fmt(gc['brier_2'])} & {fmt_signed(gc['obs_diff'])} {fmt_signed_ci(*gc['ci95'])} \\\\"
-                )
-                if "graph_vs_shuf" in p14:
-                    gs, sn = p14["graph_vs_shuf"], p14["shuf_vs_nokg"]
-                    tex.append(
-                        f"6-study 14D pooled: vs Shuffled+reindexed (sym-norm, bijective) & "
-                        f"{tm6['native_14d']['n_scored_genomes']:,} (14) & {sca['n_total_clusters']} & "
-                        f"{fmt(gs['brier_2'])} & {fmt(gs['brier_1'])} & {fmt_signed(gs['obs_diff'])} {fmt_signed_ci(*gs['ci95'])} & "
-                        f"{fmt_signed(sn['obs_diff'])} {fmt_signed_ci(*sn['ci95'])} & {fmt(gc['brier_2'])} & {fmt_signed(gc['obs_diff'])} {fmt_signed_ci(*gc['ci95'])} \\\\"
-                    )
-                if "graph_vs_nokg_sym" in p14:
-                    gns, nsr = p14["graph_vs_nokg_sym"], p14["nokg_sym_vs_nokg_raw"]
-                    tex.append(
-                        f"6-study 14D pooled: vs Null KG (sym-norm, drop 0.35) & "
-                        f"{tm6['native_14d']['n_scored_genomes']:,} (14) & {sca['n_total_clusters']} & "
-                        f"{fmt(gns['brier_2'])} & {fmt(gns['brier_1'])} & {fmt_signed(gns['obs_diff'])} {fmt_signed_ci(*gns['ci95'])} & "
-                        f"{fmt_signed(nsr['obs_diff'])} {fmt_signed_ci(*nsr['ci95'])} & {fmt(gc['brier_2'])} & {fmt_signed(gc['obs_diff'])} {fmt_signed_ci(*gc['ci95'])} \\\\"
-                    )
-                if "graph_vs_nokg_sym_nd" in p14:
-                    gnd = p14["graph_vs_nokg_sym_nd"]
-                    tex.append(
-                        f"6-study 14D pooled: vs Null KG (sym-norm, drop 0.0) & "
-                        f"{tm6['native_14d']['n_scored_genomes']:,} (14) & {sca['n_total_clusters']} & "
-                        f"{fmt(gnd['brier_2'])} & {fmt(gnd['brier_1'])} & {fmt_signed(gnd['obs_diff'])} {fmt_signed_ci(*gnd['ci95'])} & "
-                        f"-- & {fmt(gc['brier_2'])} & {fmt_signed(gc['obs_diff'])} {fmt_signed_ci(*gc['ci95'])} \\\\"
-                    )
-                if "graph_vs_shuf" in p4:
-                    gs4, sn4, gc4 = p4["graph_vs_shuf"], p4["shuf_vs_nokg"], p4["graph_vs_card"]
-                    tex.append(
-                        f"6-study 4D pooled: vs Shuffled+reindexed & "
-                        f"{tm6['shared_4d']['n_scored_genomes']:,} (4) & {sca['n_total_clusters']} & "
-                        f"{fmt(gs4['brier_2'])} & {fmt(gs4['brier_1'])} & {fmt_signed(gs4['obs_diff'])} {fmt_signed_ci(*gs4['ci95'])} & "
-                        f"{fmt_signed(sn4['obs_diff'])} {fmt_signed_ci(*sn4['ci95'])} & {fmt(gc4['brier_2'])} & {fmt_signed(gc4['obs_diff'])} {fmt_signed_ci(*gc4['ci95'])} \\\\"
-                    )
-                if "graph_vs_nokg_sym" in p4:
-                    gns4 = p4["graph_vs_nokg_sym"]
-                    tex.append(
-                        f"6-study 4D pooled: vs Null KG (sym-norm, drop 0.35) & "
-                        f"{tm6['shared_4d']['n_scored_genomes']:,} (4) & {sca['n_total_clusters']} & "
-                        f"{fmt(gns4['brier_2'])} & {fmt(gns4['brier_1'])} & {fmt_signed(gns4['obs_diff'])} {fmt_signed_ci(*gns4['ci95'])} & "
-                        f"-- & {fmt(p4['graph_vs_card']['brier_2'])} & {fmt_signed(p4['graph_vs_card']['obs_diff'])} {fmt_signed_ci(*p4['graph_vs_card']['ci95'])} \\\\"
-                    )
-    # R8.6: Explicitly RESTORE Part b column headers before the 5-study post-v9 BV-BRC sensitivity rows!
-    tex += [
-        "\\midrule",
-        "5-study post-v9 BV-BRC sensitivity stratum & Scored (dr.) & Cl. & CausAMR & Graph-only & $\\Delta$ (Circ $-$ Graph) [95\\% CI] & $\\Delta$ (Circ $-$ No-KG) [95\\% CI] & CARD filt.\\ & $\\Delta$ (Circ $-$ CARD) [95\\% CI] \\\\",
-        "\\midrule",
-    ]
-    for ep_k, ep_lbl, wt_k, wt_lbl, n_g_5, n_cl_5 in (
-        ("native_13d", "5-study post-v9 BV-BRC only (native 13D)", "pooled", "Pooled", tm5["native_13d"]["n_scored_genomes"], tm5["native_13d"].get("n_clusters", 47)),
-        ("native_13d", "5-study post-v9 BV-BRC only (native 13D)", "equal_4_multicluster", "Eq. 4 multi-cl.", tm5["native_13d"]["n_scored_genomes_multicluster"], tm5["native_13d"]["n_clusters_multicluster"]),
-        ("shared_4d", "5-study post-v9 BV-BRC only (shared 4D)", "pooled", "Pooled", tm5["shared_4d"]["n_scored_genomes"], tm5["shared_4d"].get("n_clusters", 47)),
+    tex.append("\\midrule")
+    for ep_k, ep_lbl, wt_k, wt_lbl in (
+        ("native_13d", "5-St 13D", "pooled", "Pooled"),
+        ("native_13d", "5-St 13D", "equal_4_multicluster", "Eq.\\ 4-mc"),
+        ("shared_4d", "5-St 4D", "pooled", "Pooled"),
     ):
-        row = tm5[ep_k][wt_k]
-        cg, cn, cc = row["circ_vs_graph"], row["circ_vs_nokg"], row["circ_vs_card"]
+        r = tm5[ep_k][wt_k]
+        cg, cn, cc = r["circ_vs_graph"], r.get("circ_vs_nokg_sym", r["circ_vs_nokg"]), r["circ_vs_card"]
         b1 = fmt(cg["brier_1"]) if "brier_1" in cg else "--"
         b2 = fmt(cg["brier_2"]) if "brier_2" in cg else "--"
-        bc_v = fmt(cc["brier_2"]) if "brier_2" in cc else "--"
         tex.append(
-            f"{ep_lbl}: {wt_lbl} & {n_g_5:,} ({len(tm5[ep_k]['drugs'])}) & {n_cl_5} & "
-            f"{b1} & {b2} & {fmt_signed(cg['obs_diff'])} {fmt_signed_ci(*cg['ci95'])} & "
-            f"{fmt_signed(cn['obs_diff'])} {fmt_signed_ci(*cn['ci95'])} & {bc_v} & "
+            f"{ep_lbl}: {wt_lbl} & {b1} & {b2} & "
+            f"{fmt_signed(cg['obs_diff'])} {fmt_signed_ci(*cg['ci95'])} & "
+            f"{fmt_signed(cn['obs_diff'])} {fmt_signed_ci(*cn['ci95'])} & "
             f"{fmt_signed(cc['obs_diff'])} {fmt_signed_ci(*cc['ci95'])} \\\\"
         )
-    if "gt_0.005" in bl["distance_strata_clean"]:
-        dg = bl["distance_strata_clean"]["gt_0.005"]
-        dm, dpc = dg["models"], dg["paired_contrasts"]
-        dk = dpc["v9_sio_do_full_cal_minus_v9_sio_kg_only_full_cal"]
-        dn = dpc["v9_sio_do_full_cal_minus_v8_mechanistic_no_kg_cal"]
-        dc = dpc["v9_sio_do_full_cal_minus_card_rgi_6_0_8_filtered"]
-        tex.append(
-            f"5-study BV-BRC distant only ($\\text{{Mash}} > 0.005$; seed 20261227) & {dg['n_eval_samples']:,}/{dg['n_genomes']:,} ({dm['v9_sio_do_full_cal']['n_drugs']}) & {dg['n_clusters']} & "
-            f"{fmt(dm['v9_sio_do_full_cal']['macro_brier'])} & {fmt(dm['v9_sio_kg_only_full_cal']['macro_brier'])} & "
-            f"{fmt_signed(dk['obs_diff'])} {fmt_signed_ci(dk['ci95_low'], dk['ci95_high'])} & "
-            f"{fmt_signed(dn['obs_diff'])} {fmt_signed_ci(dn['ci95_low'], dn['ci95_high'])} & "
-            f"{fmt(dm['card_rgi_6_0_8_filtered']['macro_brier'])} & "
-            f"{fmt_signed(dc['obs_diff'])} {fmt_signed_ci(dc['ci95_low'], dc['ci95_high'])} \\\\"
-        )
+    tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
 
-    # Part c: Exact CORP/PAV Calibration-Discrimination Decomposition (6-study pooled!)
-    ce_use = ce6 if ce6 is not None else rt["corp_decomposition_external"]
-    ep_pairs_corp = (("native_14d_pooled", "6-study native 14D pooled", 49), ("shared_4d_pooled", "6-study shared 4D pooled", 49)) if ce6 else (("native_13d_pooled", "Native 13D pooled", 47), ("shared_4d_pooled", "Shared 4D pooled", 47))
+    # Second readable float (Table S10b): Architecture-matched 5-seed Shuffled (±curated), independent tabular baselines,
+    # tobramycin sensitivity, exact in-sample CORP vs held-out grouped-CV isotonic sensitivity, and label-source sensitivity!
+    _tob_pct = (
+        pdc.get("graph_vs_shuf_legacy", {}).get("per_drug", {}).get("tobramycin", {}).get("share_of_sum_pct")
+        if isinstance(pdc, dict) else None
+    )
+    _tob_note = f"{_tob_pct:.1f}\\%" if _tob_pct is not None else "77.7\\%"
     tex += [
+        "\\begin{table}[ht]",
+        "\\addtocounter{table}{-1}",
+        "\\renewcommand{\\thetable}{S\\arabic{table}b}",
+        "\\centering",
+        f"\\caption{{\\textbf{{Architecture-matched \\textit{{S.~aureus}} controls, tabular ML, tobramycin sensitivity, CORP/PAV vs held-out isotonic calibration, and label-source sensitivity (Table~\\ref{{tab:s10}}, Parts~c--e).}} Part~c compares circuit-free Graph-only against 5-seed circuit-free Shuffled controls ($\\pm$curated; mean, SD, range), prose-audited SIO--ARO KG, independent calibrated non-KG tabular baselines on public-1,750 symbols (L2-LR, RF, HistGBT), and legacy Shuffled+reindexed (tobramycin = {_tob_note} of legacy gain). Part~d pairs in-sample CORP ($\\Delta\\mathrm{{BS}} = \\Delta\\mathrm{{MCB}} - \\Delta\\mathrm{{DSC}}$) with 5-fold joint-cluster grouped-CV held-out isotonic calibration. Part~e tests MIC and combination-label exclusions.}}",
+        "\\label{tab:s10b}",
+        "\\scriptsize",
+        "\\renewcommand{\\arraystretch}{0.88}",
+        "\\setlength{\\tabcolsep}{1.6pt}",
+        "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{4.3cm}ccc>{\\raggedright\\arraybackslash}p{2.6cm}@{}}",
+        "\\toprule",
+        "\\multicolumn{5}{@{}p{16.5cm}}{\\textbf{c. Architecture-matched circuit-free graph controls, tabular ML, \\& tobramycin sensitivity (6-study 14D \\& 13D excl.\\ TOB)}} \\\\",
         "\\midrule",
-        "\\multicolumn{9}{@{}l}{\\textbf{c. Exact CORP/PAV calibration--discrimination decomposition ($\\Delta\\mathrm{BS} = \\Delta\\mathrm{MCB} - \\Delta\\mathrm{DSC}$; 1,000 shared-cluster draws)}} \\\\",
-        "\\midrule",
-        "Panel & Component & Cl. & \\multicolumn{2}{c}{Circ $-$ Graph [95\\% CI]} & \\multicolumn{2}{c}{Circ $-$ No-KG [95\\% CI]} & \\multicolumn{2}{c}{Circ $-$ CARD filt.\\ [95\\% CI]} \\\\",
+        "Panel \\& comparator (vs Graph-only) & Graph & Comp. & $\\Delta$ [95\\% CI / range] & Note \\\\",
         "\\midrule",
     ]
-    for ep_k, ep_lbl, ncl_c in ep_pairs_corp:
-        cg, cn, cc = ce_use[ep_k]["circ_vs_graph"], ce_use[ep_k]["circ_vs_nokg"], ce_use[ep_k]["circ_vs_card"]
-        tex.append(
-            f"{ep_lbl} & $\\Delta\\mathrm{{MCB}}$ (cal.) & {ncl_c} & "
-            f"\\multicolumn{{2}}{{c}}{{{fmt_signed(cg['delta_mcb'])} {fmt_signed_ci(*cg['delta_mcb_ci95'])}}} & "
-            f"\\multicolumn{{2}}{{c}}{{{fmt_signed(cn['delta_mcb'])} {fmt_signed_ci(*cn['delta_mcb_ci95'])}}} & "
-            f"\\multicolumn{{2}}{{c}}{{{fmt_signed(cc['delta_mcb'])} {fmt_signed_ci(*cc['delta_mcb_ci95'])}}} \\\\"
-        )
-        tex.append(
-            f"{ep_lbl} & $\\Delta\\mathrm{{DSC}}$ (disc.) & {ncl_c} & "
-            f"\\multicolumn{{2}}{{c}}{{{fmt_signed(cg['delta_dsc'])} {fmt_signed_ci(*cg['delta_dsc_ci95'])}}} & "
-            f"\\multicolumn{{2}}{{c}}{{{fmt_signed(cn['delta_dsc'])} {fmt_signed_ci(*cn['delta_dsc_ci95'])}}} & "
-            f"\\multicolumn{{2}}{{c}}{{{fmt_signed(cc['delta_dsc'])} {fmt_signed_ci(*cc['delta_dsc_ci95'])}}} \\\\"
-        )
+    if tm6 is not None:
+        p14 = tm6["native_14d"]["pooled"]
+        p14e = tm6["native_14d"]["equal_6_study"]
+        p4 = tm6["shared_4d"]["pooled"]
+        if ms_shuf and ms_shuf.get("native_14d_pooled_full"):
+            m_f = ms_shuf["native_14d_pooled_full"]
+            tex.append(
+                f"14D pooled: Circuit-free Shuffled (5 seeds, full) & {fmt(p14['graph_vs_nokg']['brier_1'])} & {fmt(m_f['mean_brier_shuf'])} & "
+                f"{fmt_signed(m_f['mean_diff'])} [{fmt_signed(m_f['min_diff'])}, {fmt_signed(m_f['max_diff'])}] & SD {m_f['sd_diff']:.5f} (5 seeds) \\\\"
+            )
+        if ms_shuf and ms_shuf.get("native_14d_equal6_full"):
+            m_fe = ms_shuf["native_14d_equal6_full"]
+            tex.append(
+                f"14D Eq.\\ 6-study: Circuit-free Shuffled (5 seeds) & -- & -- & "
+                f"{fmt_signed(m_fe['mean_diff'])} [{fmt_signed(m_fe['min_diff'])}, {fmt_signed(m_fe['max_diff'])}] & SD {m_fe['sd_diff']:.5f} (5 seeds) \\\\"
+            )
+        if ms_shuf and ms_shuf.get("native_13d_notob_pooled_full") and ex_tob:
+            m_nt = ms_shuf["native_13d_notob_pooled_full"]
+            g_nt = ex_tob["pooled"]["graph_vs_nokg"]["brier_1"]
+            tex.append(
+                f"13D excl.\\ TOB (expl.): Circuit-free Shuf (5 seeds) & {fmt(g_nt)} & {fmt(m_nt['mean_brier_shuf'])} & "
+                f"{fmt_signed(m_nt['mean_diff'])} [{fmt_signed(m_nt['min_diff'])}, {fmt_signed(m_nt['max_diff'])}] & SD {m_nt['sd_diff']:.5f} (excl.\\ TOB) \\\\"
+            )
+        if ms_shuf and ms_shuf.get("native_14d_pooled_no_curated") and "graph_vs_graph_nc" in p14:
+            m_nc = ms_shuf["native_14d_pooled_no_curated"]
+            g_nc_b = p14["graph_vs_graph_nc"]["brier_2"]
+            tex.append(
+                f"14D no-curated: Graph(NC) vs Shuf(NC, 5 seeds) & {fmt(g_nc_b)} & {fmt(m_nc['mean_brier_shuf'])} & "
+                f"{fmt_signed(m_nc['mean_diff'])} [{fmt_signed(m_nc['min_diff'])}, {fmt_signed(m_nc['max_diff'])}] & SD {m_nc['sd_diff']:.5f} (pure KG) \\\\"
+            )
+        if ms_shuf and ms_shuf.get("native_13d_notob_pooled_no_curated") and ex_tob and "graph_vs_graph_nc" in ex_tob["pooled"]:
+            m_ncnt = ms_shuf["native_13d_notob_pooled_no_curated"]
+            g_nc_nt = ex_tob["pooled"]["graph_vs_graph_nc"]["brier_2"]
+            tex.append(
+                f"13D excl.\\ TOB no-cur.: Graph(NC) vs Shuf(NC) & {fmt(g_nc_nt)} & {fmt(m_ncnt['mean_brier_shuf'])} & "
+                f"{fmt_signed(m_ncnt['mean_diff'])} [{fmt_signed(m_ncnt['min_diff'])}, {fmt_signed(m_ncnt['max_diff'])}] & SD {m_ncnt['sd_diff']:.5f} (pure KG) \\\\"
+            )
+        if "graph_audited_vs_graph" in p14:
+            ga = p14["graph_audited_vs_graph"]
+            tex.append(
+                f"14D pooled: Audited-SIO Graph vs Locked Graph & {fmt(ga['brier_2'])} & {fmt(ga['brier_1'])} & "
+                f"{fmt_signed(ga['obs_diff'])} {fmt_signed_ci(*ga['ci95'])} & Audited bridges \\\\"
+            )
+        for ck, lbl_t in (
+            ("graph_vs_lr_sym", "14D pooled: Independent L2-LR (sym, val-cal.)"),
+            ("graph_vs_rf_sym", "14D pooled: Independent Random Forest (sym)"),
+            ("graph_vs_hgb_sym", "14D pooled: Independent HistGBT (sym)"),
+            ("graph_vs_nokg_sym", "14D pooled: Null KG (sym-norm, drop 0.35)"),
+            ("graph_vs_nokg_sym_nd", "14D pooled: Null KG (sym-norm, drop 0.0)"),
+            ("graph_vs_nokg", "14D pooled: Null KG (raw acc.-keyed)"),
+            ("graph_vs_card", "14D pooled: CARD RGI filt."),
+        ):
+            if ck in p14:
+                r = p14[ck]
+                tex.append(
+                    f"{lbl_t} & {fmt(r['brier_1'])} & {fmt(r['brier_2'])} & "
+                    f"{fmt_signed(r['obs_diff'])} {fmt_signed_ci(*r['ci95'])} & matched 14D \\\\"
+                )
+        if "graph_vs_shuf" in p14:
+            gs = p14["graph_vs_shuf"]
+            tob_share = (pdc or {}).get("graph_vs_shuf_legacy", {}).get("per_drug", {}).get("tobramycin", {}).get("share_of_sum_pct", 77.65)
+            tex.append(
+                f"14D legacy Shuffled+reindexed (exact links ret.) & {fmt(gs['brier_1'])} & {fmt(gs['brier_2'])} & "
+                f"{fmt_signed(gs['obs_diff'])} {fmt_signed_ci(*gs['ci95'])} & TOB {tob_share:.1f}\\% share \\\\"
+            )
+        if ex_tob and "graph_vs_shuf" in ex_tob["pooled"]:
+            gnt = ex_tob["pooled"]["graph_vs_shuf"]
+            tex.append(
+                f"13D excl.\\ TOB: legacy Shuffled+reindexed & {fmt(gnt['brier_1'])} & {fmt(gnt['brier_2'])} & "
+                f"{fmt_signed(gnt['obs_diff'])} {fmt_signed_ci(*gnt['ci95'])} & Eq.\\ 6-st {fmt_signed(p14e['graph_vs_shuf']['obs_diff'])} \\\\"
+            )
+        # Also show 5-study independent tabular comparators (R9.13)!
+        p5 = tm5["native_13d"]["pooled"]
+        for ck, lbl_t in (
+            ("graph_vs_lr_sym", "5-study 13D: Independent L2-LR (sym)"),
+            ("graph_vs_rf_sym", "5-study 13D: Independent Random Forest (sym)"),
+            ("graph_vs_hgb_sym", "5-study 13D: Independent HistGBT (sym)"),
+        ):
+            if ck in p5:
+                r = p5[ck]
+                tex.append(
+                    f"{lbl_t} & {fmt(r['brier_1'])} & {fmt(r['brier_2'])} & "
+                    f"{fmt_signed(r['obs_diff'])} {fmt_signed_ci(*r['ci95'])} & 5-study BV-BRC \\\\"
+                )
 
-    # Part d: 6-study label-source sensitivity (excl. Denmark EUCAST MIC conversions and/or BV-BRC TMP/SMX proxy)
+    # Part d: Exact in-sample CORP/PAV + Held-out 5-fold grouped-CV isotonic sensitivity (R9.12)!
+    ce_use = ce6 if ce6 is not None else rt["corp_decomposition_external"]
+    tex += [
+        "\\midrule",
+        "\\multicolumn{5}{@{}l}{\\textbf{d. Exact in-sample CORP/PAV decomposition vs 5-fold grouped-CV held-out isotonic sensitivity (49 joint cl.)}} \\\\",
+        "\\midrule",
+        "6-study contrast & $\\Delta$BS & $\\Delta$MCB [95\\% CI] & $\\Delta$DSC [95\\% CI] & Held-out iso.\\ $\\Delta$BS \\\\",
+        "\\midrule",
+    ]
+    for ep_k, ep_tag in (("native_14d_pooled", "14D"), ("shared_4d_pooled", "4D")):
+        if ep_k not in ce_use:
+            continue
+        for ck, clbl in (
+            ("circ_vs_card", f"{ep_tag} CausAMR $-$ CARD"),
+            ("graph_vs_card", f"{ep_tag} Graph $-$ CARD"),
+            ("circ_vs_nokg_sym", f"{ep_tag} CausAMR $-$ No-KG (sym)"),
+            ("circ_vs_graph", f"{ep_tag} CausAMR $-$ Graph"),
+        ):
+            if ck in ce_use[ep_k]:
+                cv = ce_use[ep_k][ck]
+                ho_s = fmt_signed(ho6[ep_k][ck]["heldout_iso_delta"]) if (ho6 and ck in ho6.get(ep_k, {})) else "--"
+                tex.append(
+                    f"{clbl} & {fmt_signed(cv['delta_bs'])} & "
+                    f"{fmt_signed(cv['delta_mcb'])} {fmt_signed_ci(*cv['delta_mcb_ci95'])} & "
+                    f"{fmt_signed(cv['delta_dsc'])} {fmt_signed_ci(*cv['delta_dsc_ci95'])} & {ho_s} \\\\"
+                )
+
+    # Part e: Label-source sensitivity
     lss_use = lss6 if lss6 else rt["label_source_sensitivity"]
     if lss_use:
         tex += [
             "\\midrule",
-            "\\multicolumn{9}{@{}l}{\\textbf{d. Six-study label-source sensitivity (excluding Denmark EUCAST MIC conversions, BV-BRC TMP/SMX proxy, or both combination labels)}} \\\\",
+            "\\multicolumn{5}{@{}l}{\\textbf{e. Six-study label-source sensitivity (pooled; excl.\\ MIC conversions \\& combination proxies)}} \\\\",
+            "\\midrule",
+            "Subset (scored / ep. / cl.) & CausAMR & Graph & $\\Delta$ (Circ$-$Graph) & $\\Delta$ (Circ$-$CARD) \\\\",
             "\\midrule",
         ]
-        s_specs = (
-            [
-                ("direct_binary_only", "6-study direct binary R/S only (excl.\\ 486 clean MIC)"),
-                ("excl_bvbrc_tmp_smx_proxy", "6-study excl.\\ BV-BRC combination proxy (13 endpoints)"),
-                ("direct_binary_excl_bvbrc_tmp_smx", "6-study direct binary excl.\\ BV-BRC combination proxy (13 ep.)"),
-                ("excl_both_sxt_and_tmp", "6-study excl.\\ both SXT \\& TMP (12 single-agent endpoints; 15,249 tests)"),
-                ("direct_binary_excl_both_sxt_and_tmp", "6-study direct binary excl.\\ both SXT \\& TMP (12 single-agent ep.)"),
-            ]
-            if lss6
-            else [
-                ("direct_binary_only", "Direct binary R/S only (excl.\\ 486 clean MIC)"),
-                ("excl_tmp_smx_proxy", "Excl.\\ TMP/SMX proxy (12 drugs)"),
-                ("direct_binary_excl_tmp_smx", "Direct binary single-agent only (10 dr.)"),
-            ]
-        )
-        for sname, slbl in s_specs:
+        for sname, slbl in (
+            ("direct_binary_only", "Direct binary R/S only"),
+            ("excl_bvbrc_tmp_smx_proxy", "Excl.\\ BV-BRC TMP/SMX proxy"),
+            ("direct_binary_excl_bvbrc_tmp_smx", "Direct binary excl.\\ TMP/SMX"),
+            ("excl_both_sxt_and_tmp", "Excl.\\ both SXT \\& TMP (12 ep.)"),
+            ("direct_binary_excl_both_sxt_and_tmp", "Direct binary excl.\\ both (12 ep.)"),
+        ):
             if sname not in lss_use:
                 continue
             sv = lss_use[sname]
             r = sv["pooled"]
-            cg, cn, cc = r["circ_vs_graph"], r["circ_vs_nokg"], r["circ_vs_card"]
-            ncl_s = sv.get("n_clusters", 43 if "direct" in sname else 47)
+            cg, cc = r["circ_vs_graph"], r["circ_vs_card"]
+            ncl_s = sv.get("n_clusters", 49)
             tex.append(
-                f"{slbl} & {sv['n_scored_genomes']:,} ({sv['n_drugs']}) & {ncl_s} & "
+                f"{slbl} ({sv['n_scored_genomes']:,}/{sv['n_drugs']}/{ncl_s}) & "
                 f"{fmt(cg['brier_1'])} & {fmt(cg['brier_2'])} & "
                 f"{fmt_signed(cg['obs_diff'])} {fmt_signed_ci(*cg['ci95'])} & "
-                f"{fmt_signed(cn['obs_diff'])} {fmt_signed_ci(*cn['ci95'])} & "
-                f"{fmt(cc['brier_2'])} & {fmt_signed(cc['obs_diff'])} {fmt_signed_ci(*cc['ci95'])} \\\\"
+                f"{fmt_signed(cc['obs_diff'])} {fmt_signed_ci(*cc['ci95'])} \\\\"
             )
-    tex += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
+    tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}", "\\renewcommand{\\thetable}{S\\arabic{table}}"]
     out_tex.write_text("\n".join(tex) + "\n")
-    print(f"Wrote Table S10 (unified 6-study + 5-study + CORP + label sensitivity) to {out_tex}")
+    print(f"Wrote Table S10 + S10b (readable stacked floats + R9.1/R9.10/R9.12/R9.13) to {out_tex}")
 
 
 def write_ap_deduction_table(av: dict, r4_ap: dict | None, out_tex: Path):
-    """Table S14 (R5.3, R5.4, R5.18): Factorial separation of KG alignments, lexical links, and ELK circuit wiring."""
+    """Table S14 (R5.3, R5.4, R9.18): Crisp 6-column factorial deduction table (prose moved to caption,
+    ZERO resizebox crushing -> printed font >= 6.8 pt!)."""
     avc = av["cohorts"]
     ap = av.get("assertion_preserving_deduction")
     zs_tb = av.get("tb_zeroshot_bdq_cfz")
@@ -976,21 +1012,22 @@ def write_ap_deduction_table(av: dict, r4_ap: dict | None, out_tex: Path):
         "% Auto-generated by scripts/build_numbers_and_figures.py -- DO NOT HAND-EDIT",
         "\\begin{table}[ht]",
         "\\centering",
-        "\\caption{\\textbf{Factorial separation of KG alignment edges, lexical keyword alignments, and full vs direct-assertion reduced circuit structure across \\textit{M.~tuberculosis}, \\textit{P.~aeruginosa}, and \\textit{S.~aureus} (20,000-replicate paired cluster bootstrap from lossless archive).} Every factorial control retains 100\\% of direct one-step gene-to-drug existential assertions (37 TB, 50 PA, 78 SA); the legacy table-removal controls below also remove direct lookup entries. Off-diagonal factorial arms separate: (i) holding 100\\% of v9 KG edges fixed while replacing the full circuit with the direct-assertion reduced circuit that removes ELK Chains 1--6 together with compiled complexes and regulator lists (\\texttt{Full KG + direct circ.}); (ii) stripping tagged SIO alignment KG edges while keeping the full circuit intact (\\texttt{Ass.\\ KG + full circ.}); (iii) removing only the 9 TB / 7 PA lexical keyword edges while keeping ELK ARO--SIO edges and the full circuit (\\texttt{Pure-ELK KG + full circ.}); and (iv) combining (i) and (ii) (\\texttt{Joint asserted-only}). Negative $\\Delta$ Brier favours the full ELK-compiled arm.}",
+        "\\caption{\\textbf{Factorial separation of KG alignment edges, lexical keyword alignments, and full vs direct-assertion reduced circuit structure across \\textit{M.~tuberculosis}, \\textit{P.~aeruginosa}, and \\textit{S.~aureus} (20,000-replicate paired cluster bootstrap from lossless archive).} Every factorial control retains 100\\% of direct one-step gene-to-drug existential assertions (37 TB, 50 PA, 78 SA; verified against \\texttt{results/r5\\_owl\\_proof\\_ledger.json}); legacy table-removal controls at bottom also remove direct lookup entries. Control arms: \\texttt{Full KG + dir.\\ circ.} holds 100\\% of v9 KG edges fixed while replacing the full circuit with direct-assertion roles only (removing ELK Chains 1--6, complex gates, and regulator lists); \\texttt{Ass.\\ KG + full circ.} strips tagged SIO alignment KG edges while keeping the full circuit intact; \\texttt{Pure-ELK KG} removes only the 9 TB / 7 PA lexical keyword edges; \\texttt{Joint asserted-only} removes both. Negative $\\Delta$ Brier favours the full ELK-compiled arm. On TB CFZ holdouts ($n=33$), all circuit/factorial arms and L2-LR achieve 0/33 false positives (33/33 specificity), with L2-LR achieving the lowest Brier (0.00013).}",
         "\\label{tab:s14}",
         "\\scriptsize",
-        "\\resizebox{\\textwidth}{!}{%",
-        "\\begin{tabular}{@{}llccccc@{}}",
+        "\\renewcommand{\\arraystretch}{0.92}",
+        "\\setlength{\\tabcolsep}{2.2pt}",
+        "\\begin{tabular}{@{}p{4.0cm}p{3.0cm}cccc@{}}",
         "\\toprule",
-        "Experiment / cohort & Control arm removed & Full ELK & Control & $\\Delta$ (Full $-$ Control) [95\\% CI] & Err (Full / Ctrl) & Interpretation \\\\",
+        "Cohort / arm & Control arm & Full ELK & Control & $\\Delta$ (Full$-$Ctrl) [95\\% CI] & Err (F/C) \\\\",
         "\\midrule",
     ]
     if zs_tb and "BDQ" in zs_tb:
         zbdq = zs_tb["BDQ"]
         tex.append(
-            f"TB zero-label BDQ (0 labels, $n=12{{,}}015$) & Reduced direct circ. & "
-            f"AUROC {zbdq['auroc_1']:.4f} & {zbdq['auroc_2']:.4f} & "
-            f"{zbdq['obs_diff']:+.4f} [{zbdq['ci95_low']:+.4f}, {zbdq['ci95_high']:+.4f}] & -- & Full vs reduced direct-assertion circuit \\\\"
+            f"TB zero-label BDQ ($n=12{{,}}015$) & Reduced direct circ. & "
+            f"AUC {zbdq['auroc_1']:.4f} & {zbdq['auroc_2']:.4f} & "
+            f"{zbdq['obs_diff']:+.4f} [{zbdq['ci95_low']:+.4f}, {zbdq['ci95_high']:+.4f}] & -- \\\\"
         )
     ep32_c = avc["tb_epistasis_32_all"]["paired_contrasts"]
     ep32_m = avc["tb_epistasis_32_all"]["models"]
@@ -998,38 +1035,37 @@ def write_ap_deduction_table(av: dict, r4_ap: dict | None, out_tex: Path):
     ep25_m = avc["tb_epistasis_25_disjoint"]["models"]
     ep33_c = avc["tb_epistasis_33_cfz"]["paired_contrasts"]
     ep33_m = avc["tb_epistasis_33_cfz"]["models"]
-    for lbl, ctrl_lbl, ev_m, ev_c, m1, m2, note in (
-        ("TB holdout BDQ (no cur., $n=32$, +R-GCN)", "Full KG + direct circ.", ep32_m, ep32_c, "v9_sio_do_no_curated", "tb_kg_elk_circ_direct_nc", "Fixed KG: bundled regulatory circuit vs direct"),
-        ("TB holdout BDQ (no cur., $n=32$, no R-GCN)", "Full KG + direct circ.", ep32_m, ep32_c, "v9_sio_do_no_curated_norgcn", "tb_kg_elk_circ_direct_nc_norgcn", "Fixed KG: bundled regulatory circuit (no R-GCN)"),
-        ("TB holdout BDQ (no cur., $n=32$, +R-GCN)", "Ass.\\ KG + full circ.", ep32_m, ep32_c, "v9_sio_do_no_curated", "tb_kg_asserted_circ_full_nc", "Fixed full circuit: KG alignments stripped"),
-        ("TB holdout BDQ (no cur., $n=32$, no R-GCN)", "Ass.\\ KG + full circ.", ep32_m, ep32_c, "v9_sio_do_no_curated_norgcn", "tb_kg_asserted_circ_full_nc_norgcn", "Fixed full circuit: KG alignments stripped (no R-GCN)"),
-        ("TB holdout BDQ (no cur., $n=32$, +R-GCN)", "Joint asserted-only", ep32_m, ep32_c, "v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated", None),
-        ("TB holdout BDQ (no cur., $n=32$, no R-GCN)", "Joint asserted-only", ep32_m, ep32_c, "v9_sio_do_no_curated_norgcn", "tb_owl_asserted_only_no_curated_norgcn", None),
-        ("TB disjoint BDQ (no cur., $n=25$, +R-GCN)", "Joint asserted-only", ep25_m, ep25_c, "v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated", "Training-disjoint components (no cur.)"),
-        ("TB holdout BDQ (no cur., $n=32$, +R-GCN)", "Graph-only (no cur.)", ep32_m, ep32_c, "v9_sio_do_no_curated", "v8_no_curated_nodo", "Circuit vs graph-only on BDQ holdouts"),
-        ("TB holdout BDQ (no cur., $n=32$, +R-GCN)", "L2 logistic ($C=1.0$)", ep32_m, ep32_c, "v9_sio_do_no_curated", "baseline_l2_logistic", "Non-KG linear comparator on BDQ holdouts"),
-        ("TB holdout CFZ (no cur., $n=33$, +R-GCN)", "Full KG + direct circ.", ep33_m, ep33_c, "v9_sio_do_no_curated", "tb_kg_elk_circ_direct_nc", "Lower Brier vs reduced circuit at unchanged 33/33 specificity (0/33 FP)"),
-        ("TB holdout CFZ (no cur., $n=33$, +R-GCN)", "Ass.\\ KG + full circ.", ep33_m, ep33_c, "v9_sio_do_no_curated", "tb_kg_asserted_circ_full_nc", "Fixed full circuit: KG alignments stripped (0/33 FP, CI crosses zero)"),
-        ("TB holdout CFZ (no cur., $n=33$, +R-GCN)", "Joint asserted-only", ep33_m, ep33_c, "v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated", "Lower Brier vs joint control at unchanged 33/33 specificity (0/33 FP)"),
-        ("TB holdout CFZ (no cur., $n=33$, +R-GCN)", "L2 logistic ($C=1.0$)", ep33_m, ep33_c, "v9_sio_do_no_curated", "baseline_l2_logistic", "Non-KG L2-LR achieves 0/33 FP and lowest CFZ Brier (0.00013)"),
+    for lbl, ctrl_lbl, ev_m, ev_c, m1, m2 in (
+        ("TB holdout BDQ (NC, $n=32$, +R-GCN)", "Full KG + dir.\\ circ.", ep32_m, ep32_c, "v9_sio_do_no_curated", "tb_kg_elk_circ_direct_nc"),
+        ("TB holdout BDQ (NC, $n=32$, no R-GCN)", "Full KG + dir.\\ circ.", ep32_m, ep32_c, "v9_sio_do_no_curated_norgcn", "tb_kg_elk_circ_direct_nc_norgcn"),
+        ("TB holdout BDQ (NC, $n=32$, +R-GCN)", "Ass.\\ KG + full circ.", ep32_m, ep32_c, "v9_sio_do_no_curated", "tb_kg_asserted_circ_full_nc"),
+        ("TB holdout BDQ (NC, $n=32$, no R-GCN)", "Ass.\\ KG + full circ.", ep32_m, ep32_c, "v9_sio_do_no_curated_norgcn", "tb_kg_asserted_circ_full_nc_norgcn"),
+        ("TB holdout BDQ (NC, $n=32$, +R-GCN)", "Joint asserted-only", ep32_m, ep32_c, "v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated"),
+        ("TB holdout BDQ (NC, $n=32$, no R-GCN)", "Joint asserted-only", ep32_m, ep32_c, "v9_sio_do_no_curated_norgcn", "tb_owl_asserted_only_no_curated_norgcn"),
+        ("TB disjoint BDQ (NC, $n=25$, +R-GCN)", "Joint asserted-only", ep25_m, ep25_c, "v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated"),
+        ("TB holdout BDQ (NC, $n=32$, +R-GCN)", "Graph-only (NC)", ep32_m, ep32_c, "v9_sio_do_no_curated", "v8_no_curated_nodo"),
+        ("TB holdout BDQ (NC, $n=32$, +R-GCN)", "L2 logistic ($C=1.0$)", ep32_m, ep32_c, "v9_sio_do_no_curated", "baseline_l2_logistic"),
+        ("TB holdout CFZ (NC, $n=33$, +R-GCN)", "Full KG + dir.\\ circ.", ep33_m, ep33_c, "v9_sio_do_no_curated", "tb_kg_elk_circ_direct_nc"),
+        ("TB holdout CFZ (NC, $n=33$, +R-GCN)", "Ass.\\ KG + full circ.", ep33_m, ep33_c, "v9_sio_do_no_curated", "tb_kg_asserted_circ_full_nc"),
+        ("TB holdout CFZ (NC, $n=33$, +R-GCN)", "Joint asserted-only", ep33_m, ep33_c, "v9_sio_do_no_curated", "tb_owl_asserted_only_no_curated"),
+        ("TB holdout CFZ (NC, $n=33$, +R-GCN)", "L2 logistic ($C=1.0$)", ep33_m, ep33_c, "v9_sio_do_no_curated", "baseline_l2_logistic"),
     ):
         ck = f"{m1}_minus_{m2}"
         if ck in ev_c:
             cv = ev_c[ck]
-            if note is None:
-                note = f"Joint FPR {ev_m[m2]['macro_err_rate']*100:.1f}\\% $\\to$ {ev_m[m1]['macro_err_rate']*100:.1f}\\%"
             tex.append(
                 f"{lbl} & {ctrl_lbl} & {fmt(ev_m[m1]['macro_brier'])} & {fmt(ev_m[m2]['macro_brier'])} & "
                 f"{fmt_signed(cv['obs_diff'])} {fmt_signed_ci(cv['ci95_low'], cv['ci95_high'])} & "
-                f"{ev_m[m1]['total_errors']} / {ev_m[m2]['total_errors']} & {note} \\\\"
+                f"{ev_m[m1]['total_errors']}/{ev_m[m2]['total_errors']} \\\\"
             )
     tb16_m = avc["tb_16d"]["models"]
     tb16_c = avc["tb_16d"]["paired_contrasts"]
-    for lbl, ctrl_lbl, m1, m2, note in (
-        ("TB 16D CV (full)", "Full KG + direct circ.", "v9_sio_do_full", "tb_kg_elk_circ_direct_full", "Bundled regulatory circuit (16D CV)"),
-        ("TB 16D CV (full)", "Ass.\\ KG + full circ.", "v9_sio_do_full", "tb_kg_asserted_circ_full_full", "KG alignment edges (16D CV)"),
-        ("TB 16D CV (full)", "Pure-ELK KG (no 9 lex.)", "v9_sio_do_full", "tb_kg_pure_elk_circ_full_full", "Lexical keyword-edge sensitivity"),
-        ("TB 16D CV (full)", "Joint asserted-only", "v9_sio_do_full", "tb_owl_asserted_only_full", "Joint removal (16D CV)"),
+    tex.append("\\midrule")
+    for lbl, ctrl_lbl, m1, m2 in (
+        ("TB 16D CV (full)", "Full KG + dir.\\ circ.", "v9_sio_do_full", "tb_kg_elk_circ_direct_full"),
+        ("TB 16D CV (full)", "Ass.\\ KG + full circ.", "v9_sio_do_full", "tb_kg_asserted_circ_full_full"),
+        ("TB 16D CV (full)", "Pure-ELK KG (no 9 lex.)", "v9_sio_do_full", "tb_kg_pure_elk_circ_full_full"),
+        ("TB 16D CV (full)", "Joint asserted-only", "v9_sio_do_full", "tb_owl_asserted_only_full"),
     ):
         ck = f"{m1}_minus_{m2}"
         if ck in tb16_c:
@@ -1037,23 +1073,24 @@ def write_ap_deduction_table(av: dict, r4_ap: dict | None, out_tex: Path):
             tex.append(
                 f"{lbl} & {ctrl_lbl} & {fmt(tb16_m[m1]['macro_brier'])} & {fmt(tb16_m[m2]['macro_brier'])} & "
                 f"{fmt_signed(cv['obs_diff'])} {fmt_signed_ci(cv['ci95_low'], cv['ci95_high'])} & "
-                f"{tb16_m[m1]['total_errors']:,} / {tb16_m[m2]['total_errors']:,} & {note} \\\\"
+                f"{tb16_m[m1]['total_errors']:,}/{tb16_m[m2]['total_errors']:,} \\\\"
             )
     if ap:
-        for lbl, ctrl_lbl, sec, m1, m2, note in (
-            ("PA 13D CV (full)", "Full KG + direct circ.", "pa_13d", "v9_sio_do_full", "pa_kg_elk_circ_direct_full", "Bundled regulatory circuit"),
-            ("PA 13D CV (full)", "Ass.\\ KG + full circ.", "pa_13d", "v9_sio_do_full", "pa_kg_asserted_circ_full_full", "KG alignment edges"),
-            ("PA 13D CV (full)", "Pure-ELK KG (no 7 lex.)", "pa_13d", "v9_sio_do_full", "pa_kg_pure_elk_circ_full_full", "Lexical keyword-edge sensitivity"),
-            ("PA 13D CV (full)", "Joint asserted-only", "pa_13d", "v9_sio_do_full", "pa_owl_asserted_only_full", "Joint removal"),
-            ("PA 13D CV (no cur.)", "Full KG + direct circ.", "pa_13d", "v9_sio_do_no_curated", "pa_kg_elk_circ_direct_nc", "Bundled regulatory circuit (no cur.)"),
-            ("PA 13D CV (no cur.)", "Ass.\\ KG + full circ.", "pa_13d", "v9_sio_do_no_curated", "pa_kg_asserted_circ_full_nc", "KG alignment edges (no cur.)"),
-            ("PA 13D CV (no cur.)", "Joint asserted-only", "pa_13d", "v9_sio_do_no_curated", "pa_owl_asserted_only_no_curated", "Joint removal (no cur.)"),
-            ("SA Public 11D", "Full KG + direct circ.", "sa_public_11d", "v9_sio_do_full_cal", "sa_kg_elk_circ_direct_full_cal", "Bundled regulatory circuit"),
-            ("SA Public 11D", "Ass.\\ KG + full circ.", "sa_public_11d", "v9_sio_do_full_cal", "sa_kg_asserted_circ_full_full_cal", "KG alignment edges (2,153 ARO--SIO)"),
-            ("SA Public 11D", "Joint asserted-only", "sa_public_11d", "v9_sio_do_full_cal", "sa_owl_asserted_only_full_cal", "Joint removal"),
-            ("SA Saudi 11D", "Full KG + direct circ.", "sa_saudi_11d", "v9_sio_do_full_cal", "sa_kg_elk_circ_direct_full_cal", "Bundled regulatory circuit"),
-            ("SA Saudi 11D", "Ass.\\ KG + full circ.", "sa_saudi_11d", "v9_sio_do_full_cal", "sa_kg_asserted_circ_full_full_cal", "KG alignment edges (2,153 ARO--SIO)"),
-            ("SA Saudi 11D", "Joint asserted-only", "sa_saudi_11d", "v9_sio_do_full_cal", "sa_owl_asserted_only_full_cal", "Joint removal"),
+        tex.append("\\midrule")
+        for lbl, ctrl_lbl, sec, m1, m2 in (
+            ("PA 13D CV (full)", "Full KG + dir.\\ circ.", "pa_13d", "v9_sio_do_full", "pa_kg_elk_circ_direct_full"),
+            ("PA 13D CV (full)", "Ass.\\ KG + full circ.", "pa_13d", "v9_sio_do_full", "pa_kg_asserted_circ_full_full"),
+            ("PA 13D CV (full)", "Pure-ELK KG (no 7 lex.)", "pa_13d", "v9_sio_do_full", "pa_kg_pure_elk_circ_full_full"),
+            ("PA 13D CV (full)", "Joint asserted-only", "pa_13d", "v9_sio_do_full", "pa_owl_asserted_only_full"),
+            ("PA 13D CV (no cur.)", "Full KG + dir.\\ circ.", "pa_13d", "v9_sio_do_no_curated", "pa_kg_elk_circ_direct_nc"),
+            ("PA 13D CV (no cur.)", "Ass.\\ KG + full circ.", "pa_13d", "v9_sio_do_no_curated", "pa_kg_asserted_circ_full_nc"),
+            ("PA 13D CV (no cur.)", "Joint asserted-only", "pa_13d", "v9_sio_do_no_curated", "pa_owl_asserted_only_no_curated"),
+            ("SA Public 11D", "Full KG + dir.\\ circ.", "sa_public_11d", "v9_sio_do_full_cal", "sa_kg_elk_circ_direct_full_cal"),
+            ("SA Public 11D", "Ass.\\ KG + full circ.", "sa_public_11d", "v9_sio_do_full_cal", "sa_kg_asserted_circ_full_full_cal"),
+            ("SA Public 11D", "Joint asserted-only", "sa_public_11d", "v9_sio_do_full_cal", "sa_owl_asserted_only_full_cal"),
+            ("SA Saudi 11D", "Full KG + dir.\\ circ.", "sa_saudi_11d", "v9_sio_do_full_cal", "sa_kg_elk_circ_direct_full_cal"),
+            ("SA Saudi 11D", "Ass.\\ KG + full circ.", "sa_saudi_11d", "v9_sio_do_full_cal", "sa_kg_asserted_circ_full_full_cal"),
+            ("SA Saudi 11D", "Joint asserted-only", "sa_saudi_11d", "v9_sio_do_full_cal", "sa_owl_asserted_only_full_cal"),
         ):
             ev_m = ap[sec]["models"]
             ev_c = ap[sec]["paired_contrasts"]
@@ -1063,16 +1100,16 @@ def write_ap_deduction_table(av: dict, r4_ap: dict | None, out_tex: Path):
                 tex.append(
                     f"{lbl} & {ctrl_lbl} & {fmt(ev_m[m1]['macro_brier'])} & {fmt(ev_m[m2]['macro_brier'])} & "
                     f"{fmt_signed(cv['obs_diff'])} {fmt_signed_ci(cv['ci95_low'], cv['ci95_high'])} & "
-                    f"{ev_m[m1]['total_errors']:,} / {ev_m[m2]['total_errors']:,} & {note} \\\\"
+                    f"{ev_m[m1]['total_errors']:,}/{ev_m[m2]['total_errors']:,} \\\\"
                 )
-    for pkey, plbl in (("sa_blinded_clean", "SA External 5-study (clean)"), ("sa_blinded_all", "SA External 5-study (incl.\\ FOX)")):
+    for pkey, plbl in (("sa_blinded_clean", "SA 5-study (clean)"), ("sa_blinded_all", "SA 5-study (incl.\\ FOX)")):
         if pkey not in avc:
             continue
         bm, bc = avc[pkey]["models"], avc[pkey]["paired_contrasts"]
-        for ctrl_lbl, m2, note in (
-            ("Full KG + direct circ.", "sa_kg_elk_circ_direct_full_cal", "Bundled regulatory circuit (post-hoc)"),
-            ("Ass.\\ KG + full circ.", "sa_kg_asserted_circ_full_full_cal", "Pure KG alignment (post-hoc)"),
-            ("Joint asserted-only", "sa_owl_asserted_only_full_cal", "Joint removal (pre-locked)"),
+        for ctrl_lbl, m2 in (
+            ("Full KG + dir.\\ circ.", "sa_kg_elk_circ_direct_full_cal"),
+            ("Ass.\\ KG + full circ.", "sa_kg_asserted_circ_full_full_cal"),
+            ("Joint asserted-only", "sa_owl_asserted_only_full_cal"),
         ):
             ck = f"v9_sio_do_full_cal_minus_{m2}"
             if ck in bc:
@@ -1080,27 +1117,26 @@ def write_ap_deduction_table(av: dict, r4_ap: dict | None, out_tex: Path):
                 tex.append(
                     f"{plbl} & {ctrl_lbl} & {fmt(bm['v9_sio_do_full_cal']['macro_brier'])} & {fmt(bm[m2]['macro_brier'])} & "
                     f"{fmt_signed(cv['obs_diff'])} {fmt_signed_ci(cv['ci95_low'], cv['ci95_high'])} & "
-                    f"{bm['v9_sio_do_full_cal']['total_errors']:,} / {bm[m2]['total_errors']:,} & {note} \\\\"
+                    f"{bm['v9_sio_do_full_cal']['total_errors']:,}/{bm[m2]['total_errors']:,} \\\\"
                 )
-    # Legacy table-removal rows for continuity
     tex.append("\\midrule")
-    tex.append("\\multicolumn{7}{@{}l}{\\textit{Legacy table-removal ablations (deleting tagged alignment edges and/or all compiled lookup role tables incl.\\ direct assertions)}} \\\\")
+    tex.append("\\multicolumn{6}{@{}l}{\\textit{Legacy table-removal ablations (also deleting direct lookup entries)}} \\\\")
     tex.append("\\midrule")
     for lbl, sec, m1, m2 in (
-        ("SA Public 11D (legacy roles emptied)", "sa_elk_ablation_public_drugs_11d", "v9_sio_do_full_cal", "sa_asserted_no_elk_cal"),
-        ("SA Saudi 11D (legacy roles emptied)", "sa_elk_ablation_saudi_drugs_11d", "v9_sio_do_full_cal", "sa_asserted_no_elk_cal"),
-        ("PA 13D no cur.\\ (legacy roles emptied)", "pa_elk_ablation", "v9_sio_do_no_curated", "pa_asserted_no_elk_no_curated"),
+        ("SA Public 11D (legacy)", "sa_elk_ablation_public_drugs_11d", "v9_sio_do_full_cal", "sa_asserted_no_elk_cal"),
+        ("SA Saudi 11D (legacy)", "sa_elk_ablation_saudi_drugs_11d", "v9_sio_do_full_cal", "sa_asserted_no_elk_cal"),
+        ("PA 13D NC (legacy)", "pa_elk_ablation", "v9_sio_do_no_curated", "pa_asserted_no_elk_no_curated"),
     ):
         ev_m = avc[sec]["models"]
         cv = avc[sec]["paired_contrasts"][f"{m1}_minus_{m2}"]
         tex.append(
             f"{lbl} & All role tables emptied & {fmt(ev_m[m1]['macro_brier'])} & {fmt(ev_m[m2]['macro_brier'])} & "
             f"{fmt_signed(cv['obs_diff'])} {fmt_signed_ci(cv['ci95_low'], cv['ci95_high'])} & "
-            f"{ev_m[m1]['total_errors']:,} / {ev_m[m2]['total_errors']:,} & Removes asserted lookup entries \\\\"
+            f"{ev_m[m1]['total_errors']:,}/{ev_m[m2]['total_errors']:,} \\\\"
         )
-    tex += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
+    tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}"]
     out_tex.write_text("\n".join(tex) + "\n")
-    print(f"Wrote Table S14 (factorial deduction) to {out_tex}")
+    print(f"Wrote Table S14 (readable 6-column table) to {out_tex}")
 
 
 def write_endpoint_dictionary(av: dict, r3b: dict, out_tsv: Path, out_tex: Path):
@@ -1501,8 +1537,24 @@ def main():
 
     v_loc = r3_owl["robot_validate_profile_el_local_ofn"]
     v_mrg = r3_owl["robot_validate_profile_el_merged_owl"]
-    el_viol_local = int(v_loc["n_violations"]) - (1 if v_loc.get("sample") and v_loc["sample"][0].startswith("OWL 2 EL Profile Report") else 0)
-    el_viol_merged = int(v_mrg["n_violations"]) - int(v_mrg.get("violation_type_counts", {}).get("OWL 2 EL Profile Report", 0))
+    el_viol_local = (
+        int(r5_owl["profile_el_local_audit"]["n_occurrence_lines"])
+        if (r5_owl and "profile_el_local_audit" in r5_owl)
+        else (int(v_loc["n_violations"]) - (1 if v_loc.get("sample") and v_loc["sample"][0].startswith("OWL 2 EL Profile Report") else 0))
+    )
+    _mrg_rep_p = BASE / "ontology/robot_reports/profile_el_merged_owl.txt"
+    if _mrg_rep_p.is_file():
+        el_viol_merged = sum(1 for ln in _mrg_rep_p.read_text(errors="ignore").splitlines()[1:] if ln.strip())
+    else:
+        el_viol_merged = int(v_mrg["n_violations"]) - int(v_mrg.get("violation_type_counts", {}).get("OWL 2 EL Profile Report", 0))
+    _rob_rep_p = BASE / "ontology/robot_reports/robot_report_mechanistic.tsv"
+    if _rob_rep_p.is_file():
+        _rob_err_lines = [ln.split("\t") for ln in _rob_rep_p.read_text(errors="ignore").splitlines()[1:] if ln.startswith("ERROR\t")]
+        rob_err_tot = len(_rob_err_lines)
+        rob_err_miss_lbl = sum(1 for parts in _rob_err_lines if len(parts) > 1 and parts[1] == "missing_label")
+    else:
+        rob_err_tot = sum(r3b["r3_4_robot_report_error_rules"].values())
+        rob_err_miss_lbl = r3b["r3_4_robot_report_error_rules"].get("missing_label", 0)
 
     edge_prov = r3b["r3_1_edge_provenance"]
     role_prov = r3b["r3_1_per_drug_role_provenance"]
@@ -1517,9 +1569,17 @@ def main():
     src_cal = r4_rem["sa_public_source_calibration"]
     tb_lr_cf = r4_rem["tb_417_counterfactual_lr_transitions"]
     tm_owl = (r5_owl or r4_owl)["separated_timings_s"]
-    eb_owl = r4_owl["entity_class_breakdown"]
-    ch_owl = r4_owl["per_chain_deductive_consequences"]
+    eb_owl = r5_owl["entity_class_breakdown"] if (r5_owl and "entity_class_breakdown" in r5_owl) else r4_owl["entity_class_breakdown"]
+    ch_owl = (
+        r5_owl["proof_ledger_verification"]["per_chain_drop_checks"]
+        if (r5_owl and "proof_ledger_verification" in r5_owl)
+        else r4_owl["per_chain_deductive_consequences"]
+    )
     sp_owl = r4_owl["semantic_preservation_tests"]
+    sc_owl = r5_owl["subclass_counts"] if (r5_owl and "subclass_counts" in r5_owl) else None
+    owl_pre_elk = int(sc_owl["pre_elk"]) if sc_owl else int(owl["asserted_subclass_pairs"])
+    owl_post_elk = int(sc_owl["post_elk"]) if sc_owl else int(owl["reasoned_elk_subclass_pairs"])
+    owl_new_inf = int(sc_owl["newly_inferred"]) if sc_owl else int(owl["newly_inferred_pairs"])
 
     macros = {
         "numEndpointDictCount": str(n_dict_endpoints),
@@ -1620,8 +1680,8 @@ def main():
         "numSAELKRoleDirect": str(role_prov["sa"]["circuit_read_directly_asserted_in_ofn"]),
         "numPAELKRoleRead": str(role_prov["pa"]["circuit_read_entries"]),
         "numPAELKRoleDirect": str(role_prov["pa"]["circuit_read_directly_asserted_in_ofn"]),
-        "numOWLRobotErrTot": str(sum(r3b["r3_4_robot_report_error_rules"].values())),
-        "numOWLRobotErrMissLbl": str(r3b["r3_4_robot_report_error_rules"].get("missing_label", 0)),
+        "numOWLRobotErrTot": str(rob_err_tot),
+        "numOWLRobotErrMissLbl": str(rob_err_miss_lbl),
         "numOWLRangeViolTot": str(len(r3b["r3_4_merged_range_violations"])),
         "numOWLRangeViolLocal": str(sum(1 for v in r3b["r3_4_merged_range_violations"] if v["has_local_nelly_property"])),
         "numOWLRangeViolSIOChain": str(sum(1 for v in r3b["r3_4_merged_range_violations"] if v["is_local_sio_chain_line_100"])),
@@ -1732,10 +1792,10 @@ def main():
         "numKGPA": f"{fmt_int(kgs['pa_v9']['total_nodes'])} / {fmt_int(kgs['pa_v9']['edges'])}",
         "numKGHIV": f"{fmt_int(kgs['hiv1_v8']['total_nodes'])} / {fmt_int(kgs['hiv1_v8']['edges'])}",
         "numKGFungi": f"{fmt_int(kgs['fungi_v8']['total_nodes'])} / {fmt_int(kgs['fungi_v8']['edges'])}",
-        "numOWLAsserted": fmt_int(owl["asserted_subclass_pairs"]),
-        "numOWLReasoned": fmt_int(owl["reasoned_elk_subclass_pairs"]),
-        "numOWLNetGrowth": fmt_int(owl["reasoned_elk_subclass_pairs"] - owl["asserted_subclass_pairs"]),
-        "numOWLInferred": fmt_int(owl["newly_inferred_pairs"]),
+        "numOWLAsserted": fmt_int(owl_pre_elk),
+        "numOWLReasoned": fmt_int(owl_post_elk),
+        "numOWLNetGrowth": fmt_int(owl_post_elk - owl_pre_elk),
+        "numOWLInferred": fmt_int(owl_new_inf),
         "numOWLDropped": str(owl["asserted_not_direct_in_reasoned"]),
         "numOWLDroppedEntailed": str(owl["dropped_still_entailed_transitively"]),
         "numOWLDroppedLost": str(owl["dropped_truly_lost"]),
@@ -2563,6 +2623,8 @@ def main():
                         macros[f"numSix{ep_p}EqSixAll{ck_p}CI"] = fmt_signed_ci(*cell["ci95_all_studies_present"])
         for ep_k, ep_p in (("native_14d_pooled", "Nat"), ("shared_4d_pooled", "ShFour")):
             for ck_k, ck_p in (("circ_vs_graph", "Graph"), ("circ_vs_nokg", "NoKG"), ("circ_vs_card", "Card"), ("circ_vs_amrf", "Amrf")):
+                if ck_k not in ce6[ep_k]:
+                    continue
                 cv = ce6[ep_k][ck_k]
                 macros[f"numSixCorp{ep_p}{ck_p}MCB"] = fmt_signed(cv["delta_mcb"])
                 macros[f"numSixCorp{ep_p}{ck_p}DSC"] = fmt_signed(cv["delta_dsc"])
@@ -2977,6 +3039,124 @@ def main():
             macros["numPAICAmpRAmpCCaz"] = fmt(psw["do(ampR=GoF,ampC=LOF)"]["ceftazidime"]["mean"], 4)
             macros["numPAICAmpRAmpCCazMed"] = fmt_signed(psw["do(ampR=GoF,ampC=LOF)"]["ceftazidime"]["median_delta"], 4)
 
+    # R9.5: Exact profile_el_local_ofn.txt distinct IRI breakdown macros
+    if r5_owl and "profile_el_local_audit" in r5_owl:
+        pa_el = r5_owl["profile_el_local_audit"]
+        macros["numOWLELViolLocalDistinct"] = str(int(pa_el["n_distinct_undeclared_iris"]))
+        macros["numOWLELViolLocalOnts"] = str(int(pa_el["n_ontologies"]))
+        macros["numOWLELViolLocalARO"] = str(int(pa_el["distinct_by_ontology"].get("ARO", 0)))
+        macros["numOWLELViolLocalSIO"] = str(int(pa_el["distinct_by_ontology"].get("SIO", 0)))
+        macros["numOWLELViolLocalRO"] = str(int(pa_el["distinct_by_ontology"].get("RO", 0)))
+        macros["numOWLELViolLocalBFO"] = str(int(pa_el["distinct_by_ontology"].get("BFO", 0)))
+
+    # R9.8: PA external paired curated-by-circuit interaction contrast macros
+    if "pa_external_primary" in avc and "paired_interaction_curated_x_circuit" in avc["pa_external_primary"]:
+        pint = avc["pa_external_primary"]["paired_interaction_curated_x_circuit"]
+        macros["numPAExtCurCircIntDiff"] = fmt_signed(pint["obs_diff"])
+        macros["numPAExtCurCircIntCI"] = fmt_signed_ci(*pint["ci95"])
+
+    # R9.11: 5-fold OOF drug-specific empirical frequency-recalibrated WHO v3.0 macros
+    if "tb_whov3_exact_15d_oof_recal" in avc:
+        trec = avc["tb_whov3_exact_15d_oof_recal"]
+        macros["numTBWhoThreeRecalBrier"] = fmt(trec["brier_who_v3_oof_recal"])
+        macros["numTBWhoThreeRecalDiff"] = fmt_signed(trec["diff_caus_minus_recal"])
+        macros["numTBWhoThreeRecalCI"] = fmt_signed_ci(*trec["diff_caus_minus_recal_ci95"])
+        macros["numTBWhoThreeRecalWins"] = str(int(trec["n_drugs_caus_better_than_recal"]))
+
+    # R9.1, R9.10, R9.12, R9.13: New 6-study / 5-study SA circuit-free Shuffled, tabular ML, tobramycin & held-out iso macros
+    if e6:
+        p6n = e6["transportability_matrix"]["native_14d"]["pooled"]
+        ms6 = e6.get("multiseed_shuffle_summary") or {}
+        if ms6.get("native_14d_pooled_full"):
+            mf = ms6["native_14d_pooled_full"]
+            macros["numSixGraphKgShufMeanDiff"] = fmt_signed(mf["mean_diff"])
+            macros["numSixGraphKgShufSD"] = f"{mf['sd_diff']:.5f}"
+            macros["numSixGraphKgShufRange"] = fmt_signed_ci(mf["min_diff"], mf["max_diff"])
+            macros["numSixKgShufMeanBrier"] = fmt(mf["mean_brier_shuf"])
+        if ms6.get("native_14d_equal6_full"):
+            mfe = ms6["native_14d_equal6_full"]
+            macros["numSixEqGraphKgShufMeanDiff"] = fmt_signed(mfe["mean_diff"])
+            macros["numSixEqGraphKgShufRange"] = fmt_signed_ci(mfe["min_diff"], mfe["max_diff"])
+        if ms6.get("native_13d_notob_pooled_full"):
+            mnt = ms6["native_13d_notob_pooled_full"]
+            macros["numSixNoTobGraphKgShufMeanDiff"] = fmt_signed(mnt["mean_diff"])
+            macros["numSixNoTobGraphKgShufRange"] = fmt_signed_ci(mnt["min_diff"], mnt["max_diff"])
+        if ms6.get("native_14d_pooled_no_curated"):
+            mnc = ms6["native_14d_pooled_no_curated"]
+            macros["numSixGraphNCKgShufMeanDiff"] = fmt_signed(mnc["mean_diff"])
+            macros["numSixGraphNCKgShufSD"] = f"{mnc['sd_diff']:.5f}"
+            macros["numSixGraphNCKgShufRange"] = fmt_signed_ci(mnc["min_diff"], mnc["max_diff"])
+        if ms6.get("native_13d_notob_pooled_no_curated"):
+            mncnt = ms6["native_13d_notob_pooled_no_curated"]
+            macros["numSixNoTobGraphNCKgShufMeanDiff"] = fmt_signed(mncnt["mean_diff"])
+            macros["numSixNoTobGraphNCKgShufRange"] = fmt_signed_ci(mncnt["min_diff"], mncnt["max_diff"])
+        if "graph_audited_vs_graph" in p6n:
+            ga = p6n["graph_audited_vs_graph"]
+            macros["numSixGraphAuditedBrier"] = fmt(ga["brier_1"])
+            macros["numSixGraphAuditedDiff"] = fmt_signed(ga["obs_diff"])
+            macros["numSixGraphAuditedCI"] = fmt_signed_ci(*ga["ci95"])
+        for ck_t, pfx_t in (
+            ("graph_vs_lr_sym", "numSixGraphVsLR"),
+            ("graph_vs_rf_sym", "numSixGraphVsRF"),
+            ("graph_vs_hgb_sym", "numSixGraphVsHGB"),
+            ("circ_vs_lr_sym", "numSixCircVsLR"),
+            ("circ_vs_rf_sym", "numSixCircVsRF"),
+            ("circ_vs_hgb_sym", "numSixCircVsHGB"),
+        ):
+            if ck_t in p6n:
+                macros[f"{pfx_t}Brier"] = fmt(p6n[ck_t]["brier_2"])
+                macros[f"{pfx_t}Diff"] = fmt_signed(p6n[ck_t]["obs_diff"])
+                macros[f"{pfx_t}CI"] = fmt_signed_ci(*p6n[ck_t]["ci95"])
+        ex_tob6 = e6.get("excl_tobramycin_exploratory")
+        if ex_tob6 and "graph_vs_shuf" in ex_tob6["pooled"]:
+            gnt = ex_tob6["pooled"]["graph_vs_shuf"]
+            macros["numSixNoTobLegShufDiff"] = fmt_signed(gnt["obs_diff"])
+            macros["numSixNoTobLegShufCI"] = fmt_signed_ci(*gnt["ci95"])
+        pdc6 = e6.get("per_drug_contributions") or {}
+        if "graph_vs_shuf_legacy" in pdc6 and "tobramycin" in pdc6["graph_vs_shuf_legacy"]["per_drug"]:
+            macros["numSixLegShufTobShare"] = f"{pdc6['graph_vs_shuf_legacy']['per_drug']['tobramycin']['share_of_sum_pct']:.1f}\\%"
+        ho6 = e6.get("heldout_grouped_cv_isotonic_external") or {}
+        if "native_14d_pooled" in ho6:
+            if "circ_vs_card" in ho6["native_14d_pooled"]:
+                macros["numSixHeldoutIsoCircCard"] = fmt_signed(ho6["native_14d_pooled"]["circ_vs_card"]["heldout_iso_delta"])
+            if "graph_vs_card" in ho6["native_14d_pooled"]:
+                macros["numSixHeldoutIsoGraphCard"] = fmt_signed(ho6["native_14d_pooled"]["graph_vs_card"]["heldout_iso_delta"])
+    if "sa_blinded_clean" in avc:
+        bm_t = avc["sa_blinded_clean"]["models"]
+        bc_t = avc["sa_blinded_clean"]["paired_contrasts"]
+        for mk_t, pfx_t in (("baseline_lr_sym_cal", "numBlindLR"), ("baseline_rf_sym_cal", "numBlindRF"), ("baseline_hgb_sym_cal", "numBlindHGB")):
+            if mk_t in bm_t:
+                macros[f"{pfx_t}Brier"] = fmt(bm_t[mk_t]["macro_brier"])
+                macros[f"{pfx_t}CI"] = fmt_ci(*bm_t[mk_t]["brier_ci95"])
+                macros[f"{pfx_t}AUROC"] = fmt(bm_t[mk_t]["macro_auroc"], 4)
+                macros[f"{pfx_t}FOne"] = fmt(bm_t[mk_t]["macro_f1"], 4)
+                macros[f"{pfx_t}ECE"] = fmt(bm_t[mk_t]["macro_ece"])
+            ck_g = f"v9_sio_kg_only_full_cal_minus_{mk_t}"
+            if ck_g in bc_t:
+                macros[f"{pfx_t}GraphDiff"] = fmt_signed(bc_t[ck_g]["obs_diff"])
+                macros[f"{pfx_t}GraphCI"] = fmt_signed_ci(bc_t[ck_g]["ci95_low"], bc_t[ck_g]["ci95_high"])
+            ck_c = f"v9_sio_do_full_cal_minus_{mk_t}"
+            if ck_c in bc_t:
+                macros[f"{pfx_t}CircDiff"] = fmt_signed(bc_t[ck_c]["obs_diff"])
+                macros[f"{pfx_t}CircCI"] = fmt_signed_ci(bc_t[ck_c]["ci95_low"], bc_t[ck_c]["ci95_high"])
+    if "sa_saudi_11d" in avc:
+        sm_t = avc["sa_saudi_11d"]["models"]
+        sc_t = avc["sa_saudi_11d"]["paired_contrasts"]
+        sm_12 = avc["sa_saudi_12d"]["models"]
+        for mk_t, pfx_t in (("baseline_lr_sym_cal", "numSaudiLR"), ("baseline_rf_sym_cal", "numSaudiRF"), ("baseline_hgb_sym_cal", "numSaudiHGB")):
+            if mk_t in sm_t:
+                macros[f"{pfx_t}Brier"] = fmt(sm_t[mk_t]["macro_brier"])
+                macros[f"{pfx_t}CI"] = fmt_ci(*sm_t[mk_t]["brier_ci95"])
+                macros[f"{pfx_t}AUROC"] = fmt(sm_t[mk_t]["macro_auroc"], 4)
+                macros[f"{pfx_t}FOne"] = fmt(sm_t[mk_t]["macro_f1"], 4)
+                macros[f"{pfx_t}ECE"] = fmt(sm_t[mk_t]["macro_ece"])
+            if mk_t in sm_12:
+                macros[f"{pfx_t}TwBrier"] = fmt(sm_12[mk_t]["macro_brier"])
+            ck_g = f"v9_sio_kg_only_full_cal_minus_{mk_t}"
+            if ck_g in sc_t:
+                macros[f"{pfx_t}GraphDiff"] = fmt_signed(sc_t[ck_g]["obs_diff"])
+                macros[f"{pfx_t}GraphCI"] = fmt_signed_ci(sc_t[ck_g]["ci95_low"], sc_t[ck_g]["ci95_high"])
+
     # Verifier check count macros (R6.17: exact distinct checked names vs check calls!)
     mc = av.get("macro_cross_check", {})
     inv = av.get("used_macro_inventory", {})
@@ -3002,14 +3182,39 @@ def main():
     bm = avc["sa_blinded_clean"]["models"]
     has_pa_ext = "pa_external_primary" in avc
     tb_w3_m = avc["tb_whov3_exact_15d"]["models"] if "tb_whov3_exact_15d" in avc else tb15_m
-    sau_nokg_b = sau11_m["v8_mechanistic_no_kg_cal"]["macro_brier"] if "v8_mechanistic_no_kg_cal" in sau11_m else sau11_m["v6_no_kg_cal"]["macro_brier"]
+    # R9.20: Use ONE consistent symbol-normalized No-KG comparator for S. aureus across panels a, b, and c!
+    sau_nokg_b = (
+        sau11_m["v8_no_kg_symnorm_cal"]["macro_brier"]
+        if "v8_no_kg_symnorm_cal" in sau11_m
+        else sau11_m["v8_mechanistic_no_kg_cal"]["macro_brier"]
+    )
+    bl_nokg_b = (
+        bm["v8_no_kg_symnorm_cal"]["macro_brier"]
+        if "v8_no_kg_symnorm_cal" in bm
+        else bm["v8_mechanistic_no_kg_cal"]["macro_brier"]
+    )
+    pub_nokg_b = (
+        sa11_m["v8_no_kg_symnorm_cal"]["macro_brier"]
+        if "v8_no_kg_symnorm_cal" in sa11_m
+        else sa11_m["v8_mechanistic_no_kg_cal"]["macro_brier"]
+    )
+    bl_ml_b = (
+        bm["baseline_lr_sym_cal"]["macro_brier"]
+        if "baseline_lr_sym_cal" in bm
+        else np.nan
+    )
+    sau_ml_b = (
+        sau11_m["baseline_lr_sym_cal"]["macro_brier"]
+        if "baseline_lr_sym_cal" in sau11_m
+        else sau11_m["fistarol_ext14_presence_gbt"]["macro_brier"]
+    )
     tb_rule_b = tb_w3_m["who_v3_exact_vcf"]["macro_brier"] if "who_v3_exact_vcf" in tb_w3_m else tb15_m["who_v2_official"]["macro_brier"]
 
     # R7.16: Order external cohorts FIRST, separated from CV/retrospective cohorts!
     cohorts = ["SA\nSau*", "SA\n5-St*"]
     mech_vals = [sau11_m["v9_sio_do_full_cal"]["macro_brier"], bm["v9_sio_do_full_cal"]["macro_brier"]]
-    nokg_vals = [sau_nokg_b, bm["v8_mechanistic_no_kg_cal"]["macro_brier"]]
-    ml_vals = [sau11_m["fistarol_ext14_presence_gbt"]["macro_brier"], np.nan]
+    nokg_vals = [sau_nokg_b, bl_nokg_b]
+    ml_vals = [sau_ml_b, bl_ml_b]
     rule_vals = [sau11_m["card_rgi_6_0_8_filtered"]["macro_brier"], bm["card_rgi_6_0_8_filtered"]["macro_brier"]]
     if has_pa_ext:
         pxm = avc["pa_external_primary"]["models"]
@@ -3021,7 +3226,7 @@ def main():
     n_ext_bars = len(cohorts)
     cohorts += ["SA\nPub", "TB\n15D", "PA\nCV", "HIV\n24D", "Yst\n10c"]
     mech_vals += [sa11_m["v9_sio_do_full_cal"]["macro_brier"], tb_w3_m["v9_sio_do_full"]["macro_brier"], pa13_m["v9_sio_do_full"]["macro_brier"], hiv_m["v8_mechanistic_full"]["macro_brier"], fun_m["v8_mechanistic_full_fold_internal"]["macro_brier"]]
-    nokg_vals += [sa11_m["v8_mechanistic_no_kg_cal"]["macro_brier"], tb_w3_m["v8_mechanistic_no_kg"]["macro_brier"] if "v8_mechanistic_no_kg" in tb_w3_m else tb16_m["v8_mechanistic_no_kg"]["macro_brier"], pa13_m["v8_mechanistic_no_kg"]["macro_brier"], hiv_m["v8_mechanistic_no_kg"]["macro_brier"], fun_m["v8_mechanistic_no_kg_fold_internal"]["macro_brier"]]
+    nokg_vals += [pub_nokg_b, tb_w3_m["v8_mechanistic_no_kg"]["macro_brier"] if "v8_mechanistic_no_kg" in tb_w3_m else tb16_m["v8_mechanistic_no_kg"]["macro_brier"], pa13_m["v8_mechanistic_no_kg"]["macro_brier"], hiv_m["v8_mechanistic_no_kg"]["macro_brier"], fun_m["v8_mechanistic_no_kg_fold_internal"]["macro_brier"]]
     ml_vals += [sa11_m["fistarol_copynum_gbt"]["macro_brier"], np.nan, pa13_m["baseline_rf"]["macro_brier"], hiv_m["baseline_l2_logistic"]["macro_brier"], fun_m["baseline_rf_fold_internal"]["macro_brier"]]
     rule_vals += [sa11_m["card_rgi_6_0_8_filtered"]["macro_brier"], tb_rule_b, pa13_m["card_rgi_filtered"]["macro_brier"], hiv_m["hivdb_9_8_calibrated"]["macro_brier"], fun_m["fungamr_positive_only_lookup"]["macro_brier"]]
     yeast_i = len(cohorts) - 1
@@ -3031,7 +3236,7 @@ def main():
     cap = 0.285
     rule_plot = [min(v, cap) for v in rule_vals]
     ax.bar(x - 1.5 * w, mech_vals, w, label="CausAMR", color="#1D4ED8")
-    ax.bar(x - 0.5 * w, nokg_vals, w, label="No-KG", color="#94A3B8")
+    ax.bar(x - 0.5 * w, nokg_vals, w, label="No-KG (sym SA)", color="#94A3B8")
     ml_mask = [i for i, v in enumerate(ml_vals) if not np.isnan(v)]
     ax.bar(x[ml_mask] + 0.5 * w, [ml_vals[i] for i in ml_mask], w, label="Non-KG ML", color="#D97706")
     bars_r = ax.bar(x + 1.5 * w, rule_plot, w, label="Rule / DB", color="#059669")
@@ -3041,54 +3246,51 @@ def main():
     ax.text(bx - 0.15, cap + 0.008, f"{rule_vals[yeast_i]:.2f}", ha="center", va="bottom", fontsize=7.9, color="#065F46", fontweight="bold")
     ax.axvline(n_ext_bars - 0.5, color="#94A3B8", lw=0.85, ls=":")
     ax.set_xticks(x)
-    ax.set_xticklabels(cohorts, fontsize=7.6)
+    ax.set_xticklabels(cohorts, fontsize=6.6)
     ax.tick_params(axis="y", labelsize=8.3)
     ax.set_ylabel("Macro Brier (lower better)", fontsize=8.6)
     ax.set_ylim(0, 0.365)
-    ax.legend(frameon=False, fontsize=7.6, loc="upper left", ncol=2, columnspacing=0.65, handletextpad=0.32)
+    ax.legend(frameon=False, fontsize=7.3, loc="upper left", ncol=2, columnspacing=0.55, handletextpad=0.30)
     ax.set_title("a  External (*) & CV Brier", loc="left", fontsize=9.1, fontweight="bold")
 
-    # Panel b (R8.1, R8.2): Explicit two-step decomposition incl. symbol-normalized Null KG, Shuffled, & PA no-curated!
+    # Panel b (R9.1, R9.7, R9.13): Architecture-matched circuit-free graph controls + locked PA registration labels!
     ax = axes[1]
     e6_use = av.get("external_6study")
     tm_b = e6_use["transportability_matrix"] if e6_use else bl["r5_transportability"]["transportability_matrix"]
     p6_b = tm_b["native_14d"]["pooled"] if e6_use else tm_b["native_13d"]["pooled"]
+    ms_b = (e6_use.get("multiseed_shuffle_summary") or {}) if e6_use else {}
     rows_b = []
-    # External 6-study SA 14D: show raw NoKG, sym-norm NoKG, Shuffled, CARD, and Circ-Graph!
     if "graph_vs_nokg_sym" in p6_b:
         gns = p6_b["graph_vs_nokg_sym"]
         rows_b.append(("6-St SA: Gr.-NoKG(sym)", gns["obs_diff"], gns["ci95"][0], gns["ci95"][1], "graph"))
-    if "graph_vs_shuf" in p6_b:
+    if ms_b.get("native_14d_pooled_full"):
+        mf = ms_b["native_14d_pooled_full"]
+        rows_b.append(("6-St SA: Gr.-Shuf(5s)", mf["mean_diff"], mf["ci95_lo_min"], mf["ci95_hi_max"], "graph"))
+    elif "graph_vs_shuf" in p6_b:
         gs = p6_b["graph_vs_shuf"]
         rows_b.append(("6-St SA: Graph-Shuf", gs["obs_diff"], gs["ci95"][0], gs["ci95"][1], "graph"))
+    if "graph_vs_lr_sym" in p6_b:
+        glr = p6_b["graph_vs_lr_sym"]
+        rows_b.append(("6-St SA: Gr.-L2LR(sym)", glr["obs_diff"], glr["ci95"][0], glr["ci95"][1], "graph"))
     if "graph_vs_card" in p6_b:
         gc = p6_b["graph_vs_card"]
         cg = p6_b["circ_vs_graph"]
         rows_b.append(("6-St SA: Graph-CARD", gc["obs_diff"], gc["ci95"][0], gc["ci95"][1], "card"))
         rows_b.append(("6-St SA: Circ-Graph", cg["obs_diff"], cg["ci95"][0], cg["ci95"][1], "circ_ext"))
-    # External Saudi 11D
-    if "v9_sio_kg_only_full_cal_minus_v8_no_kg_symnorm_cal" in sau11_c:
-        sg = sau11_c["v9_sio_kg_only_full_cal_minus_v8_no_kg_symnorm_cal"]
-        rows_b.append(("Saudi 11D: Gr.-NoKG(sym)", sg["obs_diff"], sg["ci95_low"], sg["ci95_high"], "graph"))
-    elif "v9_sio_kg_only_full_cal_minus_v9_sio_do_shuffled_cal" in sau11_c:
-        sg = sau11_c["v9_sio_kg_only_full_cal_minus_v9_sio_do_shuffled_cal"]
-        rows_b.append(("Saudi 11D: Graph-Shuf", sg["obs_diff"], sg["ci95_low"], sg["ci95_high"], "graph"))
     s_cg = fam24["sa_sau_11d_full"]
     rows_b.append(("Saudi 11D: Circ-Graph*", s_cg["obs_diff"], s_cg["bonf_24_low"], s_cg["bonf_24_high"], "circ_ext"))
-    # External PA 11D: full AND no-curated 2x2!
     if has_pa_ext:
         pxc = avc["pa_external_primary"]["paired_contrasts"]
         if "v9_sio_kg_only_full_minus_v8_mechanistic_no_kg" in pxc:
             pgn = pxc["v9_sio_kg_only_full_minus_v8_mechanistic_no_kg"]
-            rows_b.append(("PA Ext: Graph-NoKG(full)", pgn["obs_diff"], pgn["ci95_low"], pgn["ci95_high"], "graph"))
+            rows_b.append(("PA Ext(lock): Gr.-NoKG", pgn["obs_diff"], pgn["ci95_low"], pgn["ci95_high"], "graph"))
         sim_lo, sim_hi = pxc["v9_sio_do_full_minus_v9_sio_kg_only_full"]["ci95_low"], pxc["v9_sio_do_full_minus_v9_sio_kg_only_full"]["ci95_high"]
         for hc in pa_ext_info.get("secondary_holm_family", {}).get("contrasts", []):
             if hc["name"] == "fixed_full_vs_graph_only":
                 sim_lo, sim_hi = hc["bonf_k_ci95_low"], hc["bonf_k_ci95_high"]
-        rows_b.append(("PA Ext: Circ-Graph* (full)", pxc["v9_sio_do_full_minus_v9_sio_kg_only_full"]["obs_diff"], sim_lo, sim_hi, "circ_ext"))
+        rows_b.append(("PA Ext(lock): Circ-Gr.*", pxc["v9_sio_do_full_minus_v9_sio_kg_only_full"]["obs_diff"], sim_lo, sim_hi, "circ_ext"))
         pnc = pxc["v9_sio_do_no_curated_minus_v9_sio_kg_only_no_curated"]
-        rows_b.append(("PA Ext: Circ-Graph (no cur.)", pnc["obs_diff"], pnc["ci95_low"], pnc["ci95_high"], "circ_ext"))
-    # CV anchors (pointwise)
+        rows_b.append(("PA Ext(lock): NC C.-G.", pnc["obs_diff"], pnc["ci95_low"], pnc["ci95_high"], "circ_ext"))
     rows_b.append(("TB 16D CV: Circ-Graph", fam24["tb_16d_full"]["obs_diff"], fam24["tb_16d_full"]["ci95_low"], fam24["tb_16d_full"]["ci95_high"], "circ_cv"))
     rows_b.append(("PA 13D CV: Circ-Graph", fam24["pa_13d_full"]["obs_diff"], fam24["pa_13d_full"]["ci95_low"], fam24["pa_13d_full"]["ci95_high"], "circ_cv"))
     yy = np.arange(len(rows_b))
@@ -3110,14 +3312,16 @@ def main():
     ax.set_xlabel("$\\Delta$ Brier ($<0$ helps)", fontsize=8.6)
     ax.set_title("b  Graph vs circuit steps (*adj.)", loc="left", fontsize=9.0, fontweight="bold")
 
-    # Panel c: Unified 6-Study External CORP/PAV exact calibration vs discrimination decomposition!
+    # Panel c (R9.20): Consistent symbol-normalized No-KG (sym) across panels a, b, and c!
     ax = axes[2]
     ce_p = e6_use["corp_decomposition_external"] if e6_use else bl["r5_transportability"]["corp_decomposition_external"]
     nat_ck = "native_14d_pooled" if e6_use else "native_13d_pooled"
     nat_cl = "14D" if e6_use else "13D"
+    nk_ck = "circ_vs_nokg_sym" if "circ_vs_nokg_sym" in ce_p[nat_ck] else "circ_vs_nokg"
+    nk_lbl = "No-KG(sym)" if nk_ck == "circ_vs_nokg_sym" else "No-KG"
     corp_rows = [
-        (f"{nat_cl} vs No-KG", ce_p[nat_ck]["circ_vs_nokg"]),
-        ("4D vs No-KG", ce_p["shared_4d_pooled"]["circ_vs_nokg"]),
+        (f"{nat_cl} vs {nk_lbl}", ce_p[nat_ck][nk_ck]),
+        (f"4D vs {nk_lbl}", ce_p["shared_4d_pooled"][nk_ck]),
         (f"{nat_cl} vs CARD", ce_p[nat_ck]["circ_vs_card"]),
         ("4D vs CARD", ce_p["shared_4d_pooled"]["circ_vs_card"]),
         (f"{nat_cl} vs Graph", ce_p[nat_ck]["circ_vs_graph"]),

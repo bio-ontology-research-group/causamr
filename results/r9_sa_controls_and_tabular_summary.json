@@ -1,0 +1,739 @@
+{
+  "circuit_free_controls": {
+    "v9_sio_kg_only_audited_sio_cal": {
+      "arm_name": "v9_sio_kg_only_audited_sio_cal",
+      "best_cv_brier": 0.036065,
+      "elapsed_s": 1074.0,
+      "kg_sha256": "b95a0e4dea24b3f994531f6094e4fdb677680c4505f32839ecf92706d60df01a",
+      "mode": "mechanistic_full",
+      "selected_epochs": 21,
+      "selected_lr": 0.005,
+      "shuffle_seed": 0,
+      "strip_curated": false,
+      "temperatures": {
+        "benzylpenicillin": 1.0,
+        "cefoxitin": 1.274561,
+        "ciprofloxacin": 0.933033,
+        "clindamycin": 1.148698,
+        "erythromycin": 1.035265,
+        "fusidic_acid": 0.870551,
+        "gentamicin": 1.109569,
+        "levofloxacin": 0.25,
+        "moxifloxacin": 1.148698,
+        "oxacillin": 1.148698,
+        "rifampicin": 0.90125,
+        "tetracycline": 0.732043,
+        "tobramycin": 0.757858,
+        "trimethoprim": 1.414214
+      },
+      "use_do_circuit": false
+    },
+    "v9_sio_kg_only_no_curated_cal": {
+      "arm_name": "v9_sio_kg_only_no_curated_cal",
+      "best_cv_brier": 0.05431,
+      "elapsed_s": 1136.5,
+      "kg_sha256": "02c8ea91e0c8e9df09202f2cd2d39aa6c118a4c99b71ae18525ef7a77e9db5e8",
+      "mode": "mechanistic_no_curated",
+      "selected_epochs": 28,
+      "selected_lr": 0.01,
+      "shuffle_seed": 0,
+      "strip_curated": false,
+      "temperatures": {
+        "benzylpenicillin": 1.36604,
+        "cefoxitin": 1.36604,
+        "ciprofloxacin": 0.840896,
+        "clindamycin": 1.148698,
+        "erythromycin": 1.231144,
+        "fusidic_acid": 1.515717,
+        "gentamicin": 1.035265,
+        "levofloxacin": 0.25,
+        "moxifloxacin": 1.414214,
+        "oxacillin": 1.464086,
+        "rifampicin": 1.274561,
+        "tetracycline": 1.414214,
+        "tobramycin": 1.931873,
+        "trimethoprim": 2.143547
+      },
+      "use_do_circuit": false
+    },
+    "v9_sio_kg_only_no_curated_shuffled_s0_cal": {
+      "arm_name": "v9_sio_kg_only_no_curated_shuffled_s0_cal",
+      "best_cv_brier": 0.071093,
+      "elapsed_s": 1092.5,
+      "kg_sha256": "02c8ea91e0c8e9df09202f2cd2d39aa6c118a4c99b71ae18525ef7a77e9db5e8",
+      "mode": "mechanistic_shuffled",
+      "selected_epochs": 29,
+      "selected_lr": 0.005,
+      "shuffle_seed": 0,
+      "strip_curated": true,
+      "temperatures": {
+        "benzylpenicillin": 1.464086,
+        "cefoxitin": 1.414214,
+        "ciprofloxacin": 1.274561,
+        "clindamycin": 1.866066,
+        "erythromycin": 1.569168,
+        "fusidic_acid": 1.681793,
+        "gentamicin": 0.965936,
+        "levofloxacin": 1.0,
+        "moxifloxacin": 1.741101,
+        "oxacillin": 1.624505,
+        "rifampicin": 2.462289,
+        "tetracycline": 0.840896,
+        "tobramycin": 0.25,
+        "trimethoprim": 2.378414
+      },
+      "use_do_circuit": false
+    },
+    "v9_sio_kg_only_no_curated_shuffled_s1_cal": {
+      "arm_name": "v9_sio_kg_only_no_curated_shuffled_s1_cal",
+      "best_cv_brier": 0.066918,
+      "elapsed_s": 1064.6,
+      "kg_sha256": "02c8ea91e0c8e9df09202f2cd2d39aa6c118a4c99b71ae18525ef7a77e9db5e8",
+      "mode": "mechanistic_shuffled",
+      "selected_epochs": 21,
+      "selected_lr": 0.005,
+      "shuffle_seed": 1,
+      "strip_curated": true,
+      "temperatures": {
+        "benzylpenicillin": 1.515717,
+        "cefoxitin": 1.231144,
+        "ciprofloxacin": 1.035265,
+        "clindamycin": 0.933033,
+        "erythromycin": 1.148698,
+        "fusidic_acid": 1.515717,
+        "gentamicin": 0.784584,
+        "levofloxacin": 1.189207,
+        "moxifloxacin": 1.148698,
+        "oxacillin": 1.231144,
+        "rifampicin": 0.784584,
+        "tetracycline": 1.071773,
+        "tobramycin": 0.25,
+        "trimethoprim": 1.866066
+      },
+      "use_do_circuit": false
+    },
+    "v9_sio_kg_only_no_curated_shuffled_s2_cal": {
+      "arm_name": "v9_sio_kg_only_no_curated_shuffled_s2_cal",
+      "best_cv_brier": 0.061929,
+      "elapsed_s": 1095.5,
+      "kg_sha256": "02c8ea91e0c8e9df09202f2cd2d39aa6c118a4c99b71ae18525ef7a77e9db5e8",
+      "mode": "mechanistic_shuffled",
+      "selected_epochs": 27,
+      "selected_lr": 0.002,
+      "shuffle_seed": 2,
+      "strip_curated": true,
+      "temperatures": {
+        "benzylpenicillin": 1.319508,
+        "cefoxitin": 1.36604,
+        "ciprofloxacin": 1.274561,
+        "clindamycin": 1.274561,
+        "erythromycin": 1.414214,
+        "fusidic_acid": 1.681793,
+        "gentamicin": 0.68302,
+        "levofloxacin": 0.90125,
+        "moxifloxacin": 1.36604,
+        "oxacillin": 1.319508,
+        "rifampicin": 1.148698,
+        "tetracycline": 1.148698,
+        "tobramycin": 0.25,
+        "trimethoprim": 1.624505
+      },
+      "use_do_circuit": false
+    },
+    "v9_sio_kg_only_no_curated_shuffled_s3_cal": {
+      "arm_name": "v9_sio_kg_only_no_curated_shuffled_s3_cal",
+      "best_cv_brier": 0.088652,
+      "elapsed_s": 1084.0,
+      "kg_sha256": "02c8ea91e0c8e9df09202f2cd2d39aa6c118a4c99b71ae18525ef7a77e9db5e8",
+      "mode": "mechanistic_shuffled",
+      "selected_epochs": 26,
+      "selected_lr": 0.01,
+      "shuffle_seed": 3,
+      "strip_curated": true,
+      "temperatures": {
+        "benzylpenicillin": 1.035265,
+        "cefoxitin": 1.319508,
+        "ciprofloxacin": 1.319508,
+        "clindamycin": 1.681793,
+        "erythromycin": 0.90125,
+        "fusidic_acid": 1.569168,
+        "gentamicin": 0.659754,
+        "levofloxacin": 1.231144,
+        "moxifloxacin": 1.515717,
+        "oxacillin": 0.965936,
+        "rifampicin": 1.148698,
+        "tetracycline": 0.554785,
+        "tobramycin": 0.25,
+        "trimethoprim": 2.219139
+      },
+      "use_do_circuit": false
+    },
+    "v9_sio_kg_only_no_curated_shuffled_s4_cal": {
+      "arm_name": "v9_sio_kg_only_no_curated_shuffled_s4_cal",
+      "best_cv_brier": 0.065963,
+      "elapsed_s": 1087.1,
+      "kg_sha256": "02c8ea91e0c8e9df09202f2cd2d39aa6c118a4c99b71ae18525ef7a77e9db5e8",
+      "mode": "mechanistic_shuffled",
+      "selected_epochs": 26,
+      "selected_lr": 0.005,
+      "shuffle_seed": 4,
+      "strip_curated": true,
+      "temperatures": {
+        "benzylpenicillin": 1.231144,
+        "cefoxitin": 1.319508,
+        "ciprofloxacin": 1.515717,
+        "clindamycin": 1.319508,
+        "erythromycin": 1.148698,
+        "fusidic_acid": 1.464086,
+        "gentamicin": 1.319508,
+        "levofloxacin": 1.148698,
+        "moxifloxacin": 1.414214,
+        "oxacillin": 1.414214,
+        "rifampicin": 0.933033,
+        "tetracycline": 1.109569,
+        "tobramycin": 0.25,
+        "trimethoprim": 1.515717
+      },
+      "use_do_circuit": false
+    },
+    "v9_sio_kg_only_shuffled_s0_cal": {
+      "arm_name": "v9_sio_kg_only_shuffled_s0_cal",
+      "best_cv_brier": 0.073749,
+      "elapsed_s": 1141.2,
+      "kg_sha256": "02c8ea91e0c8e9df09202f2cd2d39aa6c118a4c99b71ae18525ef7a77e9db5e8",
+      "mode": "mechanistic_shuffled",
+      "selected_epochs": 30,
+      "selected_lr": 0.01,
+      "shuffle_seed": 0,
+      "strip_curated": false,
+      "temperatures": {
+        "benzylpenicillin": 1.414214,
+        "cefoxitin": 1.624505,
+        "ciprofloxacin": 1.071773,
+        "clindamycin": 2.549121,
+        "erythromycin": 1.569168,
+        "fusidic_acid": 1.569168,
+        "gentamicin": 0.757858,
+        "levofloxacin": 0.574349,
+        "moxifloxacin": 1.231144,
+        "oxacillin": 1.319508,
+        "rifampicin": 0.965936,
+        "tetracycline": 0.90125,
+        "tobramycin": 0.517632,
+        "trimethoprim": 2.297397
+      },
+      "use_do_circuit": false
+    },
+    "v9_sio_kg_only_shuffled_s1_cal": {
+      "arm_name": "v9_sio_kg_only_shuffled_s1_cal",
+      "best_cv_brier": 0.078545,
+      "elapsed_s": 1133.1,
+      "kg_sha256": "02c8ea91e0c8e9df09202f2cd2d39aa6c118a4c99b71ae18525ef7a77e9db5e8",
+      "mode": "mechanistic_shuffled",
+      "selected_epochs": 28,
+      "selected_lr": 0.01,
+      "shuffle_seed": 1,
+      "strip_curated": false,
+      "temperatures": {
+        "benzylpenicillin": 1.148698,
+        "cefoxitin": 1.319508,
+        "ciprofloxacin": 1.36604,
+        "clindamycin": 2.219139,
+        "erythromycin": 1.569168,
+        "fusidic_acid": 2.0,
+        "gentamicin": 0.812252,
+        "levofloxacin": 0.965936,
+        "moxifloxacin": 1.319508,
+        "oxacillin": 1.36604,
+        "rifampicin": 1.319508,
+        "tetracycline": 1.071773,
+        "tobramycin": 0.378929,
+        "trimethoprim": 2.732081
+      },
+      "use_do_circuit": false
+    },
+    "v9_sio_kg_only_shuffled_s2_cal": {
+      "arm_name": "v9_sio_kg_only_shuffled_s2_cal",
+      "best_cv_brier": 0.06979,
+      "elapsed_s": 1146.2,
+      "kg_sha256": "02c8ea91e0c8e9df09202f2cd2d39aa6c118a4c99b71ae18525ef7a77e9db5e8",
+      "mode": "mechanistic_shuffled",
+      "selected_epochs": 30,
+      "selected_lr": 0.005,
+      "shuffle_seed": 2,
+      "strip_curated": false,
+      "temperatures": {
+        "benzylpenicillin": 1.274561,
+        "cefoxitin": 1.36604,
+        "ciprofloxacin": 1.148698,
+        "clindamycin": 1.681793,
+        "erythromycin": 1.741101,
+        "fusidic_acid": 1.515717,
+        "gentamicin": 1.802501,
+        "levofloxacin": 1.189207,
+        "moxifloxacin": 1.319508,
+        "oxacillin": 1.231144,
+        "rifampicin": 1.0,
+        "tetracycline": 1.515717,
+        "tobramycin": 0.784584,
+        "trimethoprim": 2.0
+      },
+      "use_do_circuit": false
+    },
+    "v9_sio_kg_only_shuffled_s3_cal": {
+      "arm_name": "v9_sio_kg_only_shuffled_s3_cal",
+      "best_cv_brier": 0.086084,
+      "elapsed_s": 1141.5,
+      "kg_sha256": "02c8ea91e0c8e9df09202f2cd2d39aa6c118a4c99b71ae18525ef7a77e9db5e8",
+      "mode": "mechanistic_shuffled",
+      "selected_epochs": 30,
+      "selected_lr": 0.01,
+      "shuffle_seed": 3,
+      "strip_curated": false,
+      "temperatures": {
+        "benzylpenicillin": 0.812252,
+        "cefoxitin": 1.464086,
+        "ciprofloxacin": 4.0,
+        "clindamycin": 1.414214,
+        "erythromycin": 1.274561,
+        "fusidic_acid": 1.464086,
+        "gentamicin": 0.615572,
+        "levofloxacin": 2.143547,
+        "moxifloxacin": 2.549121,
+        "oxacillin": 1.414214,
+        "rifampicin": 1.071773,
+        "tetracycline": 0.965936,
+        "tobramycin": 0.25,
+        "trimethoprim": 2.378414
+      },
+      "use_do_circuit": false
+    },
+    "v9_sio_kg_only_shuffled_s4_cal": {
+      "arm_name": "v9_sio_kg_only_shuffled_s4_cal",
+      "best_cv_brier": 0.077523,
+      "elapsed_s": 1176.2,
+      "kg_sha256": "02c8ea91e0c8e9df09202f2cd2d39aa6c118a4c99b71ae18525ef7a77e9db5e8",
+      "mode": "mechanistic_shuffled",
+      "selected_epochs": 38,
+      "selected_lr": 0.01,
+      "shuffle_seed": 4,
+      "strip_curated": false,
+      "temperatures": {
+        "benzylpenicillin": 1.36604,
+        "cefoxitin": 1.464086,
+        "ciprofloxacin": 1.36604,
+        "clindamycin": 2.219139,
+        "erythromycin": 1.802501,
+        "fusidic_acid": 1.931873,
+        "gentamicin": 1.035265,
+        "levofloxacin": 1.624505,
+        "moxifloxacin": 1.802501,
+        "oxacillin": 1.464086,
+        "rifampicin": 1.414214,
+        "tetracycline": 0.63728,
+        "tobramycin": 0.25,
+        "trimethoprim": 2.143547
+      },
+      "use_do_circuit": false
+    }
+  },
+  "schema": "causamr-r9-sa-controls-and-tabular-summary-v1",
+  "tabular": {
+    "baseline_hgb_sym_cal": {
+      "arm_name": "baseline_hgb_sym_cal",
+      "n_vocab_symbols": 190,
+      "per_drug_selection": {
+        "benzylpenicillin": {
+          "best_cfg": {
+            "l2_regularization": 0.1,
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31
+          },
+          "best_cv_brier": 0.021412,
+          "n_train": 488,
+          "temperature": 1.36604
+        },
+        "cefoxitin": {
+          "best_cfg": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.08,
+            "max_leaf_nodes": 31
+          },
+          "best_cv_brier": 0.0786,
+          "n_train": 513,
+          "temperature": 1.866066
+        },
+        "ciprofloxacin": {
+          "best_cfg": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31
+          },
+          "best_cv_brier": 0.039833,
+          "n_train": 712,
+          "temperature": 0.68302
+        },
+        "clindamycin": {
+          "best_cfg": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.08,
+            "max_leaf_nodes": 15
+          },
+          "best_cv_brier": 0.066904,
+          "n_train": 710,
+          "temperature": 1.464086
+        },
+        "erythromycin": {
+          "best_cfg": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31
+          },
+          "best_cv_brier": 0.038197,
+          "n_train": 709,
+          "temperature": 1.109569
+        },
+        "fusidic_acid": {
+          "best_cfg": {
+            "l2_regularization": 0.1,
+            "learning_rate": 0.08,
+            "max_leaf_nodes": 15
+          },
+          "best_cv_brier": 0.030202,
+          "n_train": 484,
+          "temperature": 2.462289
+        },
+        "gentamicin": {
+          "best_cfg": {
+            "l2_regularization": 0.1,
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31
+          },
+          "best_cv_brier": 0.033333,
+          "n_train": 711,
+          "temperature": 1.189207
+        },
+        "levofloxacin": {
+          "best_cfg": {
+            "l2_regularization": 0.1,
+            "learning_rate": 0.08,
+            "max_leaf_nodes": 15
+          },
+          "best_cv_brier": 0.031236,
+          "n_train": 255,
+          "temperature": 2.378414
+        },
+        "moxifloxacin": {
+          "best_cfg": {
+            "l2_regularization": 0.1,
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 15
+          },
+          "best_cv_brier": 0.022977,
+          "n_train": 178,
+          "temperature": 1.035265
+        },
+        "oxacillin": {
+          "best_cfg": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.08,
+            "max_leaf_nodes": 15
+          },
+          "best_cv_brier": 0.022429,
+          "n_train": 566,
+          "temperature": 1.569168
+        },
+        "rifampicin": {
+          "best_cfg": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 15
+          },
+          "best_cv_brier": 0.08089,
+          "n_train": 316,
+          "temperature": 1.319508
+        },
+        "tetracycline": {
+          "best_cfg": {
+            "l2_regularization": 0.1,
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 15
+          },
+          "best_cv_brier": 0.030803,
+          "n_train": 464,
+          "temperature": 1.148698
+        },
+        "tobramycin": {
+          "best_cfg": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 15
+          },
+          "best_cv_brier": 0.280544,
+          "n_train": 64,
+          "temperature": 3.24901
+        },
+        "trimethoprim": {
+          "best_cfg": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31
+          },
+          "best_cv_brier": 0.058371,
+          "n_train": 707,
+          "temperature": 1.802501
+        }
+      }
+    },
+    "baseline_lr_sym_cal": {
+      "arm_name": "baseline_lr_sym_cal",
+      "n_vocab_symbols": 190,
+      "per_drug_selection": {
+        "benzylpenicillin": {
+          "best_cfg": {
+            "C": 5.0
+          },
+          "best_cv_brier": 0.023022,
+          "n_train": 488,
+          "temperature": 1.148698
+        },
+        "cefoxitin": {
+          "best_cfg": {
+            "C": 0.2
+          },
+          "best_cv_brier": 0.073149,
+          "n_train": 513,
+          "temperature": 1.148698
+        },
+        "ciprofloxacin": {
+          "best_cfg": {
+            "C": 0.2
+          },
+          "best_cv_brier": 0.100043,
+          "n_train": 712,
+          "temperature": 0.812252
+        },
+        "clindamycin": {
+          "best_cfg": {
+            "C": 5.0
+          },
+          "best_cv_brier": 0.101757,
+          "n_train": 710,
+          "temperature": 1.681793
+        },
+        "erythromycin": {
+          "best_cfg": {
+            "C": 2.0
+          },
+          "best_cv_brier": 0.089853,
+          "n_train": 709,
+          "temperature": 1.319508
+        },
+        "fusidic_acid": {
+          "best_cfg": {
+            "C": 0.05
+          },
+          "best_cv_brier": 0.027177,
+          "n_train": 484,
+          "temperature": 1.148698
+        },
+        "gentamicin": {
+          "best_cfg": {
+            "C": 0.5
+          },
+          "best_cv_brier": 0.039248,
+          "n_train": 711,
+          "temperature": 0.812252
+        },
+        "levofloxacin": {
+          "best_cfg": {
+            "C": 5.0
+          },
+          "best_cv_brier": 0.010579,
+          "n_train": 255,
+          "temperature": 1.109569
+        },
+        "moxifloxacin": {
+          "best_cfg": {
+            "C": 5.0
+          },
+          "best_cv_brier": 0.092272,
+          "n_train": 178,
+          "temperature": 1.319508
+        },
+        "oxacillin": {
+          "best_cfg": {
+            "C": 5.0
+          },
+          "best_cv_brier": 0.031131,
+          "n_train": 566,
+          "temperature": 1.189207
+        },
+        "rifampicin": {
+          "best_cfg": {
+            "C": 0.05
+          },
+          "best_cv_brier": 0.074316,
+          "n_train": 316,
+          "temperature": 0.90125
+        },
+        "tetracycline": {
+          "best_cfg": {
+            "C": 2.0
+          },
+          "best_cv_brier": 0.05521,
+          "n_train": 464,
+          "temperature": 0.90125
+        },
+        "tobramycin": {
+          "best_cfg": {
+            "C": 0.5
+          },
+          "best_cv_brier": 0.268002,
+          "n_train": 64,
+          "temperature": 2.828427
+        },
+        "trimethoprim": {
+          "best_cfg": {
+            "C": 5.0
+          },
+          "best_cv_brier": 0.09734,
+          "n_train": 707,
+          "temperature": 1.624505
+        }
+      }
+    },
+    "baseline_rf_sym_cal": {
+      "arm_name": "baseline_rf_sym_cal",
+      "n_vocab_symbols": 190,
+      "per_drug_selection": {
+        "benzylpenicillin": {
+          "best_cfg": {
+            "max_depth": null,
+            "min_samples_leaf": 1
+          },
+          "best_cv_brier": 0.027519,
+          "n_train": 488,
+          "temperature": 0.594604
+        },
+        "cefoxitin": {
+          "best_cfg": {
+            "max_depth": 12,
+            "min_samples_leaf": 2
+          },
+          "best_cv_brier": 0.066764,
+          "n_train": 513,
+          "temperature": 0.933033
+        },
+        "ciprofloxacin": {
+          "best_cfg": {
+            "max_depth": 12,
+            "min_samples_leaf": 1
+          },
+          "best_cv_brier": 0.127735,
+          "n_train": 712,
+          "temperature": 0.63728
+        },
+        "clindamycin": {
+          "best_cfg": {
+            "max_depth": null,
+            "min_samples_leaf": 1
+          },
+          "best_cv_brier": 0.189254,
+          "n_train": 710,
+          "temperature": 2.0
+        },
+        "erythromycin": {
+          "best_cfg": {
+            "max_depth": null,
+            "min_samples_leaf": 1
+          },
+          "best_cv_brier": 0.113197,
+          "n_train": 709,
+          "temperature": 0.757858
+        },
+        "fusidic_acid": {
+          "best_cfg": {
+            "max_depth": 12,
+            "min_samples_leaf": 2
+          },
+          "best_cv_brier": 0.027977,
+          "n_train": 484,
+          "temperature": 1.319508
+        },
+        "gentamicin": {
+          "best_cfg": {
+            "max_depth": 12,
+            "min_samples_leaf": 1
+          },
+          "best_cv_brier": 0.06117,
+          "n_train": 711,
+          "temperature": 0.366021
+        },
+        "levofloxacin": {
+          "best_cfg": {
+            "max_depth": null,
+            "min_samples_leaf": 1
+          },
+          "best_cv_brier": 0.009222,
+          "n_train": 255,
+          "temperature": 0.574349
+        },
+        "moxifloxacin": {
+          "best_cfg": {
+            "max_depth": null,
+            "min_samples_leaf": 1
+          },
+          "best_cv_brier": 0.114291,
+          "n_train": 178,
+          "temperature": 0.574349
+        },
+        "oxacillin": {
+          "best_cfg": {
+            "max_depth": 12,
+            "min_samples_leaf": 1
+          },
+          "best_cv_brier": 0.044188,
+          "n_train": 566,
+          "temperature": 0.517632
+        },
+        "rifampicin": {
+          "best_cfg": {
+            "max_depth": 12,
+            "min_samples_leaf": 4
+          },
+          "best_cv_brier": 0.079377,
+          "n_train": 316,
+          "temperature": 0.812252
+        },
+        "tetracycline": {
+          "best_cfg": {
+            "max_depth": null,
+            "min_samples_leaf": 1
+          },
+          "best_cv_brier": 0.108204,
+          "n_train": 464,
+          "temperature": 0.329877
+        },
+        "tobramycin": {
+          "best_cfg": {
+            "max_depth": null,
+            "min_samples_leaf": 1
+          },
+          "best_cv_brier": 0.205924,
+          "n_train": 64,
+          "temperature": 2.07053
+        },
+        "trimethoprim": {
+          "best_cfg": {
+            "max_depth": null,
+            "min_samples_leaf": 1
+          },
+          "best_cv_brier": 0.118246,
+          "n_train": 707,
+          "temperature": 1.148698
+        }
+      }
+    }
+  }
+}

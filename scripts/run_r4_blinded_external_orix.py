@@ -42,12 +42,12 @@ sys.path.insert(0, str(CK / "code"))
 sys.path.append(str(V6 / "code"))
 sys.path.append(str(V6 / "saudi-external/scripts"))
 
-from common.knowledge.neural.mechanistic.evaluate_saudi_v8_v9_locked import (
+from causamr.evaluate_saudi_v8_v9_locked import (
     extract_saudi_events,
     predict_ensemble_fp64,
 )
-from common.knowledge.neural.mechanistic.kg_prior import SA_TAXON, compile_kg_prior, load_mechanistic_kg
-from common.knowledge.neural.mechanistic.numpy_fp64 import load_numpy_bundle, predict_isolate_numpy_fp64
+from causamr.kg_prior import SA_TAXON, compile_kg_prior, load_mechanistic_kg
+from causamr.numpy_fp64 import load_numpy_bundle, predict_isolate_numpy_fp64
 from predict_saudi_clinical_callers import (
     load_catalogue,
     map_amrfinder_raw_drug,

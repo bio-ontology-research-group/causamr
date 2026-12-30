@@ -10,7 +10,7 @@
       "WARN": 779
     },
     "robot_validate_profile_el_local_ofn": {
-      "n_violations": 1243,
+      "n_violations": 1212,
       "returncode": 1,
       "sample": [
         "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_3000159> [SubClassOf(<https://w3id.org/nelly/amr#Complex_tb_TB_MmpSL5> <http://purl.obolibrary.org/obo/ARO_3000159>) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]",
@@ -25,8 +25,8 @@
         "Use of undeclared class: <http://purl.obolibrary.org/obo/ARO_0000006> [EquivalentClasses(<https://w3id.org/nelly/amr#ProdrugActivatorOf_sa_erythromycin> ObjectSomeValuesFrom(<https://w3id.org/nelly/amr#activates_prodrug> <http://purl.obolibrary.org/obo/ARO_0000006>)) in OntologyID(OntologyIRI(<https://w3id.org/nelly/amr#sio-mechanistic-kb>) VersionIRI(<null>))]"
       ],
       "violation_type_counts": {
-        "Use of undeclared class": 1047,
-        "Use of undeclared object property": 196
+        "Use of undeclared class": 1044,
+        "Use of undeclared object property": 168
       }
     },
     "robot_validate_profile_el_merged_owl": {

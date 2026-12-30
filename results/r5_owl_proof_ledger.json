@@ -693,9 +693,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(sio:SIO_001401 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(:positively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3000550>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :inactivates_drug) :activates_inactivation_of)",
         "EquivalentClasses(:ChrInactActivatorOf_pa_aztreonam ObjectSomeValuesFrom(:activates_inactivation_of <http://purl.obolibrary.org/obo/ARO_3000550>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_aztreonam",
@@ -710,9 +710,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(sio:SIO_001401 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(:positively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :inactivates_drug) :activates_inactivation_of)",
         "EquivalentClasses(:ChrInactActivatorOf_pa_cefepime ObjectSomeValuesFrom(:activates_inactivation_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_cefepime",
@@ -727,9 +727,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(sio:SIO_001401 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(:positively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_0000060>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :inactivates_drug) :activates_inactivation_of)",
         "EquivalentClasses(:ChrInactActivatorOf_pa_ceftazidime ObjectSomeValuesFrom(:activates_inactivation_of <http://purl.obolibrary.org/obo/ARO_0000060>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_ceftazidime",
@@ -744,9 +744,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(sio:SIO_001401 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(:positively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3007072>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :inactivates_drug) :activates_inactivation_of)",
         "EquivalentClasses(:ChrInactActivatorOf_pa_ceftazidime_avibactam ObjectSomeValuesFrom(:activates_inactivation_of <http://purl.obolibrary.org/obo/ARO_3007072>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_ceftazidime_avibactam",
@@ -761,9 +761,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(sio:SIO_001401 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(:positively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3004724>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :inactivates_drug) :activates_inactivation_of)",
         "EquivalentClasses(:ChrInactActivatorOf_pa_ceftolozane_tazobactam ObjectSomeValuesFrom(:activates_inactivation_of <http://purl.obolibrary.org/obo/ARO_3004724>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_ceftolozane_tazobactam",
@@ -778,9 +778,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(sio:SIO_001401 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampR ObjectSomeValuesFrom(:positively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3004021>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :inactivates_drug) :activates_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :inactivates_drug) :activates_inactivation_of)",
         "EquivalentClasses(:ChrInactActivatorOf_pa_piperacillin_tazobactam ObjectSomeValuesFrom(:activates_inactivation_of <http://purl.obolibrary.org/obo/ARO_3004021>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactActivatorOf_pa_piperacillin_tazobactam",
@@ -795,9 +795,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampD ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3000550>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_aztreonam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3000550>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_aztreonam",
@@ -812,9 +812,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampDh2",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampDh2 ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampDh2 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3000550>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_aztreonam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3000550>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_aztreonam",
@@ -829,9 +829,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampDh3",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampDh3 ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampDh3 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3000550>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_aztreonam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3000550>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_aztreonam",
@@ -846,9 +846,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_dacB",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_dacB ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_dacB ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3000550>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_aztreonam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3000550>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_aztreonam",
@@ -863,9 +863,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampD ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_cefepime ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_cefepime",
@@ -880,9 +880,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampDh2",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampDh2 ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampDh2 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_cefepime ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_cefepime",
@@ -897,9 +897,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampDh3",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampDh3 ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampDh3 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_cefepime ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_cefepime",
@@ -914,9 +914,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_dacB",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_dacB ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_dacB ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_cefepime ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_cefepime",
@@ -931,9 +931,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampD ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_0000060>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_ceftazidime ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_0000060>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_ceftazidime",
@@ -948,9 +948,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampDh2",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampDh2 ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampDh2 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_0000060>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_ceftazidime ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_0000060>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_ceftazidime",
@@ -965,9 +965,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampDh3",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampDh3 ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampDh3 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_0000060>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_ceftazidime ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_0000060>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_ceftazidime",
@@ -982,9 +982,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_dacB",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_dacB ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_dacB ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_0000060>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_ceftazidime ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_0000060>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_ceftazidime",
@@ -999,9 +999,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampD ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3007072>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_ceftazidime_avibactam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3007072>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_ceftazidime_avibactam",
@@ -1016,9 +1016,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampDh2",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampDh2 ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampDh2 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3007072>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_ceftazidime_avibactam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3007072>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_ceftazidime_avibactam",
@@ -1033,9 +1033,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampDh3",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampDh3 ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampDh3 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3007072>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_ceftazidime_avibactam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3007072>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_ceftazidime_avibactam",
@@ -1050,9 +1050,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_dacB",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_dacB ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_dacB ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3007072>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_ceftazidime_avibactam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3007072>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_ceftazidime_avibactam",
@@ -1067,9 +1067,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampD ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3004724>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_ceftolozane_tazobactam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3004724>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_ceftolozane_tazobactam",
@@ -1084,9 +1084,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampDh2",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampDh2 ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampDh2 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3004724>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_ceftolozane_tazobactam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3004724>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_ceftolozane_tazobactam",
@@ -1101,9 +1101,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampDh3",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampDh3 ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampDh3 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3004724>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_ceftolozane_tazobactam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3004724>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_ceftolozane_tazobactam",
@@ -1118,9 +1118,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_dacB",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_dacB ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_dacB ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3004724>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_ceftolozane_tazobactam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3004724>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_ceftolozane_tazobactam",
@@ -1135,9 +1135,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampD ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3004021>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_piperacillin_tazobactam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3004021>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_piperacillin_tazobactam",
@@ -1152,9 +1152,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampDh2",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampDh2 ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampDh2 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3004021>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_piperacillin_tazobactam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3004021>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_piperacillin_tazobactam",
@@ -1169,9 +1169,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_ampDh3",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_ampDh3 ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_ampDh3 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3004021>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_piperacillin_tazobactam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3004021>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_piperacillin_tazobactam",
@@ -1186,9 +1186,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_dacB",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_dacB ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_ampC))",
+        "SubClassOf(:Gene_pa_dacB ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_ampC))",
         "SubClassOf(:Gene_pa_ampC ObjectSomeValuesFrom(:inactivates_drug <http://purl.obolibrary.org/obo/ARO_3004021>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :inactivates_drug) :represses_inactivation_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :inactivates_drug) :represses_inactivation_of)",
         "EquivalentClasses(:ChrInactRepressorOf_pa_piperacillin_tazobactam ObjectSomeValuesFrom(:represses_inactivation_of <http://purl.obolibrary.org/obo/ARO_3004021>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#ChrInactRepressorOf_pa_piperacillin_tazobactam",
@@ -1308,9 +1308,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_amgS",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_amgS ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_amgS ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000013>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_amikacin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000013>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_amikacin",
@@ -1325,9 +1325,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_parR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_parR ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_parR ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000013>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_amikacin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000013>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_amikacin",
@@ -1342,9 +1342,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_parS",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_parS ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_parS ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000013>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_amikacin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000013>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_amikacin",
@@ -1359,9 +1359,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_amgS",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_amgS ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_amgS ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_cefepime ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_cefepime",
@@ -1376,9 +1376,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_parR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_parR ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_parR ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_cefepime ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_cefepime",
@@ -1393,9 +1393,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_parS",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_parS ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_parS ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_cefepime ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_cefepime",
@@ -1410,9 +1410,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexT",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexT ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexEF_OprN))",
+        "SubClassOf(:Gene_pa_mexT ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexEF_OprN))",
         "SubClassOf(:Complex_pa_PA_MexEF_OprN ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_ciprofloxacin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_ciprofloxacin",
@@ -1427,9 +1427,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_amgS",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_amgS ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_amgS ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3007382>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_gentamicin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_3007382>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_gentamicin",
@@ -1444,9 +1444,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_parR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_parR ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_parR ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3007382>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_gentamicin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_3007382>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_gentamicin",
@@ -1461,9 +1461,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_parS",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_parS ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_parS ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3007382>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_gentamicin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_3007382>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_gentamicin",
@@ -1478,9 +1478,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexT",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexT ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexEF_OprN))",
+        "SubClassOf(:Gene_pa_mexT ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexEF_OprN))",
         "SubClassOf(:Complex_pa_PA_MexEF_OprN ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_levofloxacin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_levofloxacin",
@@ -1495,9 +1495,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_amgS",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_amgS ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_amgS ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000052>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_tobramycin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000052>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_tobramycin",
@@ -1512,9 +1512,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_parR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_parR ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_parR ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000052>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_tobramycin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000052>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_tobramycin",
@@ -1529,9 +1529,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_parS",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_parS ObjectSomeValuesFrom(sio:SIO_001401 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_parS ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000052>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_pa_tobramycin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000052>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_pa_tobramycin",
@@ -1546,9 +1546,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_sa_arlR",
       "pathogen": "sa",
       "premises": [
-        "SubClassOf(:Gene_sa_arlR ObjectSomeValuesFrom(sio:SIO_001401 :Complex_sa_SA_NorA))",
+        "SubClassOf(:Gene_sa_arlR ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_sa_SA_NorA))",
         "SubClassOf(:Complex_sa_SA_NorA ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_sa_ciprofloxacin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_sa_ciprofloxacin",
@@ -1563,9 +1563,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_sa_arlS",
       "pathogen": "sa",
       "premises": [
-        "SubClassOf(:Gene_sa_arlS ObjectSomeValuesFrom(sio:SIO_001401 :Complex_sa_SA_NorA))",
+        "SubClassOf(:Gene_sa_arlS ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_sa_SA_NorA))",
         "SubClassOf(:Complex_sa_SA_NorA ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_sa_ciprofloxacin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_sa_ciprofloxacin",
@@ -1580,9 +1580,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_sa_arlR",
       "pathogen": "sa",
       "premises": [
-        "SubClassOf(:Gene_sa_arlR ObjectSomeValuesFrom(sio:SIO_001401 :Complex_sa_SA_NorA))",
+        "SubClassOf(:Gene_sa_arlR ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_sa_SA_NorA))",
         "SubClassOf(:Complex_sa_SA_NorA ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_sa_levofloxacin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_sa_levofloxacin",
@@ -1597,9 +1597,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_sa_arlS",
       "pathogen": "sa",
       "premises": [
-        "SubClassOf(:Gene_sa_arlS ObjectSomeValuesFrom(sio:SIO_001401 :Complex_sa_SA_NorA))",
+        "SubClassOf(:Gene_sa_arlS ObjectSomeValuesFrom(:positively_regulates_expression_of :Complex_sa_SA_NorA))",
         "SubClassOf(:Complex_sa_SA_NorA ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001401 :mediates_efflux_of) :activates_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:positively_regulates_expression_of :mediates_efflux_of) :activates_efflux_of)",
         "EquivalentClasses(:EffluxActivatorOf_sa_levofloxacin ObjectSomeValuesFrom(:activates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxActivatorOf_sa_levofloxacin",
@@ -2600,9 +2600,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexZ",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexZ ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_mexZ ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000013>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_amikacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000013>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_amikacin",
@@ -2617,9 +2617,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3000550>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_aztreonam ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3000550>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_aztreonam",
@@ -2634,9 +2634,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalC",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3000550>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_aztreonam ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3000550>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_aztreonam",
@@ -2651,9 +2651,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3000550>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_aztreonam ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3000550>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_aztreonam",
@@ -2668,9 +2668,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_cefepime ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_cefepime",
@@ -2685,9 +2685,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexZ",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexZ ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_mexZ ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_cefepime ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_cefepime",
@@ -2702,9 +2702,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalC",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_cefepime ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_cefepime",
@@ -2719,9 +2719,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_cefepime ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_cefepime",
@@ -2736,9 +2736,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nfxB",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nfxB ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexCD_OprJ))",
+        "SubClassOf(:Gene_pa_nfxB ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexCD_OprJ))",
         "SubClassOf(:Complex_pa_PA_MexCD_OprJ ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_cefepime ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000059>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_cefepime",
@@ -2753,9 +2753,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000060>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_ceftazidime ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000060>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_ceftazidime",
@@ -2770,9 +2770,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalC",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000060>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_ceftazidime ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000060>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_ceftazidime",
@@ -2787,9 +2787,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000060>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_ceftazidime ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000060>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_ceftazidime",
@@ -2804,9 +2804,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3007072>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_ceftazidime_avibactam ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3007072>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_ceftazidime_avibactam",
@@ -2821,9 +2821,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalC",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3007072>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_ceftazidime_avibactam ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3007072>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_ceftazidime_avibactam",
@@ -2838,9 +2838,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3007072>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_ceftazidime_avibactam ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3007072>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_ceftazidime_avibactam",
@@ -2855,9 +2855,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_ciprofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_ciprofloxacin",
@@ -2872,9 +2872,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexS",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexS ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexEF_OprN))",
+        "SubClassOf(:Gene_pa_mexS ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexEF_OprN))",
         "SubClassOf(:Complex_pa_PA_MexEF_OprN ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_ciprofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_ciprofloxacin",
@@ -2889,9 +2889,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalC",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_ciprofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_ciprofloxacin",
@@ -2906,9 +2906,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_ciprofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_ciprofloxacin",
@@ -2923,9 +2923,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nfxB",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nfxB ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexCD_OprJ))",
+        "SubClassOf(:Gene_pa_nfxB ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexCD_OprJ))",
         "SubClassOf(:Complex_pa_PA_MexCD_OprJ ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_ciprofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_ciprofloxacin",
@@ -2940,9 +2940,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexZ",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexZ ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_mexZ ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3007382>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_gentamicin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3007382>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_gentamicin",
@@ -2957,9 +2957,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_levofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_levofloxacin",
@@ -2974,9 +2974,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexS",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexS ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexEF_OprN))",
+        "SubClassOf(:Gene_pa_mexS ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexEF_OprN))",
         "SubClassOf(:Complex_pa_PA_MexEF_OprN ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_levofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_levofloxacin",
@@ -2991,9 +2991,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalC",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_levofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_levofloxacin",
@@ -3008,9 +3008,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_levofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_levofloxacin",
@@ -3025,9 +3025,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nfxB",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nfxB ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexCD_OprJ))",
+        "SubClassOf(:Gene_pa_nfxB ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexCD_OprJ))",
         "SubClassOf(:Complex_pa_PA_MexCD_OprJ ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_levofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_levofloxacin",
@@ -3042,9 +3042,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000073>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_meropenem ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000073>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_meropenem",
@@ -3059,9 +3059,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalC",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000073>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_meropenem ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000073>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_meropenem",
@@ -3076,9 +3076,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000073>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_meropenem ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000073>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_meropenem",
@@ -3093,9 +3093,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexR",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_mexR ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3004021>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_piperacillin_tazobactam ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3004021>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_piperacillin_tazobactam",
@@ -3110,9 +3110,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalC",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalC ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3004021>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_piperacillin_tazobactam ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3004021>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_piperacillin_tazobactam",
@@ -3127,9 +3127,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_nalD",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexAB_OprM))",
+        "SubClassOf(:Gene_pa_nalD ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexAB_OprM))",
         "SubClassOf(:Complex_pa_PA_MexAB_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3004021>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_piperacillin_tazobactam ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3004021>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_piperacillin_tazobactam",
@@ -3144,9 +3144,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexZ",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexZ ObjectSomeValuesFrom(sio:SIO_001402 :Complex_pa_PA_MexXY_OprM))",
+        "SubClassOf(:Gene_pa_mexZ ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_pa_PA_MexXY_OprM))",
         "SubClassOf(:Complex_pa_PA_MexXY_OprM ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000052>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_pa_tobramycin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000052>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_pa_tobramycin",
@@ -3161,9 +3161,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_sa_mepR",
       "pathogen": "sa",
       "premises": [
-        "SubClassOf(:Gene_sa_mepR ObjectSomeValuesFrom(sio:SIO_001402 :Complex_sa_SA_MepA))",
+        "SubClassOf(:Gene_sa_mepR ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_sa_SA_MepA))",
         "SubClassOf(:Complex_sa_SA_MepA ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_sa_ciprofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_sa_ciprofloxacin",
@@ -3178,9 +3178,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_sa_mgrA",
       "pathogen": "sa",
       "premises": [
-        "SubClassOf(:Gene_sa_mgrA ObjectSomeValuesFrom(sio:SIO_001402 :Complex_sa_SA_NorA))",
+        "SubClassOf(:Gene_sa_mgrA ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_sa_SA_NorA))",
         "SubClassOf(:Complex_sa_SA_NorA ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_sa_ciprofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000036>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_sa_ciprofloxacin",
@@ -3195,9 +3195,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_sa_mgrA",
       "pathogen": "sa",
       "premises": [
-        "SubClassOf(:Gene_sa_mgrA ObjectSomeValuesFrom(sio:SIO_001402 :Complex_sa_SA_NorA))",
+        "SubClassOf(:Gene_sa_mgrA ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_sa_SA_NorA))",
         "SubClassOf(:Complex_sa_SA_NorA ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_sa_levofloxacin ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000071>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_sa_levofloxacin",
@@ -3212,9 +3212,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_sa_mepR",
       "pathogen": "sa",
       "premises": [
-        "SubClassOf(:Gene_sa_mepR ObjectSomeValuesFrom(sio:SIO_001402 :Complex_sa_SA_MepA))",
+        "SubClassOf(:Gene_sa_mepR ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_sa_SA_MepA))",
         "SubClassOf(:Complex_sa_SA_MepA ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_0000051>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_sa_tetracycline ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_0000051>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_sa_tetracycline",
@@ -3229,9 +3229,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_tb_Rv0678",
       "pathogen": "tb",
       "premises": [
-        "SubClassOf(:Gene_tb_Rv0678 ObjectSomeValuesFrom(sio:SIO_001402 :Complex_tb_TB_MmpSL5))",
+        "SubClassOf(:Gene_tb_Rv0678 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_tb_TB_MmpSL5))",
         "SubClassOf(:Complex_tb_TB_MmpSL5 ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3004492>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_tb_BDQ ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3004492>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_tb_BDQ",
@@ -3246,9 +3246,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_tb_Rv0678",
       "pathogen": "tb",
       "premises": [
-        "SubClassOf(:Gene_tb_Rv0678 ObjectSomeValuesFrom(sio:SIO_001402 :Complex_tb_TB_MmpSL5))",
+        "SubClassOf(:Gene_tb_Rv0678 ObjectSomeValuesFrom(:negatively_regulates_expression_of :Complex_tb_TB_MmpSL5))",
         "SubClassOf(:Complex_tb_TB_MmpSL5 ObjectSomeValuesFrom(:mediates_efflux_of <http://purl.obolibrary.org/obo/ARO_3004012>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_efflux_of) :represses_efflux_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_efflux_of) :represses_efflux_of)",
         "EquivalentClasses(:EffluxRepressorOf_tb_CFZ ObjectSomeValuesFrom(:represses_efflux_of <http://purl.obolibrary.org/obo/ARO_3004012>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#EffluxRepressorOf_tb_CFZ",
@@ -3323,9 +3323,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexT",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexT ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_oprD))",
+        "SubClassOf(:Gene_pa_mexT ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_oprD))",
         "SubClassOf(:Gene_pa_oprD ObjectSomeValuesFrom(:mediates_influx_of <http://purl.obolibrary.org/obo/ARO_3000170>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_influx_of) :represses_influx_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_influx_of) :represses_influx_of)",
         "EquivalentClasses(:PorinRepressorOf_pa_imipenem ObjectSomeValuesFrom(:represses_influx_of <http://purl.obolibrary.org/obo/ARO_3000170>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#PorinRepressorOf_pa_imipenem",
@@ -3340,9 +3340,9 @@
       "entity_iri": "https://w3id.org/nelly/amr#Gene_pa_mexT",
       "pathogen": "pa",
       "premises": [
-        "SubClassOf(:Gene_pa_mexT ObjectSomeValuesFrom(sio:SIO_001402 :Gene_pa_oprD))",
+        "SubClassOf(:Gene_pa_mexT ObjectSomeValuesFrom(:negatively_regulates_expression_of :Gene_pa_oprD))",
         "SubClassOf(:Gene_pa_oprD ObjectSomeValuesFrom(:mediates_influx_of <http://purl.obolibrary.org/obo/ARO_0000073>))",
-        "SubObjectPropertyOf(ObjectPropertyChain(sio:SIO_001402 :mediates_influx_of) :represses_influx_of)",
+        "SubObjectPropertyOf(ObjectPropertyChain(:negatively_regulates_expression_of :mediates_influx_of) :represses_influx_of)",
         "EquivalentClasses(:PorinRepressorOf_pa_meropenem ObjectSomeValuesFrom(:represses_influx_of <http://purl.obolibrary.org/obo/ARO_0000073>))"
       ],
       "role_class_iri": "https://w3id.org/nelly/amr#PorinRepressorOf_pa_meropenem",

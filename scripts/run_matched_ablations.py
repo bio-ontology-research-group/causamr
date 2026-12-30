@@ -17,7 +17,7 @@ import time
 import numpy as np
 import torch
 
-from common.knowledge.neural.mechanistic.benchmark_v9_sio_do import (
+from causamr.benchmark_v9_sio_do import (
     PA_TAXON,
     SA_TAXON,
     _train_pa_fold,
@@ -25,12 +25,12 @@ from common.knowledge.neural.mechanistic.benchmark_v9_sio_do import (
     fit_temperature,
     predict_fp64,
 )
-from common.knowledge.neural.mechanistic.evaluate_sa_v8_public import (
+from causamr.evaluate_sa_v8_public import (
     AB_NORM,
     eval_panel,
     mash_clusters,
 )
-from common.knowledge.neural.mechanistic.evaluate_saudi_v8_v9_locked import (
+from causamr.evaluate_saudi_v8_v9_locked import (
     DRUGS_PANEL_A1,
     DRUGS_PANEL_A1_CLEAN,
     DRUGS_PANEL_B11_CLEAN,
@@ -40,7 +40,7 @@ from common.knowledge.neural.mechanistic.evaluate_saudi_v8_v9_locked import (
     predict_ensemble_fp64,
     sha256_file,
 )
-from common.knowledge.neural.mechanistic.kg_prior import (
+from causamr.kg_prior import (
     compile_kg_prior,
     load_mechanistic_kg,
 )

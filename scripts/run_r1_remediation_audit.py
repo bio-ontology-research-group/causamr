@@ -41,17 +41,17 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 import torch
 
-from common.knowledge.neural.mechanistic.benchmark_fungi import FUNGI_DRUGS, load_fungamr
-from common.knowledge.neural.mechanistic.benchmark_v9_sio_do import PA_TAXON, _train_pa_fold
-from common.knowledge.neural.mechanistic.do_intervention import (
+from causamr.benchmark_fungi import FUNGI_DRUGS, load_fungamr
+from causamr.benchmark_v9_sio_do import PA_TAXON, _train_pa_fold
+from causamr.do_intervention import (
     MechanisticDoCircuit,
     _PA_ACQ_FAMILY_RULES,
     _PA_INTRINSIC_PREFIXES,
     extract_batch_do_state,
     extract_sample_do_state,
 )
-from common.knowledge.neural.mechanistic.evaluate_sa_v8_public import AB_NORM
-from common.knowledge.neural.mechanistic.kg_prior import SA_TAXON, compile_kg_prior, load_mechanistic_kg
+from causamr.evaluate_sa_v8_public import AB_NORM
+from causamr.kg_prior import SA_TAXON, compile_kg_prior, load_mechanistic_kg
 from run_faithfulness_interchange import eval_ensemble_decomposed
 from run_independent_audit_all5 import compute_ece
 
@@ -441,7 +441,7 @@ def audit_saudi_detailed():
     saudi_root = V6 / "saudi-external"
     sys.path.insert(0, str(saudi_root / "scripts"))
     from evaluate_saudi_external_once import build_mash_clusters, parse_saudi_ast
-    from common.knowledge.neural.mechanistic.evaluate_saudi_v8_v9_locked import (
+    from causamr.evaluate_saudi_v8_v9_locked import (
         DRUGS_PANEL_B11_CLEAN,
         DRUGS_PANEL_B12,
         DRUGS_SPEC_ONLY,
