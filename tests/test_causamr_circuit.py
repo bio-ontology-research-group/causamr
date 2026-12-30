@@ -376,6 +376,6 @@ def test_monotone_circuit_readout_guarantees_sign_and_zero_cross_drug_bleed():
     # 1. Strict monotonicity on BDQ (drug 0): WT < double-mutant < Rv0678 solo LoF
     assert z_rv[0] > z_dm[0] > z_wt[0]
     assert (z_rv[0] - z_dm[0]) > 0.3
-    # 2. Exact zero cross-drug bleed on non-substrate drugs (MEM=1, INH=2)
-    assert np.allclose(z_rv[1:], z_wt[1:], atol=0.0)
-    assert np.allclose(z_dm[1:], z_wt[1:], atol=0.0)
+    # 2. Exact bit-identical zero cross-drug bleed on non-substrate drugs (MEM=1, INH=2)
+    assert np.array_equal(z_rv[1:], z_wt[1:])
+    assert np.array_equal(z_dm[1:], z_wt[1:])

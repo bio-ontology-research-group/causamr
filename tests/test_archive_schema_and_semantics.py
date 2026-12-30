@@ -470,7 +470,7 @@ def test_bundled_data_manifest_and_r12_archives():
     man_p = REPO_ROOT / "data/MANIFEST.sha256.json"
     assert man_p.is_file(), "Missing bundled data/MANIFEST.sha256.json"
     man = json.loads(man_p.read_text())
-    assert len(man["files"]) == 7
+    assert len(man["files"]) == 10
     for fn, meta in man["files"].items():
         fp = REPO_ROOT / "data" / fn
         assert fp.is_file(), f"Missing bundled derived pack: {fn}"
@@ -495,3 +495,49 @@ def test_bundled_data_manifest_and_r12_archives():
         "causamr_monotone_full", "causamr_monotone_nc", "graph_only_full", "asserted_circ_nc", "null_kg", "l2_lr", "rf"
     }
     assert pa_a["arms"]["causamr_monotone_full"]["batch_size"] == 64
+
+
+def test_km_owl2dl_audit_and_direct_preserving_asserted_only():
+    """Verify full OWL 2 DL km verification artifact (R12.11) and 100% direct ledger retention in Asserted-only (R12.1)."""
+    km_p = REPO_ROOT / "results/r12_km_owl2dl_audit.json"
+    assert km_p.is_file(), "Missing results/r12_km_owl2dl_audit.json"
+    km = json.loads(km_p.read_text())
+    assert km["consistent"] is True
+    assert km["dropped_axioms"] == 0
+    assert km["n_unsatisfiable_classes"] == 0
+    assert km["compiled_circuit_exact_match_with_elk"] is True
+    assert km["probe_unsat_detected"] is True
+    assert any("ProbeUnsatClass" in ln for ln in km["probe_unsat_lines"])
+
+    # Verify direct-preserving Asserted-only retains 100% of direct ledger assertions (37 TB, 50 PA, 78 SA)
+    from causamr.owl_circuit_compiler import compile_circuits_from_owl
+    ofn_p = REPO_ROOT / "ontology/nelly-amr-sio-mechanistic.ofn"
+    elk_p = REPO_ROOT / "ontology/robot_reports/elk_subclass_pairs.tsv.gz"
+    pairs = set()
+    with gzip.open(elk_p, "rt", encoding="utf-8") as fh:
+        for ln in fh:
+            ln = ln.strip()
+            if not ln or ln.startswith("child\t"):
+                continue
+            parts = ln.split("\t")
+            if len(parts) >= 2:
+                pairs.add((parts[0].strip("<>"), parts[1].strip("<>")))
+    led = json.loads((REPO_ROOT / "results/r5_owl_proof_ledger.json").read_text())
+    compiled, _ = compile_circuits_from_owl(ofn_p, pairs)
+    compiled_no_chains, led_no_chains = compile_circuits_from_owl(ofn_p, pairs, include_chain_roles=False)
+    assert len(led_no_chains) == 165
+    for sp, expected_direct in [("tb", 37), ("pa", 50), ("sa", 78)]:
+        direct_entries = [e for e in led["entries"] if e["pathogen"] == sp and e["derivation_rule"] == "direct_existential_axiom"]
+        assert len(direct_entries) == expected_direct
+        # Direct roles live in per_drug_roles (excluding chain-derived role types) PLUS chromosomal_inactivators enzymes
+        c = compiled_no_chains[sp]
+        kept = set()
+        for dr, roles in c["per_drug_roles"].items():
+            for rt, ents in roles.items():
+                for e in ents:
+                    kept.add((dr, rt, e))
+        for enz, meta in c.get("chromosomal_inactivators", {}).items():
+            for dr in meta.get("drugs", []):
+                kept.add((dr, "chr_inactivator", enz))
+        for e in direct_entries:
+            assert (e["drug"], e["role_type"], e["entity"]) in kept, f"Missing direct role in {sp}: {e}"

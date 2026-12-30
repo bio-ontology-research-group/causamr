@@ -59,6 +59,10 @@ def build_fig1(out_path: Path):
     r2 = json.loads((res_dir / "r2_remediation_audit.json").read_text())
     r5_owl_p = res_dir / "r5_owl_compiler_audit.json"
     r5_owl = json.loads(r5_owl_p.read_text()) if r5_owl_p.is_file() else None
+    km_p = res_dir / "r12_km_owl2dl_audit.json"
+    km_aud = json.loads(km_p.read_text()) if km_p.is_file() else None
+    par_p = res_dir / "r12_monotone_fp64_parity.json"
+    par_aud = json.loads(par_p.read_text()) if par_p.is_file() else None
 
     owl = audit["owl"]
     kgs = r1["kg_exact_sizes"]
@@ -108,9 +112,14 @@ def build_fig1(out_path: Path):
         "Subunits (part-of)\n& local regulators",
         fc="#EFF6FF", ec="#1D4ED8", title_size=7.6, body_size=7.0)
 
-    box(ax1, 0.045, 0.355, 0.910, 0.225, "ELK & HermiT (ROBOT)",
-        f"0 unsat. | {n_inf:,} inferred\n{n_direct_roles} asserted + {n_chain_roles} derived roles",
-        fc="#FEF3C7", ec="#B45309", title_size=7.6, body_size=7.0, title_y=0.78, body_y=0.33)
+    if km_aud is not None:
+        reasoner_title = "KM (OWL 2 DL) & ELK"
+        reasoner_body = f"SRIQ(D): 0 unsat, {km_aud['dropped_axioms']} dropped\n{n_direct_roles} direct + {n_chain_roles} derived roles"
+    else:
+        reasoner_title = "ELK & HermiT (ROBOT)"
+        reasoner_body = f"0 unsat. | {n_inf:,} inferred\n{n_direct_roles} direct + {n_chain_roles} derived roles"
+    box(ax1, 0.045, 0.355, 0.910, 0.225, reasoner_title, reasoner_body,
+        fc="#FEF3C7", ec="#B45309", title_size=7.5, body_size=6.9, title_y=0.78, body_y=0.33)
 
     box(ax1, 0.035, 0.045, 0.445, 0.220, "Static KG",
         f"SA {sa_k:.0f}k, TB {tb_k:.0f}k,\nPA {pa_k:.0f}k nodes",
@@ -169,9 +178,19 @@ def build_fig1(out_path: Path):
         "$z_d = f_{\\mathrm{dec}}(\\mathbf{h}_d,\\bar{\\phi}_d,\\phi^{\\max}_d) + r_{\\mathrm{raw}} + s_{\\mathrm{cur}} + b_d + \\mathbf{w}_{\\mathrm{do},d}^{+}\\!\\cdot\\mathbf{z}_{\\mathrm{do},d}$\n"
         "6 circuit channels via $\\mathrm{softplus}>0$; 0 cross-drug bleed",
         fc="#E0F2FE", ec="#0369A1", title_size=7.3, body_size=6.45, title_y=0.79, body_y=0.34, linespacing=1.28)
+    if par_aud is not None and par_aud.get("cohorts"):
+        max_p = max(float(c["max_abs_prob_diff"]) for c in par_aud["cohorts"].values())
+        if max_p == 0.0:
+            par_str = "Diff $= 0$"
+        else:
+            mant, exp = f"{max_p:.1e}".split("e")
+            par_str = f"Diff $\\leq {mant}{{\\times}}10^{{{int(exp)}}}$"
+        fp64_body = f"Monotone FP64\n{par_str}"
+    else:
+        fp64_body = "FP64 Export\nJSON + .npz"
     box(ax2, 0.695, 0.045, 0.255, 0.205, "NumPy FP64",
-        "Diff $< 6{\\times}10^{-10}$\nJSON + .npz",
-        fc="#F0FDF4", ec="#15803D", title_size=7.5, body_size=7.0, title_y=0.78, body_y=0.34)
+        fp64_body,
+        fc="#F0FDF4", ec="#15803D", title_size=7.5, body_size=6.9, title_y=0.78, body_y=0.34)
 
     # Clean non-crossing arrows strictly in whitespace corridors
     arrow(ax2, 0.265, 0.762, 0.315, 0.762, color="#047857")

@@ -69,9 +69,13 @@ def _sigmoid(x: np.ndarray) -> np.ndarray:
 
 
 def build_asserted_only_circuit(full_circ: dict) -> dict:
+    """Drop ONLY property-chain-derived roles (Chains 1-6) while retaining 100% of direct existential assertions
+    (including chromosomal inactivator enzyme->drug assertions such as PA ampC->beta-lactams)."""
     c = copy.deepcopy(full_circ)
     c["complexes"] = {}
-    c["chromosomal_inactivators"] = {}
+    for _enz, es in c.get("chromosomal_inactivators", {}).items():
+        es["repressors"] = []
+        es["activators"] = []
     c["porin_repressors"] = {}
     return c
 
@@ -423,7 +427,14 @@ def run_pa_cpu_parts(args):
         pd = {d: {gids[i]: float(_sigmoid(dd[i, di] - 0.5)) for i in range(len(gids))} for di, d in enumerate(drugs)}
         mf = _eval_pa_panel(pf, lbls, gids, dlist)
         md = _eval_pa_panel(pd, lbls, gids, dlist)
-        zs_out[cname] = {"elk_auroc": mf["auroc"], "dir_auroc": md["auroc"]}
+        zs_out[cname] = {
+            "elk_auroc": mf["auroc"],
+            "dir_auroc": md["auroc"],
+            "scores": {
+                "elk": {d: pf[d] for d in dlist},
+                "direct": {d: pd[d] for d in dlist},
+            },
+        }
         print(f"[PA-v2-ZeroLabel] {cname}: ELK AUROC={mf['auroc']:.4f} vs Direct AUROC={md['auroc']:.4f}", flush=True)
 
     # 3. Matched 38-locus tabular ML baselines (L2-LR, RF, HistGBT) on CV-1387 + Ext-405
@@ -543,7 +554,7 @@ def run_pa_cpu_parts(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["cpu", "gpu", "all"], default="all")
+    ap.add_argument("--stage", choices=["cpu", "gpu", "asserted_and_cpu", "all"], default="all")
     ap.add_argument("--cv-pack", type=Path, required=True)
     ap.add_argument("--ext-pack", type=Path, required=True)
     ap.add_argument("--ext-eval", type=Path, required=True)
@@ -555,25 +566,30 @@ def main():
     args = ap.parse_args()
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    if args.stage in ("cpu", "all"):
+    if args.stage in ("cpu", "asserted_and_cpu", "all"):
         run_pa_cpu_parts(args)
-    if args.stage in ("gpu", "all"):
+    if args.stage in ("gpu", "asserted_and_cpu", "all"):
         common = (str(args.cv_pack), str(args.ext_pack), str(args.ext_eval), str(args.pa_kg), str(args.ofn), str(args.elk_pairs), str(args.out_dir))
-        tasks = [
-            ("pa_arm", "causamr_monotone_full", "mechanistic_full", True, True, False, False, 0, *common),
-            ("pa_arm", "causamr_full", "mechanistic_full", True, False, False, False, 0, *common),
-            ("pa_arm", "graph_only_full", "mechanistic_full", False, False, False, False, 0, *common),
-            ("pa_arm", "causamr_monotone_nc", "mechanistic_no_curated", True, True, False, False, 0, *common),
-            ("pa_arm", "graph_only_nc", "mechanistic_no_curated", False, False, False, False, 0, *common),
-            ("pa_arm", "asserted_circ_nc", "mechanistic_no_curated", True, True, True, False, 0, *common),
-            ("pa_arm", "causamr_monotone_polyfilt", "mechanistic_full", True, True, False, True, 0, *common),
-            ("pa_arm", "causamr_monotone_nc_polyfilt", "mechanistic_no_curated", True, True, False, True, 0, *common),
-            ("pa_arm", "null_kg", "mechanistic_no_kg", False, False, False, False, 0, *common),
-            *[("pa_arm", f"graph_shuffled_s{sd}", "mechanistic_shuffled", False, False, False, False, sd, *common) for sd in range(5)],
-            ("pa_lc_neural", "causamr_monotone_full", "mechanistic_full", True, True, *common),
-            ("pa_lc_neural", "graph_only_full", "mechanistic_full", False, False, *common),
-            ("pa_lc_neural", "null_kg", "mechanistic_no_kg", False, False, *common),
-        ]
+        if args.stage == "asserted_and_cpu":
+            tasks = [
+                ("pa_arm", "asserted_circ_nc", "mechanistic_no_curated", True, True, True, False, 0, *common),
+            ]
+        else:
+            tasks = [
+                ("pa_arm", "causamr_monotone_full", "mechanistic_full", True, True, False, False, 0, *common),
+                ("pa_arm", "causamr_full", "mechanistic_full", True, False, False, False, 0, *common),
+                ("pa_arm", "graph_only_full", "mechanistic_full", False, False, False, False, 0, *common),
+                ("pa_arm", "causamr_monotone_nc", "mechanistic_no_curated", True, True, False, False, 0, *common),
+                ("pa_arm", "graph_only_nc", "mechanistic_no_curated", False, False, False, False, 0, *common),
+                ("pa_arm", "asserted_circ_nc", "mechanistic_no_curated", True, True, True, False, 0, *common),
+                ("pa_arm", "causamr_monotone_polyfilt", "mechanistic_full", True, True, False, True, 0, *common),
+                ("pa_arm", "causamr_monotone_nc_polyfilt", "mechanistic_no_curated", True, True, False, True, 0, *common),
+                ("pa_arm", "null_kg", "mechanistic_no_kg", False, False, False, False, 0, *common),
+                *[("pa_arm", f"graph_shuffled_s{sd}", "mechanistic_shuffled", False, False, False, False, sd, *common) for sd in range(5)],
+                ("pa_lc_neural", "causamr_monotone_full", "mechanistic_full", True, True, *common),
+                ("pa_lc_neural", "graph_only_full", "mechanistic_full", False, False, *common),
+                ("pa_lc_neural", "null_kg", "mechanistic_no_kg", False, False, *common),
+            ]
         ctx = mp.get_context("spawn")
         with ctx.Pool(processes=args.workers) as pool:
             done = pool.map(_run_pa_gpu_task, tasks)

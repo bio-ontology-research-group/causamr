@@ -107,17 +107,36 @@ def _fold_of_train(pack: dict) -> dict[str, int]:
     return fmap
 
 
-def load_all_sa_data(ck_dir: Path, v6_dir: Path, kg_obj: dict):
-    pack = json.loads((v6_dir / "saudi-external/public-models/sa-public-ext14-pack.json").read_text())
-    pub_arch = json.loads(gzip.open(ck_dir / "ismb2027/audit/eval_archive/sa_public_eval.json.gz", "rt").read())
-    sau_arch = json.loads(gzip.open(ck_dir / "ismb2027/audit/eval_archive/sa_saudi_eval.json.gz", "rt").read())
-    bl_arch = json.loads(gzip.open(ck_dir / "ismb2027/audit/eval_archive/sa_blinded_external_eval.json.gz", "rt").read())
+def _load_json_any(path: Path):
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_all_sa_data(ck_dir: Path | None, v6_dir: Path | None, kg_obj: dict, *, data_dir: Path | None = None, eval_dir: Path | None = None):
+    if data_dir is None and ck_dir is not None and (Path(ck_dir) / "sa_public_ext14_pack.json.gz").is_file():
+        data_dir = Path(ck_dir)
+        eval_dir = Path(v6_dir) if v6_dir is not None else (data_dir.parent / "eval_archive")
+    if data_dir is not None and (data_dir / "sa_public_ext14_pack.json.gz").is_file():
+        ed = eval_dir or (data_dir.parent / "eval_archive")
+        pack = _load_json_any(data_dir / "sa_public_ext14_pack.json.gz")
+        pub_arch = _load_json_any(ed / "sa_public_eval.json.gz")
+        sau_arch = _load_json_any(ed / "sa_saudi_eval.json.gz")
+        bl_arch = _load_json_any(ed / "sa_blinded_external_eval.json.gz")
+        pub_raw = _load_json_any(data_dir / "sa_public_heldout_features.json.gz")
+        sau_raw = _load_json_any(data_dir / "sa_saudi_features.json.gz")
+        bl_raw = _load_json_any(data_dir / "sa_blinded_5study_features.json.gz")
+    else:
+        pack = json.loads((v6_dir / "saudi-external/public-models/sa-public-ext14-pack.json").read_text())
+        pub_arch = json.loads(gzip.open(ck_dir / "ismb2027/audit/eval_archive/sa_public_eval.json.gz", "rt").read())
+        sau_arch = json.loads(gzip.open(ck_dir / "ismb2027/audit/eval_archive/sa_saudi_eval.json.gz", "rt").read())
+        bl_arch = json.loads(gzip.open(ck_dir / "ismb2027/audit/eval_archive/sa_blinded_external_eval.json.gz", "rt").read())
+        pub_raw = json.loads((v6_dir / "public-benchmarks/features/pub_heldout_amrfinder_features.json").read_text())
+        sau_raw = json.loads((v6_dir / "saudi-external/features/saudi_amrfinder_features.json").read_text())
+        bl_raw = json.loads((ck_dir / "ismb2027/audit/blinded_external/packed/blinded_amrfinder_features.json").read_text())
 
     subtypes_map = {n["feature"]: n.get("feature_subtype", "UNKNOWN") for n in kg_obj["nodes"] if n["kind"] == "feature"}
-    pub_raw = json.loads((v6_dir / "public-benchmarks/features/pub_heldout_amrfinder_features.json").read_text())
-    sau_raw = json.loads((v6_dir / "saudi-external/features/saudi_amrfinder_features.json").read_text())
-    bl_raw = json.loads((ck_dir / "ismb2027/audit/blinded_external/packed/blinded_amrfinder_features.json").read_text())
-
     pub_ids = list(pub_arch["qc_ids"])
     sau_ids = list(sau_arch["eval_ids"])
     bl_ids = list(bl_arch["qc_ids"])
@@ -408,7 +427,11 @@ def _run_sa_gpu_worker(task: tuple):
     elif ttype == "sa_leave_det_out":
         _, det_group_name, det_syms, target_drugs, ck_dir, v6_dir, sa_kg_path, out_dir = task
         kg, _ = load_mechanistic_kg(Path(sa_kg_path))
-        pack, pub_arch, sau_arch, bl_arch, pub_ids, sau_ids, bl_ids, pub_evs, sau_evs, bl_evs = load_all_sa_data(Path(ck_dir), Path(v6_dir), kg)
+        _dd = Path(ck_dir) if (Path(ck_dir) / "sa_public_ext14_pack.json.gz").is_file() else None
+        pack, pub_arch, sau_arch, bl_arch, pub_ids, sau_ids, bl_ids, pub_evs, sau_evs, bl_evs = load_all_sa_data(
+            None if _dd else Path(ck_dir), None if _dd else Path(v6_dir), kg, data_dir=_dd,
+            eval_dir=Path(v6_dir) if _dd else None,
+        )
         drug_names = list(pack["drug_names"])
         drug_iris = list(pack["drugs"])
         det_set = {s.lower() for s in det_syms}
@@ -495,15 +518,24 @@ def _run_sa_gpu_worker(task: tuple):
                     continue
                 ya = np.array([y for _, y in ys_g])
                 arm_scores = {}
+                arm_probs = {}
                 for aname, pdict in preds_by_arm.items():
                     ak = "blinded" if cname == "5study" else "saudi"
                     pa = np.array([pdict[ak][d][g] for g, _ in ys_g])
+                    arm_probs[aname] = {g: float(pdict[ak][d][g]) for g, _ in ys_g}
                     arm_scores[aname] = {
                         "brier": round(float(np.mean((pa - ya) ** 2)), 5),
                         "mean_p": round(float(np.mean(pa)), 4),
                         "sens_05": round(float(np.mean(pa[ya == 1] >= 0.5)), 4) if (ya == 1).any() else None,
+                        "fp_05": int(((pa >= 0.5) & (ya == 0)).sum()),
+                        "fn_05": int(((pa < 0.5) & (ya == 1)).sum()),
                     }
-                d_rec[cname] = {"n": len(ys_g), "n_R": int(ya.sum()), "n_S": int((1 - ya).sum()), "arms": arm_scores}
+                d_rec[cname] = {
+                    "n": len(ys_g), "n_R": int(ya.sum()), "n_S": int((1 - ya).sum()),
+                    "labels": {g: float(y) for g, y in ys_g},
+                    "arms": arm_scores,
+                    "per_isolate_probs": arm_probs,
+                }
             summary["per_drug"][d] = d_rec
         (Path(out_dir) / f"sa_ldo_{det_group_name}.json").write_text(json.dumps(summary, indent=2))
         print(f"[SA-LDO] {det_group_name:14s} (rem={n_removed}, bl={len(bl_carriers)}, sa={len(sa_carriers)}) done in {time.monotonic()-t0:.1f}s", flush=True)
@@ -515,36 +547,64 @@ def run_sa_cpu_parts(args):
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     kg, _ = load_mechanistic_kg(args.sa_kg)
-    pack, pub_arch, sau_arch, bl_arch, pub_ids, sau_ids, bl_ids, pub_evs, sau_evs, bl_evs = load_all_sa_data(args.ck_dir, args.v6_dir, kg)
+    _dd = args.data_dir if (args.data_dir is not None and (args.data_dir / "sa_public_ext14_pack.json.gz").is_file()) else None
+    pack, pub_arch, sau_arch, bl_arch, pub_ids, sau_ids, bl_ids, pub_evs, sau_evs, bl_evs = load_all_sa_data(
+        args.ck_dir, args.v6_dir, kg, data_dir=_dd, eval_dir=args.eval_dir
+    )
     drug_names = list(pack["drug_names"])
     drug_iris = list(pack["drugs"])
 
-    spec = compile_do_circuit_spec(kg["causal_circuit"], drug_iris)
-    circ = MechanisticDoCircuit(spec).double().eval()
+    import copy as _copy
+    spec_elk = compile_do_circuit_spec(kg["causal_circuit"], drug_iris)
+    dir_circ_obj = _copy.deepcopy(kg["causal_circuit"])
+    dir_circ_obj["complexes"] = {}
+    for _enz, _es in dir_circ_obj.get("chromosomal_inactivators", {}).items():
+        _es["repressors"] = []
+        _es["activators"] = []
+    dir_circ_obj["porin_repressors"] = {}
+    spec_dir = compile_do_circuit_spec(dir_circ_obj, drug_iris)
+    circ_elk = MechanisticDoCircuit(spec_elk).double().eval()
+    circ_dir = MechanisticDoCircuit(spec_dir).double().eval()
     zs_res = {}
     for cname, ids, evs_map, arch, dlist in [
         ("5study_4d", bl_ids, bl_evs, bl_arch, ["clindamycin", "erythromycin", "gentamicin", "tetracycline"]),
         ("5study_13d", bl_ids, bl_evs, bl_arch, bl_arch["drugs_clean"]),
         ("saudi_11d", sau_ids, sau_evs, sau_arch, sau_arch["drugs_11d"]),
     ]:
-        arr = np.stack([extract_sample_do_state(evs_map[g], spec) for g in ids], axis=0)
+        arr_e = np.stack([extract_sample_do_state(evs_map[g], spec_elk) for g in ids], axis=0)
+        arr_d = np.stack([extract_sample_do_state(evs_map[g], spec_dir) for g in ids], axis=0)
         with torch.no_grad():
-            delta = circ(torch.from_numpy(arr).double())[:, :, 0].numpy()
-        p_map = _add_aliases({dn: {ids[i]: float(delta[i, di]) for i in range(len(ids))} for di, dn in enumerate(drug_names)})
-        aurocs = {}
+            delta_e = circ_elk(torch.from_numpy(arr_e).double())[:, :, 0].numpy()
+            delta_d = circ_dir(torch.from_numpy(arr_d).double())[:, :, 0].numpy()
+        p_elk = _add_aliases({dn: {ids[i]: float(delta_e[i, di]) for i in range(len(ids))} for di, dn in enumerate(drug_names)})
+        p_dir = _add_aliases({dn: {ids[i]: float(delta_d[i, di]) for i in range(len(ids))} for di, dn in enumerate(drug_names)})
+        aucs_e, aucs_d = {}, {}
         for d in dlist:
-            ys, sc = [], []
+            ys, se, sd_v = [], [], []
             for g in ids:
                 y = arch["labels"][d].get(g)
                 if y is not None:
                     ys.append(float(y))
-                    sc.append(p_map[d][g])
+                    se.append(p_elk[d][g])
+                    sd_v.append(p_dir[d][g])
             ya = np.array(ys)
             if len(ya) > 0 and ya.min() != ya.max():
-                aurocs[d] = round(float(roc_auc_score(ya, sc)), 4)
-        zs_res[cname] = {"macro_auroc": round(float(np.mean(list(aurocs.values()))), 4), "per_drug_auroc": aurocs}
-        print(f"[SA-ZeroLabel] {cname:12s} macro AUROC={zs_res[cname]['macro_auroc']:.4f} {aurocs}", flush=True)
+                aucs_e[d] = round(float(roc_auc_score(ya, se)), 4)
+                aucs_d[d] = round(float(roc_auc_score(ya, sd_v)), 4)
+        zs_res[cname] = {
+            "macro_auroc": round(float(np.mean(list(aucs_e.values()))), 4),
+            "direct_macro_auroc": round(float(np.mean(list(aucs_d.values()))), 4),
+            "per_drug_auroc": aucs_e,
+            "direct_per_drug_auroc": aucs_d,
+            "scores": {
+                "elk": {d: {g: p_elk[d][g] for g in ids if arch["labels"][d].get(g) is not None} for d in dlist},
+                "direct": {d: {g: p_dir[d][g] for g in ids if arch["labels"][d].get(g) is not None} for d in dlist},
+            },
+        }
+        print(f"[SA-ZeroLabel] {cname:12s} ELK={zs_res[cname]['macro_auroc']:.4f} Direct={zs_res[cname]['direct_macro_auroc']:.4f}", flush=True)
     (out_dir / "sa_zeroshot_circuit.json").write_text(json.dumps(zs_res, indent=2))
+    if args.stage == "sa_ldo_and_zs":
+        return
 
     fmap = _fold_of_train(pack)
     tr_ids_all = sorted(pack["sample_events"].keys())
@@ -639,17 +699,34 @@ def run_sa_cpu_parts(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["cpu", "gpu", "gpu_part2", "sa_lc_only", "sa_lc_mono_parallel", "all"], default="all")
-    ap.add_argument("--ck-dir", type=Path, required=True)
-    ap.add_argument("--v6-dir", type=Path, required=True)
-    ap.add_argument("--sa-kg", type=Path, required=True)
+    ap.add_argument("--stage", choices=["cpu", "gpu", "gpu_part2", "sa_lc_only", "sa_lc_mono_parallel", "sa_ldo_and_zs", "all"], default="all")
+    ap.add_argument("--data-dir", type=Path, default=REPO_ROOT / "data")
+    ap.add_argument("--eval-dir", type=Path, default=REPO_ROOT / "eval_archive")
+    ap.add_argument("--ck-dir", type=Path, default=None)
+    ap.add_argument("--v6-dir", type=Path, default=None)
+    ap.add_argument("--sa-kg", type=Path, default=REPO_ROOT / "data/kg_sa_audited.json.gz")
     ap.add_argument("--out-dir", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
+    _base_a = str(args.data_dir) if (args.data_dir / "sa_public_ext14_pack.json.gz").is_file() else str(args.ck_dir)
+    _base_b = str(args.eval_dir) if (args.data_dir / "sa_public_ext14_pack.json.gz").is_file() else str(args.v6_dir)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    if args.stage in ("cpu", "all"):
+    if args.stage in ("cpu", "sa_ldo_and_zs", "all"):
         run_sa_cpu_parts(args)
+    if args.stage == "sa_ldo_and_zs":
+        base = (_base_a, _base_b, str(args.sa_kg), str(args.out_dir))
+        ldo_tasks = [
+            ("sa_leave_det_out", "ermB", ["erm(B)"], ["clindamycin", "erythromycin"], *base),
+            ("sa_leave_det_out", "lnu_lsa", ["lnu(A)", "lnu(B)", "lnu(G)", "lsa(E)"], ["clindamycin"], *base),
+            ("sa_leave_det_out", "fus_family", ["fusC", "fusB", "fusA_L461K", "fusA_H457Q", "fusA_L461S"], ["fusidic_acid"], *base),
+            ("sa_leave_det_out", "tetL", ["tet(L)"], ["tetracycline"], *base),
+        ]
+        ctx = mp.get_context("spawn")
+        with ctx.Pool(processes=args.workers) as pool:
+            done = pool.map(_run_sa_gpu_worker, ldo_tasks)
+        print(f"[SA-GPU:sa_ldo_and_zs] Completed all {len(done)} tasks!", flush=True)
+        return
     if args.stage == "sa_lc_mono_parallel":
         base = (str(args.ck_dir), str(args.v6_dir), str(args.sa_kg), str(args.out_dir))
         pts = []

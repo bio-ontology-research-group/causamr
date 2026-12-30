@@ -96,7 +96,9 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def load_mechanistic_kg(path: Path):
-    raw = path.read_bytes()
+    import gzip as _gzip
+    path = Path(path)
+    raw = _gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()
     kg = json.loads(raw)
     if kg.get("schema") not in (
         "nelly-amr-mechanistic-kg-v6",

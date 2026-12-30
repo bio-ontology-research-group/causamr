@@ -1,0 +1,27 @@
+{
+  "schema": "causamr-km-owl2dl-audit-v1",
+  "reasoner": "km (OWL 2 DL, route=production_all)",
+  "ontology_inputs": [
+    "sio-release.owl (v1.64)",
+    "aro.owl (2026-08-12)",
+    "nelly-amr-sio-mechanistic.ofn"
+  ],
+  "preprocessing": "non-logical AnnotationAssertion axioms and two unused xsd:date header annotations/declaration stripped; 0 logical axioms dropped",
+  "expressivity": "SRIQ(D)",
+  "logical_axioms": 19773,
+  "tbox_axioms": 19284,
+  "rbox_axioms": 489,
+  "declared_classes": 11475,
+  "declared_object_properties": 258,
+  "consistent": true,
+  "dropped_axioms": 0,
+  "n_unsatisfiable_classes": 0,
+  "n_entailed_subclass_pairs": 185748,
+  "compiled_circuit_exact_match_with_elk": true,
+  "probe_unsat_detected": true,
+  "probe_unsat_lines": [
+    "CONSISTENT 1",
+    "DROPPED 0",
+    "UNSAT\thttps://w3id.org/nelly/amr#ProbeUnsatClass"
+  ]
+}

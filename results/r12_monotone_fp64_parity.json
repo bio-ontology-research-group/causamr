@@ -1,0 +1,24 @@
+{
+  "schema": "causamr-monotone-fp64-parity-v1",
+  "monotone_circuit_readout": true,
+  "kg_sha256": "b95a0e4dea24b3f994531f6094e4fdb677680c4505f32839ecf92706d60df01a",
+  "bundle_sha256": "830c7b36d0f30d6b516fc717d1e21fd8f424f564e2b79408513f3efde1d78dfc",
+  "cohorts": {
+    "saudi_582": {
+      "n_isolates": 582,
+      "n_drugs": 14,
+      "n_predictions": 8148,
+      "max_abs_logit_diff": 3.745786791853334e-09,
+      "max_abs_prob_diff": 4.3976655650368457e-10
+    },
+    "external_5study_1312": {
+      "n_isolates": 1312,
+      "n_drugs": 14,
+      "n_predictions": 18368,
+      "max_abs_logit_diff": 1.0022947805055082e-08,
+      "max_abs_prob_diff": 1.48564344160107e-09
+    }
+  },
+  "min_softplus_circuit_weight": 0.08766184806460772,
+  "all_circuit_weights_strictly_positive": true
+}

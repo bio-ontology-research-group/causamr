@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "causamr"
-version = "1.6.3"
+version = "1.7.1"
 description = "CausAMR: Predicting drug resistance with an ontology-grounded causal knowledge graph"
 readme = "README.md"
 license = { text = "MIT" }

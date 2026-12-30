@@ -1,6 +1,21 @@
 {
-  "schema": "causamr-derived-packs-manifest-v1",
+  "schema": "causamr-bundled-data-manifest-v2",
+  "n_files": 10,
+  "total_bytes": 18678872,
+  "total_mb": 18.68,
   "files": {
+    "kg_pa_audited.json.gz": {
+      "bytes": 80021,
+      "sha256": "00206d1e5e88fa251ecaf1d112960f9fcc3e089b34675a4241db0ec71f7a9654"
+    },
+    "kg_sa_audited.json.gz": {
+      "bytes": 990008,
+      "sha256": "20a490a36fe53f23f6b468b7182fd82f1c2880850b198af9732329a1442d475f"
+    },
+    "kg_tb_audited.json.gz": {
+      "bytes": 314262,
+      "sha256": "5808845c65c8f8af7600be21bf31ae709e0e464d353b25de5241c9bd6ea0c320"
+    },
     "pa_pack_v2_cv1387.json.gz": {
       "bytes": 483944,
       "sha256": "ef45a31ea5c24d47881b48c7ca2d5cbb30501457a18d30bac786d4a6d2c15708"

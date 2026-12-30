@@ -77,9 +77,13 @@ def classify_tb_sample(evs: list[dict]) -> tuple[bool, bool, bool]:
 
 
 def build_asserted_only_circuit(full_circ: dict) -> dict:
+    """Drop ONLY property-chain-derived roles (Chains 1-6) while retaining 100% of direct existential assertions
+    (including chromosomal inactivator enzyme->drug assertions such as TB eis->KAN and PA ampC->beta-lactams)."""
     c = copy.deepcopy(full_circ)
     c["complexes"] = {}
-    c["chromosomal_inactivators"] = {}
+    for _enz, es in c.get("chromosomal_inactivators", {}).items():
+        es["repressors"] = []
+        es["activators"] = []
     c["porin_repressors"] = {}
     return c
 
@@ -167,6 +171,35 @@ def _run_gpu_task(task: tuple):
     torch.set_num_threads(2)
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     t0 = time.monotonic()
+
+    if task_type == "zeroshot_subunit_fold_seed":
+        _, outer, sd, gpu_idx, mode, use_do, mono, asserted_only, pack_path, kg_path, ofn_path, elk_path = task
+        dev = torch.device(f"cuda:{gpu_idx}" if torch.cuda.is_available() else "cpu")
+        with gzip.open(pack_path, "rt") as f:
+            pack = json.load(f)
+        kg, _ = load_mechanistic_kg(Path(kg_path))
+        compiled, _ = compile_circuits_from_owl(Path(ofn_path), load_elk_pairs(Path(elk_path)))
+        tb_circ = build_asserted_only_circuit(compiled["tb"]) if asserted_only else compiled["tb"]
+        kg["causal_circuit"] = tb_circ
+        drug_codes = list(pack["drug_codes"])
+        code_to_iri = dict(compiled["tb"]["drugs"])
+        drug_iris = [code_to_iri[d] for d in drug_codes]
+        prior = compile_kg_prior(kg, drug_iris, mode=mode, taxon=TB_TAXON, use_do_circuit=use_do)
+        sids = sorted(pack["sample_events"].keys())
+        fold_of = pack["fold_of"]
+        sevs = pack["sample_events"]
+        slbls = _build_iri_labels(pack["labels"], sids, code_to_iri)
+        sub_lof_set = {s for s in sids if any(classify_tb_sample(sevs[s])[1:])}
+        te_ids = [s for s in sids if fold_of[s] == outer]
+        tr_ids = [s for s in sids if fold_of[s] != outer and s not in sub_lof_set]
+        tr_s = [{"events": sevs[s], "labels": slbls[s]} for s in tr_ids]
+        te_s = [{"events": sevs[s]} for s in te_ids]
+        lg, _, _ = _train_tb_model(
+            prior, tr_s, te_s, lr=0.004, epochs=16, batch_size=256, seed=sd,
+            device=dev, monotone_circuit_readout=mono,
+        )
+        print(f"[TB-ZSub-Par] fold={outer} seed={sd} gpu={gpu_idx} done in {time.monotonic()-t0:.1f}s", flush=True)
+        return (outer, sd, te_ids, drug_codes, len(sub_lof_set), lg)
 
     if task_type == "zeroshot_subunit_arm":
         _, arm_name, mode, use_do, mono, asserted_only, pack_path, kg_path, ofn_path, elk_path, out_dir = task
@@ -481,7 +514,7 @@ def run_cpu_parts(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["cpu", "gpu", "gpu_part2", "all"], default="all")
+    ap.add_argument("--stage", choices=["cpu", "gpu", "gpu_part2", "zsub_asserted_only", "all"], default="all")
     ap.add_argument("--tb-pack", type=Path, required=True)
     ap.add_argument("--tb-kg", type=Path, required=True)
     ap.add_argument("--ofn", type=Path, required=True)
@@ -493,7 +526,7 @@ def main():
     args.out_dir.mkdir(parents=True, exist_ok=True)
     if args.stage in ("cpu", "all"):
         run_cpu_parts(args)
-    if args.stage in ("gpu", "gpu_part2", "all"):
+    if args.stage in ("gpu", "gpu_part2", "zsub_asserted_only", "all"):
         common = (str(args.tb_pack), str(args.tb_kg), str(args.ofn), str(args.elk_pairs), str(args.out_dir))
         part2_tasks = [
             ("canonical_16d_cv", "causamr_monotone_full", "mechanistic_full", True, True, False, *common),
@@ -502,7 +535,37 @@ def main():
             ("learning_curve_arm", "graph_only_full", "mechanistic_full", False, False, False, *common),
             ("learning_curve_arm", "null_kg", "mechanistic_no_kg", False, False, False, *common),
         ]
-        if args.stage == "gpu_part2":
+        if args.stage == "zsub_asserted_only":
+            n_gpus = max(1, torch.cuda.device_count()) if torch.cuda.is_available() else 1
+            fs_tasks = [
+                ("zeroshot_subunit_fold_seed", outer, sd, (outer * 2 + sd) % n_gpus,
+                 "mechanistic_no_curated", True, True, True,
+                 str(args.tb_pack), str(args.tb_kg), str(args.ofn), str(args.elk_pairs))
+                for outer in range(5) for sd in (0, 1)
+            ]
+            ctx = mp.get_context("spawn")
+            with ctx.Pool(processes=args.workers) as pool:
+                parts = pool.map(_run_gpu_task, fs_tasks)
+            acc_by_fold = {}
+            ids_by_fold = {}
+            drug_codes = parts[0][3]
+            n_withheld = parts[0][4]
+            for outer, _sd, te_ids, _dc, _nw, lg in parts:
+                ids_by_fold[outer] = te_ids
+                acc_by_fold[outer] = acc_by_fold.get(outer, np.zeros_like(lg)) + lg
+            oof_logits = {}
+            for outer, te_ids in ids_by_fold.items():
+                avg = acc_by_fold[outer] / 2.0
+                for i, s in enumerate(te_ids):
+                    oof_logits[s] = avg[i]
+            sids = sorted(oof_logits.keys())
+            probs = {d: {s: float(_sigmoid(oof_logits[s][di])) for s in sids} for di, d in enumerate(drug_codes)}
+            out_p = args.out_dir / "zsub_asserted_circ_nc.json.gz"
+            with gzip.open(out_p, "wt") as f:
+                json.dump({"arm": "asserted_circ_nc", "n_sub_lof_withheld": n_withheld, "probs": probs}, f)
+            print(f"[TB-ZSub-Par] Wrote merged {out_p} ({len(sids)} isolates, {n_withheld} withheld)!", flush=True)
+            return
+        elif args.stage == "gpu_part2":
             tasks = part2_tasks
         else:
             tasks = [

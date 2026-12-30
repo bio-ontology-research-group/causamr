@@ -2588,6 +2588,8 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         _r12_m_p = _r12_root / "results/r12_verified_metrics.json"
         _r12_owl_p = _r12_root / "results/r12_owl_compiler_method_eval.json"
         _r12_pa_p = _r12_root / "results/pa_38loci_v2_audit.json"
+        _r12_km_p = _r12_root / "results/r12_km_owl2dl_audit.json"
+        _r12_par_p = _r12_root / "results/r12_monotone_fp64_parity.json"
         if _r12_m_p.is_file() and _r12_owl_p.is_file() and _r12_pa_p.is_file():
             import sys as _sys
             _scr_dir = str((Path(__file__).resolve().parent))
@@ -2598,6 +2600,8 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
                 json.loads(_r12_m_p.read_text()),
                 json.loads(_r12_owl_p.read_text()),
                 json.loads(_r12_pa_p.read_text()),
+                json.loads(_r12_km_p.read_text()) if _r12_km_p.is_file() else None,
+                json.loads(_r12_par_p.read_text()) if _r12_par_p.is_file() else None,
             )
             for _k, _got_v in M_r12.items():
                 n_checked += 1
