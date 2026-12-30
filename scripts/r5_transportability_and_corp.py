@@ -597,6 +597,35 @@ def compute_external_transportability_matrix(
             block["thresholds"][tkey] = {"models": m_out, "paired": paired_out}
         return block
 
+    def _multiseed_summary_5(cell_dict: dict, prefix: str, n_seeds: int = 5) -> dict | None:
+        rows = [cell_dict[f"{prefix}{i}"] for i in range(n_seeds) if f"{prefix}{i}" in cell_dict]
+        if not rows:
+            return None
+        diffs = [r["obs_diff"] for r in rows]
+        b2s = [r["brier_2"] for r in rows if "brier_2" in r]
+        return {
+            "n_seeds": len(rows),
+            "per_seed_diffs": [round(x, 6) for x in diffs],
+            "mean_diff": float(np.mean(diffs)),
+            "sd_diff": float(np.std(diffs, ddof=1)) if len(diffs) > 1 else 0.0,
+            "min_diff": float(np.min(diffs)),
+            "max_diff": float(np.max(diffs)),
+            "mean_brier_shuf": float(np.mean(b2s)) if b2s else None,
+            "sd_brier_shuf": float(np.std(b2s, ddof=1)) if len(b2s) > 1 else None,
+            "min_brier_shuf": float(np.min(b2s)) if b2s else None,
+            "max_brier_shuf": float(np.max(b2s)) if b2s else None,
+            "ci95_lo_min": float(min(r["ci95"][0] for r in rows)),
+            "ci95_hi_max": float(max(r["ci95"][1] for r in rows)),
+        }
+
+    multiseed_shuffle_summary_5 = {
+        "native_13d_pooled_full": _multiseed_summary_5(matrix["native_13d"]["pooled"], "graph_vs_kgshuf_s"),
+        "native_13d_equal5_full": _multiseed_summary_5(matrix["native_13d"]["equal_5_study"], "graph_vs_kgshuf_s"),
+        "native_13d_pooled_no_curated": _multiseed_summary_5(matrix["native_13d"]["pooled"], "graph_nc_vs_kgshuf_nc_s"),
+        "native_13d_equal5_no_curated": _multiseed_summary_5(matrix["native_13d"]["equal_5_study"], "graph_nc_vs_kgshuf_nc_s"),
+        "shared_4d_pooled_full": _multiseed_summary_5(matrix["shared_4d"]["pooled"], "graph_vs_kgshuf_s"),
+    }
+
     return {
         "shared_cluster_audit": {
             "n_total_clusters": n_cl,
@@ -609,6 +638,7 @@ def compute_external_transportability_matrix(
             "shared_4_drugs": shared_4d,
         },
         "transportability_matrix": matrix,
+        "multiseed_shuffle_summary": multiseed_shuffle_summary_5,
         "corp_decomposition_external": corp_external,
         "label_source_sensitivity": label_source_sens,
         "clinical_multi_threshold_13d": _multi_threshold_block(y_clean, drugs_clean),

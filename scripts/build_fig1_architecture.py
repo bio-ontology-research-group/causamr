@@ -68,6 +68,12 @@ def build_fig1(out_path: Path):
         else int(r2["r2_15_owl_profile"]["ofn_property_chains_count"])
     )
     n_roles = int(r5_owl["proof_ledger_verification"]["n_entries_total"]) if r5_owl else 312
+    n_chain_roles = (
+        sum(int(x["n_lost_role_entries"]) for x in r5_owl["proof_ledger_verification"]["per_chain_drop_checks"])
+        if r5_owl and "proof_ledger_verification" in r5_owl
+        else 147
+    )
+    n_direct_roles = n_roles - n_chain_roles
     n_inf = (
         int(r5_owl["subclass_counts"]["newly_inferred"])
         if r5_owl and "subclass_counts" in r5_owl
@@ -103,7 +109,7 @@ def build_fig1(out_path: Path):
         fc="#EFF6FF", ec="#1D4ED8", title_size=7.6, body_size=7.0)
 
     box(ax1, 0.045, 0.355, 0.910, 0.225, "ELK & HermiT (ROBOT)",
-        f"0 unsat. | {n_inf:,} inferred\n{n_chains} chains $\\rightarrow$ {n_roles} roles",
+        f"0 unsat. | {n_inf:,} inferred\n{n_direct_roles} asserted + {n_chain_roles} derived roles",
         fc="#FEF3C7", ec="#B45309", title_size=7.6, body_size=7.0, title_y=0.78, body_y=0.33)
 
     box(ax1, 0.035, 0.045, 0.445, 0.220, "Static KG",

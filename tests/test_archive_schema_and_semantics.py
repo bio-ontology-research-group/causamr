@@ -259,6 +259,47 @@ def test_verifier_catches_archive_macro_mutation(tmp_path):
         assert any(mname in m for m in mismatches), f"Mutation of {mname} was NOT caught! mismatches={mismatches}"
 
 
+def test_verifier_catches_aux_non_json_and_kg_pair_mutations(tmp_path):
+    """R11.15: Tampering non-JSON counts (e.g. numEndpointDictCount 135->999) or KG node/edge pairs (numKGSA -> 0 / 0) MUST fail."""
+    import verify_evaluation_archive as vea
+
+    numbers_src = REPO_ROOT / "paper/numbers.tex"
+    metrics_src = REPO_ROOT / "results/archive_verified_metrics.json"
+    if not (numbers_src.is_file() and metrics_src.is_file()):
+        pytest.skip("paper/numbers.tex or results/archive_verified_metrics.json not staged")
+    txt = numbers_src.read_text()
+    res = json.loads(metrics_src.read_text())
+
+    # Copy paper/numbers.tex inside tmp_path/paper? Wait: repo_root is numbers_path.parent.parent,
+    # so write mutated numbers.tex next to a symlinked repo root or pass repo_root explicitly via tmp_path layout!
+    for sub in ("eval_archive", "results", "ontology"):
+        (tmp_path / sub).symlink_to(REPO_ROOT / sub)
+    paper_dir = tmp_path / "paper"
+    paper_dir.mkdir()
+    probe_tex = paper_dir / "probe.tex"
+    probe_tex.write_text(
+        "\\numEndpointDictCount{} \\numKGSA{} \\numOWLELViolMerged{} \\numOWLRobotErrTot{} \\numOWLRobotErrMissLbl{} \\numOWLHermitDangling{}\n"
+    )
+
+    for mname, bad_val in (
+        ("numEndpointDictCount", "999"),
+        ("numKGSA", "0 / 0"),
+        ("numKGSA", "31,740 / 0"),
+        ("numOWLELViolMerged", "999"),
+        ("numOWLRobotErrTot", "999"),
+        ("numOWLRobotErrMissLbl", "999"),
+        ("numOWLHermitDangling", "999"),
+    ):
+        target = f"\\newcommand{{\\{mname}}}{{"
+        assert target in txt, f"Expected {mname} in paper/numbers.tex"
+        idx = txt.index(target) + len(target)
+        end = txt.index("}", idx)
+        mut_path = paper_dir / "numbers.tex"
+        mut_path.write_text(txt[:idx] + bad_val + txt[end:])
+        _, mismatches, _ = vea.verify_numbers_tex(mut_path, res, tex_files=[probe_tex])
+        assert any(m[0] == mname for m in mismatches), f"R11.15 mutation of {mname} -> {bad_val!r} was NOT caught! mismatches={mismatches}"
+
+
 def test_verifier_catches_unmapped_and_undefined_used_macros(tmp_path):
     """R6.17: Any used macro lacking either archive verification or an explicit source-map entry must fail."""
     import verify_evaluation_archive as vea

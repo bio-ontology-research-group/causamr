@@ -1011,6 +1011,21 @@ def verify_external_pa_archive(
         ],
         n_boot=n_boot, require_all_drugs=True,
     )
+    mt_pa_9d = compute_panel_multi_threshold(
+        {d: labels[d] for d in drugs_9d},
+        probs,
+        drugs_9d,
+        clusters,
+        models_eval=["v9_sio_do_full", "v9_sio_kg_only_full", "v8_mechanistic_no_kg", "baseline_rf", "card_rgi_filtered"],
+        paired_specs=[
+            ("full_minus_nokg", "v9_sio_do_full", "v8_mechanistic_no_kg"),
+            ("full_minus_graph", "v9_sio_do_full", "v9_sio_kg_only_full"),
+            ("full_minus_card", "v9_sio_do_full", "card_rgi_filtered"),
+        ],
+        thresholds=thrs,
+        n_boot=n_boot,
+        seed=20261227,
+    )
 
     # Relatedness strata strictly to CV-1387 training genomes (<=0.005 vs >0.005; R6.13!)
     mash_cv = pa_ext.get("min_mash_to_cv1387") or pa_ext.get("min_mash_to_train", {})
@@ -1081,6 +1096,7 @@ def verify_external_pa_archive(
             "sparse_primary_drugs_excluded_9d": sparse_drugs,
             "secondary_holm_family": ev_pa_prim["secondary_holm_family"],
             "clinical_multi_threshold_11d": mt_pa_11d,
+            "clinical_multi_threshold_9d_nonsparse": mt_pa_9d,
             "relatedness_strata_11d": rel_strata,
             "corp_decomposition_primary": pa_ext_corp,
         },
@@ -1278,6 +1294,34 @@ def main():
         sa_sau_11_contrasts,
         n_boot=args.n_boot,
     )
+    # R11.6: Summarize 5-seed circuit-free shuffled controls on standalone KAUST Saudi 11D
+    sau_pc_11 = out["cohorts"]["sa_saudi_11d"]["paired_contrasts"]
+    sau_m_11 = out["cohorts"]["sa_saudi_11d"]["models"]
+    def _sau_ms_summary(base_m: str, shuf_prefix: str) -> dict | None:
+        rows = [
+            (sau_pc_11[f"{base_m}_minus_{shuf_prefix}{i}_cal"], sau_m_11[f"{shuf_prefix}{i}_cal"])
+            for i in range(5)
+            if f"{base_m}_minus_{shuf_prefix}{i}_cal" in sau_pc_11
+        ]
+        if not rows:
+            return None
+        diffs = [r[0]["obs_diff"] for r in rows]
+        b2s = [r[1]["macro_brier"] for r in rows]
+        return {
+            "n_seeds": len(rows),
+            "per_seed_diffs": [round(x, 6) for x in diffs],
+            "mean_diff": float(np.mean(diffs)),
+            "sd_diff": float(np.std(diffs, ddof=1)) if len(diffs) > 1 else 0.0,
+            "min_diff": float(np.min(diffs)),
+            "max_diff": float(np.max(diffs)),
+            "mean_brier_shuf": float(np.mean(b2s)),
+            "ci95_lo_min": float(min(r[0]["ci95_low"] for r in rows)),
+            "ci95_hi_max": float(max(r[0]["ci95_high"] for r in rows)),
+        }
+    out["sa_saudi_11d_multiseed_shuffle"] = {
+        "full": _sau_ms_summary("v9_sio_kg_only_full_cal", "v9_sio_kg_only_shuffled_s"),
+        "no_curated": _sau_ms_summary("v9_sio_kg_only_no_curated_cal", "v9_sio_kg_only_no_curated_shuffled_s"),
+    }
     out["cohorts"]["sa_saudi_12d"] = evaluate_strict_panel(
         sau_y12, sa_sau["probs"], sa_sau["drugs_12d"], sa_sau["clusters"],
         sa_sau_12_contrasts,
@@ -1497,10 +1541,13 @@ def main():
                     if mkv.any():
                         np.add.at(c_n_f[:, di, k, v], ci[mkv], 1.0)
                         np.add.at(c_r_f[:, di, k, v], ci[mkv], yv[mkv])
-            # Observed OOF recalibrated Brier for drug d
+            # Observed OOF recalibrated Brier and exact p>=0.5 decisions for drug d (R11.3!)
             tot_n_kv = c_n_f[:, di].sum(axis=0)  # (5, 2)
             tot_r_kv = c_r_f[:, di].sum(axis=0)  # (5, 2)
             se_recal_d = 0.0
+            err_rec_d = 0
+            err_bin_d = 0
+            flips_d = 0
             for k in range(5):
                 for v in (0, 1):
                     n_tr = float(tot_n_kv[:, v].sum() - tot_n_kv[k, v])
@@ -1509,6 +1556,12 @@ def main():
                     n_va = float(tot_n_kv[k, v])
                     r_va = float(tot_r_kv[k, v])
                     se_recal_d += r_va * ((1.0 - q_hat) ** 2) + (n_va - r_va) * (q_hat ** 2)
+                    pred_rec = 1 if q_hat >= 0.5 else 0
+                    if pred_rec != v:
+                        flips_d += int(round(n_va))
+                    err_rec_d += int(round((n_va - r_va) if pred_rec == 1 else r_va))
+                    err_bin_d += int(round((n_va - r_va) if v == 1 else r_va))
+            err_caus_d = int(np.sum((pc >= 0.5) != (yv >= 0.5)))
             b_caus_d = float(c_se_caus[:, di].sum() / c_tot_d[:, di].sum())
             b_rec_d = float(se_recal_d / c_tot_d[:, di].sum())
             b_bin_d = float(np.mean((wv.astype(np.float64) - yv) ** 2))
@@ -1519,11 +1572,20 @@ def main():
                 "brier_who_v3_oof_recal": b_rec_d,
                 "diff_caus_minus_recal": b_caus_d - b_rec_d,
                 "caus_better_than_recal": bool(b_caus_d < b_rec_d),
+                "errors_causamr_0_5": err_caus_d,
+                "errors_who_v3_binary_0_5": err_bin_d,
+                "errors_who_v3_oof_recal_0_5": err_rec_d,
+                "n_decisions_changed_at_0_5": flips_d,
             }
         obs_b_caus_15 = float(np.mean([per_drug_recal[d]["brier_causamr"] for d in d15]))
         obs_b_bin_15 = float(np.mean([per_drug_recal[d]["brier_who_v3_binary"] for d in d15]))
         obs_b_rec_15 = float(np.mean([per_drug_recal[d]["brier_who_v3_oof_recal"] for d in d15]))
         obs_diff_rec_15 = obs_b_caus_15 - obs_b_rec_15
+        tot_err_caus_15 = int(sum(per_drug_recal[d]["errors_causamr_0_5"] for d in d15))
+        tot_err_bin_15 = int(sum(per_drug_recal[d]["errors_who_v3_binary_0_5"] for d in d15))
+        tot_err_rec_15 = int(sum(per_drug_recal[d]["errors_who_v3_oof_recal_0_5"] for d in d15))
+        changed_drugs_15 = {d: per_drug_recal[d]["n_decisions_changed_at_0_5"] for d in d15 if per_drug_recal[d]["n_decisions_changed_at_0_5"] > 0}
+        tot_flips_15 = int(sum(changed_drugs_15.values()))
 
         # Vectorized chunked cluster bootstrap refitting ALL 150 OOF frequencies inside every draw!
         M_rec = np.hstack([
@@ -1577,6 +1639,13 @@ def main():
             "boot_se": float(np.std(b_diff_draws, ddof=1)),
             "n_drugs_caus_better_than_recal": int(sum(1 for d in d15 if per_drug_recal[d]["caus_better_than_recal"])),
             "n_drugs_caus_better_than_binary": int(sum(1 for d in d15 if per_drug_recal[d]["brier_causamr"] < per_drug_recal[d]["brier_who_v3_binary"])),
+            "errors_causamr_0_5": tot_err_caus_15,
+            "errors_who_v3_binary_0_5": tot_err_bin_15,
+            "errors_who_v3_oof_recal_0_5": tot_err_rec_15,
+            "net_err_caus_minus_binary_0_5": tot_err_caus_15 - tot_err_bin_15,
+            "net_err_caus_minus_recal_0_5": tot_err_caus_15 - tot_err_rec_15,
+            "n_decisions_changed_at_0_5": tot_flips_15,
+            "changed_drugs": changed_drugs_15,
             "per_drug": per_drug_recal,
         }
         # R7.7: Paired cluster-bootstrap net classification errors per 1,000 tests across thresholds (0.3, 0.5, 0.7)
@@ -2078,16 +2147,21 @@ def main():
             gset = {g for g, s in bl["site_of"].items() if s == st}
             sdrugs = [d for d in bl_drugs_clean if any(g in gset for g in bl_y_clean[d])]
             ys = {d: {g: v for g, v in bl_y_clean[d].items() if g in gset} for d in sdrugs}
+            site_contrasts = [
+                ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
+                ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
+                ("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"),
+                ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
+                ("v9_sio_do_full_cal", "amrfinder_4_2_7_raw_rules"),
+            ]
+            if "v8_no_kg_symnorm_cal" in bl["probs"]:
+                site_contrasts.append(("v9_sio_do_full_cal", "v8_no_kg_symnorm_cal"))
+            # R11.2: Unified seed 20261228 + symbol-normalized Null KG comparator across ALL 5 sites!
             ev_s = evaluate_strict_panel(
                 ys, bl["probs"], sdrugs, bl["clusters"],
-                [
-                    ("v9_sio_do_full_cal", "v9_sio_kg_only_full_cal"),
-                    ("v9_sio_do_no_rgcn_cal", "v9_sio_kg_only_no_rgcn_cal"),
-                    ("v9_sio_do_full_cal", "v8_mechanistic_no_kg_cal"),
-                    ("v9_sio_do_full_cal", "card_rgi_6_0_8_filtered"),
-                    ("v9_sio_do_full_cal", "amrfinder_4_2_7_raw_rules"),
-                ],
+                site_contrasts,
                 n_boot=args.n_boot,
+                seed=20261228,
             )
             per_site[st] = {"n_genomes": len(gset), "drugs": sdrugs, **ev_s}
             n_cl_s = ev_s["n_clusters"]
@@ -2370,6 +2444,8 @@ def main():
             "n_paired_excluded": int(mv["n_abstentions"]),
             "macro_brier": mv["macro_brier"],
             "brier_ci95": mv["brier_ci95"],
+            "macro_auroc": mv["macro_auroc"],
+            "macro_f1": mv["macro_f1"],
             "macro_ece": mv["macro_ece"],
             "macro_sensitivity": mv["macro_sensitivity"],
             "sensitivity_ci95": mv["sensitivity_ci95"],
@@ -2387,11 +2463,15 @@ def main():
     clin_rows = [
         _clin_row("sa_public_11d", "v9_sio_do_full_cal", "SA Public 11D: CausAMR+circ (full)"),
         _clin_row("sa_public_11d", "v9_sio_kg_only_full_cal", "SA Public 11D: Graph-only (full)"),
+        *([_clin_row("sa_public_11d", "v8_no_kg_symnorm_cal", "SA Public 11D: Null KG sym.")] if "v8_no_kg_symnorm_cal" in c["sa_public_11d"]["models"] else []),
+        *([_clin_row("sa_public_11d", "baseline_lr_sym_cal", "SA Public 11D: L2-LR (sym, cal.)")] if "baseline_lr_sym_cal" in c["sa_public_11d"]["models"] else []),
         _clin_row("sa_public_11d", "card_rgi_6_0_8_filtered", "SA Public 11D: CARD RGI filt."),
         _clin_row("sa_public_12d", "v9_sio_do_full_cal", "SA Public 12D: CausAMR+circ (full)"),
         _clin_row("sa_public_12d", "card_rgi_6_0_8_filtered", "SA Public 12D: CARD RGI filt."),
         _clin_row("sa_saudi_11d", "v9_sio_do_full_cal", "SA Saudi 11D: CausAMR+circ (full)"),
         _clin_row("sa_saudi_11d", "v9_sio_kg_only_full_cal", "SA Saudi 11D: Graph-only (full)"),
+        *([_clin_row("sa_saudi_11d", "v9_sio_do_shuffled_cal", "SA Saudi 11D: Shuffled+reidx.")] if "v9_sio_do_shuffled_cal" in c["sa_saudi_11d"]["models"] else []),
+        *([_clin_row("sa_saudi_11d", "v8_no_kg_symnorm_cal", "SA Saudi 11D: Null KG sym.")] if "v8_no_kg_symnorm_cal" in c["sa_saudi_11d"]["models"] else []),
         _clin_row("sa_saudi_11d", "card_rgi_6_0_8_filtered", "SA Saudi 11D: CARD RGI filt."),
         _clin_row("sa_saudi_12d", "v9_dual_sio_do_full", "SA Saudi 12D: Hybrid+circ (full)"),
         _clin_row("sa_saudi_12d", "card_rgi_6_0_8_filtered", "SA Saudi 12D: CARD RGI filt."),
@@ -2400,12 +2480,17 @@ def main():
         clin_rows.extend([
             _clin_row("sa_blinded_clean", "v9_sio_do_full_cal", "SA External 5-study (clean 13D): CausAMR+circ"),
             _clin_row("sa_blinded_clean", "v9_sio_kg_only_full_cal", "SA External 5-study (clean 13D): Graph-only"),
+            *([_clin_row("sa_blinded_clean", "baseline_lr_sym_cal", "SA External 5-study (clean 13D): L2-LR (sym, cal.)")] if "baseline_lr_sym_cal" in c["sa_blinded_clean"]["models"] else []),
+            *([_clin_row("sa_blinded_clean", "v9_sio_do_shuffled_cal", "SA External 5-study (clean 13D): Shuffled+reidx.")] if "v9_sio_do_shuffled_cal" in c["sa_blinded_clean"]["models"] else []),
+            *([_clin_row("sa_blinded_clean", "v8_no_kg_symnorm_cal", "SA External 5-study (clean 13D): Null KG sym.")] if "v8_no_kg_symnorm_cal" in c["sa_blinded_clean"]["models"] else []),
             _clin_row("sa_blinded_clean", "card_rgi_6_0_8_filtered", "SA External 5-study (clean 13D): CARD RGI filt."),
             _clin_row("sa_blinded_clean", "amrfinder_4_2_7_raw_rules", "SA External 5-study (clean 13D): AMRFinderPlus"),
         ])
     clin_rows.extend([
         _clin_row("tb_16d", "v9_sio_do_full", "TB 16D (all tests, incl. 11,602 OFX): CausAMR+circ"),
         _clin_row("tb_16d", "v9_sio_kg_only_full", "TB 16D (all tests, incl. 11,602 OFX): Graph-only"),
+        _clin_row("tb_16d", "v8_mechanistic_no_kg", "TB 16D (all tests, incl. 11,602 OFX): Null KG"),
+        *([_clin_row("tb_16d", "baseline_l2_logistic", "TB 16D (all tests, incl. 11,602 OFX): L2-LR")] if "baseline_l2_logistic" in c["tb_16d"]["models"] else []),
         _clin_row("tb_15d_all_obs", "v9_sio_do_full", "TB 15 WHO-graded drugs (100% cov.): CausAMR+circ"),
         _clin_row("tb_cm15", "v9_sio_do_full", "TB 15D (WHO v2 called subset): CausAMR+circ"),
         _clin_row("tb_cm15", "who_v2_official", "TB 15D (WHO v2 called subset): WHO v2.0"),
@@ -2426,6 +2511,7 @@ def main():
     clin_rows.extend([
         _clin_row("pa_13d", "v9_sio_do_full", "PA 13D CV: CausAMR+circ (full, primary)"),
         _clin_row("pa_13d", "v9_sio_kg_only_full", "PA 13D CV: Graph-only (full)"),
+        _clin_row("pa_13d", "v8_mechanistic_no_kg", "PA 13D CV: Null KG"),
         _clin_row("pa_13d", "v9_sio_do_no_curated", "PA 13D CV: CausAMR+circ (no cur., expl.)"),
         _clin_row("pa_13d", "v9_sio_kg_only_no_curated", "PA 13D CV: Graph-only (no cur.)"),
         _clin_row("pa_13d", "baseline_l2_logistic", "PA 13D CV: L2 LR (C=0.5)"),
@@ -2435,16 +2521,20 @@ def main():
         clin_rows.extend([
             _clin_row("pa_external_primary", "v9_sio_do_full", "PA External (pre-reg. primary): CausAMR+circ (full)"),
             _clin_row("pa_external_primary", "v9_sio_kg_only_full", "PA External (pre-reg. primary): Graph-only (full)"),
+            _clin_row("pa_external_primary", "v9_sio_kg_only_no_curated", "PA External (pre-reg. primary): Graph-only (no cur.)"),
             _clin_row("pa_external_primary", "v8_mechanistic_no_kg", "PA External (pre-reg. primary): Null KG"),
             _clin_row("pa_external_primary", "baseline_rf", "PA External (pre-reg. primary): Random Forest"),
             _clin_row("pa_external_primary", "card_rgi_filtered", "PA External (pre-reg. primary): CARD RGI filt."),
         ])
     clin_rows.extend([
         _clin_row("hiv1_24d", "v8_mechanistic_full", "HIV-1 24D: CausAMR KG (full)"),
+        _clin_row("hiv1_24d", "v8_mechanistic_no_kg", "HIV-1 24D: Null KG"),
         _clin_row("hiv1_24d", "hivdb_9_8_calibrated", "HIV-1 24D: HIVDB v9.8 cal."),
+        _clin_row("hiv1_24d", "baseline_l2_logistic", "HIV-1 24D: L2-LR (C=1.0)"),
         _clin_row("hiv1_23d_no_cab", "v8_mechanistic_full", "HIV-1 23D (excl. CAB): CausAMR KG"),
         _clin_row("hiv1_23d_no_cab", "hivdb_9_8_calibrated", "HIV-1 23D (excl. CAB): HIVDB v9.8 cal."),
         _clin_row("yeast_10c", "baseline_rf_fold_internal", "Yeast 10C: RF (fold-int.)", phenotype_type="High growth (>=75th pct)"),
+        _clin_row("yeast_10c", "v8_mechanistic_no_kg_fold_internal", "Yeast 10C: Null KG (fold-int.)", phenotype_type="High growth (>=75th pct)"),
         _clin_row("yeast_10c", "v8_mechanistic_full_fold_internal", "Yeast 10C: CausAMR KG", phenotype_type="High growth (>=75th pct)"),
         _clin_row("yeast_10c", "fungamr_positive_only_lookup", "Yeast 10C: FungAMR pos.-only lookup", phenotype_type="High growth (>=75th pct)"),
     ])
@@ -3364,6 +3454,31 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         chk("numTBWhoThreeRecalDiff", trec["diff_caus_minus_recal"], "{:+.5f}")
         chk_ci("numTBWhoThreeRecalCI", *trec["diff_caus_minus_recal_ci95"], signed=True, req=False)
         chk("numTBWhoThreeRecalWins", trec["n_drugs_caus_better_than_recal"], "{:d}")
+        if "errors_who_v3_oof_recal_0_5" in trec:
+            chk("numTBWhoThreeRecalErr", trec["errors_who_v3_oof_recal_0_5"], "{:,}")
+            chk("numTBWhoThreeRecalNetErrFive", trec["net_err_caus_minus_recal_0_5"], "{:+,d}")
+            chk("numTBWhoThreeRecalFlipped", trec["n_decisions_changed_at_0_5"], "{:,}")
+    # R11.6: 5-study & standalone Saudi 5-seed circuit-free shuffle macro checks
+    bl_ms = ((out.get("blinded_external") or {}).get("r5_transportability") or {}).get("multiseed_shuffle_summary") or {}
+    if bl_ms.get("native_13d_pooled_full"):
+        m5f = bl_ms["native_13d_pooled_full"]
+        chk("numFiveGraphKgShufMeanDiff", m5f["mean_diff"], "{:+.5f}")
+        chk("numFiveGraphKgShufSD", m5f["sd_diff"], "{:.5f}")
+        chk_ci("numFiveGraphKgShufRange", m5f["min_diff"], m5f["max_diff"], signed=True, req=False)
+        chk("numFiveKgShufMeanBrier", m5f["mean_brier_shuf"])
+    if bl_ms.get("native_13d_pooled_no_curated"):
+        m5nc = bl_ms["native_13d_pooled_no_curated"]
+        chk("numFiveGraphNCKgShufMeanDiff", m5nc["mean_diff"], "{:+.5f}")
+        chk_ci("numFiveGraphNCKgShufRange", m5nc["min_diff"], m5nc["max_diff"], signed=True, req=False)
+    sau_ms = out.get("sa_saudi_11d_multiseed_shuffle") or {}
+    if sau_ms.get("full"):
+        msf = sau_ms["full"]
+        chk("numSaudiGraphKgShufMeanDiff", msf["mean_diff"], "{:+.5f}")
+        chk_ci("numSaudiGraphKgShufRange", msf["min_diff"], msf["max_diff"], signed=True, req=False)
+    if sau_ms.get("no_curated"):
+        msnc = sau_ms["no_curated"]
+        chk("numSaudiGraphNCKgShufMeanDiff", msnc["mean_diff"], "{:+.5f}")
+        chk_ci("numSaudiGraphNCKgShufRange", msnc["min_diff"], msnc["max_diff"], signed=True, req=False)
     if e6_chk:
         p6n_r9 = e6_chk["transportability_matrix"]["native_14d"]["pooled"]
         ms6_r9 = e6_chk.get("multiseed_shuffle_summary") or {}
@@ -3532,9 +3647,10 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         )
         chk("numTotalIsolates", tot_el, "{:,}")
 
-    # Audit used-macro coverage against paper/main.tex, paper/supplement.tex, AND generated paper/table_s*.tex (R6.17 & R6c.7!)
-    # Every used macro NOT verified directly from eval_archive/ MUST map to an exact (rel_file, json_field_path)
-    # that is LIVE-VERIFIED against the referenced file on disk (failing if file OR field path is missing)!
+    # Audit used-macro coverage against paper/main.tex, paper/supplement.tex, AND generated paper/table_s*.tex (R6.17, R6c.7, R11.15!)
+    # Every used macro NOT verified directly from eval_archive/ is either numerically checked against its
+    # auxiliary file (5 KG node/edge pairs + 5 non-JSON counts; R11.15) OR mapped to exact scalar leaf paths
+    # in non_archive_source_map that are live-verified on disk (failing if file or leaf path is missing).
     scan_files = list(tex_files or [])
     paper_dir = numbers_path.parent
     repo_root = paper_dir.parent
@@ -3542,6 +3658,54 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         if tbl_f not in scan_files:
             scan_files.append(tbl_f)
     used_macros = extract_used_num_macros(scan_files)
+
+    # R11.15: Explicit live NUMERICAL value checks for all 5 KG node/edge pairs and all 5 non-JSON files!
+    aux_checked_names: set[str] = set()
+    def _chk_aux_str(macro_name: str, expected_val: str):
+        nonlocal n_checked
+        if macro_name not in M:
+            return
+        n_checked += 1
+        checked_names.add(macro_name)
+        aux_checked_names.add(macro_name)
+        if M[macro_name] != expected_val:
+            mismatches.append((macro_name, M[macro_name], expected_val))
+
+    r1_aux_p = repo_root / "results/r1_remediation_audit.json"
+    if r1_aux_p.is_file():
+        r1_aux_kgs = json.loads(r1_aux_p.read_text()).get("kg_exact_sizes", {})
+        for kg_macro, kg_key in (
+            ("numKGSA", "sa_v9"),
+            ("numKGTB", "tb_v9"),
+            ("numKGPA", "pa_v9"),
+            ("numKGHIV", "hiv1_v8"),
+            ("numKGFungi", "fungi_v8"),
+        ):
+            if kg_key in r1_aux_kgs:
+                kn = int(r1_aux_kgs[kg_key]["total_nodes"])
+                ke = int(r1_aux_kgs[kg_key]["edges"])
+                _chk_aux_str(kg_macro, f"{kn:,} / {ke:,}")
+    ep_tsv_p = repo_root / "eval_archive/endpoint_dictionary.tsv"
+    if ep_tsv_p.is_file():
+        ep_rows = [ln for ln in ep_tsv_p.read_text().splitlines() if ln.strip()]
+        _chk_aux_str("numEndpointDictCount", f"{max(0, len(ep_rows) - 1):,}")
+    el_mrg_p = repo_root / "ontology/robot_reports/profile_el_merged_owl.txt"
+    if el_mrg_p.is_file():
+        el_v = sum(
+            1 for ln in el_mrg_p.read_text(errors="ignore").splitlines()
+            if ln.strip() and not ln.startswith("OWL 2 EL Profile Report:")
+        )
+        _chk_aux_str("numOWLELViolMerged", f"{el_v:,}")
+    rob_tsv_p = repo_root / "ontology/robot_reports/robot_report_mechanistic.tsv"
+    if rob_tsv_p.is_file():
+        rob_rows = [ln for ln in rob_tsv_p.read_text(errors="ignore").splitlines() if ln.strip()][1:]
+        _chk_aux_str("numOWLRobotErrTot", f"{sum(1 for ln in rob_rows if ln.startswith('ERROR\t')):,}")
+        _chk_aux_str("numOWLRobotErrMissLbl", f"{sum(1 for ln in rob_rows if '\tmissing_label\t' in ln):,}")
+    hlog_aux_p = repo_root / "ontology/robot_reports/robot_hermit_reason.log"
+    if hlog_aux_p.is_file():
+        m_hd = re.search(r"Reference violations found:\s*(\d+)", hlog_aux_p.read_text(errors="ignore"))
+        if m_hd:
+            _chk_aux_str("numOWLHermitDangling", m_hd.group(1))
 
     ic_suf_key = {
         "BlaZ": "do_z(blaZ)",
@@ -3563,12 +3727,14 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "MsrA": ("clindamycin", "gentamicin", "oxacillin", "tetracycline"),
     }
     non_archive_source_map: dict[str, tuple[str, str] | list[tuple[str, str]]] = {
-        # Verifier self-inventory counters & generated TSV row count
-        "numEndpointDictCount": ("eval_archive/endpoint_dictionary.tsv", "__FILE_EXISTS__"),
+        # Verifier self-inventory counters (numEndpointDictCount, 5 KG pairs, & 4 ROBOT/HermiT non-JSON counts are now numerically verified above!)
         "numVerifierChecked": ("results/archive_verified_metrics.json", "used_macro_inventory.n_distinct_checked"),
         "numVerifierCheckCalls": ("results/archive_verified_metrics.json", "used_macro_inventory.n_check_calls"),
         "numVerifierUsedChecked": ("results/archive_verified_metrics.json", "used_macro_inventory.n_used_and_checked"),
         "numVerifierUsedTotal": ("results/archive_verified_metrics.json", "used_macro_inventory.n_used_in_tex"),
+        "numVerifierAuxChecked": ("results/archive_verified_metrics.json", "used_macro_inventory.n_aux_numerical_checked"),
+        "numVerifierArchiveChecked": ("results/archive_verified_metrics.json", "used_macro_inventory.n_archive_numerical_checked"),
+        "numVerifierUsedMapped": ("results/archive_verified_metrics.json", "used_macro_inventory.n_used_mapped_non_archive"),
         # OWL / ROBOT separated timings (r5_owl_compiler_audit.json) vs proof ledger & probes (r4_owl_proof_audit.json)
         "numOWLELKTime": ("results/r5_owl_compiler_audit.json", "separated_timings_s.elk_reason_merged"),
         "numOWLMergeTime": ("results/r5_owl_compiler_audit.json", "separated_timings_s.merge_sio_aro_local"),
@@ -3601,9 +3767,6 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         ],
         "numOWLInferred": ("results/r5_owl_compiler_audit.json", "subclass_counts.newly_inferred"),
         "numOWLELViolLocal": ("results/r5_owl_compiler_audit.json", "profile_el_local_audit.n_occurrence_lines"),
-        "numOWLELViolMerged": ("ontology/robot_reports/profile_el_merged_owl.txt", "__FILE_EXISTS__"),
-        "numOWLRobotErrTot": ("ontology/robot_reports/robot_report_mechanistic.tsv", "__FILE_EXISTS__"),
-        "numOWLRobotErrMissLbl": ("ontology/robot_reports/robot_report_mechanistic.tsv", "__FILE_EXISTS__"),
         "numOWLDirectTotalRoles": [
             ("results/r4_owl_proof_audit.json", f"role_provenance_proof_ledger.{pk}.n_direct_existential") for pk in ("tb", "pa", "sa")
         ],
@@ -3615,7 +3778,6 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "numOWLChainPA": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.pa.n_elk_property_chain_entailed"),
         "numOWLChainSA": ("results/r4_owl_proof_audit.json", "role_provenance_proof_ledger.sa.n_elk_property_chain_entailed"),
         "numOWLRobotVer": ("results/r5_owl_compiler_audit.json", "tool_versions.robot"),
-        "numOWLHermitDangling": ("ontology/robot_reports/robot_hermit_reason.log", "__FILE_EXISTS__"),
         "numOWLELViolLocalDistinct": ("results/r5_owl_compiler_audit.json", "profile_el_local_audit.n_distinct_undeclared_iris"),
         "numOWLELViolLocalOnts": ("results/r5_owl_compiler_audit.json", "profile_el_local_audit.n_ontologies"),
         "numOWLELViolLocalARO": ("results/r5_owl_compiler_audit.json", "profile_el_local_audit.distinct_by_ontology.ARO"),
@@ -3743,12 +3905,7 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "numTBVarTot": ("results/r3b_remediation_audit.json", "r3_13_tb_whov3_selection.n_total_kept_tbvar_tokens"),
         "numTBVarRareWho": ("results/r3b_remediation_audit.json", "r3_13_tb_whov3_selection.n_rare_lt3_retained_via_whov3_pos"),
         "numTBPosGraded": ("results/r3b_remediation_audit.json", "r3_13_tb_whov3_selection.n_unique_graded_positions"),
-        # r1_remediation_audit.json
-        "numKGSA": ("results/r1_remediation_audit.json", "kg_exact_sizes.sa_v9.total_nodes"),
-        "numKGTB": ("results/r1_remediation_audit.json", "kg_exact_sizes.tb_v9.total_nodes"),
-        "numKGPA": ("results/r1_remediation_audit.json", "kg_exact_sizes.pa_v9.total_nodes"),
-        "numKGHIV": ("results/r1_remediation_audit.json", "kg_exact_sizes.hiv1_v8.total_nodes"),
-        "numKGFungi": ("results/r1_remediation_audit.json", "kg_exact_sizes.fungi_v8.total_nodes"),
+        # r1_remediation_audit.json (numKGSA..numKGFungi are numerically verified on BOTH nodes and edges above!)
         "numPAAdapterTotal": ("results/r1_remediation_audit.json", "pa.runtime_circuit_resolution.total_events"),
         "numPARTPAOResolved": ("results/r1_remediation_audit.json", "pa.runtime_circuit_resolution.pao1_resolved_to_circuit"),
         "numPARTPAOUnmapped": ("results/r1_remediation_audit.json", "pa.runtime_circuit_resolution.pao1_not_in_circuit_entities"),
@@ -3924,7 +4081,7 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         if not p.is_file():
             return False, f"missing source file {rel_file}"
         if key_path == "__FILE_EXISTS__":
-            return True, "ok"
+            return False, f"deprecated __FILE_EXISTS__ placeholder not allowed for {rel_file}"
         if rel_file not in _json_cache:
             _json_cache[rel_file] = json.loads(p.read_text())
         cur = _json_cache[rel_file]
@@ -3987,10 +4144,14 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "n_used_in_tex": len(used_macros),
         "n_check_calls": n_checked,
         "n_distinct_checked": len(checked_names),
+        "n_archive_numerical_checked": len(checked_names - aux_checked_names),
+        "n_aux_numerical_checked": len(aux_checked_names),
         "n_checked_against_archive": len(checked_names),
         "n_used_and_checked": len(used_macros & checked_names),
+        "n_used_and_aux_checked": len(used_macros & aux_checked_names),
         "n_used_mapped_non_archive": len(verified_source_map),
         "checked_macro_names": sorted(checked_names),
+        "aux_numerical_checked_macro_names": sorted(aux_checked_names),
         "used_non_archive_summary_macros": sorted(used_macros - checked_names),
         "used_non_archive_source_map": verified_source_map,
         "missing_from_numbers_tex": missing_from_numbers,
