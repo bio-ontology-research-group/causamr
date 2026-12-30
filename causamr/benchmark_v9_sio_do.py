@@ -73,10 +73,15 @@ def forward_batch(model: MechanisticPairedModel, b: dict):
     )
 
 
-def predict_fp64(state_dict: dict, prior: dict, raw_vocab: dict, samples: list, batch_size: int = 256) -> np.ndarray:
+def predict_fp64(state_dict: dict, prior: dict, raw_vocab: dict, samples: list, batch_size: int = 256, monotone_circuit_readout: bool | None = None) -> np.ndarray:
     # Also run on GPU if available; on CPU use 3 threads/worker cleanly inside 16 CPUs
     torch.set_num_threads(3 if torch.cuda.device_count() == 0 else 2)
-    model = MechanisticPairedModel(prior, raw_vocab, width=64, num_heads=4, dropout=0.0, raw_dropout=0.0)
+    if monotone_circuit_readout is None:
+        monotone_circuit_readout = "do_channel_weights" in state_dict
+    model = MechanisticPairedModel(
+        prior, raw_vocab, width=64, num_heads=4, dropout=0.0, raw_dropout=0.0,
+        monotone_circuit_readout=monotone_circuit_readout,
+    )
     model.load_state_dict(state_dict)
     model.double().eval()
     n_drugs = len(prior["drug_iris"])

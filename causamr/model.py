@@ -90,7 +90,8 @@ class MechanisticPairedModel(nn.Module):
     """Drug-mechanism & resistance-mechanism informed neural AMR predictor."""
 
     def __init__(self, prior: dict, raw_vocab: dict, width: int = 64,
-                 num_heads: int = 4, dropout: float = 0.25, raw_dropout: float = 0.35):
+                 num_heads: int = 4, dropout: float = 0.25, raw_dropout: float = 0.35,
+                 monotone_circuit_readout: bool = False):
         super().__init__()
         if width % num_heads != 0:
             raise ValueError("width must be divisible by num_heads")
@@ -106,9 +107,13 @@ class MechanisticPairedModel(nn.Module):
         self.use_curated_skip = self.phi_dim >= 10
         self.do_circuit_spec = prior.get("do_circuit_spec")
         self.use_do_circuit = self.do_circuit_spec is not None
+        self.monotone_circuit_readout = bool(monotone_circuit_readout) and self.use_do_circuit
         if self.use_do_circuit:
             self.do_circuit = MechanisticDoCircuit(self.do_circuit_spec)
             self.do_skip_weight = nn.Parameter(torch.full((self.num_drugs,), 0.55, dtype=torch.float32))
+            if self.monotone_circuit_readout:
+                # Strictly positive per-drug weights on the 5 process shifts [s_in, s_act, s_eff, s_inact, s_targ]
+                self.do_channel_weights = nn.Parameter(torch.full((self.num_drugs, DO_OUT_DIM - 1), -2.0, dtype=torch.float32))
 
         # Base learnable KG term embeddings (0 = padding)
         self.term_emb = nn.Embedding(self.num_terms + 1, width, padding_idx=0)
@@ -184,8 +189,8 @@ class MechanisticPairedModel(nn.Module):
             nn.GELU(),
             nn.Linear(width // 2, num_heads),
         )
-        # Direct mechanistic evidence fusion head (per-drug aggregated value + max/attn-weighted phi [+ z_do])
-        dec_in_dim = width + 2 * self.phi_dim + (DO_OUT_DIM if self.use_do_circuit else 0)
+        # Direct mechanistic evidence fusion head (per-drug aggregated value + max/attn-weighted phi [+ z_do when unrestricted])
+        dec_in_dim = width + 2 * self.phi_dim + (DO_OUT_DIM if (self.use_do_circuit and not self.monotone_circuit_readout) else 0)
         self.decision_head = nn.Sequential(
             nn.Linear(dec_in_dim, width // 2),
             nn.GELU(),
@@ -306,7 +311,10 @@ class MechanisticPairedModel(nn.Module):
             else:
                 do_in = do_state.to(dtype=dtype, device=device)
             z_do = self.do_circuit(do_in)  # (B, D, 6)
-            dec_in = torch.cat((drug_cond, attn_phi, max_phi, z_do), dim=-1)
+            if self.monotone_circuit_readout:
+                dec_in = torch.cat((drug_cond, attn_phi, max_phi), dim=-1)
+            else:
+                dec_in = torch.cat((drug_cond, attn_phi, max_phi, z_do), dim=-1)
         else:
             z_do = None
             dec_in = torch.cat((drug_cond, attn_phi, max_phi), dim=-1)
@@ -322,6 +330,9 @@ class MechanisticPairedModel(nn.Module):
             # Strictly positive monotonic causal skip from biophysical Delta_do (log-fold efficacy loss vs WT!)
             w_do = torch.nn.functional.softplus(self.do_skip_weight.to(dtype))
             logits = logits + w_do.unsqueeze(0) * z_do[..., 0]
+            if self.monotone_circuit_readout:
+                w_ch = torch.nn.functional.softplus(self.do_channel_weights.to(dtype))
+                logits = logits + (w_ch.unsqueeze(0) * z_do[..., 1:]).sum(dim=-1)
         if return_attention:
             return logits, mean_attn
         return logits

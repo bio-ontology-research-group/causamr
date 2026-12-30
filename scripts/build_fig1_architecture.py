@@ -165,10 +165,10 @@ def build_fig1(out_path: Path):
         fc="#FFF7ED", ec="#C2410C", title_size=7.4, body_size=7.0, title_y=0.82, body_y=0.36, linespacing=1.18)
 
     # Row 3: Logit Fusion -> NumPy FP64 Export
-    box(ax2, 0.030, 0.045, 0.620, 0.205, "Logit Fusion & Calibration",
-        "$z_d = f_{\\mathrm{dec}}(\\mathbf{h}_d,\\bar{\\phi}_d,\\phi^{\\max}_d,\\mathbf{z}_{\\mathrm{do}}) + r_{\\mathrm{raw}} + s_{\\mathrm{cur}} + b_d + w_{\\mathrm{do}}^{+}\\Delta_{\\mathrm{do}}$\n"
-        "Positive direct skip $w_{\\mathrm{do}}^{+}$; unrestricted $f_{\\mathrm{dec}}$",
-        fc="#E0F2FE", ec="#0369A1", title_size=7.5, body_size=6.9, title_y=0.79, body_y=0.34, linespacing=1.28)
+    box(ax2, 0.030, 0.045, 0.625, 0.205, "Monotone Drug-Local Readout & Fusion",
+        "$z_d = f_{\\mathrm{dec}}(\\mathbf{h}_d,\\bar{\\phi}_d,\\phi^{\\max}_d) + r_{\\mathrm{raw}} + s_{\\mathrm{cur}} + b_d + \\mathbf{w}_{\\mathrm{do},d}^{+}\\!\\cdot\\mathbf{z}_{\\mathrm{do},d}$\n"
+        "6 circuit channels via $\\mathrm{softplus}>0$; 0 cross-drug bleed",
+        fc="#E0F2FE", ec="#0369A1", title_size=7.3, body_size=6.45, title_y=0.79, body_y=0.34, linespacing=1.28)
     box(ax2, 0.695, 0.045, 0.255, 0.205, "NumPy FP64",
         "Diff $< 6{\\times}10^{-10}$\nJSON + .npz",
         fc="#F0FDF4", ec="#15803D", title_size=7.5, body_size=7.0, title_y=0.78, body_y=0.34)

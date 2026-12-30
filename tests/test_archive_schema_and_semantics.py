@@ -463,3 +463,35 @@ def test_live_source_field_verifier_passes_and_rejects_missing_field(tmp_path):
     assert any(e[0] == "numPAICOprDMemIQR" for e in bad_inv["source_field_errors"])
     assert any(m[0] == "numOWLGenePrefixed" for m in bad_mismatches)
     assert any(m[0] == "numPAICOprDMemIQR" for m in bad_mismatches)
+
+
+def test_bundled_data_manifest_and_r12_archives():
+    """Verify all 7 bundled derived packs match data/MANIFEST.sha256.json and all 3 R12 eval archives load cleanly."""
+    man_p = REPO_ROOT / "data/MANIFEST.sha256.json"
+    assert man_p.is_file(), "Missing bundled data/MANIFEST.sha256.json"
+    man = json.loads(man_p.read_text())
+    assert len(man["files"]) == 7
+    for fn, meta in man["files"].items():
+        fp = REPO_ROOT / "data" / fn
+        assert fp.is_file(), f"Missing bundled derived pack: {fn}"
+        assert hashlib.sha256(fp.read_bytes()).hexdigest() == meta["sha256"], f"SHA-256 mismatch on {fn}"
+
+    sa_a = json.loads(gzip.open(REPO_ROOT / "eval_archive/r12_sa_audited_eval.json.gz", "rt").read())
+    assert sa_a["schema"] == "causamr-r12-sa-audited-eval-v1"
+    assert "v9_sio_do_audited_monotone_cal" in sa_a["arms"]
+    assert "v9_sio_do_audited_monotone_no_curated_cal" in sa_a["arms"]
+    assert set(sa_a["leave_det_out"].keys()) >= {"ermB", "fus_family", "tetL", "lnu_lsa"}
+
+    tb_a = json.loads(gzip.open(REPO_ROOT / "eval_archive/r12_tb_decisive_eval.json.gz", "rt").read())
+    assert tb_a["schema"] == "causamr-r12-tb-decisive-eval-v1"
+    assert set(tb_a["zsub_bdq_cfz"].keys()) >= {
+        "causamr_monotone_full", "causamr_monotone_nc", "asserted_circ_nc", "graph_only_nc", "l2_lr", "null_kg"
+    }
+    assert "causamr_monotone_full" in tb_a["cv16d"]
+
+    pa_a = json.loads(gzip.open(REPO_ROOT / "eval_archive/r12_pa_v2_eval.json.gz", "rt").read())
+    assert pa_a["schema"] == "causamr-r12-pa-v2-38loci-eval-v1"
+    assert set(pa_a["arms"].keys()) >= {
+        "causamr_monotone_full", "causamr_monotone_nc", "graph_only_full", "asserted_circ_nc", "null_kg", "l2_lr", "rf"
+    }
+    assert pa_a["arms"]["causamr_monotone_full"]["batch_size"] == 64

@@ -1,0 +1,126 @@
+{
+  "n_total_ledger_roles": 312,
+  "n_direct_asserted": 165,
+  "n_chain_derived": 147,
+  "atomic_premises_in_ofn": {
+    "parthood_SIO_000068": 16,
+    "neg_reg_expr": 16,
+    "pos_reg_expr": 9,
+    "complex_mediates_efflux_of": 23,
+    "inactivates_drug": 56,
+    "mediates_influx_of": 53,
+    "active_property_chains": 6
+  },
+  "module_scaling": [
+    {
+      "species": "pa",
+      "module": "PA_MexAB_OprM",
+      "kind": "efflux_complex",
+      "subunits": 3,
+      "repressors": 3,
+      "activators": 0,
+      "n_drugs": 8,
+      "roles_per_new_drug_axiom": 6,
+      "total_deduced_roles": 48,
+      "atomic_axioms_needed": 14,
+      "compression_ratio": 3.43
+    },
+    {
+      "species": "pa",
+      "module": "PA_MexCD_OprJ",
+      "kind": "efflux_complex",
+      "subunits": 3,
+      "repressors": 1,
+      "activators": 0,
+      "n_drugs": 3,
+      "roles_per_new_drug_axiom": 4,
+      "total_deduced_roles": 12,
+      "atomic_axioms_needed": 7,
+      "compression_ratio": 1.71
+    },
+    {
+      "species": "pa",
+      "module": "PA_MexEF_OprN",
+      "kind": "efflux_complex",
+      "subunits": 3,
+      "repressors": 1,
+      "activators": 1,
+      "n_drugs": 2,
+      "roles_per_new_drug_axiom": 5,
+      "total_deduced_roles": 10,
+      "atomic_axioms_needed": 7,
+      "compression_ratio": 1.43
+    },
+    {
+      "species": "pa",
+      "module": "PA_MexXY_OprM",
+      "kind": "efflux_complex",
+      "subunits": 3,
+      "repressors": 1,
+      "activators": 3,
+      "n_drugs": 4,
+      "roles_per_new_drug_axiom": 7,
+      "total_deduced_roles": 28,
+      "atomic_axioms_needed": 11,
+      "compression_ratio": 2.55
+    },
+    {
+      "species": "pa",
+      "module": "ampC",
+      "kind": "chromosomal_inactivator",
+      "subunits": 1,
+      "repressors": 4,
+      "activators": 1,
+      "n_drugs": 6,
+      "roles_per_new_drug_axiom": 5,
+      "total_deduced_roles": 30,
+      "atomic_axioms_needed": 11,
+      "compression_ratio": 2.73
+    },
+    {
+      "species": "sa",
+      "module": "SA_MepA",
+      "kind": "efflux_complex",
+      "subunits": 1,
+      "repressors": 1,
+      "activators": 0,
+      "n_drugs": 2,
+      "roles_per_new_drug_axiom": 2,
+      "total_deduced_roles": 4,
+      "atomic_axioms_needed": 4,
+      "compression_ratio": 1.0
+    },
+    {
+      "species": "sa",
+      "module": "SA_NorA",
+      "kind": "efflux_complex",
+      "subunits": 1,
+      "repressors": 1,
+      "activators": 2,
+      "n_drugs": 2,
+      "roles_per_new_drug_axiom": 4,
+      "total_deduced_roles": 8,
+      "atomic_axioms_needed": 6,
+      "compression_ratio": 1.33
+    },
+    {
+      "species": "tb",
+      "module": "TB_MmpSL5",
+      "kind": "efflux_complex",
+      "subunits": 2,
+      "repressors": 1,
+      "activators": 0,
+      "n_drugs": 2,
+      "roles_per_new_drug_axiom": 3,
+      "total_deduced_roles": 6,
+      "atomic_axioms_needed": 5,
+      "compression_ratio": 1.2
+    }
+  ],
+  "aggregate_derived_compression": {
+    "atomic_axioms_plus_chains": 71,
+    "deduced_circuit_roles": 146,
+    "compression_ratio": 2.06,
+    "mean_roles_per_new_drug_assertion": 4.5
+  }
+}

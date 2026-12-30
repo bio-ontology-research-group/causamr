@@ -103,6 +103,7 @@ _DO_PARAM_KEYS = (
     "do_raw_gamma_inact",
     "do_raw_gamma_bypass",
     "do_skip_weight",
+    "do_channel_weights",
 )
 
 
@@ -120,8 +121,10 @@ def _extract_member_weights_fp64(ckpt: dict, prior: dict) -> dict:
 
     torch.set_num_threads(1)
     width, num_heads = _ckpt_dims(ckpt)
+    monotone = bool(ckpt.get("monotone_circuit_readout", "do_channel_weights" in ckpt["state_dict"]))
     model = MechanisticPairedModel(
-        prior, ckpt["raw_vocab"], width=width, num_heads=num_heads, dropout=0.0, raw_dropout=0.0
+        prior, ckpt["raw_vocab"], width=width, num_heads=num_heads, dropout=0.0, raw_dropout=0.0,
+        monotone_circuit_readout=monotone,
     )
     model.load_state_dict(ckpt["state_dict"])
     model = model.double().eval()
@@ -164,8 +167,10 @@ def _extract_member_weights_fp64(ckpt: dict, prior: dict) -> dict:
         out["curated_skip_weight"] = sd["curated_skip_weight"]
     if "do_skip_weight" in sd:
         out["do_skip_weight"] = sd["do_skip_weight"]
+        if "do_channel_weights" in sd:
+            out["do_channel_weights"] = sd["do_channel_weights"]
         for k in _DO_PARAM_KEYS:
-            if k == "do_skip_weight":
+            if k in ("do_skip_weight", "do_channel_weights"):
                 continue
             sd_key = "do_circuit." + k[len("do_"):]
             if sd_key in sd:
@@ -497,10 +502,14 @@ def _forward_member_fp64(events: list, manifest: dict, member_w: dict, phi_table
     drug_cond = agg_v * drug_q
     do_spec = manifest.get("do_circuit_spec")
     z_do = None
+    monotone = "do_channel_weights" in member_w
     if do_spec is not None and "do_skip_weight" in member_w:
         do_state = extract_sample_do_state(events, do_spec)
         z_do = forward_do_circuit_numpy_fp64(do_state, do_spec, member_w)  # (D, 6)
-        dec_in = np.concatenate([drug_cond, attn_phi, max_phi, z_do], axis=-1)
+        if monotone:
+            dec_in = np.concatenate([drug_cond, attn_phi, max_phi], axis=-1)
+        else:
+            dec_in = np.concatenate([drug_cond, attn_phi, max_phi, z_do], axis=-1)
     else:
         dec_in = np.concatenate([drug_cond, attn_phi, max_phi], axis=-1)
     d1 = _gelu_fp64(dec_in @ member_w["dec_fc1_w"].T + member_w["dec_fc1_b"])
@@ -513,6 +522,9 @@ def _forward_member_fp64(events: list, manifest: dict, member_w: dict, phi_table
     if z_do is not None:
         w_do = _softplus_np(member_w["do_skip_weight"])
         logits = logits + w_do * z_do[:, 0]
+        if monotone:
+            w_ch = _softplus_np(member_w["do_channel_weights"])
+            logits = logits + np.sum(w_ch * z_do[:, 1:], axis=-1)
     return logits, mean_attn, padded_phi, resolved_meta, z_do
 
 

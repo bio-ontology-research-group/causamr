@@ -293,3 +293,89 @@ def test_r10_5_benign_pao1_variants_guard():
     assert st_real[idx["mexT"], 0] == 1.0  # LoF always preserved even on masked feature string
     assert st_real[idx["mexT"], 1] == 1.0 and st_real[idx["mexT"], 3] == 1.0
     assert st_real[idx["ampR"], 1] == 1.0 and st_real[idx["ampR"], 3] == 1.0
+
+
+def test_monotone_circuit_readout_guarantees_sign_and_zero_cross_drug_bleed():
+    """R12: Strictly monotone drug-local circuit readout guarantees positive sensitivity to Delta_do
+    and bit-for-bit zero cross-drug bleed under arbitrary negative MLP decision-head weights."""
+    from causamr.numpy_fp64 import _forward_member_fp64
+
+    cc = _demo_circuit()
+    diris = [cc["drugs"]["BDQ"], cc["drugs"]["MEM"], cc["drugs"]["INH"]]
+    spec = compile_do_circuit_spec(cc, diris)
+    rng = np.random.default_rng(7)
+    width, num_heads, phi_dim = 8, 2, 8
+    n_d = len(diris)
+    manifest = {
+        "width": width,
+        "num_heads": num_heads,
+        "phi_dim": phi_dim,
+        "feature_channel_names": (
+            "mapped_to_determinant", "participates_in_mechanism", "acts_on_target",
+            "confers_resistance_to", "regulates", "part_of_operon", "annotated_with_go",
+        ),
+        "drug_iris": diris,
+        "raw_vocab": {},
+        "feature_channels": {},
+        "feature_phi_keys": {},
+        "feature_subtypes": {},
+        "term_labels": {},
+        "sym_to_canonical": {},
+        "do_circuit_spec": spec,
+    }
+    ev_in_dim = width + width + 7 * width
+    dec_in_dim = width + 2 * phi_dim  # z_do excluded from MLP!
+    mw = _init_params(spec)
+    mw.update({
+        "kg_h": rng.normal(size=(4, width)),
+        "drug_q": rng.normal(size=(n_d, width)),
+        "raw_emb": np.zeros((1, width)),
+        "subtype_emb": np.zeros((7, width // 2)),
+        "qual_proj_w": np.zeros((width // 2, 4)),
+        "qual_proj_b": np.zeros((width // 2,)),
+        "ev_fc1_w": np.zeros((width, ev_in_dim)),
+        "ev_fc1_b": np.zeros((width,)),
+        "ev_ln_w": np.ones((width,)),
+        "ev_ln_b": np.zeros((width,)),
+        "ev_fc2_w": np.zeros((width, width)),
+        "ev_fc2_b": np.zeros((width,)),
+        "key_w": rng.normal(size=(width, width)),
+        "key_b": np.zeros((width,)),
+        "val_w": rng.normal(size=(width, width)),
+        "val_b": np.zeros((width,)),
+        "query_w": rng.normal(size=(width, width)),
+        "query_b": np.zeros((width,)),
+        "phi_fc1_w": rng.normal(size=(width // 2, phi_dim)),
+        "phi_fc1_b": np.zeros((width // 2,)),
+        "phi_fc2_w": rng.normal(size=(num_heads, width // 2)),
+        "phi_fc2_b": np.zeros((num_heads,)),
+        # Adversarial strongly negative MLP weights cannot invert the circuit!
+        "dec_fc1_w": -5.0 * np.ones((width // 2, dec_in_dim)),
+        "dec_fc1_b": np.zeros((width // 2,)),
+        "dec_fc2_w": -5.0 * np.ones((1, width // 2)),
+        "dec_fc2_b": np.zeros((1,)),
+        "raw_res_w": np.zeros((n_d, width)),
+        "intercept": np.zeros((n_d,)),
+        "empty_event": np.zeros((width,)),
+        "do_skip_weight": np.full((n_d,), 0.5),
+        "do_channel_weights": np.full((n_d, 5), -1.0),
+    })
+    phi_table = np.zeros((0, n_d, phi_dim), dtype=np.float64)
+
+    z_wt, _, _, _, _ = _forward_member_fp64([], manifest, mw, phi_table)
+    z_rv, _, _, _, _ = _forward_member_fp64(
+        [{"feature": "TBGENE:Rv0678|LOF", "subtype": "POINT_DISRUPT"}], manifest, mw, phi_table
+    )
+    z_dm, _, _, _, _ = _forward_member_fp64(
+        [
+            {"feature": "TBGENE:Rv0678|LOF", "subtype": "POINT_DISRUPT"},
+            {"feature": "TBGENE:Rv0676c|LOF", "subtype": "POINT_DISRUPT"},
+        ],
+        manifest, mw, phi_table,
+    )
+    # 1. Strict monotonicity on BDQ (drug 0): WT < double-mutant < Rv0678 solo LoF
+    assert z_rv[0] > z_dm[0] > z_wt[0]
+    assert (z_rv[0] - z_dm[0]) > 0.3
+    # 2. Exact zero cross-drug bleed on non-substrate drugs (MEM=1, INH=2)
+    assert np.allclose(z_rv[1:], z_wt[1:], atol=0.0)
+    assert np.allclose(z_dm[1:], z_wt[1:], atol=0.0)

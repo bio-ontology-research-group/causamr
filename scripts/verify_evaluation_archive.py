@@ -2574,12 +2574,38 @@ def main():
 
 
 def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | None = None):
-    """Cross-check EVERY archive-derived macro in numbers.tex against verified archive output (R5.16)."""
+    """Cross-check EVERY archive-derived macro in numbers.tex (and numbers_r12.tex if present) against verified outputs."""
     c = out["cohorts"]
     M = parse_numbers_tex(numbers_path)
+    r12_num_path = numbers_path.parent / "numbers_r12.tex"
+    M_r12 = parse_numbers_tex(r12_num_path) if r12_num_path.is_file() else {}
+    M.update(M_r12)
     mismatches = []
     n_checked = 0
     checked_names = set()
+    if M_r12:
+        _r12_root = numbers_path.parent.parent
+        _r12_m_p = _r12_root / "results/r12_verified_metrics.json"
+        _r12_owl_p = _r12_root / "results/r12_owl_compiler_method_eval.json"
+        _r12_pa_p = _r12_root / "results/pa_38loci_v2_audit.json"
+        if _r12_m_p.is_file() and _r12_owl_p.is_file() and _r12_pa_p.is_file():
+            import sys as _sys
+            _scr_dir = str((Path(__file__).resolve().parent))
+            if _scr_dir not in _sys.path:
+                _sys.path.insert(0, _scr_dir)
+            from build_r12_figures_and_macros import compute_r12_macros
+            _exp_r12 = compute_r12_macros(
+                json.loads(_r12_m_p.read_text()),
+                json.loads(_r12_owl_p.read_text()),
+                json.loads(_r12_pa_p.read_text()),
+            )
+            for _k, _got_v in M_r12.items():
+                n_checked += 1
+                checked_names.add(_k)
+                if _k not in _exp_r12:
+                    mismatches.append((_k, _got_v, "<UNEXPECTED_R12_MACRO>"))
+                elif _exp_r12[_k] != _got_v:
+                    mismatches.append((_k, _got_v, _exp_r12[_k]))
 
     def _fmt_val(got_val, fmt_str: str) -> str:
         s = fmt_str.format(got_val)
@@ -2769,6 +2795,7 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         bc = c["sa_blinded_clean"]["paired_contrasts"]
         bl_meta = out["blinded_external"]["cross_site_meta_clean"]
         chk("numBlindCleanEvalN", c["sa_blinded_clean"]["n_eval_samples"], "{:,}")
+        chk("numBlindCleanObs", bm["v9_sio_do_full_cal"]["n_obs"], "{:,}")
         for mk, mp in (
             ("v9_sio_do_full_cal", "numBlindDoFull"),
             ("v9_sio_kg_only_full_cal", "numBlindKgFull"),
@@ -4053,6 +4080,7 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
         "numAPTBZsAssMacro": ("results/r8_repaired_tb_pa_summary.json", "tb.zeroshot_16d_macro_auroc.direct_circ_only"),
         # Sierra & Rhee 2010 PI cutoff audits (r4 vs r5 exact separation!)
         "numSierraRawAUROC": ("results/r4_sierra_hivdb98_validation.json", "macro_sierra_raw_auroc"),
+        "numHIVDBRawAUROC": ("results/r4_sierra_hivdb98_validation.json", "macro_sierra_raw_auroc"),
         "numSierraRetSampleN": ("results/r5_sierra_hivdb98_validation.json", "sierra_returned_only_sample_pairs.n_returned_pairs"),
         "numSierraRetPatN": ("results/r5_sierra_hivdb98_validation.json", "sierra_returned_only_distinct_patterns.n_returned_pattern_drug_pairs"),
         "numSierraRetNonEmptyPatN": ("results/r5_sierra_hivdb98_validation.json", "sierra_returned_only_distinct_patterns.n_returned_nonempty_patterns"),

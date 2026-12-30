@@ -1,0 +1,33 @@
+{
+  "schema": "causamr-derived-packs-manifest-v1",
+  "files": {
+    "pa_pack_v2_cv1387.json.gz": {
+      "bytes": 483944,
+      "sha256": "ef45a31ea5c24d47881b48c7ca2d5cbb30501457a18d30bac786d4a6d2c15708"
+    },
+    "pa_pack_v2_ext405.json.gz": {
+      "bytes": 134012,
+      "sha256": "b8d97a448653a4875575e8f1b27d2ef97d0851687ef36d13d8bad12c9f439b23"
+    },
+    "sa_blinded_5study_features.json.gz": {
+      "bytes": 1929825,
+      "sha256": "5d3ee3583efd64e4c5ecf5a8fc82ce1a736dd3627b78f90cafe823457d9271c1"
+    },
+    "sa_public_ext14_pack.json.gz": {
+      "bytes": 183687,
+      "sha256": "b58ef4e8d50f04534913d53964c564479f00543d39f4d3d5889b2bb6a38e8d77"
+    },
+    "sa_public_heldout_features.json.gz": {
+      "bytes": 4033439,
+      "sha256": "071fb430674dab23c95703acb87e5ed27a28234e885ed928ad5de2dca079fcef"
+    },
+    "sa_saudi_features.json.gz": {
+      "bytes": 1111033,
+      "sha256": "118d7836799a51038468e6fb88505d3bc207e6162a4132263bc6b9c6d1d2a924"
+    },
+    "tb_cryptic_pack.json.gz": {
+      "bytes": 9418641,
+      "sha256": "3874fd3e835d84843c9016f20e47d4ff0384d5f32333abc49be14588043f4040"
+    }
+  }
+}
