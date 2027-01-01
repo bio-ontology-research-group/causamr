@@ -2,9 +2,9 @@
 
 **Predicting drug resistance with an ontology-grounded causal knowledge graph**
 
-CausAMR separates formal biological semantics from statistical fitting across three primary bacterial pathogens (*Staphylococcus aureus*, *Mycobacterium tuberculosis*, and *Pseudomonas aeruginosa*; 44,682 archived bacterial entries [44,768 QC] across six cohorts, plus cross-kingdom KG-only controls on HIV-1 and *Saccharomyces cerevisiae*). Release **v1.7.2** bundles ten gzipped bacterial data files under `data/` (all seven bacterial derived training and external feature packs plus all three canonical audited mechanistic KG JSONs, total 18.68 MB, verified by `data/MANIFEST.sha256.json`), the upstream CC BY 4.0 SIO/ARO ontologies, complete OWL 2 DL (`km`) and ROBOT ELK/HermiT audit artifacts, and lossless evaluation archives:
+CausAMR separates formal biological semantics from statistical fitting across three primary bacterial pathogens (*Staphylococcus aureus*, *Mycobacterium tuberculosis*, and *Pseudomonas aeruginosa*; 44,682 archived bacterial entries [44,768 QC] across six cohorts, plus cross-kingdom KG-only controls on HIV-1 and *Saccharomyces cerevisiae*). Release **v1.7.3** bundles ten gzipped bacterial data files under `data/` (all seven bacterial derived training and external feature packs plus all three canonical audited mechanistic KG JSONs, total 18.68 MB, verified by `data/MANIFEST.sha256.json`), the upstream CC BY 4.0 SIO/ARO ontologies, complete OWL 2 DL (`km`) and ROBOT ELK/HermiT audit artifacts and runner scripts, and lossless evaluation archives:
 
-1. **Full OWL 2 DL (`km`) and ROBOT/ELK audited 312-role SIO--ARO ontology, pure-OWL compiler, and proof ledger (`causamr/build_sio_owl_kb.py`, `causamr/owl_circuit_compiler.py`, `ontology/robot_reports/`, `results/r12_km_owl2dl_audit.json`, `results/r5_owl_proof_ledger.json`, `results/r12_owl_compiler_method_eval.json`):** eight SIO--ARO subclass bridge assumptions were adopted after auditing definitions in bundled `ontology/external/{sio-release,aro}.owl.gz` (5 overbroad bridges excluded; local molecular expression-regulation properties under `SIO_000294`; multi-chain pumps typed `SIO_010497`, single-chain pumps `SIO_010043`). Full OWL 2 DL reasoning with `km` over the merged SIO v1.64 + ARO + local ontology (`19,773` logical axioms in $\mathcal{SRIQ}(\mathcal{D})$, `0` dropped) confirms consistency, `0` unsatisfiable classes, `185,748` entailed subclass pairs, exact `ProbeUnsatClass` witness detection, and bit-identical compiled circuit outputs across all `312/312` proof-ledger entries (`165` direct one-step assertions and `147` distinct chain-inferred roles from Chains 1--6) relative to offline ROBOT v1.9.7 ELK and scoped HermiT (`0` unsat).
+1. **Full OWL 2 DL (`km`) and ROBOT/ELK audited 312-role SIO--ARO ontology, pure-OWL compiler, scaling audit, and proof ledger (`causamr/build_sio_owl_kb.py`, `causamr/owl_circuit_compiler.py`, `scripts/run_r12_km_owl2dl_audit.py`, `scripts/evaluate_owl_compiler_scaling.py`, `ontology/robot_reports/`, `results/r12_km_owl2dl_audit.json`, `results/r5_owl_proof_ledger.json`, `results/r12_owl_compiler_method_eval.json`):** eight SIO--ARO subclass bridge assumptions were adopted after auditing definitions in bundled `ontology/external/{sio-release,aro}.owl.gz` (5 overbroad bridges excluded; local molecular expression-regulation properties under `SIO_000294`; multi-chain pumps typed `SIO_010497`, single-chain pumps `SIO_010043`). Full OWL 2 DL reasoning with `km` over the merged SIO v1.64 + ARO + local ontology (`19,773` logical axioms in $\mathcal{SRIQ}(\mathcal{D})$, `0` dropped) confirms consistency, `0` unsatisfiable classes, `185,748` entailed subclass pairs, exact `ProbeUnsatClass` witness detection, and bit-identical compiled circuit outputs across all `312/312` proof-ledger entries (`165` direct one-step assertions and `147` distinct chain-inferred roles from Chains 1--6) relative to offline ROBOT v1.9.7 ELK and scoped HermiT (`0` unsat).
 2. **Coordinatewise monotone drug-local circuit fusion with verified float64 NumPy parity (`causamr/model.py`, `causamr/numpy_fp64.py`, `results/r12_monotone_fp64_parity.json`, `tests/test_causamr_circuit.py`):** `CausAMR-Monotone` (`monotone_circuit_readout=True`) excludes all six circuit channels $\mathbf{z}_{\mathrm{do},d}$ from the nonlinear multilayer perceptron $f_{\mathrm{dec}}$ and routes them exclusively through strictly positive per-drug $\mathrm{softplus}$ weights outside $f_{\mathrm{dec}}$, guaranteeing coordinatewise circuit-channel monotonicity in real arithmetic ($\partial z_d / \partial z_{\mathrm{do},d,k} > 0$) and bit-for-bit zero cross-drug bleed ($\partial z_{d'} / \partial \mathbf{z}_{\mathrm{do},d} = \mathbf{0}$ for $d' \neq d$, verified with `np.array_equal` in `tests/test_causamr_circuit.py`). Direct PyTorch-versus-NumPy float64 export parity on a trained `CausAMR-Monotone` model (`results/r12_monotone_fp64_parity.json`) matches within `4.40e-10` (probability) across all 582 Saudi isolates and `1.49e-09` across all 1,312 external five-study isolates.
 3. **Canonical-audited external *S. aureus* reanalysis, keyed leave-determinant-out transfer, and low-label scaling (`eval_archive/r12_sa_audited_eval.json.gz`, `scripts/run_r12_sa_decisive_orix.py`):** evaluates `CausAMR-Monotone`, matched `Graph-only`, 10 audited 5-seed circuit-free shuffles (±curated), symbol-normalized `Null KG`, filtered `CARD RGI`, and calibrated `L2-LR`/`RF`/`HistGBT` on the canonical 312-role ontology across five external BV-BRC studies (`n=1,287` exploratory 4D / `n=1,296` 13D), clinical Saudi `PRJEB59751` (`n=582`, 11D), and retrospective public cohorts (`2,505` scored 11D / `2,559` scored 12D of `2,574` QC), plus keyed per-isolate zero-label ($N=0$) ELK/Direct rankings, keyed per-isolate leave-determinant-out evaluations across all 10 drug--cohort cells (`ermB`, `fus` family, `tetL`, `lnu/lsa`), and low-label learning curve summaries (`N=50`--1,750).
 4. **Phenotype-blind zero-shot multi-subunit epistasis and direct-preserving OWL-chain isolation in *M. tuberculosis* (`eval_archive/r12_tb_decisive_eval.json.gz`, `scripts/run_r12_tb_decisive_orix.py`, `eval_archive/tb_tbp7_552_official_calls.json.gz`):** withholds all 505 *mmpL5*/*mmpS5* LoF isolates from every training fold and scores all 885 held-out bedaquiline locus variants (disjoint strata: 613 solo *Rv0678*, 32 susceptible double mutants, 240 solo subunit LoFs) and 12,015 CRyPTIC tests across 9 matched arms (including ledger-exact direct-preserving `Asserted-only NC` retaining 37/37 direct TB roles), alongside canonical 16D/15D monotone CV (`0.04149` / `0.04120`, matched 20,000-draw paired contrasts vs 2026 WHO v3.0 binary and OOF frequency-recalibrated calls, verified against official `TB-Profiler v7.0.1`), keyed 16D zero-label ($N=0$) ELK/Direct rankings, and Fold-0 learning curve summaries (`N=250`--5,000).
@@ -39,7 +39,7 @@ uv run --extra dev pytest -q \
 
 (`tests/test_mechanistic.py` exercises PyTorch model layers and requires the optional `train` extra.)
 
-### 2. Independently verify all cohorts, 20,000-draw paired contrasts, split guards, OWL proofs, and LaTeX macros
+### 2. Independently verify all cohorts, 20,000-draw paired contrasts, split guards, and OWL proofs
 
 ```bash
 uv run python3 scripts/verify_evaluation_archive.py \
@@ -47,17 +47,23 @@ uv run python3 scripts/verify_evaluation_archive.py \
 uv run python3 scripts/build_r12_archives_and_verify.py --verify-only
 uv run python3 scripts/run_r5_owl_proof_and_compiler_audit.py \
   --out-dir /tmp/causamr_owl_audit
+uv run python3 scripts/evaluate_owl_compiler_scaling.py --check
+uv run python3 scripts/run_r12_km_owl2dl_audit.py --verify-archived
 ```
 
-Pass `--robot-jar /path/to/robot.jar` to `run_r5_owl_proof_and_compiler_audit.py` to re-run ROBOT/ELK/HermiT live from bundled `ontology/external/*.owl.gz`; default offline mode replays from `ontology/robot_reports/elk_subclass_pairs.tsv.gz`. Complete OWL 2 DL verification records from `km` are archived in `results/r12_km_owl2dl_audit.json` and `ontology/robot_reports/km_*`.
+Pass `--robot-jar /path/to/robot.jar` to `scripts/run_r5_owl_proof_and_compiler_audit.py` to re-run ROBOT/ELK/HermiT live from bundled `ontology/external/*.owl.gz`, or to `scripts/run_r12_km_owl2dl_audit.py` (with `km` on `PATH`) to re-run full OWL 2 DL classification and the `ProbeUnsatClass` witness live. Default offline mode replays from `ontology/robot_reports/elk_subclass_pairs.tsv.gz` and verifies the archived `km` records in `results/r12_km_owl2dl_audit.json` and `ontology/robot_reports/km_*`.
 
-### 3. Rebuild all LaTeX macros, generated tables, publication figures, and manuscripts
+### 3. Export publication figures, LaTeX tables, and macros (optional)
+
+Manuscript sources are maintained separately on Overleaf; all figure and table generator scripts export cleanly to `build/manuscript/` by default (or directly to an external manuscript directory via `--out-dir` / `--out`):
 
 ```bash
-uv run python3 scripts/build_fig1_architecture.py
-uv run python3 scripts/build_r12_figures_and_macros.py
-(cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main)
-(cd paper && pdflatex supplement && pdflatex supplement)
+uv run python3 scripts/build_fig1_architecture.py --out build/manuscript/figures/fig1_architecture.pdf
+uv run python3 scripts/build_r12_figures_and_macros.py --out-dir build/manuscript
+uv run python3 scripts/build_numbers_and_figures.py --out-dir build/manuscript
+# Optionally cross-check an external manuscript checkout against verified archives:
+uv run python3 scripts/verify_evaluation_archive.py \
+  --check-macros /path/to/overleaf/numbers.tex
 ```
 
 ## Replay Boundary and Maintained Provenance Table
@@ -66,8 +72,8 @@ uv run python3 scripts/build_r12_figures_and_macros.py
 
 | Output / Model Family | Generating Script (in `scripts/` or `causamr/`) | Required Inputs & Bundled / Unbundled Status | Software / Replay Mode |
 |---|---|---|---|
-| Audited SIO--ARO OWL, circuit spec, v9 KGs, `km` OWL 2 DL audit | `causamr/build_sio_owl_kb.py`, `ontology/robot_reports/km_*` | **Bundled** `ontology/external/{sio-release,aro}.owl.gz` (CC BY 4.0) + local `.ofn` + **bundled** `data/kg_{sa,tb,pa}_audited.json.gz` | `km` (OWL 2 DL) / ROBOT v1.9.7 / OpenJDK 21 (offline closure & KGs bundled) |
-| Pure-OWL compiler, 312-entry ledger, rewrites, Probe E | `causamr/owl_circuit_compiler.py`, `scripts/run_r5_owl_proof_and_compiler_audit.py` | **Bundled** `ontology/nelly-amr-sio-mechanistic.ofn`, `ontology/robot_reports/elk_subclass_pairs.tsv.gz` | Pure Python (offline replay; `--robot-jar` live) |
+| Audited SIO--ARO OWL, circuit spec, v9 KGs, `km` OWL 2 DL audit | `causamr/build_sio_owl_kb.py`, `scripts/run_r12_km_owl2dl_audit.py`, `ontology/robot_reports/km_*` | **Bundled** `ontology/external/{sio-release,aro}.owl.gz` (CC BY 4.0) + local `.ofn` + **bundled** `data/kg_{sa,tb,pa}_audited.json.gz` | `km` (OWL 2 DL) / ROBOT v1.9.7 / OpenJDK 21 (offline closure & audit bundled) |
+| Pure-OWL compiler, 312-entry ledger, scaling audit, rewrites, Probe E | `causamr/owl_circuit_compiler.py`, `scripts/run_r5_owl_proof_and_compiler_audit.py`, `scripts/evaluate_owl_compiler_scaling.py` | **Bundled** `ontology/nelly-amr-sio-mechanistic.ofn`, `ontology/robot_reports/elk_subclass_pairs.tsv.gz`, `results/r5_owl_proof_ledger.json` | Pure Python (offline replay; `--robot-jar` live) |
 | Canonical-audited bacterial suite (`CausAMR-Monotone`, keyed LDO & $N=0$, TB subunit holdout, 38-locus PA, Monotone FP64 parity) | `scripts/run_r12_sa_decisive_orix.py`, `scripts/run_r12_tb_decisive_orix.py`, `scripts/run_r12_pa_clean38_orix.py`, `scripts/run_r12_monotone_parity_orix.py` | **Bundled** `data/*.json.gz` (7 packs + 3 audited KGs, `data/MANIFEST.sha256.json`) + **bundled** `eval_archive/r12_*_eval.json.gz` | PyTorch >=2.2 + scikit-learn >=1.4 (primary, $N=0$, & LDO replay offline; LC summaries) |
 | Core SA / TB / PA / HIV-1 / Yeast historical neural arms | `causamr/benchmark_v9_sio_do.py`, `causamr/benchmark_tb_cryptic.py`, `scripts/run_r2_yeast_fold_internal.py` | **Bundled** bacterial packs & KGs in `data/`; HIV-1/yeast from cited URLs; **bundled** predictions in `eval_archive/` | PyTorch >=2.2 + `causamr` (eval replays offline) |
 | Matched SA graph-only, symbol-normalized Null KG, shuffles, & tabular ML | `scripts/run_matched_ablations.py`, `scripts/run_r8_sa_nokg_symnorm_orix.py`, `scripts/run_r9_sa_controls_and_tabular_orix.py` | **Bundled** `data/sa_*.json.gz` + `data/kg_sa_audited.json.gz`; **bundled** predictions in `eval_archive/` | PyTorch >=2.2 + scikit-learn >=1.4 (eval replays offline) |
@@ -75,7 +81,7 @@ uv run python3 scripts/build_r12_figures_and_macros.py
 | Publicly tagged external PA (`pa-ext-lock-v1`, 0-line diff vs tag) | `scripts/r6_pa_external/run_r6_pa_external_orix.py`, `scripts/r6_pa_external/fetch_pa_external_labels_after_lock.py` | BV-BRC API (`PRJDB16993` etc.) + `pa-ext-lock-v1` tag; **bundled** locked & evaluated archives | PyTorch >=2.2 (locked archive replays offline) |
 | Binary 2026 WHO v3.0 caller & official `TB-Profiler v7.0.1` 552-isolate audit | `scripts/run_r6_tb_whov3_exact_vcf.py` | Raw CRyPTIC minos VCFs + `tb-profiler:7.0.1--pyhdfd78af_0`; **bundled** 552 official calls & 38,422 archive calls | Containerized TB-Profiler v7.0.1 (2-archive offline parity) |
 | Live Sierra `HIVDB_9.8` & Rhee 2010 PI audit | `scripts/run_r5_sierra_and_hiv_cutoffs.py` | Stanford Sierra GraphQL API (`HIVDB_9.8`); **bundled** pattern scores & audit JSON | Pure Python (bundled scores replay offline) |
-| Full archive + macro verifier, figures, & LaTeX tables | `scripts/verify_evaluation_archive.py`, `scripts/build_r12_archives_and_verify.py`, `scripts/build_fig1_architecture.py`, `scripts/build_r12_figures_and_macros.py` | **Bundled** `eval_archive/`, `results/`, `ontology/`, `data/` | Pure Python + pdflatex/bibtex (100% offline) |
+| Full archive + macro verifier, figures, & LaTeX table exporters | `scripts/verify_evaluation_archive.py`, `scripts/build_r12_archives_and_verify.py`, `scripts/build_fig1_architecture.py`, `scripts/build_r12_figures_and_macros.py`, `scripts/build_numbers_and_figures.py` | **Bundled** `eval_archive/`, `results/`, `ontology/`, `data/` | Pure Python (100% offline; manuscript maintained on Overleaf) |
 
 ### Saudi `PRJEB59751` 41-Run Comparator Deduplication Manifest (Table S9)
 
@@ -97,4 +103,4 @@ Table S9 reports 22 comparator rows on primary clinical external Saudi *S. aureu
 
 ## License and Citation
 
-Code released under the MIT License (`LICENSE`); bundled upstream SIO and ARO snapshots under CC BY 4.0 (`ontology/external/LICENSES.md`). Machine-readable citation metadata are provided in `CITATION.cff` (v1.7.2).
+Code released under the MIT License (`LICENSE`); bundled upstream SIO and ARO snapshots under CC BY 4.0 (`ontology/external/LICENSES.md`). Machine-readable citation metadata are provided in `CITATION.cff` (v1.7.3).

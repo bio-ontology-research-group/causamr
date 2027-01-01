@@ -1112,12 +1112,19 @@ def write_table_s12_monotone_block(m: dict, out_paths: list[Path]):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Build R12 figures, LaTeX macros, and Table S16 from verified JSON.")
+    ap = argparse.ArgumentParser(description="Build R12 figures, LaTeX macros, and Tables S12/S16 from verified JSON.")
     ap.add_argument("--causamr-dir", type=Path, default=SCRIPT_ROOT)
+    ap.add_argument(
+        "--out-dir",
+        type=Path,
+        default=None,
+        help="Manuscript output directory (e.g. an Overleaf checkout; defaults to <causamr-dir>/build/manuscript).",
+    )
     ap.add_argument("--ismb-dir", type=Path, default=None, help="Optional secondary manuscript mirror directory.")
     args = ap.parse_args()
 
     causamr_root = args.causamr_dir.resolve()
+    out_root = args.out_dir.resolve() if args.out_dir is not None else (causamr_root / "build/manuscript")
     m = json.loads((causamr_root / "results/r12_verified_metrics.json").read_text())
     owl_m = json.loads((causamr_root / "results/r12_owl_compiler_method_eval.json").read_text())
     pa_aud = json.loads((causamr_root / "results/pa_38loci_v2_audit.json").read_text())
@@ -1126,11 +1133,11 @@ def main():
     par_p = causamr_root / "results/r12_monotone_fp64_parity.json"
     par_aud = json.loads(par_p.read_text()) if par_p.is_file() else None
 
-    macro_outs = [causamr_root / "paper/numbers_r12.tex"]
-    fig2_outs = [causamr_root / "figures/fig2_external_transfer_and_scaling.pdf"]
-    fig3_outs = [causamr_root / "figures/fig3_circuit_epistasis_and_pa.pdf"]
-    s16_outs = [causamr_root / "paper/table_s16_r12_complete.tex"]
-    s12m_outs = [causamr_root / "paper/table_s12_monotone_block.tex"]
+    macro_outs = [out_root / "numbers_r12.tex"]
+    fig2_outs = [out_root / "figures/fig2_external_transfer_and_scaling.pdf"]
+    fig3_outs = [out_root / "figures/fig3_circuit_epistasis_and_pa.pdf"]
+    s16_outs = [out_root / "table_s16_r12_complete.tex"]
+    s12m_outs = [out_root / "table_s12_monotone_block.tex"]
     if args.ismb_dir is not None:
         ismb = args.ismb_dir.resolve()
         macro_outs.append(ismb / "paper/numbers_r12.tex")

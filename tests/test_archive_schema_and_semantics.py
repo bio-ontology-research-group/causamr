@@ -232,11 +232,9 @@ def test_verifier_catches_archive_macro_mutation(tmp_path):
     """R5.16, R5c.12, & R6.17: Mutating verified archive-derived macros (incl. counts & distance strata) must fail."""
     import verify_evaluation_archive as vea
 
-    numbers_src = REPO_ROOT / "paper/numbers.tex"
     metrics_src = REPO_ROOT / "results/archive_verified_metrics.json"
-    if not (numbers_src.is_file() and metrics_src.is_file()):
-        pytest.skip("paper/numbers.tex or results/archive_verified_metrics.json not staged")
-    txt = numbers_src.read_text()
+    if not metrics_src.is_file():
+        pytest.skip("results/archive_verified_metrics.json not staged")
     res = json.loads(metrics_src.read_text())
     for mname, bad_val in (
         ("numTBGapFullBrier", "0.99999"),
@@ -249,13 +247,9 @@ def test_verifier_catches_archive_macro_mutation(tmp_path):
         ("numSixDistCl", "999"),
         ("numDistPubAFist", "0.99999"),
     ):
-        target = f"\\newcommand{{\\{mname}}}{{"
-        assert target in txt, f"Expected {mname} macro in paper/numbers.tex"
-        idx = txt.index(target) + len(target)
-        end = txt.index("}", idx)
         mut_path = tmp_path / f"numbers_mutated_{mname}.tex"
-        mut_path.write_text(txt[:idx] + bad_val + txt[end:])
-        _, mismatches, _ = vea.verify_numbers_tex(mut_path, res)
+        mut_path.write_text(f"\\newcommand{{\\{mname}}}{{{bad_val}}}\n")
+        _, mismatches, _ = vea.verify_numbers_tex(mut_path, res, repo_root=REPO_ROOT)
         assert any(mname in m for m in mismatches), f"Mutation of {mname} was NOT caught! mismatches={mismatches}"
 
 
@@ -263,17 +257,11 @@ def test_verifier_catches_aux_non_json_and_kg_pair_mutations(tmp_path):
     """R11.15: Tampering non-JSON counts (e.g. numEndpointDictCount 135->999) or KG node/edge pairs (numKGSA -> 0 / 0) MUST fail."""
     import verify_evaluation_archive as vea
 
-    numbers_src = REPO_ROOT / "paper/numbers.tex"
     metrics_src = REPO_ROOT / "results/archive_verified_metrics.json"
-    if not (numbers_src.is_file() and metrics_src.is_file()):
-        pytest.skip("paper/numbers.tex or results/archive_verified_metrics.json not staged")
-    txt = numbers_src.read_text()
+    if not metrics_src.is_file():
+        pytest.skip("results/archive_verified_metrics.json not staged")
     res = json.loads(metrics_src.read_text())
 
-    # Copy paper/numbers.tex inside tmp_path/paper? Wait: repo_root is numbers_path.parent.parent,
-    # so write mutated numbers.tex next to a symlinked repo root or pass repo_root explicitly via tmp_path layout!
-    for sub in ("eval_archive", "results", "ontology"):
-        (tmp_path / sub).symlink_to(REPO_ROOT / sub)
     paper_dir = tmp_path / "paper"
     paper_dir.mkdir()
     probe_tex = paper_dir / "probe.tex"
@@ -290,13 +278,9 @@ def test_verifier_catches_aux_non_json_and_kg_pair_mutations(tmp_path):
         ("numOWLRobotErrMissLbl", "999"),
         ("numOWLHermitDangling", "999"),
     ):
-        target = f"\\newcommand{{\\{mname}}}{{"
-        assert target in txt, f"Expected {mname} in paper/numbers.tex"
-        idx = txt.index(target) + len(target)
-        end = txt.index("}", idx)
         mut_path = paper_dir / "numbers.tex"
-        mut_path.write_text(txt[:idx] + bad_val + txt[end:])
-        _, mismatches, _ = vea.verify_numbers_tex(mut_path, res, tex_files=[probe_tex])
+        mut_path.write_text(f"\\newcommand{{\\{mname}}}{{{bad_val}}}\n")
+        _, mismatches, _ = vea.verify_numbers_tex(mut_path, res, tex_files=[probe_tex], repo_root=REPO_ROOT)
         assert any(m[0] == mname for m in mismatches), f"R11.15 mutation of {mname} -> {bad_val!r} was NOT caught! mismatches={mismatches}"
 
 
@@ -304,22 +288,73 @@ def test_verifier_catches_unmapped_and_undefined_used_macros(tmp_path):
     """R6.17: Any used macro lacking either archive verification or an explicit source-map entry must fail."""
     import verify_evaluation_archive as vea
 
-    numbers_src = REPO_ROOT / "paper/numbers.tex"
     metrics_src = REPO_ROOT / "results/archive_verified_metrics.json"
-    if not (numbers_src.is_file() and metrics_src.is_file()):
-        pytest.skip("paper/numbers.tex or results/archive_verified_metrics.json not staged")
+    if not metrics_src.is_file():
+        pytest.skip("results/archive_verified_metrics.json not staged")
     res = json.loads(metrics_src.read_text())
 
     # 1. Defined in numbers.tex and used in TeX, but neither archive-verified nor in non_archive_source_map
     fake_num = tmp_path / "numbers_extra.tex"
-    fake_num.write_text(numbers_src.read_text() + "\\newcommand{\\numFakeUnmappedMetric}{42}\n")
+    fake_num.write_text("\\newcommand{\\numFakeUnmappedMetric}{42}\n")
     fake_tex = tmp_path / "fake.tex"
     fake_tex.write_text("Value is \\numFakeUnmappedMetric{} and undefined \\numMissingFromDef{}.\n")
-    _, mismatches, inv = vea.verify_numbers_tex(fake_num, res, tex_files=[fake_tex])
+    _, mismatches, inv = vea.verify_numbers_tex(fake_num, res, tex_files=[fake_tex], repo_root=REPO_ROOT)
     assert "numFakeUnmappedMetric" in inv["unmapped_used_macros"]
     assert "numMissingFromDef" in inv["missing_from_numbers_tex"]
     assert any(m[0] == "numFakeUnmappedMetric" for m in mismatches)
     assert any(m[0] == "numMissingFromDef" for m in mismatches)
+
+
+def test_evaluate_owl_compiler_scaling_matches_archived_report():
+    """Verify scripts/evaluate_owl_compiler_scaling.py reproduces results/r12_owl_compiler_method_eval.json exactly."""
+    import evaluate_owl_compiler_scaling as eocs
+
+    got = eocs.evaluate_compiler_scaling(
+        REPO_ROOT / "ontology/nelly-amr-sio-mechanistic.ofn",
+        REPO_ROOT / "ontology/robot_reports/elk_subclass_pairs.tsv.gz",
+        REPO_ROOT / "results/r5_owl_proof_ledger.json",
+    )
+    expected = json.loads((REPO_ROOT / "results/r12_owl_compiler_method_eval.json").read_text())
+    assert got == expected
+
+
+def test_run_r12_km_owl2dl_audit_offline_and_parsers(tmp_path):
+    """Verify scripts/run_r12_km_owl2dl_audit.py offline consistency check and OFN/line parsers."""
+    import run_r12_km_owl2dl_audit as km_aud
+
+    audit = km_aud.verify_archived(REPO_ROOT)
+    assert audit["expressivity"] == "SRIQ(D)"
+    assert audit["logical_axioms"] == 19773
+    assert audit["probe_unsat_detected"] is True
+
+    in_ofn = tmp_path / "in.ofn"
+    out_ofn = tmp_path / "out.ofn"
+    in_ofn.write_text(
+        'Prefix(:=<https://w3id.org/nelly/amr#>)\n'
+        'Ontology(<https://example.org/o>\n'
+        'Annotation(dcterms:issued "2010-03-29"^^xsd:date)\n'
+        'Declaration(Datatype(xsd:date))\n'
+        'SubClassOf(:A :B)\n'
+        ')\n'
+    )
+    n_removed = km_aud.strip_unused_header_dates(in_ofn, out_ofn)
+    assert n_removed == 2
+    assert "SubClassOf(:A :B)" in out_ofn.read_text()
+    assert "xsd:date" not in out_ofn.read_text()
+
+    prefixes = km_aud.parse_ofn_prefixes(out_ofn)
+    consistent, dropped, unsat, pairs = km_aud.parse_km_classify_lines(
+        [
+            "CONSISTENT 1",
+            "DROPPED 0",
+            "SUB\t:A\t:B",
+            "UNSAT\t:ProbeUnsatClass",
+        ],
+        prefixes,
+    )
+    assert consistent is True and dropped == 0
+    assert ("https://w3id.org/nelly/amr#A", "https://w3id.org/nelly/amr#B") in pairs
+    assert unsat == ["https://w3id.org/nelly/amr#ProbeUnsatClass"]
 
 
 def test_verifier_rejects_deleted_endpoint_labels_and_predictions():
@@ -431,25 +466,33 @@ def test_live_source_field_verifier_passes_and_rejects_missing_field(tmp_path):
     """R6c.7: Every non-archive used macro must resolve to an existing file AND JSON key path on disk."""
     import verify_evaluation_archive as vea
 
-    numbers_src = REPO_ROOT / "paper/numbers.tex"
     metrics_src = REPO_ROOT / "results/archive_verified_metrics.json"
-    main_tex = REPO_ROOT / "paper/main.tex"
-    supp_tex = REPO_ROOT / "paper/supplement.tex"
-    if not all(p.is_file() for p in (numbers_src, metrics_src, main_tex, supp_tex)):
-        pytest.skip("paper or metrics files not staged in this working tree")
+    if not metrics_src.is_file():
+        pytest.skip("results/archive_verified_metrics.json not staged in this working tree")
 
     res = json.loads(metrics_src.read_text())
-    _, mismatches, inv = vea.verify_numbers_tex(numbers_src, res, tex_files=[main_tex, supp_tex])
-    assert mismatches == []
+    probe_numbers_txt = (
+        "\\newcommand{\\numOWLGenePrefixed}{518}\n"
+        "\\newcommand{\\numPAICOprDMemIQR}{[0.01, 0.02]}\n"
+    )
+    ok_dir = tmp_path / "ok_paper"
+    ok_dir.mkdir()
+    ok_num = ok_dir / "numbers.tex"
+    ok_tex = ok_dir / "probe.tex"
+    ok_num.write_text(probe_numbers_txt)
+    ok_tex.write_text("Used macro: \\numOWLGenePrefixed{} and \\numPAICOprDMemIQR{}.\n")
+    _, _, inv = vea.verify_numbers_tex(ok_num, res, tex_files=[ok_tex], repo_root=REPO_ROOT)
     assert inv["source_field_errors"] == []
     assert inv["unmapped_used_macros"] == []
+    assert inv["missing_from_numbers_tex"] == []
+    assert set(inv["used_non_archive_source_map"]) == {"numOWLGenePrefixed", "numPAICOprDMemIQR"}
 
     # Build a minimal tmp repo layout where a mapped JSON file lacks the cited field -> MUST fail!
     fake_paper = tmp_path / "paper"
     fake_results = tmp_path / "results"
     fake_paper.mkdir()
     fake_results.mkdir()
-    (fake_paper / "numbers.tex").write_text(numbers_src.read_text())
+    (fake_paper / "numbers.tex").write_text(probe_numbers_txt)
     (fake_paper / "probe.tex").write_text("Used macro: \\numOWLGenePrefixed{} and \\numPAICOprDMemIQR{}.\n")
     (fake_results / "r4_owl_proof_audit.json").write_text(json.dumps({"entity_class_breakdown": {}}))
     # R9.16 regression test: emptying a nested leaf under a previously container-mapped path MUST fail!

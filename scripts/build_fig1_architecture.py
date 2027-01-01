@@ -4,6 +4,7 @@ sized 1:1 to OUP two-column width (7.2 in) so all printed labels stay >= 7.0 pt 
 
 Reads empirical counts dynamically from archived audit JSONs rather than hardcoding values.
 """
+import argparse
 import json
 from pathlib import Path
 import matplotlib
@@ -221,4 +222,12 @@ def build_fig1(out_path: Path):
 
 
 if __name__ == "__main__":
-    build_fig1(Path(__file__).resolve().parent.parent / "figures/fig1_architecture.pdf")
+    ap = argparse.ArgumentParser(description="Generate Figure 1 architecture diagram PDF.")
+    ap.add_argument(
+        "--out",
+        type=Path,
+        default=Path(__file__).resolve().parent.parent / "build/manuscript/figures/fig1_architecture.pdf",
+        help="Output PDF path (pass your Overleaf figures/fig1_architecture.pdf to export directly).",
+    )
+    args = ap.parse_args()
+    build_fig1(args.out)

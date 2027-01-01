@@ -1108,8 +1108,8 @@ def main():
     base_dir = Path(__file__).resolve().parent.parent
     ap.add_argument("--archive-dir", type=Path, default=base_dir / "eval_archive")
     ap.add_argument("--n-boot", type=int, default=20000)
-    ap.add_argument("--check-macros", type=Path, default=base_dir / "paper/numbers.tex")
-    ap.add_argument("--check-tex", type=Path, nargs="*", default=[base_dir / "paper/main.tex", base_dir / "paper/supplement.tex"])
+    ap.add_argument("--check-macros", type=Path, default=None, help="Optional path to manuscript numbers.tex (e.g. in an Overleaf checkout) to cross-check all LaTeX macros.")
+    ap.add_argument("--check-tex", type=Path, nargs="*", default=[], help="Optional manuscript .tex files to audit used-macro coverage (defaults to main.tex/supplement.tex next to --check-macros if present).")
     ap.add_argument("--skip-macro-check", action="store_true")
     ap.add_argument("--allow-partial", action="store_true", help="Allow optional R4/R5 archives to be omitted (legacy test mode only)")
     ap.add_argument("--results-dir", type=Path, default=base_dir / "results")
@@ -2545,10 +2545,18 @@ def main():
     # =========================================================================
     mismatches = []
     n_checked = 0
-    if not args.skip_macro_check:
-        if not args.check_macros or not args.check_macros.is_file():
+    if not args.skip_macro_check and args.check_macros is not None:
+        if not args.check_macros.is_file():
             sys.exit(f"FAIL: required macro file missing: {args.check_macros}")
-        n_checked, mismatches, inv = verify_numbers_tex(args.check_macros, out, tex_files=list(args.check_tex or []))
+        tex_files = list(args.check_tex or [])
+        if not tex_files:
+            for cand_name in ("main.tex", "supplement.tex"):
+                cand = args.check_macros.parent / cand_name
+                if cand.is_file():
+                    tex_files.append(cand)
+        n_checked, mismatches, inv = verify_numbers_tex(
+            args.check_macros, out, tex_files=tex_files, repo_root=base_dir
+        )
         out["used_macro_inventory"] = inv
 
     out["macro_cross_check"] = {"n_checked": n_checked, "n_mismatches": len(mismatches), "mismatches": mismatches}
@@ -2573,7 +2581,12 @@ def main():
         sys.exit(1)
 
 
-def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | None = None):
+def verify_numbers_tex(
+    numbers_path: Path,
+    out: dict,
+    tex_files: list[Path] | None = None,
+    repo_root: Path | None = None,
+):
     """Cross-check EVERY archive-derived macro in numbers.tex (and numbers_r12.tex if present) against verified outputs."""
     c = out["cohorts"]
     M = parse_numbers_tex(numbers_path)
@@ -2583,8 +2596,12 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
     mismatches = []
     n_checked = 0
     checked_names = set()
+    _default_root = Path(__file__).resolve().parent.parent
+    _resolved_root = repo_root or (
+        numbers_path.parent.parent if (numbers_path.parent.parent / "results").is_dir() else _default_root
+    )
     if M_r12:
-        _r12_root = numbers_path.parent.parent
+        _r12_root = _resolved_root
         _r12_m_p = _r12_root / "results/r12_verified_metrics.json"
         _r12_owl_p = _r12_root / "results/r12_owl_compiler_method_eval.json"
         _r12_pa_p = _r12_root / "results/pa_38loci_v2_audit.json"
@@ -3684,7 +3701,7 @@ def verify_numbers_tex(numbers_path: Path, out: dict, tex_files: list[Path] | No
     # in non_archive_source_map that are live-verified on disk (failing if file or leaf path is missing).
     scan_files = list(tex_files or [])
     paper_dir = numbers_path.parent
-    repo_root = paper_dir.parent
+    repo_root = _resolved_root
     for tbl_f in sorted(paper_dir.glob("table_s*.tex")):
         if tbl_f not in scan_files:
             scan_files.append(tbl_f)

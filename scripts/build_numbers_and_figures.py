@@ -18,6 +18,7 @@ from `results/archive_verified_metrics.json`) and writes:
  11. paper/table_s14_ap_deduction.tex
  12. paper/table_s15_endpoints.tex
 """
+import argparse
 import csv
 import json
 import math
@@ -45,8 +46,8 @@ plt.rcParams.update({
 BASE = Path(__file__).resolve().parent.parent
 RES = BASE / "results"
 ARCH = BASE / "eval_archive"
-PAPER = BASE / "paper"
-FIGS = BASE / "figures"
+PAPER = BASE / "build/manuscript"
+FIGS = PAPER / "figures"
 
 
 def fmt(x, nd=5):
@@ -1466,6 +1467,20 @@ def write_endpoint_dictionary(av: dict, r3b: dict, out_tsv: Path, out_tex: Path)
 
 
 def main():
+    global PAPER, FIGS
+    ap = argparse.ArgumentParser(description="Export historical CausAMR LaTeX macros and tables from verified JSON.")
+    ap.add_argument(
+        "--out-dir",
+        type=Path,
+        default=BASE / "build/manuscript",
+        help="Manuscript output directory (e.g. an Overleaf checkout; defaults to build/manuscript).",
+    )
+    args = ap.parse_args()
+    PAPER = args.out_dir.resolve()
+    FIGS = PAPER / "figures"
+    PAPER.mkdir(parents=True, exist_ok=True)
+    FIGS.mkdir(parents=True, exist_ok=True)
+
     audit = json.loads((RES / "independent_audit_all5.json").read_text())
     r1 = json.loads((RES / "r1_remediation_audit.json").read_text())
     r2 = json.loads((RES / "r2_remediation_audit.json").read_text())
